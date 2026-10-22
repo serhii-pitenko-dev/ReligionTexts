@@ -1,6 +1,6 @@
 # Roadmap — ReligionTexts
 
-**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
+**Status:** v1.3 (final clarifications before M02) · **Last updated:** 2026-10-22
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
@@ -9,6 +9,7 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_Q
 - Each milestone has a scope, dependencies, outputs, acceptance criteria and verification steps. It is usually started by one owner prompt. **Claude never starts the next milestone automatically.**
 - **Verification is mandatory**: build, startup, migrations and **automated smoke checks**, plus **integration tests where functionality or data-integrity risks justify them** (D-050). **Unit tests are excluded** (D-019). UI end-to-end tests come in Phase 2 (M15).
 - All work happens in the official GitHub repository `serhii-pitenko-dev/ReligionTexts`, branch `main` (D-048).
+- **MVP ≠ Phase 1 completion** (D-070). See the note under §2.
 - **Evidence first** (D-058) applies to every milestone. So do the rules on textual history (D-063) and translation comparison (D-064): no inference from absence, no "oldest = original", and no translation accuracy scores.
 - **Phase contents** (Prompt 02A):
   - Phase 1: Christianity and Buddhism (D-059, D-060).
@@ -38,12 +39,14 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_Q
 | M16 | Advanced comparative features | P3 | Not started |
 | M17 | AI Research Assistant | P3 | Not started |
 
+**MVP and Phase 1 completion are separate (D-070).** M01–M12 deliver the **MVP**: the core Phase 1 capabilities on a minimal authentic corpus. **Phase 1 completion** has its own criteria, defined after M02 shows what corpus is realistically available (OQ-38). More Phase 1 corpus work may follow M12. A documented research gap never counts as an implemented work.
+
 ## 3. Dependencies
 
 ```
 M01 ─► M02 ─► M03 ─► M04 ─► M05 ─► M06 ─► M07 ─► M08 ─► M09 ─► M10
                       │              ▲                    │
-                      └──────────────┘ (M06 needs M04)    └─► M11 ─► M12  ══ Phase 1 complete
+                      └──────────────┘ (M06 needs M04)    └─► M11 ─► M12  ══ MVP complete (Phase 1 completion: OQ-38)
 Phase 2:  M13 (needs M08, M09) · M14 (needs M09) · M15 (needs M09; best after M12)
 Phase 3:  M16 (needs M12) ─► M17 (needs M12, builds on M16)
 ```
@@ -84,7 +87,13 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - identify lexical and morphological datasets;
   - identify **attestation data** (witness coverage, lacuna markup, critical apparatus datasets) and **parallels data** (Pali–Āgama, Gospel parallels) (OQ-36).
 
-  Then propose the initial corpus (OQ-13) and a rights evaluation template. Apply the owner's licensing acceptance policy (OQ-14) for local-first, private Phase 1 use (D-054). Record each source's terms for later multi-user exposure.
+  Then propose the initial corpus (OQ-13) and a rights evaluation template. Apply the **licensing research policy (D-074)**:
+  - public domain, CC0 and CC BY first, under their conditions;
+  - CC BY-SA, CC BY-NC and special licenses evaluated individually;
+  - sources with unclear rights catalogued but not ingested without a sufficient legal basis;
+  - AI processing, storage, public display and redistribution assessed separately.
+
+  Phase 1 is local-first and private (D-054). Record each source's terms for later multi-user exposure.
 - **Dependencies:** M01.
 - **Outputs:** `docs/SOURCES.md` (inventory with URLs and verification dates), licensing matrix, initial corpus proposal, rights evaluation template, proposed updates to DECISIONS and OPEN_QUESTIONS.
 - **Acceptance:**
@@ -93,8 +102,10 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   3. Gaps in uk/ru translations are documented honestly.
   4. Nothing is ingested. Format inspection uses small samples only, and only with owner approval.
   5. Every candidate is assigned to a D-059 category. Nothing from the D-060 excluded categories is proposed.
+  6. For every source, the four permissions (AI processing, storage, public display, redistribution) are assessed separately. Sources with unclear rights are catalogued and marked *not ingestible* (D-074).
+  7. Realistic availability is reported for each D-059 category, as the basis for the Phase 1 completion criteria (OQ-38). Gaps are documented, and never counted as implemented (D-070).
 - **Verification:** links rechecked, owner review.
-- **Resolves:** OQ-13, OQ-14 (policy), OQ-20 (data sources), OQ-36 (data sources).
+- **Resolves:** OQ-13, OQ-20 (data sources), OQ-36 (data sources). Provides the input for OQ-38. OQ-14 was already resolved by D-074, before M02.
 - **Requirements:** IMP-02, IMP-03, LIB-13, LIB-20, INT-03.
 
 ### M03 — Domain and data model design · P1
@@ -106,8 +117,8 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - provenance and rights;
   - localized metadata;
   - relationships, evidence, epistemic categories, AI results;
-  - **textual history** (D-063): physical witnesses, transcriptions with physical locators and coverage, textual traditions, variation units and variants, and attestations with the five statuses;
-  - parallel discourses (OQ-35) and token-level alignment links (TRA-03);
+  - **textual history** (D-063): physical witnesses, transcriptions with physical locators and coverage, textual traditions, variation units and variants, and attestations with the five statuses, each backed by verifiable evidence (D-072);
+  - parallel discourses, modeled from the actual source formats without assuming shared or separate Work identity (D-071, OQ-35), and token-level alignment links (TRA-03, D-073);
   - embedding configurations, jobs;
   - module ownership.
 - **Dependencies:** M01, M02 (samples and structures of the proposed corpus).
@@ -127,7 +138,8 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - API conventions and contract sharing, data access and migrations, background job mechanism, file store abstraction;
   - search strategy abstractions, AI ports and runtime topology;
   - localization and culture persistence, configuration and secrets, Docker Compose topology (including GPU);
-  - security baseline (admin exposure), logging and health checks, URL scheme, verification approach.
+  - security baseline (admin exposure), logging and health checks, URL scheme, verification approach;
+  - architectural provisions for word-level translation analysis (TRA-03, TRA-04). The functionality itself is built later (D-073).
 - **Dependencies:** M03 (may overlap).
 - **Outputs:** `docs/ARCHITECTURE.md` and decision entries that approve or reject R-01–R-05, R-12, R-13 and R-16. Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
 - **Acceptance:** every decision M05–M08 needs is recorded and approved.
@@ -243,7 +255,7 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   2. No unlabeled AI output exists.
   3. The owner has reviewed sample outputs.
 - **Verification:** analysis job runs, output spot checks, journey J-08 in full.
-- **Resolves:** OQ-28 (generation model), OQ-30. **Phase 1 is complete after M12.**
+- **Resolves:** OQ-28 (generation model), OQ-30. **The MVP is complete after M12**, on a minimal authentic corpus. Phase 1 completion is a separate gate, with criteria defined after M02 (D-070, OQ-38).
 
 ### M13 — Phase 2 corpus expansion · P2
 - **Scope** (D-061):
@@ -276,7 +288,7 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - cross-religious comparisons and the *Related concepts* section;
   - translation-versus-original comparisons;
   - semantic and hybrid search;
-  - candidate future features as scoped by the owner: parallel reading, the variant apparatus (TXH-06), word-level alignment and alternative word meanings (TRA-03, TRA-04, possibly earlier per OQ-37), the attestation timeline (TL-10), lexical and morphological views, relationship graphs.
+  - candidate future features as scoped by the owner: parallel reading, the variant apparatus (TXH-06), word-level alignment and alternative word meanings (TRA-03, TRA-04). Their full implementation comes after the foundational witness and translation comparison capabilities. An earlier, limited version happens only if later planning justifies it (D-073), the attestation timeline (TL-10), lexical and morphological views, relationship graphs.
 - **Dependencies:** M12.
 - **Acceptance:** defined when the milestone is planned. Requirements: SRCH-13, SRCH-14, SRCH-16, CAI-14, CAI-16, RDR-12, RDR-19–RDR-21, TXH-06, TRA-03, TRA-04, TL-10, UX-17 (selected).
 

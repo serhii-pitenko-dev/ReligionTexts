@@ -1,6 +1,6 @@
 # Requirements — ReligionTexts
 
-**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
+**Status:** v1.3 (final clarifications before M02) · **Last updated:** 2026-10-22
 Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md)
 
 ## 1. Conventions
@@ -53,7 +53,7 @@ These assumptions are reasonable and reversible. Each is open to owner correctio
 | ID | Assumption | Affects |
 |---|---|---|
 | A-01 | **Confirmed → D-054.** Phase 1 is local-first and initially private. The architecture must not prevent future multi-user deployment (INF-18). Before any public or multi-user deployment, revisit SEC-01, SEC-04 and OQ-14. | Security, licensing |
-| A-02 | **Replaced by D-055.** **MVP** means the Phase 1 scope delivered by M05–M12. Multilingual support is mandatory from the **first functional UI implementation**, which is the interactive M05 prototype. M09 is the **first UI release on real imported data**. There all ten L10N-14 criteria are verified; the M05 prototype demonstrates those that apply to it. | Planning |
+| A-02 | **Replaced by D-055 and D-070.** The **MVP** is the set of core Phase 1 capabilities delivered by M05–M12, running on a **minimal authentic corpus**. It is **not** the same as Phase 1 completion. Phase 1 completion criteria are defined after M02 (OQ-38), and a documented research gap never counts as implemented. Multilingual support is mandatory from the **first functional UI implementation**, which is the interactive M05 prototype. M09 is the **first UI release on real imported data**. There all ten L10N-14 criteria are verified; the M05 prototype demonstrates those that apply to it. | Planning |
 | A-03 | **Confirmed → D-056.** Phase 1 AI explanations are **explanations of relationships between passages**. The conversational AI Research Assistant is Phase 3. | CAI, RA |
 | A-04 | The Preferred Content Language can be **any language present in the corpus**, not only en/uk/ru. It defaults to the UI language (OQ-18). | CLP |
 | A-05 | The "English" fallback step accepts **any English text version** (translation or English-language original). | CLP-04 |
@@ -179,7 +179,7 @@ Each subject can have several dating hypotheses per event type: composition or t
 **Acceptance:** (1) BCE dates, ranges and centuries are stored and displayed correctly, with no year zero. (2) Several hypotheses can coexist and be told apart. (3) Wherever a single date is shown, it states its event type and uncertainty.
 
 #### LIB-11 · Manuscripts and textual witnesses
-`F` · Must · P1 · Approved (raised from Should by D-059 and D-063)
+`F` · Must · P1 · Approved (Must confirmed by D-068)
 The library records manuscripts and witnesses: identifier or siglum, holding institution, dating hypotheses, contents and coverage. It distinguishes a surviving manuscript, a critical reconstruction and a translation. An ancient version can be both a translation and a witness. Phase 1 includes ancient manuscript witnesses and machine-readable transcriptions (D-059). Witness records may carry **external archive links** for source verification. There is **no in-app manuscript image viewer** in Phases 1–3 (D-066).
 **Acceptance:** (1) A text version can be linked to the witnesses it is based on or transcribes. (2) The UI labels a critical reconstruction differently from a manuscript transcription and from a translation. (3) External archive links open outside the app, clearly marked as external.
 
@@ -190,8 +190,8 @@ The library records what each translation was made from: an edition, a witness t
 
 #### LIB-13 · Licensing and rights metadata
 `F` · Must · P1 · Approved
-Each source and each text version records a license identifier, attribution text, restrictions, redistribution and display permissions, and the evidence (license URL and date).
-**Acceptance:** (1) Every text version shows its license and required attribution. (2) A text version cannot be published to the UI without a recorded rights evaluation outcome. (3) Restrictions can be queried, which license-aware exposure needs (SEC-04).
+Each source and each text version records a license identifier, attribution text, restrictions and the evidence (license URL and date). Following D-074, it records **four permissions separately**: AI processing, storage, public display and redistribution.
+**Acceptance:** (1) Every text version shows its license and required attribution. (2) A text version cannot be published to the UI without a recorded rights evaluation outcome. (3) Restrictions can be queried, which license-aware exposure needs (SEC-04). (4) Each of the four permissions is recorded and queried separately. No permission is inferred from another.
 
 #### LIB-14 · Character count per text version
 `F` · Must · P1 · Approved
@@ -209,8 +209,8 @@ The model can hold token-level morphological annotations and lexical entries fro
 **Acceptance:** (1) The data model accommodates tokens, lemmas, morphology and lexical entries with provenance. (2) No LLM-generated lexical or morphological data is ever stored as authoritative.
 
 #### LIB-17 · Source-attested cross-references and parallels
-`F` · Must · P1 · Approved (raised from Should by D-059)
-Cross-references and parallel-passage lists from sourced datasets are imported as textual relationships with provenance. In Phase 1 this covers parallels between Pali discourses and Chinese Āgamas (and Sanskrit or Gāndhārī witnesses), and parallels between Gospels, wherever sourced data exists.
+`F` · Must · P1 · Approved (Must confirmed by D-068)
+Cross-references and **academically supported** parallel-passage lists from sourced datasets are imported as textual relationships with provenance. In Phase 1 this covers parallels between Pali discourses and Chinese Āgamas (and Sanskrit or Gāndhārī witnesses), and parallels between Gospels, wherever sourced data exists. Corresponding discourses keep their distinct witnesses and textual traditions. Whether they share a Work identity is not assumed in either direction; it is settled in M03 from the actual source formats (D-071).
 **Acceptance:** (1) Imported relationships show their source. (2) They can be told apart from AI-generated relationships. (3) They appear in the research panel's *Parallels* section (RDR-25).
 
 #### LIB-18 · Extensibility
@@ -237,6 +237,7 @@ The Phase 1 corpus stays within the approved scope:
 1. Every Phase 1 work is classified into one of the approved categories.
 2. No work from an excluded category is imported in Phase 1 without an owner decision.
 3. M02 reports, for each category, which sources are available, or documents the gap.
+4. A documented availability gap **never counts as an implemented work or category** (D-070). The Phase 1 completion criteria are defined after M02 (OQ-38).
 
 ## 5. Textual History — `TXH`
 
@@ -257,9 +258,10 @@ For a passage (or variation unit) and a witness, the system records one of five 
 - *insufficient evidence*.
 
 **Acceptance:**
-1. Every attestation has a status and its basis (transcription data, scholarly apparatus or curated assessment), with provenance.
+1. Every attestation status is supported by **verifiable manuscript coverage, transcription data or scholarly evidence** (D-072), and its basis and provenance are recorded.
 2. Statuses are shown with text and an icon, never with color alone.
-3. Unclear cases are recorded as *insufficient evidence*, never as *absent*.
+3. Unknown or incomplete evidence is represented explicitly: *insufficient evidence*, or *outside manuscript coverage* with "original extent unknown". It is never recorded as *absent*.
+4. **AI-generated hypotheses are never stored or shown as attestation statuses or verified manuscript observations.** They can appear only as labeled AI explanations (INT-04).
 
 #### TXH-03 · No unwarranted inferences
 `NF` · Must · P1 (all phases) · Approved (D-063, D-058)
@@ -312,12 +314,12 @@ The system never assigns arbitrary numerical scores or rankings of translation a
 #### TRA-03 · Fine-grained translation alignment
 `F` · Should · Future (data model in P1) · Approved (planning, D-064)
 Passage-level alignment exists from Phase 1 (IMP-10). Phrase-level and word-level alignment between originals and translations is planned.
-**Acceptance:** The M03 domain model supports token-level alignment links with their origin (source-provided, algorithmic or manual). Implementation timing is decided in OQ-37.
+**Acceptance:** The M03 domain model and the M04 architecture support token-level alignment links with their origin (source-provided, algorithmic or manual). The full functionality is built **after** the foundational witness and translation comparison capabilities (TXH-04, TXH-05, TRA-01). An earlier, limited implementation happens only if later planning justifies it (D-073).
 
 #### TRA-04 · Alternative word meanings
 `F` · Should · Future (data model in P1) · Approved (planning, D-064)
 Explains alternative meanings of original-language words. It shows dictionary senses, the grammatical analysis, how published translations render the word, and an AI explanation, each labeled (LIB-16, CAI-16, RDR-21).
-**Acceptance:** Dictionary meanings come from licensed lexical sources. Renderings come from aligned published translations. AI explanations are labeled and never invent meanings (CAI-16).
+**Acceptance:** Dictionary meanings come from licensed lexical sources. Renderings come from aligned published translations. AI explanations are labeled and never invent meanings (CAI-16). The domain and architecture support it from M03/M04. The full functionality follows the foundational capabilities, as for TRA-03 (D-073).
 
 ## 7. Text Import — `IMP`
 
@@ -333,8 +335,12 @@ The internal model does not depend on any single repository's format. Repository
 
 #### IMP-03 · Rights evaluation before ingestion
 `F` · Must · P1 · Approved
-An import cannot publish text unless the source has a recorded rights evaluation (D-028).
-**Acceptance:** (1) Importing a source without a rights evaluation fails with a clear message. (2) The evaluation is stored: outcome, license, evidence URL, date and evaluator.
+An import cannot publish text unless the source has a recorded rights evaluation (D-028). Rights are evaluated under the licensing research policy (D-074):
+- public domain, CC0 and CC BY have priority, under their conditions;
+- CC BY-SA, CC BY-NC and special licenses are evaluated individually;
+- AI processing, storage, public display and redistribution are assessed separately.
+
+**Acceptance:** (1) Importing a source without a rights evaluation fails with a clear message. (2) The evaluation is stored: outcome, license, evidence URL, date and evaluator, with the four permissions recorded separately. (3) A source with **unclear rights** may be catalogued in the source registry, but its ingestion is refused until a sufficient legal basis is recorded.
 
 #### IMP-04 · Source file preservation and identity
 `F` · Must · P1 · Approved (D-034) / Recommended (mechanism)
@@ -1079,7 +1085,7 @@ All requirements in this group are **mandatory Phase 1** requirements. None may 
 **Acceptance:** Numbers such as character counts and modern dates such as import dates use UI-culture formatting. Historical dates use localized era terms and qualifiers (*c.* / *бл.* / *ок.*).
 
 #### L10N-11 · Unicode, scripts and right-to-left text
-`NF` · Must · P1 · Approved
+`NF` · Must · P1 · Approved (RTL confirmed as mandatory by D-069)
 **Acceptance:** Latin (with diacritics), Cyrillic, Greek (including polytonic), Coptic, Han (Classical Chinese), Devanagari and pointed Hebrew (RTL) render correctly. RTL passages render right-to-left inside the LTR UI, with correct punctuation and numerals. Text containers carry the correct `lang` and `dir`. RTL support stays a Phase 1 capability even though Hebrew content arrives in Phase 2 (D-061). It is verified with authentic RTL samples, for example Syriac or Kharoṣṭhī witnesses if included, or labeled samples in the prototype.
 
 #### L10N-12 · BCP 47 language tags
@@ -1111,8 +1117,8 @@ Multilingual support is mandatory from the first functional UI implementation (D
 These criteria are mandatory, not optional enhancements.
 
 #### L10N-15 · Terminology consistency
-`NF` · Should · P1 · Recommended
-**Acceptance:** A terminology table is maintained (UI_UX_GUIDELINES §17), and domain terms are translated consistently. The owner reviews the `uk` and `ru` wording before M09 sign-off.
+`NF` · Should · P1 · Recommended (provisional status of terms: Approved, D-075)
+**Acceptance:** A terminology table is maintained (UI_UX_GUIDELINES §17), and domain terms are translated consistently. The owner reviews the `uk` and `ru` wording before M09 sign-off. Proposed Ukrainian and Russian **textual-criticism terms stay provisional and reviewable** (D-075, OQ-39). Documentation never presents them as final, approved terminology until the review is recorded.
 
 ## 17. Content Language Preferences — `CLP`
 
@@ -1296,3 +1302,16 @@ Covers font size, panel layout and theme.
   - CLP-07 and CLP-08: access to witnesses.
   - CAI-09 and RA-03: TXH-03 and INT-09.
 - **Kept on purpose:** RTL support (L10N-11) stays a Phase 1 capability, although Hebrew content arrives in Phase 2 (OPEN_QUESTIONS T-25).
+
+## 23. Review notes (final clarifications before M02)
+
+- **No IDs added or removed** (still 220).
+- **Confirmed:** LIB-11 and LIB-17 stay Must (D-068). L10N-11 RTL support stays mandatory (D-069).
+- **Changed:**
+  - A-02: the MVP is not Phase 1 completion (D-070).
+  - LIB-20: a documented gap never counts as implemented.
+  - LIB-13 and IMP-03: licensing research policy, four separate permissions, unclear rights catalogued but not ingested (D-074).
+  - LIB-17: evidence-supported parallels, with Work identity decided in M03 (D-071).
+  - TXH-02: evidence basis, and AI hypotheses never shown as observations (D-072).
+  - TRA-03 and TRA-04: word-level analysis stays in the domain and architecture, and is built after the foundational capabilities (D-073).
+  - L10N-15: textual-criticism terms are provisional (D-075).

@@ -1,6 +1,6 @@
 # Open Questions — ReligionTexts
 
-**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
+**Status:** v1.3 (final clarifications before M02) · **Last updated:** 2026-10-22
 Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
 
 ## 1. How to use this document
@@ -9,6 +9,13 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 - Recommended defaults are **not decisions**. When the owner decides, record the outcome in [DECISIONS.md](DECISIONS.md) and mark the question *Resolved → D-xxx*.
 - **Prompt 01A resolved** OQ-15 (→ D-051), OQ-31 in principle (→ D-049), OQ-32 (→ D-050), OQ-33 (→ D-048), and the deployment part of OQ-14 (→ D-054).
 - **Prompt 02A changed the scope** (D-058–D-067). It added OQ-35–OQ-37, revised OQ-08, OQ-13, OQ-20, OQ-21 and OQ-23, and added tensions T-21–T-26.
+- **The final clarifications before M02** (D-068–D-075) resolved:
+  - OQ-14 (licensing research policy → D-074);
+  - OQ-35 in principle (→ D-071; modeling in M03);
+  - OQ-36 in principle (→ D-072; data in M02, rules in M03);
+  - OQ-37 (→ D-073).
+
+  They also added OQ-38 (Phase 1 completion criteria) and OQ-39 (terminology review).
 - What blocks M02 and the early architecture work, and the near-term shortlist, are in §2.1–§2.3.
 
 ## 2. Summary
@@ -28,7 +35,7 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-11 | Character count definition | M03 |
 | OQ-12 | Text alignment strategy | M03 (model), M08 |
 | OQ-13 | Initial corpus selection | M02 |
-| OQ-14 | Licensing policy and deployment mode (deployment part **resolved → D-054**) | M02 (licensing policy), before any public deployment |
+| OQ-14 | Licensing policy and deployment mode (**resolved → D-054, D-074**) | Done. Exposure rules are applied before any public deployment. |
 | OQ-15 | Editorial content: authorship and sourcing (**resolved → D-051**) | Done |
 | OQ-16 | Localized bibliographic metadata | M03/M07 |
 | OQ-17 | Translation fallback details | M03/M09 |
@@ -49,20 +56,22 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-32 | Verification without unit tests (**resolved → D-050**) | Done |
 | OQ-33 | Version control and repository hygiene (**resolved → D-048**) | Done |
 | OQ-34 | Project code license and public availability | Before any public release |
-| OQ-35 | Parallel discourses and textual traditions (modeling) | M03 |
-| OQ-36 | Attestation data sources and status rules | M02 (sources), M03 (rules) |
-| OQ-37 | Timing of word-level translation analysis | After M02 |
+| OQ-35 | Parallel discourses and textual traditions (**resolved in principle → D-071**; physical modeling still open) | M03 |
+| OQ-36 | Attestation data sources and status rules (**resolved in principle → D-072**; sources and exact rules still open) | M02 (sources), M03 (rules) |
+| OQ-37 | Timing of word-level translation analysis (**resolved → D-073**) | Done |
+| OQ-38 | Phase 1 completion criteria | After M02 |
+| OQ-39 | Review of provisional uk/ru textual-criticism terminology | Before M09 sign-off |
 
 ### 2.1 What blocks M02 and early architecture work
 
 | Next work | Blocking questions | What the owner needs to provide |
 |---|---|---|
-| **M02**: source and licensing research | **OQ-14** (licensing acceptance policy) | Which license categories are acceptable for local, private Phase 1 use. For example: public domain, CC0, CC BY, CC BY-SA, CC BY-NC, no-derivatives, "personal use only". Also: may texts that cannot be redistributed still be stored privately? This filters the sources M02 shortlists. |
+| **M02**: source and licensing research | None. **OQ-14 is resolved** (D-074). | Nothing. The licensing research policy is in place. |
 | M02 (scope) | OQ-13 (priorities within the D-059 scope), OQ-20 (ancient-language data), OQ-36 (attestation and parallels data) | Optional: which works go first within the approved categories (for example which Gospel, which non-canonical Gospels, which discourses and sūtras); whether M02 also inventories lexical and morphological datasets (recommended: yes). Without input, M02 proceeds with the recommended defaults. |
 | **M03**: domain model | OQ-07, OQ-08, OQ-09, OQ-10, OQ-11, OQ-12, OQ-16, OQ-17, **OQ-35**, **OQ-36** (rules) | Nothing in advance. M03 resolves them and asks for sign-off at the end. |
 | **M04/M05**: architecture and prototype | OQ-01, OQ-02, OQ-19, OQ-24 (and OQ-21–OQ-23 for M05) | Approval of the M04 proposals. The hosting model (OQ-02) and preference persistence (OQ-19) shape the M05 prototype. |
 
-Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02 can still start, recording every license it finds and applying the decision when it arrives.
+**Nothing blocks M02 any more.** The licensing research policy (D-074), the attestation evidence rule (D-072) and the parallels principle (D-071) are decided. Owner priorities (OQ-13) are optional input.
 
 ### 2.2 Questions not blocking yet, grouped by when they are needed
 
@@ -72,24 +81,25 @@ Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02
 | M05 (prototype) | OQ-18, OQ-21, OQ-22, OQ-23 |
 | M10 (search) | OQ-26, OQ-27 |
 | M11–M12 (AI) | OQ-28 (models), OQ-29 (runtime), OQ-30, OQ-31 (localization mechanism) |
-| After M02 (data availability known) | OQ-37 (timing of word-level translation analysis) |
+| After M02 (data availability known) | OQ-38 (Phase 1 completion criteria) |
+| Before M09 sign-off | OQ-39 (terminology review) |
 | M17 (assistant) | OQ-31 (answer language) |
-| Before any public or multi-user deployment | OQ-14 (exposure rules), OQ-34 |
+| Before any public or multi-user deployment | OQ-34. Applying the exposure rules (D-074, SEC-04) is a deployment task, not an open question. |
 
 ### 2.3 Near-term shortlist (priority order)
 
-1. **OQ-14**: licensing acceptance policy. Needed at the start of M02.
-2. **OQ-13**: priorities within the D-059 scope: which Gospels, witnesses, discourses and sūtras come first (M02).
-3. **OQ-36**: where attestation statuses and parallels come from, and the rules for deriving statuses (M02 sources, M03 rules).
-4. **OQ-20**: should M02 also inventory lexical and morphological datasets? (Recommended: yes, given D-064.)
-5. **OQ-35**: are Pali–Āgama parallels one work or separate works? (M03)
+1. **OQ-13**: priorities within the D-059 scope: which Gospels, witnesses, discourses and sūtras come first (M02).
+2. **OQ-36**: which verifiable attestation and parallels data exists (M02), and the exact status rules under D-072 (M03).
+3. **OQ-20**: should M02 also inventory lexical and morphological datasets? (Recommended: yes, given D-064 and D-073.)
+4. **OQ-38**: Phase 1 completion criteria. Decided after M02 reports realistic availability (D-070).
+5. **OQ-35**: physical modeling of parallel discourses, under D-071 (M03).
 6. **OQ-07**: what counts as a "work" (M03).
 7. **OQ-09**: reference schemes, physical locators and stable identifiers (M03).
 8. **OQ-10**: historical date model (M03).
 9. **OQ-02**: Blazor hosting model. It determines how the M05 prototype is built (M04).
 10. **OQ-19**: preference persistence mechanism, needed by the M05 prototype (M04).
 
-Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-37 (timing of word-level translation analysis).
+Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-39 (terminology review).
 
 ## 3. Questions
 
@@ -205,12 +215,20 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-37 (timing
   - Which Mahāyāna sūtras, and when? **Recommended:** one short sūtra once the Pali–Āgama slice works.
 - **Recommended default:**
   - **First slice:** one canonical Gospel with witnesses, one non-canonical Gospel, one or two Pali discourses with their Āgama parallels, and the Dhammapada. Expand category by category after that.
-  - **[R]** Phase 1 counts as complete when each D-059 category has at least one authentic representative, or a documented availability gap. Owner to confirm.
+  - ~~Phase 1 counts as complete when each D-059 category has at least one authentic representative, or a documented availability gap.~~ **Rejected by D-070.** A minimal authentic corpus is enough for the MVP. A documented gap never counts as implemented. The Phase 1 completion criteria are decided after M02 (OQ-38).
   - uk/ru translations may be missing for some works. That also exercises the fallback policy.
 - **Decide by:** M02.
 
 #### OQ-14 · Licensing policy and deployment mode
-- **Status:** deployment part **resolved → D-054**. Phase 1 is local-first and initially private, and the architecture must not prevent multi-user deployment. The **licensing acceptance policy is still open** and needed at the start of M02 (§2.1).
+- **Status: Resolved.**
+  - Deployment → **D-054**: Phase 1 is local-first and initially private, and the architecture must not prevent multi-user deployment.
+  - Licensing research policy → **D-074**:
+    - public domain, CC0 and CC BY have priority, under their conditions;
+    - CC BY-SA, CC BY-NC and special licenses are evaluated individually;
+    - sources with unclear rights may be catalogued but are not ingested without a sufficient legal basis;
+    - AI processing, storage, public display and redistribution are assessed separately.
+
+  The analysis below is kept for context.
 - **Why it matters:** non-commercial status does not grant redistribution rights (D-028). Whether the site is public determines what may be displayed.
 - **Alternatives:**
   - (a) private, local research use only;
@@ -452,6 +470,7 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-37 (timing
 ### Textual history and translation analysis (added in Prompt 02A)
 
 #### OQ-35 · Parallel discourses and textual traditions
+- **Status: Resolved in principle → D-071.** Distinct textual witnesses and textual traditions are preserved and linked by **evidence-supported** parallel relationships. It is **not** decided in advance that corresponding discourses always share one Work identity, or are always separate Works. **Still open:** the physical domain modeling, decided in M03 from the actual source formats. Alternative (c) below is **no longer a default**. The examples (Thomas, Pali/Āgama) are left for M03 to decide case by case.
 - **Why it matters:** a Pali sutta and its Chinese Āgama parallels (and Sanskrit or Gāndhārī versions) are versions of a discourse transmitted by different early schools. How they are modeled affects work identity, lists, character counts, timelines and the "same work in several traditions" logic. The same question arises elsewhere: the Coptic and Greek forms of the Gospel of Thomas, and several Chinese translations of one Mahāyāna sūtra.
 - **Alternatives:**
   - (a) one work per discourse, with each transmission as a textual tradition;
@@ -461,6 +480,12 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-37 (timing
 - **Decide by:** M03.
 
 #### OQ-36 · Attestation data sources and status rules
+- **Status: Resolved in principle → D-072.**
+  - Every status must be supported by verifiable manuscript coverage, transcription data or scholarly evidence.
+  - AI-generated hypotheses are never represented as verified manuscript observations.
+  - Unknown and incomplete evidence is always represented explicitly.
+
+  **Still open:** which data exists (M02) and the exact precedence rules (M03). Under D-072, a "curated assessment" below is acceptable only when it cites scholarly evidence.
 - **Why it matters:** the five attestation statuses (D-063) must be derived honestly, and the possible sources differ: transcriptions with lacuna and coverage markup, critical apparatus datasets, or curated assessments. Telling *physically missing or damaged* apart from *outside manuscript coverage* requires knowing a witness's original extent, which is often unknown.
 - **Alternatives:**
   - (a) derive statuses only from transcriptions, alignment and coverage;
@@ -468,13 +493,14 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-37 (timing
   - (c) curate them manually;
   - (d) combine the three, with precedence rules and provenance per status.
 - **Recommended default:** **(d)**.
-  - Apparatus data or curated assessments are used where available, each with its source.
+  - Apparatus data, or curated assessments that cite scholarly evidence (D-072), are used where available, each with its source.
   - Otherwise statuses are derived from aligned transcriptions.
   - Any uncertainty gives *insufficient evidence*.
   - When a witness's original extent is unknown, passages beyond its surviving text are *outside manuscript coverage*, with the note "original extent unknown". They are never *physically missing* and never *absent*.
 - **Decide by:** M02 (which data exists), M03 (rules and model).
 
 #### OQ-37 · Timing of word-level translation analysis
+- **Status: Resolved → D-073.** Word-level translation analysis stays in the domain and architectural requirements (M03, M04). The full functionality is built **after** the foundational witness and translation comparison capabilities. An earlier, limited version happens only if later planning justifies it. The analysis below is kept for context.
 - **Why it matters:** D-064 makes translation analysis central and asks to *plan* linguistic analysis, translation alignment and alternative word meanings (TRA-03, TRA-04). Building them needs licensed lexical, morphological and alignment data. The timing also affects how large the MVP is.
 - **Alternatives:**
   - (a) late Phase 1, after M10;
@@ -482,6 +508,27 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-37 (timing
   - (c) Phase 3, in M16.
 - **Recommended default:** model it in M03. Decide the timing once M02 has reported what data is available. The earliest candidate is right after M12, as a Phase 1 extension; the latest is M16.
 - **Decide by:** after M02.
+
+### Added before M02 (final clarifications)
+
+#### OQ-38 · Phase 1 completion criteria
+- **Why it matters:** the MVP and Phase 1 completion are different (D-070). A minimal authentic corpus is enough for the MVP. Completing Phase 1 needs criteria that fit the realistic availability of the D-059 corpus. A documented research gap never counts as an implemented work.
+- **Alternatives:**
+  - (a) minimum counts of works per D-059 category;
+  - (b) a named list of must-have works and witnesses;
+  - (c) capability-based criteria plus corpus thresholds;
+  - (d) a combination.
+- **Recommended default:** do not decide before M02. Base the criteria on the M02 availability report (per category, with licenses). Keep documented gaps visible as gaps.
+- **Decide by:** after M02, before planning any post-MVP Phase 1 work.
+
+#### OQ-39 · Review of provisional uk/ru textual-criticism terminology
+- **Why it matters:** the Ukrainian and Russian terms for textual criticism in UI_UX_GUIDELINES §17 are proposals, for example the words for witness, variant, lacuna and the five attestation statuses. They must stay reviewable and must not be presented as final (D-075).
+- **Alternatives:**
+  - (a) owner review only;
+  - (b) owner review plus a native-speaker specialist in textual criticism;
+  - (c) adopt terms from established Ukrainian and Russian scholarly literature, with references.
+- **Recommended default:** (b), using (c) where references exist. Record the chosen term and its basis, and keep the provisional marker until the review is recorded (L10N-15).
+- **Decide by:** before M09 sign-off. The M05 prototype may show the terms as provisional.
 
 ## 4. Tensions found in the brief and how the documents resolve them
 
@@ -511,5 +558,5 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-37 (timing
 | T-22 | "Ancient manuscript witnesses" are in Phase 1, but there is no manuscript image viewer in Phases 1–3 | **Resolved → D-066.** Machine-readable transcriptions plus external archive links for verification (TXH-04, LIB-11). |
 | T-23 | AI explanations of textual differences could suggest removal, addition or originality | **Resolved → D-063.** TXH-03 applies to the UI, the API and AI (CAI-09, CAI-17 evaluation). |
 | T-24 | Translation comparison is central, but numerical accuracy rankings are forbidden | **Resolved → D-064.** Differences are described with evidence (TRA-01, TRA-02). AI never rules which translation is correct. |
-| T-25 | RTL support is a mandatory Phase 1 capability (L10N-11), but Hebrew content moves to Phase 2 | **Kept on purpose.** RTL stays in Phase 1 because the brief requires it. It is verified with authentic RTL samples, for example Syriac or Kharoṣṭhī witnesses if included, or labeled prototype samples. Full verification with Hebrew content comes in M13. |
-| T-26 | The Phase 1 scope gained textual depth (witnesses, Āgamas, Sanskrit, Gāndhārī, Mahāyāna sūtras), which risks a larger MVP | **Mitigated.** Categories are introduced incrementally (A-09, D-059). The first slice is small (OQ-13). The variant apparatus, the attestation timeline and word-level analysis stay Future (TXH-06, TL-10, OQ-37). |
+| T-25 | RTL support is a mandatory Phase 1 capability (L10N-11), but Hebrew content moves to Phase 2 | **Confirmed by the owner (D-069).** RTL stays mandatory in Phase 1. It is verified with authentic RTL samples, for example Syriac or Kharoṣṭhī witnesses if included, or labeled prototype samples. Full verification with Hebrew content comes in M13. |
+| T-26 | The Phase 1 scope gained textual depth (witnesses, Āgamas, Sanskrit, Gāndhārī, Mahāyāna sūtras), which risks a larger MVP | **Resolved → D-070.** The MVP runs on a minimal authentic corpus. Phase 1 completion has separate criteria, set after M02 (OQ-38), and documented gaps never count as implemented. Categories are introduced incrementally (A-09, D-059). The first slice is small (OQ-13). The variant apparatus, the attestation timeline and word-level analysis stay Future (TXH-06, TL-10, OQ-37). |
