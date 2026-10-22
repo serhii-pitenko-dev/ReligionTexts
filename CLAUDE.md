@@ -26,6 +26,10 @@ Standing instructions for Claude Code. Claude is the primary implementation agen
 - **AI output is always labeled** as AI-generated and is traceable: source passages, text versions, model ID and version, configuration, prompt or method version, and date. A similarity score is never presented as equivalence, contradiction or historical influence. **AI-generated translations are never presented as authentic published translations** (Rule 21).
 - **Local AI first:** core features must work with local inference. Paid cloud AI must never be mandatory.
 - **Phase 1 AI scope:** explanations of relationships between passages (D-056). The conversational Research Assistant is Phase 3. Keep structured results language-independent and localize explanation text separately. Generating every language up front is not required (D-049).
+- **Evidence first** (D-058): never write code, prompts or text that declares which religion is true, tells users what to believe, or states an unsupported conclusion as a fact.
+- **Textual history** (D-063): absence is not removal, older is not original, and transmission is not linear. Use the five attestation statuses and preserve lacuna and coverage markup.
+- **No translation accuracy scores** (D-064). **No manuscript image viewer** in Phases 1–3 (D-066).
+- **Phase 1 corpus:** Christianity and Buddhism only, within D-059. Respect the D-060 exclusions.
 - **Editorial content** (tradition descriptions, introductions) may be drafted **from verifiable sources only**. Mark it as editorial, never fabricate facts or references, and treat drafts as unapproved until the owner reviews them (D-051).
 - **Local-first, multi-user-ready:** Phase 1 is private and local, but make no single-user assumptions in the architecture (D-054).
 

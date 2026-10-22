@@ -1,7 +1,7 @@
 # UI/UX Guidelines — ReligionTexts
 
-**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
-Related: [REQUIREMENTS](REQUIREMENTS.md) (UX, RDR, TL, L10N, CLP) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
+**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
+Related: [REQUIREMENTS](REQUIREMENTS.md) (UX, RDR, TL, TXH, TRA, L10N, CLP) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 This is the practical design specification for the Blazor + MudBlazor frontend. It defines principles, tokens, layouts and behavior. It contains **no component code**.
 
@@ -22,6 +22,7 @@ ReligionTexts should feel like a **modern scholarly research platform**: a digit
 4. **Structure through whitespace and thin borders**, not heavy shadows or boxes.
 5. **Explicit honesty**: uncertainty, language, provenance and AI origin are always visible and never decorative.
 6. **Equal treatment** of all traditions: the same layout, icon style and color treatment for each (INT-01).
+7. **Evidence, not verdicts** (D-058). The interface presents evidence and leaves the conclusions to the user. No screen declares a religion true, tells users what to believe, ranks traditions, or scores translations (D-064).
 
 **Avoid:** heavy gradients · heavy or decorative animation · ornamental backgrounds · excessive religious iconography · dense dashboard grids · KPI tiles · color-coded religions (D-047) · stock imagery of worship.
 
@@ -32,6 +33,8 @@ ReligionTexts should feel like a **modern scholarly research platform**: a digit
 - [ ] Is every AI output labeled and contained (§12.3)?
 - [ ] Are the language and version of every displayed text stated?
 - [ ] Is anything clickable that doesn't work yet (D-038)?
+- [ ] Does any wording tell users what to believe, declare a religion true, or score a translation (D-058, D-064)?
+- [ ] Does any wording call a passage "removed" or "added" where the evidence only shows absence or damage (D-063)?
 - [ ] Does the screen work in light and dark themes, in en, uk and ru, and at 360 px?
 
 ## 2. Color palette
@@ -170,7 +173,7 @@ Dark theme rules: elevation is shown with slightly lighter surfaces, not shadows
 |---|---|---|
 | UI | Sans-serif | Navigation, controls, metadata, labels, tables, notices |
 | Reading | Serif | Religious texts, long descriptions, page titles (H1–H2) |
-| Script-specific | Per script | Greek (polytonic), Hebrew (pointed and cantillated), Devanagari, later CJK and Tibetan |
+| Script-specific | Per script | Phase 1: Greek (polytonic), Coptic, Han (Classical Chinese), Devanagari, Kharoṣṭhī (if used). Phase 2: Hebrew (pointed and cantillated). Later: Tibetan, Syriac |
 
 **Candidate fonts [R]** (R-10, OQ-22). All are believed to be under the SIL Open Font License 1.1. Confirm the license file before adoption and self-host the fonts, with no third-party CDN.
 
@@ -179,11 +182,20 @@ Dark theme rules: elevation is shown with slightly lighter surfaces, not shadows
 | UI sans | Inter **or** IBM Plex Sans | Latin, Cyrillic, Greek |
 | Reading serif | Literata **or** Noto Serif | Latin (with diacritics for Pali and IAST), Cyrillic, Greek |
 | Greek (polytonic) | Gentium Plus (fallback: Noto Serif) | Full polytonic Greek |
-| Hebrew (pointed, cantillation) | Ezra SIL **or** Noto Serif Hebrew | Vowel points, cantillation marks |
+| Coptic | Noto Sans Coptic | Gospel witnesses and non-canonical Gospels in Coptic |
+| Classical Chinese (Traditional) | Noto Serif TC | Chinese Āgamas and Mahāyāna sūtras. Large files: load on demand only |
 | Devanagari (Sanskrit) | Noto Serif Devanagari | Load on demand |
-| Later: CJK, Tibetan, Syriac | Noto Serif CJK / Tibetan / Syriac | Large files: load on demand only |
+| Kharoṣṭhī (Gāndhārī, RTL) | Noto Sans Kharoshthi | Only if transcriptions use the original script. Romanized Gāndhārī uses the Latin reading serif. |
+| Hebrew (pointed, cantillation), Phase 2 | Ezra SIL **or** Noto Serif Hebrew | Vowel points, cantillation marks |
+| Later: Tibetan, Syriac | Noto Serif Tibetan / Syriac | Load on demand only |
 
-**Script selection by language tag:** apply font stacks with `:lang()` selectors that match the BCP 47 `lang` attribute set on every text container. Examples: `:lang(hbo)`, `:lang(he)`, `:lang(arc)` → Hebrew stack; `:lang(grc)` → Greek stack; `:lang(sa)` → Devanagari stack, except `sa-Latn` (IAST), which uses the Latin reading serif.
+**Script selection by language tag:** apply font stacks with `:lang()` selectors that match the BCP 47 `lang` attribute set on every text container. Examples:
+- `:lang(grc)` → Greek stack.
+- `:lang(cop)` → Coptic stack.
+- `:lang(lzh)` → Han (Traditional) stack.
+- `:lang(sa)` → Devanagari stack, except `sa-Latn` (IAST), which uses the Latin reading serif.
+- `:lang(pgd-Khar)` → Kharoṣṭhī stack (RTL), while `pgd-Latn` uses the Latin reading serif.
+- `:lang(hbo)`, `:lang(he)`, `:lang(arc)` → Hebrew stack (Phase 2).
 
 **Do not subset original-language fonts aggressively.** Subsetting can drop rare combining marks.
 
@@ -265,7 +277,7 @@ Dark theme rules: elevation is shown with slightly lighter surfaces, not shadows
 
 **Left navigation panel (desktop):** shows **only implemented destinations**:
 - Home
-- Traditions: Christianity, Judaism, Buddhism, each a direct link
+- Traditions: **Christianity and Buddhism** in Phase 1, each a direct link (D-067). Judaism and Hinduism are added in Phase 2 (D-061).
 - Search (from M10)
 - *(Later)* Sources and licenses
 
@@ -296,28 +308,29 @@ Three unequal areas (UX-05). Only the center is functional in the first iteratio
 ┌──────────────────────────────────────────────────────────────────────────────────┐
 │ ReligionTexts                                        [English ▾]  [◐]  [⚙]        │ app bar
 ├─────────────┬────────────────────────────────────────────────────┬───────────────┤
-│ Home        │  Religious traditions                    (H1 serif) │  RIGHT PANEL  │
-│ Traditions  │  Short neutral introduction to the platform         │  (reserved)   │
-│  Christian. │  (editorial, localized)                             │               │
-│  Judaism    │  ┌───────────────┐ ┌───────────────┐ ┌───────────────┐│  Phase 1:     │
-│  Buddhism   │  │   [symbol]    │ │   [symbol]    │ │   [symbol]    ││  static note  │
-│             │  │  ⟨Tradition⟩  │ │  ⟨Tradition⟩  │ │  ⟨Tradition⟩  ││  or empty —   │
-│             │  │  2–3 line     │ │  2–3 line     │ │  2–3 line     ││  no controls  │
-│             │  │  introduction │ │  introduction │ │  introduction ││               │
-│             │  │  Explore →    │ │  Explore →    │ │  Explore →    ││               │
-│             │  └───────────────┘ └───────────────┘ └───────────────┘│               │
-│   ~272 px   │               fluid, min ~640 px                    │   ~272 px     │
+│ Home        │  Religious traditions                   (H1 serif) │  RIGHT PANEL  │
+│ Traditions  │  Short neutral introduction to the platform        │  (reserved)   │
+│  Buddhism   │  (editorial, localized)                            │               │
+│  Christian. │  ┌─────────────────────┐ ┌─────────────────────┐   │  Phase 1:     │
+│             │  │       [symbol]      │ │       [symbol]      │   │  static note  │
+│             │  │     ⟨Tradition⟩     │ │     ⟨Tradition⟩     │   │  or empty —   │
+│             │  │  2–3 line           │ │  2–3 line           │   │  no controls  │
+│             │  │  introduction       │ │  introduction       │   │               │
+│             │  │  Explore →          │ │  Explore →          │   │               │
+│             │  └─────────────────────┘ └─────────────────────┘   │               │
+│   ~272 px   │                  fluid, min ~640 px                │   ~272 px     │
 └─────────────┴────────────────────────────────────────────────────┴───────────────┘
 ```
 
 - **Left and right panels have about the same width.** The center is significantly wider.
 - **Tradition cards** (UX-06): equal size, the same monochrome symbol style (OQ-23) and the same structure. The whole card is one link whose accessible name is the tradition name. The introduction is localized **editorial content** (D-051, LIB-19), drafted from verifiable sources, styled as UI text rather than as a primary religious text, and visibly marked *draft* until reviewed.
-- **Card order [R]:** alphabetical by localized name, as a neutral rule. Alternatively, the fixed order from the brief (Christianity, Judaism, Buddhism). Owner to confirm in M05.
+- **Phase 1 shows two traditions: Christianity and Buddhism** (D-067). **[R]** The card grid must take up to four cards without redesign: two side by side in Phase 1, a 2×2 grid once Judaism and Hinduism arrive in Phase 2.
+- **Card order [R]:** alphabetical by localized name, as a neutral rule. That gives Buddhism, Christianity in en, uk and ru alike. The alternative is the order used in the owner's scope decision (Christianity, Buddhism; D-059). Owner to confirm in M05.
 - **Right panel (reserved for facts and quotations):**
   - It must not contain interactive controls (D-038).
   - **[R]** Phase 1: keep the column to preserve the approved proportions, and fill it with a short static, localized *About ReligionTexts* note (research tool, neutrality, provenance), or leave it visually empty.
   - Quotations may appear only later, and only as authentic, sourced passages linked to the reader (INT-03).
-- **Tablet:** the left panel becomes a rail or drawer. Cards wrap to two columns. The right panel moves below the cards.
+- **Tablet:** the left panel becomes a rail or drawer. The two cards stay side by side if they fit, otherwise they stack. The right panel moves below the cards.
 - **Phone:** cards stack in one column. The right panel follows below or is hidden.
 
 ## 9. Tradition overview page
@@ -334,10 +347,11 @@ Historical timeline (H2)                [Timeline | List]   [legend / event-type
 Works (H2)          Sort: [Collection order ▾]               ⟨n⟩ works
 ┌──────────────────────────────────────────────────────────────────────┐
 │ ⟨Work title⟩  ·  ⟨original title⟩                       [Read →]     │
-│ Attribution: ⟨traditional: …⟩ · ⟨scholarly: …⟩                      │
-│ Composition: ⟨date or range⟩  [disputed]                             │
+│ Attribution: ⟨traditional: …⟩ · ⟨scholarly: …⟩                       │
+│ Composition / formation: ⟨date or range⟩  [disputed]                 │
 │ ⟨n⟩ characters (⟨version label⟩)                                     │
 │ Original: [⟨LANG⟩] available · Translations: [EN] [RU] …             │
+│ Witnesses: ⟨n⟩ transcriptions  ·  Parallels: ⟨n⟩                     │
 │ Canonical in: ⟨canon / community⟩  (or: non-canonical, …)            │
 └──────────────────────────────────────────────────────────────────────┘
 ```
@@ -345,7 +359,8 @@ Works (H2)          Sort: [Collection order ▾]               ⟨n⟩ works
 - The description is neutral **editorial text** (D-051, LIB-19). It carries a small *Editorial* label, its sources are available on request, and drafts are marked *draft*. A metadata fallback shows a language marker (L10N-09).
 - The **search box** appears only once search exists (M10). Its scope defaults to this tradition (SRCH-10).
 - **Works list** (UX-08):
-  - Each entry shows title (localized plus original), attribution with its type, a typed date with uncertainty, character count with its version, original language, availability badges and canonical context.
+  - Each entry shows title (localized plus original), attribution with its type, a typed date with uncertainty, character count with its version, original language, availability badges, canonical context, and the number of witness transcriptions and source-attested parallels (LIB-15, LIB-17).
+  - In Phase 1 the lists hold the D-059 corpus: canonical and non-canonical Gospels for Christianity; Pali discourses, Chinese Āgamas, Sanskrit and Gāndhārī witnesses and selected Mahāyāna sūtras for Buddhism. Canonical status is always stated relative to a named canon (LIB-04).
   - **[R]** Group entries by collection or canon section where defined (for example the divisions of a canon).
   - Sort options: collection order (default), date, title.
   - Long lists are paginated on the server.
@@ -353,15 +368,15 @@ Works (H2)          Sort: [Collection order ▾]               ⟨n⟩ works
 
 ## 10. Historical timeline
 
-**Goal:** show when texts were composed, redacted, copied, edited and translated, without overstating certainty (TL-01–TL-08, D-046).
+**Goal:** show when texts were composed or formed, redacted, attested in surviving witnesses, edited and translated, without overstating certainty (TL-01–TL-08, D-046, D-065).
 
 ```
           1000 BCE        500 BCE          1 BCE │ 1 CE          500 CE         1000 CE
-⟨Work A⟩     ├──────────────────┤ composition · scholarly             ◆ ms.
+⟨Work A⟩     ├──────────────────┤ composition · scholarly             ◆ witness
              ┆  ●c. ⟨date⟩ composition · traditional          [Disputed ▾]
 ⟨Work B⟩                          ├────╌╌╌┤ composition            ▲ translation
 ⟨Work C⟩                                      ◁──── before ⟨date⟩ (terminus ante quem)
-Legend:  ├──┤ range   ● c. approximate   ╌╌ uncertain extent   ◆ manuscript   ▲ translation   ▨ redaction
+Legend:  ├──┤ range   ● c. approximate   ╌╌ uncertain extent   ◆ surviving witness   ▲ translation   ▨ redaction
 ```
 
 - **Axis:** BCE/CE, no year zero, localized era labels (en *BCE/CE*, uk *до н. е./н. е.*, ru *до н. э./н. э.*). Ticks per century, finer when zoomed in.
@@ -369,25 +384,41 @@ Legend:  ├──┤ range   ● c. approximate   ╌╌ uncertain extent   ◆
 
 | Event | Mark |
 |---|---|
-| Composition range | Solid band |
+| Composition or textual-formation range | Solid band |
 | Approximate composition date | Point with *c.* |
 | Redaction | Hatched band |
-| Manuscript | Diamond |
+| Surviving witness (manuscript) | Diamond |
 | Edition | Square |
 | Translation | Triangle |
 | Uncertain extent | Dashed ends |
 | Terminus | Open-ended arrow |
 
-- **Default layers [R]:** composition and redaction are shown. Manuscript, edition and translation layers can be switched on in the legend, to reduce clutter.
-- **Disputed chronology:** several hypotheses share one lane. Each is labeled *traditional* or *scholarly*, together with a **Disputed** badge. A keyboard-accessible popover shows the date text, hypothesis type, basis and source.
+- **Default layers [R]:** composition and textual formation, and redaction, are shown. Witness, edition and translation layers can be switched on in the legend, to reduce clutter. A witness date is never drawn as a composition date (TL-04).
+- **Disputed chronology:** several hypotheses share one lane. Each is labeled *traditional* or *scholarly*, together with a **Disputed** badge. A keyboard-accessible popover shows the date text, hypothesis type, basis, sources and evidence references (D-065).
 - **Interaction:** activating an entry opens the work (TL-06). Zoom (fit all, in, out) and pan support long spans. Any non-linear or compressed section is visibly marked (TL-08).
 - **List view** (TL-07): a table with Work | Event | Date | Hypothesis type | Source. **[R]** It is the default on phones.
 - Undated works are listed under *Undated*, never placed arbitrarily.
 - **Implementation note [R]:** MudBlazor's timeline component is a vertical event list, not a scaled axis. Expect a custom SVG-based component. Add a charting library only if justified.
 
+### 10.1 Future: attestation timeline for a passage or variant (TL-10, not in MVP)
+
+Selecting a passage or a textual variant opens a dedicated timeline of its **attestations** (D-065). Each point is a dated witness, edition or translation, carrying its attestation status (§12.7) and dating hypothesis.
+
+```
+Passage ⟨ref⟩ — attestations
+          200 CE          400 CE          600 CE          800 CE
+⟨Witness A⟩   ◆├────┤ present
+⟨Witness B⟩         ◆├──┤ absent where text survives
+⟨Witness C⟩               ◆├────┤ physically missing / damaged
+(no inferred insertion or deletion dates — gaps stay gaps)
+```
+
+- It **never infers** a precise date of insertion, deletion or editorial modification without sufficient cited evidence. Scholarly hypotheses about such dates appear only as attributed hypotheses.
+- It is not built in the MVP. The M03 data model must make it possible later.
+
 ## 11. Text Reader
 
-The most important screen (RDR-01–RDR-22). Desktop layout:
+The most important screen (RDR-01–RDR-25). Desktop layout:
 
 ```
 ┌ app bar ───────────────────────────────────────────────────────────────────────────┐
@@ -403,7 +434,9 @@ The most important screen (RDR-01–RDR-22). Desktop layout:
 │    │  2  ⟨passage text⟩                            │ ▾ Original text    [GRC]       │
 │    │ ▌3  ⟨selected passage — tint + marker⟩        │    ⟨aligned original passage⟩  │
 │    │  4  ⟨passage text⟩                            │ ▸ Translations (⟨n⟩)           │
-│    │  …                                            │ ▸ Similar passages   (M11+)    │
+│    │  …                                            │ ▸ Witnesses (⟨n⟩)              │
+│    │                                               │ ▸ Parallels (⟨n⟩)              │
+│    │                                               │ ▸ Similar passages   (M11+)    │
 │    │                                               │ ▸ AI analysis        (M12+)    │
 │    │  [‹ Previous]   ⟨Division n of N⟩ ▾   [Next ›]│                               │
 └────┴───────────────────────────────────────────────┴───────────────────────────────┘
@@ -437,6 +470,8 @@ The most important screen (RDR-01–RDR-22). Desktop layout:
 |---|---|
 | Original text | M09 |
 | Translations | M09 |
+| Witnesses (§12.7) | M09 |
+| Parallels, source-attested (§12.8) | M09 |
 | Similar passages | M11 |
 | AI analysis | M12 |
 | Related concepts | P3 |
@@ -447,7 +482,7 @@ The most important screen (RDR-01–RDR-22). Desktop layout:
 
 ### 12.1 Original text
 - Shows the aligned original-language passage(s) with label *Original text · ⟨language⟩ · ⟨edition⟩*, RTL where needed and the script font stack.
-- **1:n alignments** show every aligned segment. Several original-language versions (for example a Hebrew edition and an ancient Greek version) are each labeled separately.
+- **1:n alignments** show every aligned segment. Several original-language versions (for example a Greek critical edition and an ancient Coptic version, or a Pali edition and a Gāndhārī witness) are each labeled separately.
 - States: *not available*, *not aligned* (with an *Open original version* link), *earliest attested language* (CLP-09).
 
 ### 12.2 Translations
@@ -493,6 +528,35 @@ The most important screen (RDR-01–RDR-22). Desktop layout:
 ### 12.6 Provenance displays
 - **About this text** (side sheet): source repository, upstream version or revision, import date, license and link, required attribution, editor or translator, translation basis, rights evaluation, character count.
 - **How was this generated?**: model ID and version, configuration, prompt or method version, run date, input passages and versions (INT-06).
+- **Witness details** (side sheet): siglum, holding institution, dating hypotheses and their sources, coverage, the transcription's provenance and license, and **external archive links** that open outside the app. There is no in-app image viewer in Phases 1–3 (D-066).
+
+### 12.7 Witnesses (textual history, D-063)
+- Lists the witnesses relevant to the selected passage, sorted by dating hypothesis **[R]**. Each entry shows its siglum, a short description, its date as a range, its **attestation status** and its reading where present.
+- **Attestation status chips** (TXH-02) always combine icon and text, never color alone. Status chips use `text-primary` on a neutral chip, not status colors, so that no status looks like an "error" or a "success":
+
+| Status | Chip text (en) | Icon idea **[R]** |
+|---|---|---|
+| Present in surviving text | Present | filled circle |
+| Absent where corresponding text survives | Absent (text survives) | empty circle |
+| Physically missing or damaged | Lacuna / damaged | broken circle |
+| Outside manuscript coverage | Not covered | dashed circle |
+| Insufficient evidence | Insufficient evidence | question mark |
+
+- Witnesses that do not cover the passage are hidden behind *Show witnesses not covering this passage*.
+- **Wording rules (TXH-03):** never "removed", "added", "original" or "corrupted". A scholarly hypothesis that uses such terms is quoted and attributed.
+- Actions: *Open transcription*, *Witness details*, *External archive* (outside link). States: *No witness data for this passage*.
+
+### 12.8 Parallels (source-attested)
+- Lists parallels attested by a cited source (LIB-17, RDR-25). Examples: the Chinese Āgama parallels of a Pali discourse, Sanskrit or Gāndhārī witnesses, or parallel Gospel passages.
+- Each item shows work, reference, language, tradition or collection, and **the source of the parallel**. Parallels carry **no AI label**, and they are visually distinct from *Similar passages* (§12.4).
+- Actions: *Open parallel*, *Compare* (side by side once parallel reading exists). States: *No parallels recorded*.
+
+### 12.9 Fragmentary transcriptions in the reader
+Every marking is preserved from the source markup (IMP-11) and has an accessible text alternative (RDR-24). **[R]** Visual treatment:
+- **Lacuna:** a gap marker `[…]` labeled *lacuna*, with the estimated extent if the source gives one.
+- **Uncertain letters:** dotted underline, with tooltip and screen-reader label *uncertain reading*.
+- **Supplied text** (editorial restoration): square brackets in a lighter weight, labeled *supplied by editor*. It is never shown as if the witness had it.
+- **Corrections in the manuscript:** marked with the corrector's siglum where the source records it.
 
 ## 13. Future parallel reading (not in MVP)
 
@@ -556,6 +620,8 @@ All states are localized, neutral in tone and use the shared `StatePanel` (UX-12
 | AI unavailable | Runtime down | Notice; stored results still shown | "AI features are temporarily unavailable. Stored results are still shown." |
 | Restricted (public mode) | License forbids display | Statement plus license info | "This text can't be displayed under its license." |
 | Server unreachable | API down | Full-page state plus Retry | "Cannot reach the ReligionTexts server." |
+| No witness data | No witness transcriptions cover the passage | Neutral statement; never implies the passage is unattested | "No manuscript witness data is available for this passage." |
+| No parallels recorded | No source-attested parallels | Neutral statement | "No parallels are recorded for this passage." |
 
 ## 17. English, Ukrainian and Russian UI localization
 
@@ -607,6 +673,18 @@ Mandatory from the **first functional UI implementation**, which is the interact
 | About this text | Про цей текст | Об этом тексте |
 | Search / Settings | Пошук / Налаштування | Поиск / Настройки |
 | Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема |
+| Textual history | Історія тексту | История текста |
+| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста |
+| Transcription | Транскрипція | Транскрипция |
+| Textual variant | Різночитання | Разночтение |
+| Lacuna | Лакуна | Лакуна |
+| Parallels | Паралелі | Параллели |
+| Editorial | Редакційний текст | Редакционный текст |
+| Present in surviving text | Наявне у збереженому тексті | Присутствует в сохранившемся тексте |
+| Absent where corresponding text survives | Відсутнє (відповідний текст зберігся) | Отсутствует (соответствующий текст сохранился) |
+| Physically missing or damaged | Фізично втрачено або пошкоджено | Физически утрачено или повреждено |
+| Outside manuscript coverage | Не охоплено рукописом | Не охвачено рукописью |
+| Insufficient evidence | Недостатньо даних | Недостаточно данных |
 
 Localized UI resources, localized bibliographic metadata and religious text translations stay separate (L10N-08). This table covers **UI terms only**.
 
@@ -644,7 +722,7 @@ Preferred language of texts        [ Same as interface language (English) ▾ ]
 - **Options [R]** (A-04, OQ-18):
   1. *Same as interface language* (default).
   2. The UI languages.
-  3. Every other language that has at least one publishable text version, such as Ancient Greek, Biblical Hebrew or Pali.
+  3. Every other language that has at least one publishable text version, such as Ancient Greek, Pali or Classical Chinese.
 
   Language names are localized, for example `grc` → *Давньогрецька* in Ukrainian.
 - **Effect:** applies immediately to newly opened works and to search ranking (SRCH-07). An established reading context is never altered (§18).
@@ -692,13 +770,15 @@ After display, the chosen version key is written to the URL, which fixes the rea
 | Earliest surviving form when the original is lost | *Earliest surviving text · ⟨language⟩* (CLP-09) |
 
 - **RTL:**
-  - Hebrew, Aramaic and Syriac containers use `dir="rtl"` and align to the start (right) of their column.
+  - Hebrew, Aramaic, Syriac and Kharoṣṭhī containers use `dir="rtl"` and align to the start (right) of their column. Phase 1 content is mostly LTR (Greek, Coptic, Pali, Chinese, Sanskrit). Hebrew content arrives in Phase 2 (D-061), but RTL support stays a Phase 1 capability (L10N-11).
   - **[R]** Passage numbers sit on the start (right) side for RTL passages.
   - Inline mixed-direction fragments use `<bdi>` or `dir="auto"`.
 - **Fonts:** script-specific stacks selected with `:lang()` (§4). Rendering of combining marks (niqqud, cantillation, polytonic diacritics) is verified in M05 and M09.
 - **Display transformations (Future, Could):** toggles that hide Hebrew cantillation or vowel points, or Greek accents, are computed **on the fly** for display. Stored text is never changed (D-027). Default: show the text exactly as stored.
 - **Transliteration (Future):** shown only when it comes from a source or from a documented deterministic scheme, and always labeled *transliteration*.
 - **Never** translate an original automatically, and **never** generate an "original" with AI (CLP-08, CLP-09).
+- **Witness transcriptions** carry the label *Manuscript transcription · ⟨siglum⟩*, never just "original". Their markings follow §12.9.
+- **Classical Chinese** is displayed horizontally in Traditional characters, as transcribed. Punctuation added by modern editions is shown as stored and labeled as editorial where the source says so.
 - Original-language metadata can be complex, for example *Hebrew, with Aramaic portions*, or *disputed*. Show it as recorded, with uncertainty markers.
 
 ## 22. MVP UI scope
@@ -706,7 +786,7 @@ After display, the chosen version key is written to the URL, which fixes the rea
 | Milestone | UI delivered |
 |---|---|
 | **M05 UI prototype** (first functional UI implementation, D-055) | Shell (app bar, navigation, language selector, theme toggle); home; tradition page (description, timeline, works list); reader layout with research panel; settings (languages, theme); all state panels; responsive layouts; **en/uk/ru**; light and dark. Clearly labeled demonstration data (INT-03). |
-| **M09 first UI release on real data** | Everything from M05 on real data: traditions, tradition pages with timeline and works list, reader (pagination, selection, version selector, fallback notice, Original text and Translations sections, About this text, font size), settings. **All ten L10N-14 criteria pass.** |
+| **M09 first UI release on real data** | Everything from M05 on real data: traditions, tradition pages with timeline and works list, reader (pagination, selection, version selector, fallback notice, Original text, Translations, **Witnesses** and **Parallels** sections, fragmentary transcription display, About this text, font size), settings. The home page shows **Christianity and Buddhism** (D-067). **All ten L10N-14 criteria pass.** |
 | **M10** | Global search in the app bar, tradition-scoped search, results page with language filter and preferred-language ranking |
 | **M11** | *Similar passages* section |
 | **M12** | *AI analysis* section; *How was this generated?* |
@@ -724,6 +804,10 @@ After display, the chosen version key is written to the URL, which fixes the rea
 - Word-level morphology
 - Semantic query search
 - Diacritic display toggles
+- Passage or variant attestation timeline (TL-10)
+- Variant apparatus view (TXH-06)
+- Word-level translation alignment and alternative word meanings (TRA-03, TRA-04)
+- Manuscript image viewer: **not planned for Phases 1–3** (D-066). External archive links only.
 
 ## 23. Future Research Workspace
 
@@ -748,3 +832,4 @@ After display, the chosen version key is written to the URL, which fixes the rea
 - `PassageView`, research sections and `AiContentContainer` work in any pane. No global state may assume a single reader.
 - The alignment model supports n:m mappings.
 - Preferences and workspace state are designed to move from local storage to the account (D-042).
+- Panes show text, witnesses, relationships and notes. There are **no image panes in Phases 1–3** (D-066).

@@ -1,6 +1,6 @@
 # Requirements — ReligionTexts
 
-**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
+**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
 Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md)
 
 ## 1. Conventions
@@ -21,30 +21,34 @@ Each requirement has a stable ID (`GROUP-NN`), a short title, a meta line and ac
 - A phase in a requirement means "must be available by the end of that phase", not "built in one milestone".
 - **Priority and acceptance criteria are Claude's proposals**, derived from the brief and open to owner adjustment.
 - *Status* says where the requirement itself comes from:
-  - **Approved**: the owner's brief (Prompt 01) or the owner's Prompt 01A decisions.
+  - **Approved**: the owner's brief (Prompt 01) or the owner's decisions in Prompts 01A and 02A.
   - **Recommended**: proposed by Claude.
 - Inside an approved requirement, details that Claude added are tagged **[Recommended]**.
 
 **Groups:**
 - §3 Research Integrity (`INT`, cross-cutting)
 - §4 Digital Library (`LIB`)
-- §5 Text Import (`IMP`)
-- §6 Search (`SRCH`)
-- §7 Historical Timeline (`TL`)
-- §8 Text Reader (`RDR`)
-- §9 Comparative AI (`CAI`)
-- §10 AI Research Assistant (`RA`)
-- §11 Infrastructure (`INF`)
-- §12 Data Storage (`DATA`)
-- §13 UI/UX (`UX`)
-- §14 Localization (`L10N`)
-- §15 Content Language Preferences (`CLP`)
-- §16 Security (`SEC`)
-- §17 Future User Features (`USR`)
+- §5 Textual History (`TXH`), added in Prompt 02A
+- §6 Translation Analysis (`TRA`), added in Prompt 02A
+- §7 Text Import (`IMP`)
+- §8 Search (`SRCH`)
+- §9 Historical Timeline (`TL`)
+- §10 Text Reader (`RDR`)
+- §11 Comparative AI (`CAI`)
+- §12 AI Research Assistant (`RA`)
+- §13 Infrastructure (`INF`)
+- §14 Data Storage (`DATA`)
+- §15 UI/UX (`UX`)
+- §16 Localization (`L10N`)
+- §17 Content Language Preferences (`CLP`)
+- §18 Security (`SEC`)
+- §19 Future User Features (`USR`)
+
+Requirement IDs are stable. The section numbers shifted by two in Prompt 02A, when the TXH and TRA groups were inserted.
 
 ## 2. Assumptions
 
-These assumptions are reasonable and reversible. Each is open to owner correction. Prompt 01A confirmed or replaced A-01, A-02, A-03 and A-08.
+These assumptions are reasonable and reversible. Each is open to owner correction. Prompt 01A confirmed or replaced A-01, A-02, A-03 and A-08. Prompt 02A updated A-07 and A-09.
 
 | ID | Assumption | Affects |
 |---|---|---|
@@ -54,9 +58,9 @@ These assumptions are reasonable and reversible. Each is open to owner correctio
 | A-04 | The Preferred Content Language can be **any language present in the corpus**, not only en/uk/ru. It defaults to the UI language (OQ-18). | CLP |
 | A-05 | The "English" fallback step accepts **any English text version** (translation or English-language original). | CLP-04 |
 | A-06 | Lexical and morphological **display** is not scheduled in Phase 1 unless the owner pulls it forward. The data model supports it from P1. | LIB-16, RDR-21 |
-| A-07 | Synchronized side-by-side parallel reading is post-MVP. In the MVP, users compare by switching versions and through the research panel's *Translations* section. | RDR-09, RDR-19 |
+| A-07 | Synchronized side-by-side parallel reading is post-MVP. In the MVP, users compare by switching versions and through the research panel's *Original text*, *Translations*, *Witnesses* and *Parallels* sections. | RDR-09, RDR-19, RDR-23, RDR-25 |
 | A-08 | **Replaced by D-051.** Claude may draft editorial content (tradition introductions, work descriptions, timeline labels) from verifiable sources. It is marked as editorial, contains no fabricated facts or references, and is reviewed before it is treated as authoritative (LIB-19). | UX, INT-01 |
-| A-09 | The initial corpus is small, structurally diverse, and chosen after licensing research (M02, OQ-13). | IMP, LIB |
+| A-09 | The initial corpus is small, structurally diverse, and chosen after licensing research (M02, OQ-13). It stays **within the Phase 1 scope** (D-059: Christianity and Buddhism; D-060 exclusions), and its categories are introduced incrementally. | IMP, LIB |
 
 ## 3. Research Integrity (cross-cutting) — `INT`
 
@@ -82,7 +86,14 @@ AI-generated content is visually and semantically distinct from authentic text i
 
 #### INT-05 · Epistemic categories
 `F` · Must · P1 (model) / P3 (assistant) · Approved
-AI analysis and the Research Assistant classify statements into five categories: primary source, traditional interpretation, academic interpretation, AI-generated analysis, and uncertain hypothesis (see [glossary](DOMAIN_GLOSSARY.md) §3.8).
+AI analysis and the Research Assistant classify statements into five categories (see [glossary](DOMAIN_GLOSSARY.md) §3.8):
+- primary source (primary evidence);
+- traditional interpretation;
+- academic interpretation (scholarly hypothesis);
+- AI-generated analysis;
+- uncertain hypothesis.
+
+These keep primary evidence, scholarly hypotheses, traditional interpretations and AI explanations apart (D-058).
 **Acceptance:** (1) From P1, the data model can store a category and citations per statement. (2) P3 answers show the categories distinctly. (3) A statement without a category is treated as *AI-generated analysis*, never as a primary source.
 
 #### INT-06 · Reproducibility metadata
@@ -107,12 +118,20 @@ Uncertain, approximate or disputed information (dates, authorship, relationships
 Normalization, indexing, embeddings, AI processing and UI localization never modify authentic source text or original import files.
 **Acceptance:** (1) Derived data is stored separately and can be dropped and regenerated without touching authentic text. (2) Re-hashing stored source files matches the recorded hashes. (3) After reindexing or reanalysis, authentic segment text is byte-identical.
 
+#### INT-09 · Evidence first: users form their own conclusions
+`NF` · Must · P1 (all phases) · Approved (D-058)
+The application provides evidence, and users form their own conclusions. No feature, interface text or AI output declares which religion is true, tells users what to believe, or presents an unsupported theological or historical conclusion as a fact.
+**Acceptance:**
+1. AI prompts for explanations and answers include this rule, and the CAI-17 evaluation checks outputs against it.
+2. Interface text and editorial content contain no verdicts on religious truth.
+3. A conclusion that goes beyond the evidence appears only as an attributed scholarly hypothesis or traditional interpretation, or as a labeled AI explanation. It never appears as a fact.
+
 ## 4. Digital Library — `LIB`
 
 #### LIB-01 · Religious traditions
 `F` · Must · P1 · Approved
-Traditions are first-class, extensible entities with localized names and descriptions. Phase 1: Christianity, Judaism and Buddhism. Phase 2: Hinduism.
-**Acceptance:** (1) The three Phase 1 traditions can be listed and opened. (2) Adding a tradition needs data only, not a schema redesign. (3) Branches and communities can be recorded under a tradition.
+Traditions are first-class, extensible entities with localized names and descriptions. Phase 1: **Christianity and Buddhism** (D-059). Phase 2: **Judaism** and **Hinduism** (D-061).
+**Acceptance:** (1) The two Phase 1 traditions can be listed and opened. (2) Adding a tradition needs data only, not a schema redesign. (3) Branches and communities can be recorded under a tradition.
 
 #### LIB-02 · Work identity independent of language and version
 `F` · Must · P1 · Approved
@@ -132,7 +151,7 @@ Canonical status is recorded per work per canon or community. Values: canonical,
 #### LIB-05 · Membership in several traditions and collections
 `F` · Must · P1 · Approved
 A work can be associated with several traditions (each with a role) and can belong to several collections (each with an order).
-**Acceptance:** (1) A shared work, such as Genesis, appears on both tradition pages, with tradition-appropriate naming and context where available. (2) Lists respect collection order.
+**Acceptance:** (1) A work associated with several traditions appears on each of their tradition pages, with tradition-appropriate naming and context where available. Phase 1 proves this with M03 sample records. Real data follows in Phase 2, for example Genesis in Judaism and Christianity (D-061). (2) Lists respect collection order.
 
 #### LIB-06 · Flexible textual hierarchies
 `F` · Must · P1 · Approved
@@ -156,13 +175,13 @@ The library records known authors, anonymous works, traditional and scholarly at
 
 #### LIB-10 · Historical dating hypotheses
 `F` · Must · P1 · Approved
-Each subject can have several dating hypotheses per event type (composition, redaction, manuscript, edition, translation). Each hypothesis supports BCE/CE ranges, precision, qualifiers, a dating basis and sources.
+Each subject can have several dating hypotheses per event type: composition or textual formation, redaction, surviving witness, edition, translation (D-065). Each hypothesis supports BCE/CE ranges, precision, qualifiers, a dating basis and sources.
 **Acceptance:** (1) BCE dates, ranges and centuries are stored and displayed correctly, with no year zero. (2) Several hypotheses can coexist and be told apart. (3) Wherever a single date is shown, it states its event type and uncertainty.
 
 #### LIB-11 · Manuscripts and textual witnesses
-`F` · Should · P1 · Approved
-The library records manuscripts and witnesses (identifier, holding institution, dating hypotheses, contents). It distinguishes a surviving manuscript, a critical reconstruction and a translation. An ancient version can be both a translation and a witness.
-**Acceptance:** (1) A text version can be linked to the witnesses it is based on or transcribes. (2) The UI labels a critical reconstruction differently from a manuscript transcription and from a translation.
+`F` · Must · P1 · Approved (raised from Should by D-059 and D-063)
+The library records manuscripts and witnesses: identifier or siglum, holding institution, dating hypotheses, contents and coverage. It distinguishes a surviving manuscript, a critical reconstruction and a translation. An ancient version can be both a translation and a witness. Phase 1 includes ancient manuscript witnesses and machine-readable transcriptions (D-059). Witness records may carry **external archive links** for source verification. There is **no in-app manuscript image viewer** in Phases 1–3 (D-066).
+**Acceptance:** (1) A text version can be linked to the witnesses it is based on or transcribes. (2) The UI labels a critical reconstruction differently from a manuscript transcription and from a translation. (3) External archive links open outside the app, clearly marked as external.
 
 #### LIB-12 · Translation basis
 `F` · Must · P1 · Approved
@@ -181,23 +200,23 @@ Character counts are computed per text version (definition: R-08 / OQ-11) and al
 
 #### LIB-15 · Availability summary
 `F` · Must · P1 · Approved
-Each work shows which kinds of text versions exist, and in which languages: translations, original-language material, transcriptions.
-**Acceptance:** (1) The works list shows whether original-language material exists and which translation languages are available. (2) Availability counts only stored, publishable versions.
+Each work shows which kinds of text versions exist, and in which languages: translations, original-language material, witness transcriptions.
+**Acceptance:** (1) The works list shows whether original-language material and witness transcriptions exist, and which translation languages are available. (2) Availability counts only stored, publishable versions.
 
 #### LIB-16 · Lexical and morphological data
 `F` · Should · P1 (data model) / Future (display) · Approved (capability) / Recommended (phase placement)
-The model can hold token-level morphological annotations and lexical entries from reliable, licensed sources, kept separate from the text.
+The model can hold token-level morphological annotations and lexical entries from reliable, licensed sources, kept separate from the text. It covers the Phase 1 original languages (Koine Greek, Coptic, Pali, Classical Chinese, Sanskrit, Gāndhārī) wherever licensed data exists, and it supports translation analysis (D-064, TRA-04).
 **Acceptance:** (1) The data model accommodates tokens, lemmas, morphology and lexical entries with provenance. (2) No LLM-generated lexical or morphological data is ever stored as authoritative.
 
 #### LIB-17 · Source-attested cross-references and parallels
-`F` · Should · P1 · Approved
-Cross-references and parallel-passage lists from sourced datasets are imported as textual relationships with provenance.
-**Acceptance:** (1) Imported relationships show their source. (2) They can be told apart from AI-generated relationships.
+`F` · Must · P1 · Approved (raised from Should by D-059)
+Cross-references and parallel-passage lists from sourced datasets are imported as textual relationships with provenance. In Phase 1 this covers parallels between Pali discourses and Chinese Āgamas (and Sanskrit or Gāndhārī witnesses), and parallels between Gospels, wherever sourced data exists.
+**Acceptance:** (1) Imported relationships show their source. (2) They can be told apart from AI-generated relationships. (3) They appear in the research panel's *Parallels* section (RDR-25).
 
 #### LIB-18 · Extensibility
 `NF` · Must · P1 · Approved
 Adding traditions, languages, reference schemes and import adapters does not require redesigning the core model.
-**Acceptance:** (1) The Phase 2 Hinduism import needs only new data, reference schemes and adapters (validated in M13). (2) Documented extension points exist for reference schemes and import adapters.
+**Acceptance:** (1) The Phase 2 imports (the Judaism-related corpus and Hinduism, D-061) need only new data, reference schemes and adapters (validated in M13). (2) Documented extension points exist for reference schemes and import adapters.
 
 #### LIB-19 · Editorial content
 `F` · Must · P1 · Approved (D-051)
@@ -207,7 +226,100 @@ Tradition descriptions, introductions and other editorial text may be drafted by
 2. The UI labels editorial text as editorial and never styles it like a primary source text.
 3. Unreviewed drafts are visibly marked *draft* wherever they appear (for example in the M05 prototype), and are not used as approved content.
 
-## 5. Text Import — `IMP`
+#### LIB-20 · Phase 1 corpus scope
+`F` · Must · P1 · Approved (D-059, D-060)
+The Phase 1 corpus stays within the approved scope:
+- **Christianity:** the four canonical Gospels; available non-canonical Gospels; ancient manuscript witnesses and machine-readable transcriptions; relevant textual editions and published translations.
+- **Buddhism:** the Pali Sutta Piṭaka, foundational discourses first; parallel Chinese Āgamas; relevant Sanskrit and Gāndhārī witnesses; selected foundational Mahāyāna sūtras, added incrementally.
+- **Excluded from the initial corpus:** theological commentaries, Church Fathers, council decisions, apostolic epistles, Buddhist commentaries, later philosophical treatises.
+
+**Acceptance:**
+1. Every Phase 1 work is classified into one of the approved categories.
+2. No work from an excluded category is imported in Phase 1 without an owner decision.
+3. M02 reports, for each category, which sources are available, or documents the gap.
+
+## 5. Textual History — `TXH`
+
+Textual History is a **core product capability** (D-063). The terms are defined in the [glossary](DOMAIN_GLOSSARY.md) §3.12.
+
+#### TXH-01 · Distinct textual-history entities
+`F` · Must · P1 · Approved (D-063)
+The model distinguishes work, physical manuscript witness, transcription, textual tradition, critical edition, published translation and textual variant.
+**Acceptance:** (1) Each concept is represented separately in the M03 domain model and in API responses. (2) The UI labels each by its kind. A transcription is never presented as the manuscript itself, a critical edition never as a manuscript, and a published translation never as an original.
+
+#### TXH-02 · Attestation status
+`F` · Must · P1 · Approved (D-063)
+For a passage (or variation unit) and a witness, the system records one of five statuses:
+- *present in surviving text*;
+- *absent where corresponding text survives*;
+- *physically missing or damaged*;
+- *outside manuscript coverage*;
+- *insufficient evidence*.
+
+**Acceptance:**
+1. Every attestation has a status and its basis (transcription data, scholarly apparatus or curated assessment), with provenance.
+2. Statuses are shown with text and an icon, never with color alone.
+3. Unclear cases are recorded as *insufficient evidence*, never as *absent*.
+
+#### TXH-03 · No unwarranted inferences
+`NF` · Must · P1 (all phases) · Approved (D-063, D-058)
+Absence is never presented as removal, presence never as addition, and age never as originality. Textual transmission is not assumed to follow one linear sequence.
+**Acceptance:**
+1. Interface text, API fields and AI explanations use attestation vocabulary, not "removed", "added" or "original reading". The exception is a cited scholarly source that makes such a claim, and then the claim is attributed as a scholarly hypothesis.
+2. No feature arranges witnesses into a single genealogy without a cited source.
+3. The CAI-17 evaluation checks AI outputs about textual differences against these rules.
+
+#### TXH-04 · Witness transcriptions
+`F` · Must · P1 · Approved (D-059, D-063, D-066)
+Machine-readable transcriptions of ancient witnesses, including fragmentary ones, can be read like other text versions. Each is linked to its physical witness and records the witness's coverage of the work. Lacunae, damaged or uncertain text and editorial supplements are preserved as the source marks them.
+**Acceptance:**
+1. A transcription opens in the reader with the witness identity (siglum, holding institution where known), dating hypotheses and provenance.
+2. Lacunae and uncertain or supplied text are visibly marked and never silently filled (RDR-24).
+3. Witness records may carry external archive links. There is no in-app image viewer (D-066).
+
+#### TXH-05 · Comparing a passage across witnesses, editions and translations
+`F` · Must · P1 (basic comparison) · Approved (capability, D-063) / Recommended (extent in Phase 1)
+For a selected passage, users can see the corresponding text in each available witness transcription, critical edition and published translation, each with its attestation status.
+**Acceptance:**
+1. The *Witnesses* section (RDR-23) lists every witness that covers the passage, with its status and reading.
+2. Editions and translations of the same passage are reachable from the same place (RDR-08, RDR-09).
+3. No ranking and no "best text" verdict is shown.
+
+#### TXH-06 · Variant apparatus and visual comparison
+`F` · Could · Future · Approved (capability, D-063)
+A variant-level view showing variation units, the reading of each witness, and side-by-side visual differences.
+**Acceptance:** Readings are grouped by variation unit, with their witnesses and sources. Variants come from scholarly apparatus data or from labeled alignment, never invented. TXH-03 applies.
+
+#### TXH-07 · Textual variants with provenance
+`F` · Must · P1 (data model) · Approved (D-063)
+Textual variants are recorded from sourced apparatus data, or derived from aligned transcriptions with the derivation method labeled.
+**Acceptance:** Every variant has a source (dataset or edition) or a labeled derivation method. No variant is generated by AI.
+
+## 6. Translation Analysis — `TRA`
+
+Comparing original-language texts and published translations is a **central capability** (D-064). en/uk/ru UI localization, independent UI and content language settings, and access to every original-language witness and translation all stay unchanged (§16, §17).
+
+#### TRA-01 · Comparing originals and published translations
+`F` · Must · P1 · Approved (D-064)
+In Phase 1, users compare original-language texts and published translations in the reader: by switching versions, and through the *Original text*, *Translations* and *Witnesses* sections. Side-by-side reading follows later (RDR-19).
+**Acceptance:** For any aligned passage, the original-language text(s) and all available published translations can be viewed together, each labeled. Unaligned cases show an explicit state.
+
+#### TRA-02 · No numerical accuracy rankings
+`NF` · Must · P1 (all phases) · Approved (D-064)
+The system never assigns arbitrary numerical scores or rankings of translation accuracy or quality.
+**Acceptance:** No accuracy score exists in the data model, the API or the UI. Differences are described with evidence (base text, lexical range, alignment). AI explanations of differences carry the AI label and never rule which translation is "correct".
+
+#### TRA-03 · Fine-grained translation alignment
+`F` · Should · Future (data model in P1) · Approved (planning, D-064)
+Passage-level alignment exists from Phase 1 (IMP-10). Phrase-level and word-level alignment between originals and translations is planned.
+**Acceptance:** The M03 domain model supports token-level alignment links with their origin (source-provided, algorithmic or manual). Implementation timing is decided in OQ-37.
+
+#### TRA-04 · Alternative word meanings
+`F` · Should · Future (data model in P1) · Approved (planning, D-064)
+Explains alternative meanings of original-language words. It shows dictionary senses, the grammatical analysis, how published translations render the word, and an AI explanation, each labeled (LIB-16, CAI-16, RDR-21).
+**Acceptance:** Dictionary meanings come from licensed lexical sources. Renderings come from aligned published translations. AI explanations are labeled and never invent meanings (CAI-16).
+
+## 7. Text Import — `IMP`
 
 #### IMP-01 · Automated import through source adapters
 `F` · Must · P1 · Approved
@@ -264,7 +376,20 @@ Authorship, dating, canonical status and bibliographic metadata are imported or 
 When text versions of a work share a reference scheme, or a versification mapping exists between them, segment alignment is derived automatically at import. Other alignments are imported from sourced datasets.
 **Acceptance:** (1) The original-language edition and the translations of a biblical book in the initial corpus are aligned verse by verse, including mapped versification differences. (2) Versions without any alignment are explicitly marked *not aligned*.
 
-## 6. Search — `SRCH`
+#### IMP-11 · Importing witness transcriptions
+`F` · Must · P1 · Approved (D-063) / Recommended (mechanism)
+Witness transcriptions are imported with their structure intact:
+- physical locators (folio or page, side, column, line) where the source provides them;
+- the mapping from physical locators to the work's reference scheme;
+- lacunae and damaged, uncertain, supplied or corrected text, as marked by the source;
+- the witness's coverage of the work.
+
+**Acceptance:**
+1. Source markup for gaps, uncertainty, supplements and corrections becomes structured data and is never flattened into plain text (INT-08).
+2. Coverage is recorded, so that *outside manuscript coverage* can be told apart from *physically missing or damaged* (TXH-02).
+3. **[Recommended]** Integration tests cover this import path (D-050).
+
+## 8. Search — `SRCH`
 
 #### SRCH-01 · Reference search
 `F` · Must · P1 · Approved
@@ -294,7 +419,7 @@ Choosing a result opens the reader at that passage, in that text version, with t
 #### SRCH-06 · Result metadata
 `F` · Must · P1 · Approved
 Every result shows the tradition, work, reference, text version and language, plus a snippet with the match highlighted.
-**Acceptance:** Every result displays its actual language and version label. The match is highlighted with more than color alone.
+**Acceptance:** Every result displays its actual language and version label. A result from a witness transcription also shows the witness siglum and the kind *transcription*. The match is highlighted with more than color alone.
 
 #### SRCH-07 · Preferred-language ranking
 `F` · Must · P1 · Approved
@@ -344,7 +469,7 @@ Filters by tradition, collection, work, text version kind, historical period and
 Retrieval by concept or theme, using Phase 3 classification.
 **Acceptance:** Selecting a concept returns passages classified under it across traditions. Each passage shows the origin of its classification (AI-generated or curated) and its confidence level.
 
-## 7. Historical Timeline — `TL`
+## 9. Historical Timeline — `TL`
 
 #### TL-01 · Tradition timeline
 `F` · Must · P1 · Approved
@@ -363,13 +488,17 @@ Ranges render as bands, approximate dates as points with a *c.* marker and soft 
 
 #### TL-04 · Distinct event types
 `F` · Must · P1 · Approved
-Composition, redaction, manuscript, edition and translation dates are separate entry types, each explained in a legend.
-**Acceptance:** (1) Each type has its own marker shape and a text label. (2) **[Should]** Users can show or hide types. (3) A manuscript date is never labeled as a composition date.
+These are separate entry types, each explained in a legend (D-065):
+- estimated composition or textual-formation dates, including redaction stages;
+- dates of physical surviving witnesses;
+- translation dates and edition dates.
+
+**Acceptance:** (1) Each type has its own marker shape and a text label. (2) **[Should]** Users can show or hide types. (3) A witness date is never labeled as a composition date.
 
 #### TL-05 · Disputed chronology
 `F` · Must · P1 · Approved
-When an event has several hypotheses, all of them are shown (stacked, or behind an expandable *disputed* indicator), each with its type (traditional or scholarly) and source.
-**Acceptance:** (1) A work with two composition hypotheses shows both, or a *disputed* indicator that expands to both. (2) Each hypothesis shows its source on request.
+When an event has several hypotheses, all of them are shown (stacked, or behind an expandable *disputed* indicator), each with its type (traditional or scholarly) and its evidence references (D-065).
+**Acceptance:** (1) A work with two composition hypotheses shows both, or a *disputed* indicator that expands to both. (2) Each hypothesis shows its sources and evidence references on request.
 
 #### TL-06 · Navigation to works
 `F` · Must · P1 · Approved
@@ -389,7 +518,15 @@ The timeline stays meaningful for different traditions and periods. Spans from t
 `F` · Could · Future · Approved (capability)
 **Acceptance:** Users can filter entries by event type, period, collection and hypothesis type, and can view several traditions on one shared axis. Uncertainty markers and the list alternative (TL-07) are kept.
 
-## 8. Text Reader — `RDR`
+#### TL-10 · Attestation timeline for a passage or variant
+`F` · Could · Future · Approved (D-065). Not part of the MVP.
+Selecting a passage or a textual variant shows its historical attestations on a dedicated timeline: dated witnesses, editions and translations.
+**Acceptance:**
+1. Each point is a dated attestation, with its witness, attestation status (TXH-02) and dating hypothesis.
+2. The timeline never infers a precise date of insertion, deletion or editorial modification without sufficient cited evidence. Gaps are shown as gaps.
+3. TXH-03 applies.
+
+## 10. Text Reader — `RDR`
 
 #### RDR-01 · Research-oriented reader layout
 `F` · Must · P1 · Approved
@@ -458,7 +595,7 @@ Not rendered until concept classification exists (D-038).
 #### RDR-14 · Reading typography
 `NF` · Must · P1 · Approved
 Reading text uses a serif font, comfortable line height, limited line length, and fonts and sizes suited to each script (see UI_UX_GUIDELINES §4).
-**Acceptance:** Greek (including polytonic), pointed Hebrew, Devanagari and diacritic-rich romanized Pali or Sanskrit render without missing glyphs, using the reading typography tokens.
+**Acceptance:** The Phase 1 scripts render without missing glyphs, using the reading typography tokens: Greek (including polytonic), Coptic, Han (Classical Chinese), Devanagari, diacritic-rich romanized Pali, Sanskrit or Gāndhārī, and Kharoṣṭhī if used. Pointed Hebrew is also covered, as a general capability needed in Phase 2.
 
 #### RDR-15 · Selected-passage highlighting
 `F` · Must · P1 · Approved
@@ -497,7 +634,28 @@ Selecting a word in an original-language text shows its lemma, morphology and di
 On tablets and phones the research panel becomes a tab, drawer or bottom sheet. Reading and selection stay fully functional.
 **Acceptance:** At a width of 360 px the user can read, select a passage, open the research panel and change the version.
 
-## 9. Comparative AI — `CAI`
+#### RDR-23 · Witnesses section
+`F` · Must · P1 · Approved (D-063)
+The research panel lists the manuscript witnesses relevant to the selected passage. Each shows its attestation status (TXH-02), its reading where present, its dating hypothesis and a link that opens the transcription.
+**Acceptance:**
+1. Witnesses that cover the passage appear with status and reading. Witnesses that do not cover it can be shown as *outside manuscript coverage* on request.
+2. A passage with no witness data shows an explicit state.
+3. External archive links open outside the app (D-066).
+
+#### RDR-24 · Displaying fragmentary transcriptions
+`F` · Must · P1 · Approved (D-063)
+Lacunae, damaged or uncertain letters and editorial supplements in transcriptions are visibly and accessibly marked, and never silently filled.
+**Acceptance:** Each kind of marking has its own visual treatment plus a text alternative for screen readers. Supplied text can be told apart from what the witness actually shows.
+
+#### RDR-25 · Parallels section (source-attested)
+`F` · Must · P1 · Approved (D-059, LIB-17)
+Shows the source-attested parallels of the selected passage, such as a Pali discourse's Chinese Āgama parallels or parallel Gospel passages. They are kept apart from AI-generated *Similar passages*.
+**Acceptance:**
+1. Each parallel shows the work, reference, language, tradition and the source that attests the parallel.
+2. Parallels never carry the AI label, because they are source-attested.
+3. AI-proposed candidates appear only under *Similar passages* (RDR-10).
+
+## 11. Comparative AI — `CAI`
 
 #### CAI-01 · Local AI
 `NF` · Must · P1 · Approved
@@ -541,7 +699,7 @@ Additional models or methods evaluate candidates and classify them using the pro
 #### CAI-09 · Explanations with evidence
 `F` · Must · P1 · Approved
 Each AI explanation cites the passages it relies on and notes linguistic or historical limits.
-**Acceptance:** (1) Explanations reference both passages by version and reference. (2) When the comparison was made on translations rather than originals, the explanation says so.
+**Acceptance:** (1) Explanations reference both passages by version and reference. (2) When the comparison was made on translations rather than originals, the explanation says so. (3) Explanations involving textual differences follow TXH-03 and INT-09.
 
 #### CAI-10 · Persisted relationships
 `F` · Must · P1 · Approved
@@ -595,7 +753,7 @@ Explanations do **not** have to be generated in every UI language during analysi
 3. If no explanation exists in the UI language, the UI shows one in another language with a language marker, or produces a localization if that is implemented. It never shows a mix of languages silently.
 4. AI-localized explanations are labeled as AI-generated, and AI translations are never presented as published translations (INT-04).
 
-## 10. AI Research Assistant — `RA`
+## 12. AI Research Assistant — `RA`
 
 #### RA-01 · Research questions
 `F` · Must · P3 · Approved
@@ -609,8 +767,8 @@ Answers cite specific passages from the corpus, identified by text version and r
 
 #### RA-03 · Separation of epistemic categories
 `F` · Must · P3 · Approved
-Statements are categorized (INT-05) and visually separated. Traditional and academic interpretations are attributed to sources.
-**Acceptance:** Every statement shows its category. Every interpretation shows its source.
+Statements are categorized (INT-05) and visually separated. Traditional and academic interpretations are attributed to sources. The assistant never declares which religion is true and never tells users what to believe (INT-09).
+**Acceptance:** Every statement shows its category. Every interpretation shows its source. No answer contains a truth verdict on a religion.
 
 #### RA-04 · Uncertainty and insufficient evidence
 `F` · Must · P3 · Approved
@@ -648,7 +806,7 @@ The Phase 1 data model already supports the citations, epistemic categories, pro
 `F` · Could · P3 · Approved (capability)
 **Acceptance:** Follow-up questions keep the conversation context, and every answer meets RA-02 to RA-09.
 
-## 11. Infrastructure — `INF`
+## 13. Infrastructure — `INF`
 
 #### INF-01 · .NET / ASP.NET Core backend
 `NF` · Must · P1 · Approved
@@ -737,7 +895,7 @@ Phase 1 is local-first and private, but nothing in the architecture may prevent 
 3. No address or "single user" assumption is hardcoded in the core.
 4. Phase 2 authentication can be added without redesigning the domain model.
 
-## 12. Data Storage — `DATA`
+## 14. Data Storage — `DATA`
 
 #### DATA-01 · PostgreSQL as primary database
 `NF` · Must · P1 · Approved
@@ -757,7 +915,7 @@ Phase 1 is local-first and private, but nothing in the architecture may prevent 
 
 #### DATA-05 · File storage outside the database
 `NF` · Must · P1 · Approved
-**Acceptance:** Large source files, images, PDFs and original import files can be stored outside PostgreSQL, preferably in local file storage or Docker volumes. Each has a metadata record: identity, origin, content hash (where appropriate), import metadata, license and links to database records (D-034).
+**Acceptance:** Large source files, images, PDFs and original import files can be stored outside PostgreSQL (there is no manuscript image viewer in Phases 1–3, D-066), preferably in local file storage or Docker volumes. Each has a metadata record: identity, origin, content hash (where appropriate), import metadata, license and links to database records (D-034).
 
 #### DATA-06 · Separation of authentic and derived data
 `NF` · Must · P1 · Approved
@@ -787,7 +945,7 @@ Phase 1 is local-first and private, but nothing in the architecture may prevent 
 `NF` · Must · P1 · Approved
 **Acceptance:** Historical dates use a BCE-capable representation with precision and qualifiers. `DateTime` is never used for them (TECHNICAL_CONSTRAINTS §5).
 
-## 13. UI/UX — `UX`
+## 15. UI/UX — `UX`
 
 #### UX-01 · Modern Academic visual direction
 `NF` · Must · P1 · Approved
@@ -811,7 +969,7 @@ Phase 1 is local-first and private, but nothing in the architecture may prevent 
 
 #### UX-06 · Tradition cards
 `F` · Must · P1 · Approved
-**Acceptance:** Christianity, Judaism and Buddhism each have a symbol or icon, a short introduction and a clickable element leading to the tradition page, all with equal visual treatment (INT-01).
+**Acceptance:** In Phase 1 the home page shows **Christianity and Buddhism only** (D-067). Each has a symbol or icon, a short introduction and a clickable element leading to the tradition page, all with equal visual treatment (INT-01). Judaism and Hinduism cards are added in Phase 2 (D-061).
 
 #### UX-07 · Tradition page
 `F` · Must · P1 · Approved
@@ -861,10 +1019,10 @@ The interactive prototype is a functional UI implementation, so multilingual sup
 
 #### UX-17 · Future UI capabilities
 `F` · Could · Future · Approved (capability)
-These are deliberately not implemented early: Research Workspace, resizable panels, interactive relationship graphs, advanced timeline filtering, AI conversational interface, personal notes and saved research, reading preferences synced with accounts, AI-assisted thematic exploration.
+These are deliberately not implemented early: Research Workspace, resizable panels, interactive relationship graphs, advanced timeline filtering, the passage or variant attestation timeline (TL-10), AI conversational interface, personal notes and saved research, reading preferences synced with accounts, AI-assisted thematic exploration. A **manuscript image viewer is not planned for Phases 1–3** (D-066).
 **Acceptance:** None of these appear in the UI before they are scheduled (UX-09). Each one gets its own requirements and acceptance criteria when it is planned.
 
-## 14. Localization — `L10N`
+## 16. Localization — `L10N`
 
 All requirements in this group are **mandatory Phase 1** requirements. None may be deferred (D-012).
 
@@ -922,7 +1080,7 @@ All requirements in this group are **mandatory Phase 1** requirements. None may 
 
 #### L10N-11 · Unicode, scripts and right-to-left text
 `NF` · Must · P1 · Approved
-**Acceptance:** Latin (with diacritics), Cyrillic, Greek (including polytonic), pointed Hebrew (RTL) and Devanagari render correctly. RTL passages render right-to-left inside the LTR UI, with correct punctuation and numerals. Text containers carry the correct `lang` and `dir`.
+**Acceptance:** Latin (with diacritics), Cyrillic, Greek (including polytonic), Coptic, Han (Classical Chinese), Devanagari and pointed Hebrew (RTL) render correctly. RTL passages render right-to-left inside the LTR UI, with correct punctuation and numerals. Text containers carry the correct `lang` and `dir`. RTL support stays a Phase 1 capability even though Hebrew content arrives in Phase 2 (D-061). It is verified with authentic RTL samples, for example Syriac or Kharoṣṭhī witnesses if included, or labeled samples in the prototype.
 
 #### L10N-12 · BCP 47 language tags
 `NF` · Must · P1 · Approved
@@ -956,7 +1114,7 @@ These criteria are mandatory, not optional enhancements.
 `NF` · Should · P1 · Recommended
 **Acceptance:** A terminology table is maintained (UI_UX_GUIDELINES §17), and domain terms are translated consistently. The owner reviews the `uk` and `ru` wording before M09 sign-off.
 
-## 15. Content Language Preferences — `CLP`
+## 17. Content Language Preferences — `CLP`
 
 #### CLP-01 · Preferred Content Language as a separate setting
 `F` · Must · P1 · Approved
@@ -984,11 +1142,11 @@ These criteria are mandatory, not optional enhancements.
 
 #### CLP-07 · All translations accessible
 `F` · Must · P1 · Approved
-**Acceptance:** The version selector and the availability summaries list every publishable version, whatever the UI and preferred languages are (D-016).
+**Acceptance:** The version selector and the availability summaries list every publishable version, including original-language witnesses and transcriptions, whatever the UI and preferred languages are (D-016, D-064).
 
 #### CLP-08 · Original-language access
 `F` · Must · P1 · Approved
-**Acceptance:** Original-language versions can be opened in the reader and shown in the research panel whatever the UI and preferred languages are. They are never auto-translated.
+**Acceptance:** Original-language versions and witness transcriptions can be opened in the reader and shown in the research panel whatever the UI and preferred languages are (D-064). They are never auto-translated.
 
 #### CLP-09 · Clear unavailability, no AI-generated originals
 `F` · Must · P1 · Approved
@@ -1006,7 +1164,7 @@ These criteria are mandatory, not optional enhancements.
 `F` · Must · P1 · Approved
 **Acceptance:** The preferred content language, including the *same as interface* state, is preserved locally and survives navigation, refreshes and new sessions (D-042). **[Recommended]** It is stored in browser local storage (R-17).
 
-## 16. Security — `SEC`
+## 18. Security — `SEC`
 
 #### SEC-01 · Administrative operations protected before authentication
 `NF` · Must · P1 · Recommended
@@ -1052,7 +1210,7 @@ These criteria are mandatory, not optional enhancements.
 `NF` · Should · P1 · Recommended
 **Acceptance:** Only stable, maintained packages with compatible licenses are used. A known-vulnerability check (`dotnet list package --vulnerable`) is part of verification.
 
-## 17. Future User Features — `USR`
+## 19. Future User Features — `USR`
 
 #### USR-01 · Personal accounts
 `F` · Must · P2 · Approved
@@ -1079,21 +1237,21 @@ Covers font size, panel layout and theme.
 `F` · Could · Future · Recommended
 **Acceptance:** Users can bookmark passages, save searches, and re-run a saved search with its filters.
 
-## 18. Requirement count by group
+## 20. Requirement count by group
 
 | Group | Count | Group | Count |
 |---|---|---|---|
-| INT | 8 | DATA | 12 |
-| LIB | 19 | UX | 17 |
-| IMP | 10 | L10N | 15 |
+| INT | 9 | RA | 11 |
+| LIB | 20 | INF | 18 |
+| TXH | 7 | DATA | 12 |
+| TRA | 4 | UX | 17 |
+| IMP | 11 | L10N | 15 |
 | SRCH | 16 | CLP | 11 |
-| TL | 9 | SEC | 10 |
-| RDR | 22 | USR | 6 |
-| CAI | 18 | | |
-| RA | 11 | | |
-| INF | 18 | **Total** | **202** |
+| TL | 10 | SEC | 10 |
+| RDR | 25 | USR | 6 |
+| CAI | 18 | **Total** | **220** |
 
-## 19. Review notes (Prompt 01A)
+## 21. Review notes (Prompt 01A)
 
 - **Added** (4): LIB-19 (D-051), CAI-18 (D-049, D-056), INF-17 (D-048), INF-18 (D-054). No valid requirement was removed.
 - **Changed by owner decisions:** INF-12 (D-050), UX-16, L10N-01 and L10N-14 (D-055), INT-04 (Rule 21), IMP-04 and DATA-05 (aligned with the brief's wording, D-034), CLP-11 (D-042), and assumptions A-01, A-02, A-03, A-08.
@@ -1118,3 +1276,23 @@ Covers font size, panel layout and theme.
   - DATA-01–DATA-04 make D-003–D-005 and D-033 testable
   - L10N-13 ↔ USR-02 (USR-02 points to L10N-13)
 - **Contradictions:** none remain inside this document. Remaining tensions with the brief are tracked in [OPEN_QUESTIONS §4](OPEN_QUESTIONS.md).
+
+## 22. Review notes (Prompt 02A)
+
+- **Scope changes** (D-058–D-067): Phase 1 covers Christianity and Buddhism only; Judaism and Hinduism move to Phase 2. The text of LIB-01, LIB-05, LIB-10, LIB-18, UX-06 and UX-17 was updated. No requirement was withdrawn, and every ID is unchanged.
+- **Added** (18):
+  - INT-09 (evidence first)
+  - LIB-20 (Phase 1 corpus scope)
+  - TXH-01–TXH-07 (new Textual History group)
+  - TRA-01–TRA-04 (new Translation Analysis group)
+  - IMP-11 (witness transcription import)
+  - TL-10 (future attestation timeline)
+  - RDR-23–RDR-25 (Witnesses section, fragmentary transcriptions, Parallels section)
+- **Priority raised:** LIB-11 (manuscripts and witnesses) and LIB-17 (source-attested parallels), from Should to Must, because Phase 1 now includes witnesses and Āgama parallels (D-059, D-063).
+- **Clarified:**
+  - INT-05: epistemic categories mapped to D-058 terms.
+  - TL-04 and TL-05: formation, witness, translation and edition dates, plus evidence references (D-065).
+  - RDR-14 and L10N-11: Phase 1 scripts.
+  - CLP-07 and CLP-08: access to witnesses.
+  - CAI-09 and RA-03: TXH-03 and INT-09.
+- **Kept on purpose:** RTL support (L10N-11) stays a Phase 1 capability, although Hebrew content arrives in Phase 2 (OPEN_QUESTIONS T-25).

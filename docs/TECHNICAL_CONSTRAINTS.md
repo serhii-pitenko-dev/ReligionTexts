@@ -1,6 +1,6 @@
 # Technical Constraints — ReligionTexts
 
-**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
+**Status:** v1.2 (scope updated in Prompt 02A; no architecture changes) · **Last updated:** 2026-10-22
 Related: [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [REQUIREMENTS](REQUIREMENTS.md)
 
 ## 1. Purpose and legend
@@ -117,6 +117,7 @@ Use vertical slices (feature folders such as `Works/GetWorkDetails`, `Search/Sea
 - **Phase 1 AI scope:** explanations of **relationships between passages** (D-056). The conversational Research Assistant is Phase 3.
 - **Explanation localization (D-049):** where practical, keep apart language-independent structured results, evidence references, human-readable explanations and their localized representations. Explanations do not have to be generated in every UI language during analysis. **[R]** Localize on demand with persistent caching (R-18).
 - AI-generated translations are never presented as authentic published translations (D-029, Rule 21).
+- **Evidence first** (D-058): prompts and output checks make sure AI never declares which religion is true, never tells users what to believe, and never states unsupported conclusions as facts (INT-09). In textual comparisons, AI follows TXH-03: absence is not removal, older is not original, and transmission is not linear. AI never scores translation accuracy (TRA-02).
 - AI sits behind **application-level interfaces** (D-030). Conceptual ports: *embedding generation*, *semantic candidate retrieval*, *passage relationship analysis*, *research answer generation*. Concrete interfaces are designed in M04 and M11.
 - No AI orchestration frameworks (for example Semantic Kernel or LangChain-style stacks) without a documented need. A thin abstraction such as `Microsoft.Extensions.AI` may be evaluated for **infrastructure adapters only** **[O]** (OQ-29). Application ports remain project-owned.
 - AI never writes to authentic source text. AI output is stored as **derived, labeled, versioned data** with provenance (model ID and version, configuration, prompt or method version, input passages and text versions, timestamp, run ID).
@@ -130,7 +131,7 @@ Large-scale steps run as **background jobs** (§8). Results are persisted and re
 - **[R]** An *embedding configuration* = model, version, dimension, input preparation (text version, analysis-unit strategy, normalization) and distance metric. Vectors from different configurations are never compared.
 - **[R]** Analysis units can be **passage ranges or context windows**, not only single verses (D-026). The unit strategy is part of the configuration.
 - **[R]** pgvector index type (HNSW or IVFFlat) and storage type are chosen in M11. Check pgvector's index dimension limits against the chosen model at that time.
-- Constraint to keep in mind: most multilingual embedding models have **limited or untested quality for ancient languages** (Ancient Greek, Biblical Hebrew, Pali, Classical Chinese, Sanskrit). M11 must evaluate this before relying on cross-language similarity for originals.
+- Constraint to keep in mind: most multilingual embedding models have **limited or untested quality for ancient languages**. That covers the Phase 1 originals (Koine Greek, Coptic, Pali, Classical Chinese, Sanskrit, Gāndhārī) and, in Phase 2, Biblical Hebrew and Aramaic. M11 must evaluate this before relying on cross-language similarity for originals, for example between Pali discourses and Chinese Āgamas.
 
 ### 6.4 Hardware context (observed 2026-10-22)
 NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 GB RAM, Windows 11. This allows GPU-accelerated multilingual embedding models and, as an estimate to validate in M11/M12, quantized generation models of about 7–9B parameters fully on the GPU. Larger models would partly offload to the CPU and run much slower. GPU access from Docker on Windows needs WSL 2 GPU support, which is verified in M06 or M11.
@@ -151,9 +152,10 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 - PostgreSQL FTS (`tsvector`/`tsquery`) uses language-specific configurations where PostgreSQL provides them. Elsewhere it uses the `simple` configuration plus custom normalization. `pg_trgm` covers fuzzy, substring and partial matches.
 - Known limitations, to verify in M10:
   - Built-in stemmers cover many modern languages, including English and Russian. A **Ukrainian** configuration is not believed to be built in and may need an additional dictionary (verify).
-  - Ancient languages (Ancient Greek, Biblical Hebrew, Aramaic, Pali, Sanskrit, Classical Chinese) have **no built-in stemming**.
+  - Ancient languages have **no built-in stemming**. Phase 1: Koine Greek, Coptic, Pali, Sanskrit, Gāndhārī, Classical Chinese. Phase 2: Biblical Hebrew, Aramaic.
   - Classical Chinese has no word separators, so tokenization needs special handling.
-- Normalized forms are **derived** columns or indexes and never replace authentic text. Examples: case folding; removing Hebrew vowel points and cantillation; removing Greek accents and breathings; final-sigma folding; Unicode normalization.
+  - Witness transcriptions contain scribal abbreviations, uncertain letters and lacunae. Search must run on derived forms and must never treat a lacuna as a match or a non-match.
+- Normalized forms are **derived** columns or indexes and never replace authentic text. Examples: case folding; removing Greek accents and breathings; final-sigma folding; removing Coptic supralinear strokes; romanization-insensitive Pali and Sanskrit matching; removing Hebrew vowel points and cantillation (Phase 2); Unicode normalization.
 - Lemma-based search for original languages relies on morphological datasets where available (OQ-20).
 - Search strategies (reference, exact, phrase, language-aware lexical, semantic, hybrid) sit behind application-level abstractions **[A]**.
 
@@ -167,6 +169,7 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 
 ### 7.5 File storage **[A]**
 - Large source files, manuscript images, PDFs and original import files **may be stored outside PostgreSQL**, preferably in local file storage or a Docker volume (D-034).
+- **There is no manuscript image viewer in Phases 1–3** (D-066). Manuscript images are not an import target. Witness records hold **external archive links** for verification, and machine-readable transcriptions have priority.
 - Each stored file keeps its identity, origin, content hash (where appropriate), import metadata, licensing information and links to database records (D-034). **[R]** The record holds the storage path, original file name, source repository, URL, retrieval timestamp, source version or commit, **SHA-256 hash**, size, media type, license reference, import job and linked text versions.
 - The architecture allows later migration to object storage (D-034). **[R]** File access goes through an application-level file store port, so S3-compatible storage can replace local storage.
 - AI model weights live in the inference runtime's own volume. Source files, model weights, corpora, database files and volumes are never committed to Git (D-048).
@@ -174,7 +177,8 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 ### 7.6 Source integrity and derived data **[A]**
 - The original import file is kept unchanged (§7.5). Extracting text from it (XML/TEI/JSON/HTML parsing, segmentation) is a **documented, versioned transformation**.
 - The authentic segment text is stored as extracted, without destructive changes. In particular, **Unicode normalization is not applied to authoritative text**, because normalization can reorder combining marks (for example in pointed Hebrew). NFC/NFD and other forms are derived data.
-- Derived data can always be regenerated from authentic text plus configuration: normalized forms, search vectors, trigram indexes, embeddings, AI results, character counts.
+- **Witness transcription markup** is preserved as structured data (D-063, IMP-11). That covers lacunae, damaged or uncertain letters, editorial supplements, scribal corrections and physical locators (folio or page, column, line). It is never flattened into plain text, because attestation statuses depend on it. **[R]** The concrete representation is decided in M03.
+- Derived data can always be regenerated from authentic text plus configuration: normalized forms, search vectors, trigram indexes, embeddings, AI results, character counts, derived attestation statuses.
 - **[R]** Re-importing a newer upstream version creates a new **text version revision**. Stable identifiers keep their meaning. AI results reference the exact revision they were computed from.
 
 ## 8. Background processing **[A]**

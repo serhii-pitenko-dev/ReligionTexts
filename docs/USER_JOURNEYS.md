@@ -1,6 +1,6 @@
 # User Journeys — ReligionTexts
 
-**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
+**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md) · [ROADMAP](ROADMAP.md)
 
 ## 1. Purpose
@@ -42,6 +42,10 @@ These journeys describe how representative users move through ReligionTexts. The
 | J-18 | Adjusting theme and reading comfort | All | MVP | M05, M09 |
 | J-19 | Importing a new source | C | Phase 1 | M08 |
 | J-20 | Signing in and syncing preferences | R | P2 | M14 |
+| J-21 | Tracing a passage across manuscript witnesses | S, R | MVP | M08 (data), M09 |
+| J-22 | Exploring Pali–Āgama parallels | R, S | MVP | M08 (data), M09 |
+| J-23 | Comparing how translations render an original-language word | S | Future (planned, OQ-37) | M16 candidate |
+| J-24 | Viewing the attestation timeline of a passage | S, R | Future (not MVP) | M16 candidate |
 
 ## 3. Journeys
 
@@ -52,7 +56,7 @@ These journeys describe how representative users move through ReligionTexts. The
 
 **Steps:**
 1. The user opens the home page.
-2. The center area shows Christianity, Judaism and Buddhism as cards of equal weight. Each card has a symbol, a short neutral introduction and a link to the tradition.
+2. The center area shows **Christianity and Buddhism** as cards of equal weight, the Phase 1 traditions (D-067). Each card has a symbol, a short neutral introduction and a link to the tradition. Judaism and Hinduism cards come in Phase 2.
 3. The user activates the Buddhism card, by mouse or keyboard.
 4. The tradition page opens with its name, description, search box, timeline and works list.
 
@@ -63,11 +67,11 @@ These journeys describe how representative users move through ReligionTexts. The
 ### J-02 · Finding a particular work
 **Persona:** R, S · **Phase:** MVP · **Related:** UX-08, LIB-04, LIB-05, LIB-14, LIB-15
 
-**Goal:** Locate a known work (for example, Genesis) and see its basic facts before opening it.
+**Goal:** Locate a known work (for example, the Gospel of Mark) and see its basic facts before opening it.
 
 **Steps:**
-1. On the Judaism tradition page, the user scans the works list. Each entry shows title, attribution, typed date, character count with its version, original language, and available languages.
-2. The user notices that Genesis also appears under Christianity. Its tradition-specific context (canon membership, name forms) is shown where available.
+1. On the Christianity tradition page, the user scans the works list: the canonical Gospels and the available non-canonical Gospels. Each Gospel's canonical status is stated relative to a named canon (LIB-04). Each entry shows title, attribution, typed date, character count with its version, original language, available languages, and whether witness transcriptions exist.
+2. *(Phase 2)* A work shared by several traditions, such as Genesis in Judaism and Christianity, appears on each tradition page with its tradition-specific context (LIB-05).
 3. The user opens the work.
 
 **Expected outcome:** The user identifies the work and understands which versions exist before opening it.
@@ -157,10 +161,10 @@ These journeys describe how representative users move through ReligionTexts. The
 **Goal:** Inspect the original-language text behind a translation.
 
 **Steps:**
-1. With an English translation of Genesis open, the user selects a passage.
-2. The *Original text* section shows the aligned Hebrew passage right-to-left, with the correct font and a language label. It is not translated into the UI language.
-3. The user opens the Hebrew edition as the main text. The reader switches to RTL rendering for the text while the UI stays LTR.
-4. *(Future, RDR-21)* The user selects a word and sees its lemma and morphology from a licensed dataset.
+1. With an English translation of the Gospel of Mark open, the user selects a passage.
+2. The *Original text* section shows the aligned Greek passage from a critical edition, with the correct font and a language label. It is not translated into the UI language. The *Witnesses* section shows how manuscript witnesses attest it (J-21).
+3. The user opens the Greek edition as the main text. Other original-language material, such as a Coptic text, a Classical Chinese Āgama or, in Phase 2, a right-to-left Hebrew text, opens the same way, with script-appropriate rendering, while the UI stays LTR.
+4. *(Future, RDR-21 and TRA-04)* The user selects a word and sees its lemma and morphology from a licensed dataset (J-23).
 
 **Expected outcome:** The original-language text is accessible whatever the UI and content languages are.
 
@@ -373,8 +377,65 @@ These journeys describe how representative users move through ReligionTexts. The
 
 **Expected outcome:** Preferences follow the user across devices. Anonymous local use keeps working.
 
+### J-21 · Tracing a passage across manuscript witnesses
+**Persona:** S, R · **Phase:** MVP (data from M08, UI from M09) · **Related:** TXH-01–TXH-05, RDR-23, RDR-24, LIB-11, INT-09
+
+**Goal:** See how a passage is attested in the surviving witnesses. An example is the ending of the Gospel of Mark, whose attestation differs between major manuscripts.
+
+**Steps:**
+1. In the Gospel of Mark, the user selects a passage near the end of the Gospel.
+2. The *Witnesses* section lists each relevant witness with its siglum, dating hypothesis and attestation status: *present in surviving text*, *absent where corresponding text survives*, *physically missing or damaged*, *outside manuscript coverage* or *insufficient evidence*. The statuses come from the imported transcriptions and sourced apparatus data.
+3. The user opens one witness transcription. Lacunae and uncertain letters are visibly marked, and nothing is filled in silently.
+4. The user follows an external archive link to check a reading at the holding institution's site. The link opens outside the app; there is no in-app image viewer (D-066).
+
+**Expected outcome:** The user sees the evidence witness by witness and draws their own conclusions. The app never says the passage was "added" or "removed", and never treats the oldest witness as the original (TXH-03).
+
+**States and edge cases:**
+- No witness data shows an explicit state.
+- Witnesses that do not cover the passage appear only on request, as *outside manuscript coverage*.
+- Scholarly views on the passage's history appear only as attributed scholarly hypotheses.
+
+### J-22 · Exploring Pali–Āgama parallels
+**Persona:** R, S · **Phase:** MVP (data from M08, UI from M09) · **Related:** LIB-17, RDR-25, RDR-08, CLP-08, LIB-20
+
+**Goal:** Compare a foundational Pali discourse with its parallels from other early Buddhist transmissions.
+
+**Steps:**
+1. The user opens a foundational Pali discourse, for example one on non-self, in an available translation.
+2. The *Parallels* section lists the source-attested parallels: a Chinese Āgama sūtra and, where available, a Sanskrit or Gāndhārī witness. Each shows its language, collection and the source that attests the parallel.
+3. The user opens the Chinese parallel. It appears in Classical Chinese with a language label. If a translation exists in another language, it is offered. If none exists, a clear *no translation available* state is shown.
+4. Where alignment exists, the user compares the two discourses section by section.
+
+**Expected outcome:** Parallels are evidence from scholarship, clearly separated from AI-found similarities (RDR-10). They carry no AI label.
+
+**States and edge cases:** No parallels recorded; a parallel without any translation; missing alignment.
+
+### J-23 · Comparing how translations render an original-language word
+**Persona:** S · **Phase:** Future (planned; timing in OQ-37) · **Related:** TRA-02–TRA-04, LIB-16, CAI-16, RDR-21
+
+**Steps:**
+1. In the Greek text of a Gospel passage, the user selects a word.
+2. The panel shows, each labeled by kind:
+   - dictionary senses, from a licensed lexicon;
+   - the grammatical analysis, from a licensed morphological dataset;
+   - how each available published translation renders the word, through word-level alignment;
+   - an optional AI explanation.
+3. No translation is scored as "accurate" or "inaccurate" (TRA-02).
+
+**Expected outcome:** The user sees the word's range of meaning and the choices translators made, and judges for themselves.
+
+### J-24 · Viewing the attestation timeline of a passage
+**Persona:** S, R · **Phase:** Future, not in the MVP (TL-10, D-065) · **Related:** TL-10, TXH-02, TXH-03
+
+**Steps:**
+1. The user selects a passage or a textual variant and opens its *Attestation timeline*.
+2. The timeline shows the dated witnesses, editions and translations that bear on it. Each has its attestation status and dating hypothesis, shown as ranges where uncertain.
+3. Gaps stay gaps. The timeline never marks a date of insertion or deletion. A cited scholarly hypothesis about such a date is shown only as an attributed hypothesis.
+
+**Expected outcome:** The chronology of the evidence, without invented events.
+
 ## 4. Using journeys for verification
 
-- From M09 on, **MVP journeys J-01–J-03, J-05–J-07 and J-11–J-18** serve as manual smoke-check scripts for UI milestones. J-11 to J-14 together cover the ten localization acceptance criteria (L10N-14).
+- From M09 on, **MVP journeys J-01–J-03, J-05–J-07, J-11–J-18, J-21 and J-22** serve as manual smoke-check scripts for UI milestones. J-11 to J-14 together cover the ten localization acceptance criteria (L10N-14).
 - J-04 joins at M10, J-08 at M11–M12, and J-19 at M08 (operator flow).
 - In Phase 2 (M15), these journeys become the first automated UI test scenarios (INF-13).

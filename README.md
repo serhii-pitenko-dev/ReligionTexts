@@ -2,9 +2,9 @@
 
 ReligionTexts is a non-commercial, AI-assisted platform for comparative religious studies. It collects, preserves, explores, compares and analyzes religious texts from different traditions, historical periods and languages.
 
-It is a **research tool, not a devotional application**. It does not promote any religion or theological interpretation.
+It is a **research tool, not a devotional application**, and it is **evidence-first**: **the application provides evidence, and users form their own conclusions** (D-058). It does not promote any religion or theological interpretation. AI never declares which religion is true and never tells users what to believe.
 
-> **Project status (2026-10-22):** Milestone **M01 — Product documentation** is **complete**. It was reconciled with the owner's decisions in Prompt 01A, and the project is connected to its official GitHub repository (see [Repository](#repository)).
+> **Project status (2026-10-22):** Milestone **M01 — Product documentation** is **complete**. It was reconciled with the owner's decisions in Prompt 01A, and its product scope was updated in Prompt 02A (D-058–D-067). The project is connected to its official GitHub repository (see [Repository](#repository)).
 > No application code, database schema, Docker infrastructure or imported texts exist yet.
 > The next recommended milestone is **M02 — Source repository and licensing research**. It starts only when the owner explicitly asks for it.
 
@@ -32,11 +32,15 @@ The three product pillars are **equally important** (decision D-002). They will 
 
 | Pillar | Purpose |
 |---|---|
-| **Digital Library** | Structured, provenance-tracked library of canonical and non-canonical texts, original-language editions, manuscript witnesses and translations, with historical metadata and flexible textual structures. |
+| **Digital Library** | Structured, provenance-tracked library of canonical and non-canonical texts, original-language editions, manuscript witnesses and transcriptions, and translations, with historical metadata and flexible textual structures. **Textual history** (how each passage is attested in surviving witnesses) and **translation analysis** (originals compared with published translations, never scored) are core capabilities (D-063, D-064). |
 | **Comparative AI Analysis** | Local-AI-assisted discovery of semantic similarities, parallels, quotations, possible contradictions and conceptual relationships between passages, within and across traditions and languages. AI findings are never treated as established historical fact. |
 | **AI Research Assistant** | Evidence-based answers to complex research questions. Every answer cites specific passages and separates primary sources, traditional interpretations, academic interpretations, AI analysis and uncertain hypotheses. |
 
-Initial traditions: **Christianity, Judaism, Buddhism** (Phase 1). **Hinduism** follows in Phase 2.
+**Phase 1 traditions: Christianity and Buddhism only** (D-059):
+- **Christianity:** the four canonical Gospels, available non-canonical Gospels, ancient manuscript witnesses with machine-readable transcriptions, textual editions and published translations.
+- **Buddhism:** the Pali Sutta Piṭaka (foundational discourses first), parallel Chinese Āgamas, Sanskrit and Gāndhārī witnesses, and selected Mahāyāna sūtras.
+
+Commentaries, Church Fathers, council decisions, apostolic epistles and later treatises are excluded from the initial corpus (D-060). **Phase 2** adds Judaism (Torah/Tanakh), Christian Old Testament traditions, Qumran manuscripts, Jewish–Christian biblical comparisons, and Hinduism (D-061). There is no manuscript image viewer in Phases 1–3 (D-066).
 
 The user interface is fully localized in **English, Ukrainian and Russian** from the first functional UI implementation, which includes the interactive prototype (D-055). The UI language and the preferred language of religious texts are separate settings.
 
@@ -59,9 +63,9 @@ The product phases are fixed. Milestones are recommendations. See [docs/ROADMAP.
 
 | Phase | Scope | Milestones |
 |---|---|---|
-| **Phase 1 — Library and Foundational Analysis** | Christianity, Judaism and Buddhism; import pipeline; original texts and translations; historical metadata; timeline; Text Reader; search; local embeddings; similar passages; AI explanations; en/uk/ru UI; light and dark themes | M01–M12 |
-| **Phase 2 — Expansion and User Features** | Hinduism; authentication and authorization; personal accounts; optional preference sync; UI tests | M13–M15 |
-| **Phase 3 — Advanced AI Research** | Thematic analysis, advanced cross-religious comparison, AI Research Assistant | M16–M17 |
+| **Phase 1 — Library and Foundational Analysis** | Christianity and Buddhism; import pipeline; original texts, witness transcriptions with attestation statuses, and translations; source-attested parallels; historical metadata; timeline; Text Reader; search; local embeddings; similar passages; AI explanations of passage relationships; en/uk/ru UI; light and dark themes | M01–M12 |
+| **Phase 2 — Expansion and User Features** | Judaism (Torah/Tanakh), Christian Old Testament traditions, Qumran manuscripts, Jewish–Christian biblical comparisons, Hinduism; authentication and authorization; personal accounts; optional preference sync; UI tests | M13–M15 |
+| **Phase 3 — Advanced AI Research** | AI Research Assistant, thematic analysis, conceptual comparisons, advanced cross-religious comparison | M16–M17 |
 
 ## Documentation
 

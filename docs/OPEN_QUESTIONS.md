@@ -1,6 +1,6 @@
 # Open Questions — ReligionTexts
 
-**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
+**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
 Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
 
 ## 1. How to use this document
@@ -8,6 +8,7 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 - Each question lists a **description**, **why it matters**, **alternatives**, a **recommended default** and **when** a decision is needed.
 - Recommended defaults are **not decisions**. When the owner decides, record the outcome in [DECISIONS.md](DECISIONS.md) and mark the question *Resolved → D-xxx*.
 - **Prompt 01A resolved** OQ-15 (→ D-051), OQ-31 in principle (→ D-049), OQ-32 (→ D-050), OQ-33 (→ D-048), and the deployment part of OQ-14 (→ D-054).
+- **Prompt 02A changed the scope** (D-058–D-067). It added OQ-35–OQ-37, revised OQ-08, OQ-13, OQ-20, OQ-21 and OQ-23, and added tensions T-21–T-26.
 - What blocks M02 and the early architecture work, and the near-term shortlist, are in §2.1–§2.3.
 
 ## 2. Summary
@@ -48,14 +49,17 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-32 | Verification without unit tests (**resolved → D-050**) | Done |
 | OQ-33 | Version control and repository hygiene (**resolved → D-048**) | Done |
 | OQ-34 | Project code license and public availability | Before any public release |
+| OQ-35 | Parallel discourses and textual traditions (modeling) | M03 |
+| OQ-36 | Attestation data sources and status rules | M02 (sources), M03 (rules) |
+| OQ-37 | Timing of word-level translation analysis | After M02 |
 
 ### 2.1 What blocks M02 and early architecture work
 
 | Next work | Blocking questions | What the owner needs to provide |
 |---|---|---|
 | **M02**: source and licensing research | **OQ-14** (licensing acceptance policy) | Which license categories are acceptable for local, private Phase 1 use. For example: public domain, CC0, CC BY, CC BY-SA, CC BY-NC, no-derivatives, "personal use only". Also: may texts that cannot be redistributed still be stored privately? This filters the sources M02 shortlists. |
-| M02 (scope) | OQ-13 (corpus priorities), OQ-20 (ancient-language data) | Optional: must-have works or translations, and whether M02 should also inventory lexical and morphological datasets (recommended: yes). Without input, M02 proceeds with the recommended defaults. |
-| **M03**: domain model | OQ-07, OQ-08, OQ-09, OQ-10, OQ-11, OQ-12, OQ-16, OQ-17 | Nothing in advance. M03 resolves them and asks for sign-off at the end. |
+| M02 (scope) | OQ-13 (priorities within the D-059 scope), OQ-20 (ancient-language data), OQ-36 (attestation and parallels data) | Optional: which works go first within the approved categories (for example which Gospel, which non-canonical Gospels, which discourses and sūtras); whether M02 also inventories lexical and morphological datasets (recommended: yes). Without input, M02 proceeds with the recommended defaults. |
+| **M03**: domain model | OQ-07, OQ-08, OQ-09, OQ-10, OQ-11, OQ-12, OQ-16, OQ-17, **OQ-35**, **OQ-36** (rules) | Nothing in advance. M03 resolves them and asks for sign-off at the end. |
 | **M04/M05**: architecture and prototype | OQ-01, OQ-02, OQ-19, OQ-24 (and OQ-21–OQ-23 for M05) | Approval of the M04 proposals. The hosting model (OQ-02) and preference persistence (OQ-19) shape the M05 prototype. |
 
 Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02 can still start, recording every license it finds and applying the decision when it arrives.
@@ -68,21 +72,24 @@ Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02
 | M05 (prototype) | OQ-18, OQ-21, OQ-22, OQ-23 |
 | M10 (search) | OQ-26, OQ-27 |
 | M11–M12 (AI) | OQ-28 (models), OQ-29 (runtime), OQ-30, OQ-31 (localization mechanism) |
+| After M02 (data availability known) | OQ-37 (timing of word-level translation analysis) |
 | M17 (assistant) | OQ-31 (answer language) |
 | Before any public or multi-user deployment | OQ-14 (exposure rules), OQ-34 |
 
 ### 2.3 Near-term shortlist (priority order)
 
 1. **OQ-14**: licensing acceptance policy. Needed at the start of M02.
-2. **OQ-13**: owner priorities for the initial corpus (M02).
-3. **OQ-20**: should M02 also inventory lexical and morphological datasets?
-4. **OQ-07**: what counts as a "work" (M03).
-5. **OQ-09**: reference schemes and stable identifiers (M03).
-6. **OQ-10**: historical date model (M03).
-7. **OQ-16**: localized metadata sources and machine-translation policy (M03).
-8. **OQ-02**: Blazor hosting model. It determines how the M05 prototype is built (M04).
-9. **OQ-19**: preference persistence mechanism, needed by the M05 prototype (M04).
-10. **OQ-28**: target hardware for local AI. Is the RTX 5070 laptop the target, given D-054's multi-user future? (M04)
+2. **OQ-13**: priorities within the D-059 scope: which Gospels, witnesses, discourses and sūtras come first (M02).
+3. **OQ-36**: where attestation statuses and parallels come from, and the rules for deriving statuses (M02 sources, M03 rules).
+4. **OQ-20**: should M02 also inventory lexical and morphological datasets? (Recommended: yes, given D-064.)
+5. **OQ-35**: are Pali–Āgama parallels one work or separate works? (M03)
+6. **OQ-07**: what counts as a "work" (M03).
+7. **OQ-09**: reference schemes, physical locators and stable identifiers (M03).
+8. **OQ-10**: historical date model (M03).
+9. **OQ-02**: Blazor hosting model. It determines how the M05 prototype is built (M04).
+10. **OQ-19**: preference persistence mechanism, needed by the M05 prototype (M04).
+
+Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-37 (timing of word-level translation analysis).
 
 ## 3. Questions
 
@@ -147,13 +154,13 @@ Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02
 #### OQ-08 · Canon and community modeling scope
 - **Why it matters:** canonical status is relative (D-025), but modeling every historical canon is unbounded work.
 - **Alternatives:** model all major canons from the start; model only the canons the initial corpus needs; record canonical status as free text.
-- **Recommended default:** a full **tradition → branch/community → canon** model, populated only for the canons the initial corpus needs (for example the Tanakh, the relevant Christian canons, the Pali Tipiṭaka). Expand as the corpus grows.
+- **Recommended default:** a full **tradition → branch/community → canon** model, populated only for the canons the initial corpus needs. In Phase 1 these are the Christian New Testament canon or canons needed to classify canonical and non-canonical Gospels, the Pali Tipiṭaka, and the Chinese Buddhist canon for the Āgamas and Mahāyāna sūtras. The Tanakh and the Christian Old Testament canons follow in Phase 2 (D-061). Expand as the corpus grows.
 - **Decide by:** M03.
 
 #### OQ-09 · Reference schemes, stable identifiers, versification
 - **Why it matters:** deep links, search by reference, alignment and AI evidence all depend on it (LIB-07, LIB-08).
 - **Alternatives:** use schemes and identifiers from source repositories directly; define a project-owned scheme per work with mappings; a hybrid.
-- **Recommended default:** a **project-owned scheme per work**, reusing established conventions where their licenses allow (for example OSIS-style book codes, or sutta identifiers in common scholarly use; to verify in M02). Stable segment ID = version key + structural path. Versification mapping tables between schemes.
+- **Recommended default:** a **project-owned scheme per work**, reusing established conventions where their licenses allow. Examples: OSIS-style book codes, sutta identifiers in common scholarly use, and canon numbering for Chinese texts, all to verify in M02. Stable segment ID = version key + structural path. Versification mapping tables between schemes. Witness transcriptions also keep **physical locators** (folio or page, column, line), mapped to the work's scheme (IMP-11).
 - **Decide by:** M03.
 
 #### OQ-10 · Historical date representation
@@ -180,19 +187,26 @@ Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02
 ### Sources and content
 
 #### OQ-13 · Initial corpus selection
-- **Why it matters:** the corpus validates the domain model and the import pipeline (D-023, A-09). It must be authentic, licensed and structurally diverse.
-- **Candidates for M02 to evaluate.** None has been verified in M01, and every license is unconfirmed:
+- **Why it matters:** the corpus validates the domain model and the import pipeline (A-09). It must be authentic, licensed and structurally diverse, and it must stay **within the Phase 1 scope (D-059) and outside the excluded categories (D-060)**. *Revised in Prompt 02A:* the earlier candidates Genesis and Pirkei Avot move to Phase 2 (D-061), and the Didache is out of the initial scope (D-060).
+- **Candidates for M02 to evaluate.** None has been verified. Every license and every data availability is unconfirmed:
 
-| Candidate | Tradition | Structure tested | Why |
+| Candidate | D-059 category | Structure tested | Why |
 |---|---|---|---|
-| Genesis: Hebrew text (a digital edition of the Leningrad Codex) plus English, Russian and Ukrainian translations whose rights permit use | Judaism **and** Christianity | Book → chapter → verse; versification differences | One work in two traditions; RTL; original plus several translations |
-| A Gospel (for example Mark): a freely licensed Greek text plus translations | Christianity | Book → chapter → verse | Polytonic Greek; an original that is a critical reconstruction |
-| Didache: Greek plus a public-domain translation | Christianity (non-canonical) | Chapter → section | Non-canonical early Christian literature |
-| Pirkei Avot (a Mishnah tractate) | Judaism | Tractate → chapter → mishnah | Rabbinic structure |
-| Dhammapada (Pali) plus translations | Buddhism | Collection → vagga → verse | Verse collection; romanized Pali |
-| A Pali sutta with segment-level structure (for example SN 22.59, on non-self) | Buddhism | Collection → sutta → segment | Segment-based IDs; relevant to the example research questions |
+| Gospel of Mark: a freely licensed Greek critical text, machine-readable witness transcriptions, and published translations (en/uk/ru where rights permit) | Canonical Gospel; witnesses and transcriptions; editions; translations | Book → chapter → verse; physical locators in transcriptions | Polytonic Greek; critical reconstruction versus witnesses; a well-known textual-history case (its ending) |
+| Gospel of Thomas: the Coptic text plus the Greek papyrus fragments, with a translation | Non-canonical Gospel; fragmentary witnesses | Numbered sayings; fragmentary witnesses in two languages | Coptic script; fragmentary transcriptions; one work across two textual traditions |
+| Synoptic parallel data for the canonical Gospels, from a sourced dataset | Parallels (LIB-17) | Passage ↔ passage | Exercises the *Parallels* section (RDR-25) |
+| A foundational Pali discourse with segment-level structure (for example one on non-self), its Chinese Āgama parallel or parallels, and Sanskrit or Gāndhārī witnesses where they exist | Pali Sutta Piṭaka; Chinese Āgamas; Sanskrit and Gāndhārī witnesses | Collection → sutta → segment; canon numbering for Chinese texts | Romanized Pali; Classical Chinese; parallels across transmissions (OQ-35) |
+| Dhammapada (Pali), with the Gāndhārī Dharmapada and other parallel collections where available | Sutta Piṭaka (Khuddaka Nikāya); Gāndhārī witness | Collection → vagga → verse | A verse collection; Gāndhārī in romanized or Kharoṣṭhī form |
+| A short foundational Mahāyāna sūtra in Sanskrit and Chinese (for example the Heart Sutra), after the first slice works | Selected Mahāyāna sūtra (introduced incrementally) | Short text; several ancient versions | Sanskrit and Chinese versions side by side |
 
-- **Recommended default:** choose 4–6 works covering at least three structural patterns, at least two source formats, at least one shared work, RTL and polytonic Greek. Accept that uk/ru translations may be missing for some works; that also exercises the fallback policy.
+- **Sub-questions for the owner:**
+  - Which non-canonical Gospels count as "Gospels" and are "available"? For example: sayings and narrative gospels, infancy gospels, Nag Hammadi texts titled "Gospel", fragmentary unknown gospels. **Recommended:** texts that are traditionally titled or scholarly classified as gospels, with the classification source recorded.
+  - Which witnesses come first? **Recommended:** those with machine-readable transcriptions under usable licenses, starting with witnesses relevant to the chosen passages.
+  - Which Mahāyāna sūtras, and when? **Recommended:** one short sūtra once the Pali–Āgama slice works.
+- **Recommended default:**
+  - **First slice:** one canonical Gospel with witnesses, one non-canonical Gospel, one or two Pali discourses with their Āgama parallels, and the Dhammapada. Expand category by category after that.
+  - **[R]** Phase 1 counts as complete when each D-059 category has at least one authentic representative, or a documented availability gap. Owner to confirm.
+  - uk/ru translations may be missing for some works. That also exercises the fallback policy.
 - **Decide by:** M02.
 
 #### OQ-14 · Licensing policy and deployment mode
@@ -270,7 +284,7 @@ Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02
 - **Decide by:** M04 (P1 mechanism), M14 (sync).
 
 #### OQ-20 · Ancient language processing
-- **Why it matters:** search and comparison for Ancient Greek, Biblical Hebrew, Aramaic, Pali, Sanskrit and Classical Chinese need normalization, tokenization and lemmas that PostgreSQL does not provide (TECHNICAL_CONSTRAINTS §7.3).
+- **Why it matters:** search, comparison and translation analysis (D-064) for the Phase 1 originals need normalization, tokenization and lemmas that PostgreSQL does not provide (TECHNICAL_CONSTRAINTS §7.3). Phase 1 originals: Koine Greek, Coptic, Pali, Classical Chinese, Sanskrit, Gāndhārī. Phase 2: Biblical Hebrew, Aramaic.
 - **Alternatives:**
   - normalization rules only (diacritics, points, final forms);
   - plus lemma search from licensed morphological datasets;
@@ -279,21 +293,24 @@ Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02
 - **Decide by:** M02 (data availability), M10 (implementation).
 
 #### OQ-21 · Original-language script handling in the UI
-- **Why it matters:** RTL layout, combining marks, passage number placement, optional diacritic display toggles and transliteration display.
-- **Recommended default:** show text exactly as stored; RTL as in UI_UX_GUIDELINES §21; diacritic toggles and transliteration postponed (Future), and when built they are computed for display only.
+- **Why it matters:** the Phase 1 scripts need specific handling: Greek, Coptic, Han, Devanagari and possibly Kharoṣṭhī (RTL). So do lacuna and uncertainty markings in transcriptions, combining marks, passage number placement, optional diacritic display toggles and transliteration display. Hebrew RTL follows in Phase 2.
+- **Recommended default:** show text exactly as stored. Mark transcriptions as in UI_UX_GUIDELINES §12.9, and handle RTL as in §21. Diacritic toggles and transliteration are postponed (Future); when built, they are computed for display only.
 - **Decide by:** M05.
 
 #### OQ-22 · Fonts and font licensing
 - **Why it matters:** readability, script coverage and legal redistribution (D-037).
-- **Alternatives:** the candidates in UI_UX_GUIDELINES §4 (Inter or IBM Plex Sans; Literata or Noto Serif; Gentium Plus; Ezra SIL or Noto Serif Hebrew; Noto Serif Devanagari); system font stacks only; a hosted font CDN.
+- **Alternatives:**
+  - the candidates in UI_UX_GUIDELINES §4: Inter or IBM Plex Sans; Literata or Noto Serif; Gentium Plus; Noto Sans Coptic; Noto Serif TC; Noto Serif Devanagari; Noto Sans Kharoshthi; and for Phase 2, Ezra SIL or Noto Serif Hebrew;
+  - system font stacks only;
+  - a hosted font CDN.
 - **Recommended default:** **self-hosted OFL fonts** from that candidate list, with the license files committed. Choose by testing real passages in M05 (R-10).
 - **Decide by:** M05.
 
 #### OQ-23 · Tradition symbols and presentation order
 - **Why it matters:** cards need "an appropriate symbol or icon" (UX-06), but the platform must stay neutral and avoid heavy religious iconography (INT-01). Order can also suggest a ranking.
 - **Alternatives:**
-  - symbols: widely recognized symbols (for example a cross, a Star of David or menorah, a Dharma wheel) drawn in one consistent monochrome line style; building-type icons from the Material icon set (availability in MudBlazor to verify); abstract monograms;
-  - order: alphabetical by localized name, or the fixed order from the brief.
+  - symbols: widely recognized symbols drawn in one consistent monochrome line style. Phase 1 needs only two: a cross and a Dharma wheel. A Star of David or menorah, and a Hindu symbol, come in Phase 2. Other options: building-type icons from the Material icon set (availability in MudBlazor to verify), or abstract monograms;
+  - order: alphabetical by localized name, which gives Buddhism, Christianity in en, uk and ru; or the order of the owner's scope decision (Christianity, Buddhism).
 - **Recommended default:** **simple, generic, widely recognized symbols** in one monochrome style with identical size and weight. Avoid denomination-specific variants (for example a particular cross form) unless the owner chooses one deliberately. Order alphabetically by localized name.
 - **Decide by:** M05.
 
@@ -432,6 +449,40 @@ Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02
 - **Recommended default:** keep the code private until a public release is considered, then decide. Content licensing always follows each source.
 - **Decide by:** before any public release.
 
+### Textual history and translation analysis (added in Prompt 02A)
+
+#### OQ-35 · Parallel discourses and textual traditions
+- **Why it matters:** a Pali sutta and its Chinese Āgama parallels (and Sanskrit or Gāndhārī versions) are versions of a discourse transmitted by different early schools. How they are modeled affects work identity, lists, character counts, timelines and the "same work in several traditions" logic. The same question arises elsewhere: the Coptic and Greek forms of the Gospel of Thomas, and several Chinese translations of one Mahāyāna sūtra.
+- **Alternatives:**
+  - (a) one work per discourse, with each transmission as a textual tradition;
+  - (b) separate works linked by source-attested parallel relations;
+  - (c) a hybrid: separate works by default, optionally grouped into a *parallel cluster* that asserts no identity, and one work with several textual traditions only where scholarship treats them as the same text.
+- **Recommended default:** **(c)**. It avoids asserting identity where scholarship sees independent transmissions (D-058, D-063). Coptic and Greek Thomas would be one work with two textual traditions. Pali and Āgama discourses would be separate works linked as parallels.
+- **Decide by:** M03.
+
+#### OQ-36 · Attestation data sources and status rules
+- **Why it matters:** the five attestation statuses (D-063) must be derived honestly, and the possible sources differ: transcriptions with lacuna and coverage markup, critical apparatus datasets, or curated assessments. Telling *physically missing or damaged* apart from *outside manuscript coverage* requires knowing a witness's original extent, which is often unknown.
+- **Alternatives:**
+  - (a) derive statuses only from transcriptions, alignment and coverage;
+  - (b) import them from apparatus datasets;
+  - (c) curate them manually;
+  - (d) combine the three, with precedence rules and provenance per status.
+- **Recommended default:** **(d)**.
+  - Apparatus data or curated assessments are used where available, each with its source.
+  - Otherwise statuses are derived from aligned transcriptions.
+  - Any uncertainty gives *insufficient evidence*.
+  - When a witness's original extent is unknown, passages beyond its surviving text are *outside manuscript coverage*, with the note "original extent unknown". They are never *physically missing* and never *absent*.
+- **Decide by:** M02 (which data exists), M03 (rules and model).
+
+#### OQ-37 · Timing of word-level translation analysis
+- **Why it matters:** D-064 makes translation analysis central and asks to *plan* linguistic analysis, translation alignment and alternative word meanings (TRA-03, TRA-04). Building them needs licensed lexical, morphological and alignment data. The timing also affects how large the MVP is.
+- **Alternatives:**
+  - (a) late Phase 1, after M10;
+  - (b) Phase 2, alongside the M13 expansion;
+  - (c) Phase 3, in M16.
+- **Recommended default:** model it in M03. Decide the timing once M02 has reported what data is available. The earliest candidate is right after M12, as a Phase 1 extension; the latest is M16.
+- **Decide by:** after M02.
+
 ## 4. Tensions found in the brief and how the documents resolve them
 
 | # | Tension | Resolution in the documentation |
@@ -456,3 +507,9 @@ Only OQ-14 needs an owner answer **before** M02 can filter sources reliably. M02
 | T-18 | "A UI language change must not replace a manual selection", but what about a default selection on an open work? | Recommended: an open reading context keeps its version; a notice offers to switch (OQ-17, UI_UX_GUIDELINES §18). |
 | T-19 | Phase 1 is local-first and private, yet the architecture must not prevent multi-user deployment | **Resolved → D-054.** Multi-user readiness criteria (INF-18) and license-aware exposure (SEC-04). Authentication remains Phase 2. |
 | T-20 | Localization is mandatory from the first functional UI (the M05 prototype), but some L10N-14 criteria need real data | **Resolved → D-055.** M05 demonstrates every criterion that applies with labeled demonstration data. All ten are verified on real data from M09 (L10N-14). |
+| T-21 | The original brief put Judaism in Phase 1; Prompt 02A moves it to Phase 2 | **Resolved → D-059, D-061.** D-023 is marked *Superseded* rather than deleted. Requirements, journeys, UI and roadmap were updated (UX-06 shows two traditions in Phase 1). |
+| T-22 | "Ancient manuscript witnesses" are in Phase 1, but there is no manuscript image viewer in Phases 1–3 | **Resolved → D-066.** Machine-readable transcriptions plus external archive links for verification (TXH-04, LIB-11). |
+| T-23 | AI explanations of textual differences could suggest removal, addition or originality | **Resolved → D-063.** TXH-03 applies to the UI, the API and AI (CAI-09, CAI-17 evaluation). |
+| T-24 | Translation comparison is central, but numerical accuracy rankings are forbidden | **Resolved → D-064.** Differences are described with evidence (TRA-01, TRA-02). AI never rules which translation is correct. |
+| T-25 | RTL support is a mandatory Phase 1 capability (L10N-11), but Hebrew content moves to Phase 2 | **Kept on purpose.** RTL stays in Phase 1 because the brief requires it. It is verified with authentic RTL samples, for example Syriac or Kharoṣṭhī witnesses if included, or labeled prototype samples. Full verification with Hebrew content comes in M13. |
+| T-26 | The Phase 1 scope gained textual depth (witnesses, Āgamas, Sanskrit, Gāndhārī, Mahāyāna sūtras), which risks a larger MVP | **Mitigated.** Categories are introduced incrementally (A-09, D-059). The first slice is small (OQ-13). The variant apparatus, the attestation timeline and word-level analysis stay Future (TXH-06, TL-10, OQ-37). |

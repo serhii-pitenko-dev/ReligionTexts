@@ -1,6 +1,6 @@
 # Domain Glossary — ReligionTexts
 
-**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
+**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [DECISIONS](DECISIONS.md)
 
 ## 1. Purpose and conventions
@@ -8,7 +8,7 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md) 
 This glossary defines the shared vocabulary for requirements, design, code and UI. The terms are **conceptual**. They are **not** database tables or C# classes. The concrete model is designed in milestone M03 (`docs/DOMAIN_MODEL.md`).
 
 - *(Proposed term)* marks vocabulary introduced in M01 for clarity. It needs owner confirmation (R-06).
-- Examples illustrate concepts only. They are not a commitment to import any particular source.
+- Examples illustrate concepts only. They are not a commitment to import any particular source. Some examples come from traditions scheduled for Phase 2 (Judaism, Hinduism; D-061). The Phase 1 corpus is Christianity and Buddhism (D-059).
 - UI wording for these terms in English, Ukrainian and Russian is in [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md).
 
 ## 2. Concept map (simplified)
@@ -27,6 +27,13 @@ Work ──< Text Version (original-language edition | manuscript transcription 
              ├──< Text Segment (hierarchy, per Reference Scheme) ──< Token ── Morphological Annotation ── Lexical Entry
              ├── Translation Basis ──> another Text Version / Witness / unknown
              └── Witness link ──> Manuscript / Textual Witness ── Dating Hypothesis (manuscript date)
+
+Physical Manuscript Witness ──< Transcription (a Text Version: physical locators, lacunae, coverage)
+        │                           └── External archive link (verification only, no in-app images)
+        └── belongs to Textual Tradition(s)
+Passage / Variation Unit ──< Attestation (status: present | absent where text survives |
+                                          physically missing/damaged | outside coverage |
+                                          insufficient evidence; reading; basis; provenance) >── Witness
 
 Passage (Range) ──< Alignment >── Passage (Range)               (between text versions)
 Passage (Range) ──< Relationship (textual | semantic | historical) >── Passage (Range)
@@ -198,11 +205,14 @@ Earliest surviving manuscript ≠ composition date. The timeline keeps the two v
 
 ### 3.7 Language, script and linguistic analysis
 
-**Language (language tag).** Identified by a **BCP 47** tag. Examples: `en`, `uk`, `ru`, `grc` (Ancient Greek), `hbo` (Ancient Hebrew), `arc` (Aramaic), `pi` (Pali), `sa` (Sanskrit), `lzh` (Literary Chinese), `bo` (Tibetan), `cu` (Church Slavonic), `la` (Latin). Distinct languages are never treated as equivalent: `he` ≠ `hbo`, `el` ≠ `grc`, `uk` ≠ `ru`. Tags are confirmed per source in M02/M03.
+**Language (language tag).** Identified by a **BCP 47** tag. Examples:
+- Phase 1 originals: `grc` (Ancient Greek, including Koine), `cop` (Coptic), `pi` (Pali), `lzh` (Literary Chinese), `sa` (Sanskrit), `pgd` (Gāndhārī), `syc` (Classical Syriac, if ancient versions are included).
+- Phase 2: `hbo` (Ancient Hebrew), `arc` (Aramaic).
+- Others: `en`, `uk`, `ru`, `bo` (Tibetan), `cu` (Church Slavonic), `la` (Latin). Distinct languages are never treated as equivalent: `he` ≠ `hbo`, `el` ≠ `grc`, `uk` ≠ `ru`. Tags are confirmed per source in M02/M03.
 
-**Script.** The writing system of a text, such as Latin, Cyrillic, Greek, Hebrew, Devanagari or Han. It can be expressed as a BCP 47 script subtag (`sa-Deva`, `sa-Latn`). One language can appear in several scripts. Pali, for example, is commonly published in romanized form.
+**Script.** The writing system of a text, such as Latin, Cyrillic, Greek, Coptic, Hebrew, Devanagari, Kharoṣṭhī or Han. It can be expressed as a BCP 47 script subtag: `sa-Deva`, `sa-Latn`, `pgd-Khar`, `lzh-Hant`. One language can appear in several scripts. Pali, for example, is commonly published in romanized form.
 
-**Writing Direction.** Left-to-right or right-to-left (Hebrew, Aramaic, Syriac, Arabic). It is rendered correctly inside the left-to-right UI (L10N-11).
+**Writing Direction.** Left-to-right or right-to-left (Hebrew, Aramaic, Syriac, Arabic, Kharoṣṭhī). It is rendered correctly inside the left-to-right UI (L10N-11).
 
 **Transliteration / Romanization.** A representation of a text in another script (IAST for Sanskrit, for example). It is **not a translation** and is labeled as a transliteration.
 
@@ -315,6 +325,60 @@ Approved order D-039. Tie-breakers are recommended in [UI_UX_GUIDELINES §20](UI
 
 **Character Count.** The size of a **specific text version**, not of a work. Recommended definition (R-08, OQ-11): the number of Unicode extended grapheme clusters in the authentic text of all leaf segments, excluding markup, notes and reference labels. Pointed Hebrew letters with their marks count as single characters. Always displayed together with the text version it describes.
 
+### 3.12 Textual history and attestation (D-063)
+
+Textual History is a core capability. These terms refine §3.2 and §3.4. The model keeps seven entities distinct: **work, physical manuscript witness, transcription, textual tradition, critical edition, published translation and textual variant**.
+
+**Physical Manuscript Witness.** A surviving physical artifact that carries text of a work: a codex leaf, papyrus, scroll, birch-bark scroll, palm-leaf manuscript or inscription. It has its own identity (siglum, holding institution), dating hypotheses and physical description. It is distinct from every transcription or edition of it. See also *Manuscript* and *Textual Witness* (§3.2).
+
+**Transcription** (machine-readable). A text version that records what one witness shows. Markup usually marks lacunae, uncertain letters, corrections and editorial supplements. A transcription represents the witness. It is not the witness itself.
+
+**Fragmentary Transcription.** A transcription of a witness that preserves only parts of a work, because of damage or limited extent.
+
+**Physical Locator** *(Proposed term)*. A position on the witness itself: folio or page, side (recto or verso), column, line. A transcription keeps its physical locators together with a mapping to the work's reference scheme.
+
+**Coverage** *(Proposed refinement)*. Two separate ideas:
+- *Extant coverage*: the parts of the work that survive in the witness.
+- *Original extent*: the parts the witness is thought to have contained. This may be unknown.
+
+Both are expressed in the work's reference scheme. How they map to statuses is part of OQ-36.
+
+**Lacuna.** A place where a witness's text is lost or illegible because of physical damage. A lacuna is *physically missing or damaged*, never *absent*.
+
+**Attestation.** How one witness bears on one passage or variation unit: its status, its reading if present, the basis of that judgment, and provenance.
+
+**Attestation Status** (D-063):
+
+| Status | Meaning | Typical basis |
+|---|---|---|
+| Present in surviving text | The witness contains the passage, possibly with a variant reading. | Transcription aligned to the passage |
+| Absent where corresponding text survives | The surrounding text survives in the witness, but the passage is not there. This is an observation, not evidence of removal. | Continuous transcription across the place |
+| Physically missing or damaged | The witness's material at this place is lost or illegible. | Lacuna markup |
+| Outside manuscript coverage | The passage lies outside the part of the work the witness contains or is known to have contained. | Coverage record |
+| Insufficient evidence | The data does not allow any of the statuses above to be determined. | The default when unclear |
+
+**Variation Unit** *(Proposed term)*. A place where witnesses differ. Readings are compared at this unit.
+
+**Reading.** The text that a particular witness or edition has at a variation unit.
+
+**Critical Apparatus.** The scholarly record of variant readings and their witnesses that accompanies a critical edition. Apparatus data used by the platform is a sourced dataset with its own license.
+
+**Textual Variant.** See §3.4. A variant is recorded from apparatus data, or derived from aligned transcriptions with a labeled method. It is never invented (TXH-07).
+
+**Published Translation.** A translation published by identifiable translators or publishers, with bibliographic data. An AI rendering is something else and is never presented as a published translation (D-029).
+
+**Non-linear Transmission.** Texts were copied, corrected, compared and translated along many paths at once, including mixing of readings between lines of transmission (contamination). The platform does not model a text's history as one linear sequence. It does not assume that the oldest surviving witness preserves the original reading (D-063).
+
+**Earliest Attested Reading.** The reading found in the oldest dated witness that contains a passage. This is a fact about the evidence, not a claim of originality.
+
+**Textual Formation.** How a text took shape over time: oral composition, compilation, redaction. It is dated with ranges and hypotheses, separately from the dates of surviving witnesses (D-065).
+
+**Parallel Discourses.** Versions of a Buddhist discourse transmitted by different early schools and in different languages, for example a Pali sutta and its Chinese Āgama parallel, linked as parallels. Whether they are one work with several textual traditions, or separate works linked as parallels, is open (OQ-35).
+
+**Attestation Timeline** (future, TL-10). A timeline of the attestations of one passage or variant. It never infers dates of insertion, deletion or editorial modification without sufficient evidence (D-065).
+
+**External Archive Link.** A link from a witness record to an external archive's page, for verification. The app itself shows no manuscript images in Phases 1–3 (D-066).
+
 ## 4. Which concepts remain independent (recommendations for M03)
 
 | Concept | Recommendation | Reasoning |
@@ -333,6 +397,10 @@ Approved order D-039. Tie-breakers are recommended in [UI_UX_GUIDELINES §20](UI
 | Lexical Entry vs. Morphological Annotation | **Independent** | Dictionary knowledge vs. token analysis; different sources and licenses |
 | Embedding | **Independent, derived** | Replaceable models; text integrity (D-027) |
 | Localized Metadata vs. UI Resources vs. Text Versions | **Three independent content types** | Approved separation (L10N-08) |
+| Attestation | **Independent relationship** (passage or variation unit × witness) with status, reading, basis and provenance | Absence, damage and non-coverage must never collapse into one value (D-063). |
+| Physical locator vs. reference scheme | **Both kept** for transcriptions, with a mapping between them | The physical position on a witness differs from the logical citation. |
+| Witness vs. Textual Tradition | **Independent**; a witness belongs to zero or more traditions | Transmission is not linear (D-063). |
+| Parallel discourses (Pali ↔ Āgama) | **Open** (OQ-35): one work with several textual traditions, or separate works linked as parallels | Affects work identity, lists, counts and timelines |
 
 ## 5. Disambiguation: terms to use carefully
 
@@ -343,6 +411,10 @@ Approved order D-039. Tie-breakers are recommended in [UI_UX_GUIDELINES §20](UI
 | "Original text" for any non-translation | Original-language edition / critical reconstruction / manuscript transcription / earliest attested language | Autographs rarely survive. |
 | "Translation" for UI localization | *Localization* (UI) vs. *translation* (religious texts) | Approved separation |
 | "Similar = same" | Similar (score) vs. classified relationship | A score is not equivalence. |
-| "Date of the text" | Composition / redaction / manuscript / edition / translation date | Different events |
+| "Date of the text" | Composition or textual formation / redaction / surviving-witness / edition / translation date | Different events (D-065) |
+| "Removed", "omitted", "added" for differences between witnesses | The five attestation statuses. Use "removed" only when quoting an attributed scholarly hypothesis. | Absence is not evidence of removal (D-063). |
+| "Original reading" for the oldest surviving reading | *Earliest attested reading* | Older ≠ original (D-063) |
+| "The manuscript" for a transcription or edition | Witness / transcription / critical edition | Different entities (TXH-01) |
+| "Translation accuracy score" | Differences described with evidence | No numerical rankings (D-064) |
 | "AI translation" shown as a translation | *AI-generated rendering* (labeled) | Never presented as a published translation (D-029) |
 | "Canonical" without context | "Canonical in [canon / community]" | Status is relative. |
