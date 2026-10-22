@@ -1,0 +1,1120 @@
+# Requirements — ReligionTexts
+
+**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
+Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md)
+
+## 1. Conventions
+
+Each requirement has a stable ID (`GROUP-NN`), a short title, a meta line and acceptance criteria.
+
+**Meta line format:** `Type · Priority · Phase · Status`
+
+| Field | Values |
+|---|---|
+| Type | `F` functional · `NF` non-functional |
+| Priority | **Must** (required for the phase) · **Should** (expected; may slip within the phase with owner consent) · **Could** (desirable) |
+| Phase | **P1** Library and Foundational Analysis · **P2** Expansion and User Features · **P3** Advanced AI Research · **Future** (not yet scheduled) |
+| Status | **Approved**: stated or directly required by the owner's brief · **Recommended**: proposed in M01, needs owner approval |
+
+- IDs are never reused. Removed requirements are marked *Withdrawn*.
+- Which milestone delivers which requirement is listed in [ROADMAP.md](ROADMAP.md).
+- A phase in a requirement means "must be available by the end of that phase", not "built in one milestone".
+- **Priority and acceptance criteria are Claude's proposals**, derived from the brief and open to owner adjustment.
+- *Status* says where the requirement itself comes from:
+  - **Approved**: the owner's brief (Prompt 01) or the owner's Prompt 01A decisions.
+  - **Recommended**: proposed by Claude.
+- Inside an approved requirement, details that Claude added are tagged **[Recommended]**.
+
+**Groups:**
+- §3 Research Integrity (`INT`, cross-cutting)
+- §4 Digital Library (`LIB`)
+- §5 Text Import (`IMP`)
+- §6 Search (`SRCH`)
+- §7 Historical Timeline (`TL`)
+- §8 Text Reader (`RDR`)
+- §9 Comparative AI (`CAI`)
+- §10 AI Research Assistant (`RA`)
+- §11 Infrastructure (`INF`)
+- §12 Data Storage (`DATA`)
+- §13 UI/UX (`UX`)
+- §14 Localization (`L10N`)
+- §15 Content Language Preferences (`CLP`)
+- §16 Security (`SEC`)
+- §17 Future User Features (`USR`)
+
+## 2. Assumptions
+
+These assumptions are reasonable and reversible. Each is open to owner correction. Prompt 01A confirmed or replaced A-01, A-02, A-03 and A-08.
+
+| ID | Assumption | Affects |
+|---|---|---|
+| A-01 | **Confirmed → D-054.** Phase 1 is local-first and initially private. The architecture must not prevent future multi-user deployment (INF-18). Before any public or multi-user deployment, revisit SEC-01, SEC-04 and OQ-14. | Security, licensing |
+| A-02 | **Replaced by D-055.** **MVP** means the Phase 1 scope delivered by M05–M12. Multilingual support is mandatory from the **first functional UI implementation**, which is the interactive M05 prototype. M09 is the **first UI release on real imported data**. There all ten L10N-14 criteria are verified; the M05 prototype demonstrates those that apply to it. | Planning |
+| A-03 | **Confirmed → D-056.** Phase 1 AI explanations are **explanations of relationships between passages**. The conversational AI Research Assistant is Phase 3. | CAI, RA |
+| A-04 | The Preferred Content Language can be **any language present in the corpus**, not only en/uk/ru. It defaults to the UI language (OQ-18). | CLP |
+| A-05 | The "English" fallback step accepts **any English text version** (translation or English-language original). | CLP-04 |
+| A-06 | Lexical and morphological **display** is not scheduled in Phase 1 unless the owner pulls it forward. The data model supports it from P1. | LIB-16, RDR-21 |
+| A-07 | Synchronized side-by-side parallel reading is post-MVP. In the MVP, users compare by switching versions and through the research panel's *Translations* section. | RDR-09, RDR-19 |
+| A-08 | **Replaced by D-051.** Claude may draft editorial content (tradition introductions, work descriptions, timeline labels) from verifiable sources. It is marked as editorial, contains no fabricated facts or references, and is reviewed before it is treated as authoritative (LIB-19). | UX, INT-01 |
+| A-09 | The initial corpus is small, structurally diverse, and chosen after licensing research (M02, OQ-13). | IMP, LIB |
+
+## 3. Research Integrity (cross-cutting) — `INT`
+
+#### INT-01 · Religious neutrality
+`NF` · Must · P1 · Approved
+The platform promotes no religion or interpretation. Every tradition gets equal structural and visual treatment. Descriptions use neutral, descriptive language. Conflicting interpretations are presented side by side, each with attribution.
+**Acceptance:** (1) Tradition cards and pages use the same layout, icon style and color treatment for every tradition. (2) Editorial descriptions contain no devotional or evaluative language, and drafts are reviewed before they are treated as approved (D-051, LIB-19). (3) Where interpretations conflict, each is attributed and none is presented as the platform's position.
+
+#### INT-02 · Traceable provenance
+`F` · Must · P1 · Approved
+Every text version, segment, metadata claim and relationship can be traced to its origin: source repository, source file and version, and import run; or a cited publication; or an AI analysis run.
+**Acceptance:** (1) For any displayed passage, the UI can show the source repository, text version, upstream version or revision, and license. (2) The API exposes provenance for text versions and AI results. (3) No text version exists without a source record.
+
+#### INT-03 · No fabricated content
+`NF` · Must · P1 (all phases) · Approved
+Nobody, Claude included, fabricates religious texts, quotations, translations, manuscript references, academic sources, dates, attributions or relationships. This covers stored data, seed scripts, documentation and demonstration data.
+**Acceptance:** (1) Every stored text comes from an import run with a recorded source. (2) Prototype or demo data is labeled *Demonstration data* in the UI and uses only authentic excerpts with recorded provenance, or neutral placeholders. (3) Seed metadata (such as dates and attributions) has a source, or is visibly marked *editorial* or *unsourced*.
+
+#### INT-04 · AI content labeling
+`F` · Must · P1 · Approved
+AI-generated content is visually and semantically distinct from authentic text in both the UI and the API. **AI-generated translations are never presented as authentic published translations** (D-029, brief Rule 21).
+**Acceptance:** (1) Every AI output in the UI carries an *AI-generated* label, an icon and a distinct container, not color alone. (2) API responses carry an explicit origin field. (3) AI renderings of passages never appear in the version selector or as text versions.
+
+#### INT-05 · Epistemic categories
+`F` · Must · P1 (model) / P3 (assistant) · Approved
+AI analysis and the Research Assistant classify statements into five categories: primary source, traditional interpretation, academic interpretation, AI-generated analysis, and uncertain hypothesis (see [glossary](DOMAIN_GLOSSARY.md) §3.8).
+**Acceptance:** (1) From P1, the data model can store a category and citations per statement. (2) P3 answers show the categories distinctly. (3) A statement without a category is treated as *AI-generated analysis*, never as a primary source.
+
+#### INT-06 · Reproducibility metadata
+`F` · Must · P1 · Approved
+Every AI result stores:
+- input passages (text version revision and range);
+- model ID and version;
+- embedding or analysis configuration;
+- prompt or method version;
+- processing timestamp;
+- run ID.
+
+**Acceptance:** (1) Every stored AI result has all of these fields populated. (2) The UI can show these details on request. (3) The recorded data is enough to re-run the same configuration on the same inputs.
+
+#### INT-07 · Uncertainty disclosure
+`NF` · Must · P1 · Approved
+Uncertain, approximate or disputed information (dates, authorship, relationships, AI confidence) is shown as such. Insufficient evidence is acknowledged, never filled in.
+**Acceptance:** (1) Approximate dates show qualifiers or ranges. (2) Disputed attributions and dates show several hypotheses or a *disputed* marker. (3) Missing data shows *unknown* or *not recorded*, never an invented value.
+
+#### INT-08 · Source text integrity
+`NF` · Must · P1 · Approved
+Normalization, indexing, embeddings, AI processing and UI localization never modify authentic source text or original import files.
+**Acceptance:** (1) Derived data is stored separately and can be dropped and regenerated without touching authentic text. (2) Re-hashing stored source files matches the recorded hashes. (3) After reindexing or reanalysis, authentic segment text is byte-identical.
+
+## 4. Digital Library — `LIB`
+
+#### LIB-01 · Religious traditions
+`F` · Must · P1 · Approved
+Traditions are first-class, extensible entities with localized names and descriptions. Phase 1: Christianity, Judaism and Buddhism. Phase 2: Hinduism.
+**Acceptance:** (1) The three Phase 1 traditions can be listed and opened. (2) Adding a tradition needs data only, not a schema redesign. (3) Branches and communities can be recorded under a tradition.
+
+#### LIB-02 · Work identity independent of language and version
+`F` · Must · P1 · Approved
+A work exists once, however many languages and text versions it has.
+**Acceptance:** (1) A work with versions in several languages appears once in lists. (2) All of its versions can be reached from the work. (3) A work with a single version is fully supported.
+
+#### LIB-03 · Multiple text versions per work
+`F` · Must · P1 · Approved
+A work can have original-language editions, manuscript transcriptions and translations, including several in the same language. Each has its own metadata: title, language, translators or editors, dates, basis and license.
+**Acceptance:** (1) A work can hold two or more translations in the same language, and the UI tells them apart. (2) Each version shows its kind and language. (3) Adding a version does not affect existing ones.
+
+#### LIB-04 · Tradition-relative canonical status
+`F` · Must · P1 · Approved
+Canonical status is recorded per work per canon or community. Values: canonical, deuterocanonical, apocryphal, pseudepigraphal, non-canonical, disputed.
+**Acceptance:** (1) One work can have different statuses in different canons. (2) The UI shows each status together with its canon or community. (3) No absolute "canonical" flag exists on works.
+
+#### LIB-05 · Membership in several traditions and collections
+`F` · Must · P1 · Approved
+A work can be associated with several traditions (each with a role) and can belong to several collections (each with an order).
+**Acceptance:** (1) A shared work, such as Genesis, appears on both tradition pages, with tradition-appropriate naming and context where available. (2) Lists respect collection order.
+
+#### LIB-06 · Flexible textual hierarchies
+`F` · Must · P1 · Approved
+Structural hierarchies can have any depth, with level names defined per work or scheme. There is no built-in Book → Chapter → Verse assumption.
+**Acceptance:** (1) The initial corpus contains at least three different structural patterns, stored without special cases in the core model. (2) The reader renders each with the right level labels.
+
+#### LIB-07 · Stable passage identifiers
+`F` · Must · P1 · Approved
+Each segment has an identifier that stays the same across re-imports of the same text version and is independent of database keys.
+**Acceptance:** (1) Re-importing the same source version produces identical identifiers. (2) Deep links and stored relationships still resolve after a re-import. (3) Identifiers never expose database surrogate keys.
+
+#### LIB-08 · References and passage ranges
+`F` · Must · P1 · Approved
+Each work has its reference scheme(s). The system supports human-readable passage references, ranges (including across structural boundaries) and mappings between versification schemes.
+**Acceptance:** (1) References in each initial work's scheme resolve to segments. (2) Ranges such as `Gen 1:1–2:3` resolve. (3) A versification mapping can be recorded between text versions that use different schemes.
+
+#### LIB-09 · Authorship and attribution
+`F` · Must · P1 · Approved
+The library records known authors, anonymous works, traditional and scholarly attributions, and disputed authorship, each with sources.
+**Acceptance:** (1) A work can carry several attributions, each with a type and a source. (2) The UI tells traditional and scholarly attribution apart. (3) *Anonymous* is distinct from *not recorded*.
+
+#### LIB-10 · Historical dating hypotheses
+`F` · Must · P1 · Approved
+Each subject can have several dating hypotheses per event type (composition, redaction, manuscript, edition, translation). Each hypothesis supports BCE/CE ranges, precision, qualifiers, a dating basis and sources.
+**Acceptance:** (1) BCE dates, ranges and centuries are stored and displayed correctly, with no year zero. (2) Several hypotheses can coexist and be told apart. (3) Wherever a single date is shown, it states its event type and uncertainty.
+
+#### LIB-11 · Manuscripts and textual witnesses
+`F` · Should · P1 · Approved
+The library records manuscripts and witnesses (identifier, holding institution, dating hypotheses, contents). It distinguishes a surviving manuscript, a critical reconstruction and a translation. An ancient version can be both a translation and a witness.
+**Acceptance:** (1) A text version can be linked to the witnesses it is based on or transcribes. (2) The UI labels a critical reconstruction differently from a manuscript transcription and from a translation.
+
+#### LIB-12 · Translation basis
+`F` · Must · P1 · Approved
+The library records what each translation was made from: an edition, a witness tradition, another translation (indirect translation), or unknown.
+**Acceptance:** (1) The basis can be explicitly *unknown*. (2) Chains of indirect translation can be recorded. (3) The reader's metadata shows the basis when it is known.
+
+#### LIB-13 · Licensing and rights metadata
+`F` · Must · P1 · Approved
+Each source and each text version records a license identifier, attribution text, restrictions, redistribution and display permissions, and the evidence (license URL and date).
+**Acceptance:** (1) Every text version shows its license and required attribution. (2) A text version cannot be published to the UI without a recorded rights evaluation outcome. (3) Restrictions can be queried, which license-aware exposure needs (SEC-04).
+
+#### LIB-14 · Character count per text version
+`F` · Must · P1 · Approved
+Character counts are computed per text version (definition: R-08 / OQ-11) and always shown with the version they describe.
+**Acceptance:** (1) Counts are computed at import time and stored as derived data. (2) The works list shows each count next to its version label. (3) Counts for the other versions are available on request.
+
+#### LIB-15 · Availability summary
+`F` · Must · P1 · Approved
+Each work shows which kinds of text versions exist, and in which languages: translations, original-language material, transcriptions.
+**Acceptance:** (1) The works list shows whether original-language material exists and which translation languages are available. (2) Availability counts only stored, publishable versions.
+
+#### LIB-16 · Lexical and morphological data
+`F` · Should · P1 (data model) / Future (display) · Approved (capability) / Recommended (phase placement)
+The model can hold token-level morphological annotations and lexical entries from reliable, licensed sources, kept separate from the text.
+**Acceptance:** (1) The data model accommodates tokens, lemmas, morphology and lexical entries with provenance. (2) No LLM-generated lexical or morphological data is ever stored as authoritative.
+
+#### LIB-17 · Source-attested cross-references and parallels
+`F` · Should · P1 · Approved
+Cross-references and parallel-passage lists from sourced datasets are imported as textual relationships with provenance.
+**Acceptance:** (1) Imported relationships show their source. (2) They can be told apart from AI-generated relationships.
+
+#### LIB-18 · Extensibility
+`NF` · Must · P1 · Approved
+Adding traditions, languages, reference schemes and import adapters does not require redesigning the core model.
+**Acceptance:** (1) The Phase 2 Hinduism import needs only new data, reference schemes and adapters (validated in M13). (2) Documented extension points exist for reference schemes and import adapters.
+
+#### LIB-19 · Editorial content
+`F` · Must · P1 · Approved (D-051)
+Tradition descriptions, introductions and other editorial text may be drafted by Claude using **verifiable sources**. They are always distinguishable from primary religious texts, contain no fabricated references or historical facts, and are reviewed before they are treated as authoritative or approved.
+**Acceptance:**
+1. Every editorial text records its sources for factual claims and its review status (*draft* or *reviewed*). **[Recommended]** It also records whether it was AI-assisted.
+2. The UI labels editorial text as editorial and never styles it like a primary source text.
+3. Unreviewed drafts are visibly marked *draft* wherever they appear (for example in the M05 prototype), and are not used as approved content.
+
+## 5. Text Import — `IMP`
+
+#### IMP-01 · Automated import through source adapters
+`F` · Must · P1 · Approved
+Texts are imported by automated, repeatable adapters, one per repository or format. Over time the platform supports adapters for many external repositories. **[Recommended]** Text content is not ingested by manual copy-and-paste, so that every text has an import record.
+**Acceptance:** (1) The initial sources of each Phase 1 tradition are imported end-to-end by adapters. (2) An import can be re-run from its recorded inputs. (3) A new adapter can be added without changing the core model.
+
+#### IMP-02 · Source-agnostic internal model
+`NF` · Must · P1 · Approved
+The internal model does not depend on any single repository's format. Repository-specific logic stays inside adapters.
+**Acceptance:** (1) Adapters map each repository format to the same internal model. **[Recommended]** Where licensing allows, the initial corpus uses at least two different repositories or formats to prove this. (2) Core domain concepts have no repository-specific fields; extension metadata is allowed.
+
+#### IMP-03 · Rights evaluation before ingestion
+`F` · Must · P1 · Approved
+An import cannot publish text unless the source has a recorded rights evaluation (D-028).
+**Acceptance:** (1) Importing a source without a rights evaluation fails with a clear message. (2) The evaluation is stored: outcome, license, evidence URL, date and evaluator.
+
+#### IMP-04 · Source file preservation and identity
+`F` · Must · P1 · Approved (D-034) / Recommended (mechanism)
+Original import files are preserved together with their identity, origin, content hash (where appropriate), import metadata, licensing information and links to the records created from them. They may be stored outside PostgreSQL, preferably in local file storage or Docker volumes. **[Recommended]** Store them unchanged, with a SHA-256 hash, retrieval date and upstream version.
+**Acceptance:** (1) Each import run references the source files it used. (2) **[Recommended]** An unchanged upstream file is detected by its hash. (3) File storage sits behind an abstraction, so it can later move to object storage.
+
+#### IMP-05 · Validation and import report
+`F` · Must · P1 · Approved
+Imports validate:
+- encoding (UTF-8) and language tags;
+- structure: hierarchy integrity, reference continuity, duplicate identifiers, empty segments;
+- expected counts.
+
+Every import produces a persisted report.
+**Acceptance:** (1) Each import run has a report with counts, warnings and errors. (2) Structural errors block publication of the text version. (3) Warnings can be reviewed.
+
+#### IMP-06 · Re-import stability and revisions
+`F` · Must · P1 · Recommended
+Re-importing the same upstream version is idempotent. A new upstream version creates a new text version revision. Existing AI results stay linked to the revision they used.
+**Acceptance:** (1) An identical re-import creates no duplicate data and keeps identifiers identical. (2) A new revision never silently changes existing analysis results; they stay marked as referring to the older revision.
+
+#### IMP-07 · Imports as background jobs
+`F` · Must · P1 · Approved
+Imports run asynchronously with status, progress, retries, failure reporting and recovery after restart (D-032).
+**Acceptance:** (1) Progress is visible through the API and through an admin surface or CLI. (2) If the application restarts during an import, the job ends in a recoverable state: resumed, or cleanly failed and retryable.
+
+#### IMP-08 · Transparent normalization and segmentation
+`F` · Must · P1 · Approved
+Every transformation (parsing, segmentation, whitespace handling, derivation of normalized forms) is documented and versioned per adapter. The original text is preserved (INT-08).
+**Acceptance:** (1) Each import run records the adapter and transformation version. (2) Authentic text and derived forms are clearly distinguishable in storage and in the API.
+
+#### IMP-09 · Metadata with sources
+`F` · Should · P1 · Approved
+Authorship, dating, canonical status and bibliographic metadata are imported or curated together with sources. Editorial entries are marked as editorial.
+**Acceptance:** (1) Each metadata claim has a source or is marked *editorial* or *unsourced*. (2) **[Recommended mechanism]** Curated metadata lives in version-controlled data files (for example YAML or JSON) that are imported like any other source.
+
+#### IMP-10 · Reference-based alignment
+`F` · Must · P1 · Recommended
+When text versions of a work share a reference scheme, or a versification mapping exists between them, segment alignment is derived automatically at import. Other alignments are imported from sourced datasets.
+**Acceptance:** (1) The original-language edition and the translations of a biblical book in the initial corpus are aligned verse by verse, including mapped versification differences. (2) Versions without any alignment are explicitly marked *not aligned*.
+
+## 6. Search — `SRCH`
+
+#### SRCH-01 · Reference search
+`F` · Must · P1 · Approved
+Users can search by passage number or reference in the work's own scheme, for example `John 3:16`, `Dhp 183`, `SN 22.59` or `Avot 1:1`. **[Recommended]** Localized book names and abbreviations are accepted where available.
+**Acceptance:** (1) A valid reference in any initial work's scheme navigates to the passage. (2) Ranges are accepted. (3) An ambiguous reference lists the candidates. (4) An invalid reference shows a clear, localized message.
+
+#### SRCH-02 · Exact text search
+`F` · Must · P1 · Approved
+Find segments that contain an exact string of the stored text. An option ignores case and diacritics by using normalized forms.
+**Acceptance:** (1) Exact substring matches are found in any language. (2) **[Recommended]** In diacritic-insensitive mode, pointed and unpointed Hebrew match each other, and so do accented and unaccented Greek, wherever a normalization is defined.
+
+#### SRCH-03 · Phrase search
+`F` · Must · P1 · Approved
+Search for an ordered word sequence, entered as a quoted phrase.
+**Acceptance:** A quoted phrase returns only segments that contain those words adjacent and in order, using language-appropriate tokenization.
+
+#### SRCH-04 · Language-aware full-text search
+`F` · Must · P1 · Approved
+Lexical search uses language-specific configurations (stemming where available) and ranks results by relevance.
+**Acceptance:** (1) English and Russian queries match inflected forms. (2) Languages without built-in support fall back to documented simple or normalized matching. (3) Results are ranked by relevance.
+
+#### SRCH-05 · Navigation from results
+`F` · Must · P1 · Approved
+Choosing a result opens the reader at that passage, in that text version, with the passage selected.
+**Acceptance:** Activating a result loads the page that contains the passage (server-side pagination) and highlights the passage.
+
+#### SRCH-06 · Result metadata
+`F` · Must · P1 · Approved
+Every result shows the tradition, work, reference, text version and language, plus a snippet with the match highlighted.
+**Acceptance:** Every result displays its actual language and version label. The match is highlighted with more than color alone.
+
+#### SRCH-07 · Preferred-language ranking
+`F` · Must · P1 · Approved
+By default, results in the Preferred Content Language rank higher. Results in other languages are not excluded (D-015).
+**Acceptance:** (1) With Ukrainian preferred, Ukrainian results appear before other-language results of comparable relevance. (2) Results in other languages still appear unless a filter excludes them.
+
+#### SRCH-08 · Language filter
+`F` · Must · P1 · Approved
+Users can filter by one or more content languages, or explicitly search all languages.
+**Acceptance:** (1) The language filter restricts results. (2) "All languages" and specific languages can both be chosen. (3) The active filter is always visible.
+
+#### SRCH-09 · No silent query translation
+`NF` · Must · P1 · Approved
+Queries are searched exactly as entered. A UI language change never translates a query. Any future query translation must be opt-in, documented and labeled.
+**Acceptance:** (1) No hidden translation or rewriting of query text happens beyond documented normalization. (2) The search UI documents any normalization it applies.
+
+#### SRCH-10 · Search scope
+`F` · Must · P1 · Approved (search interface on the tradition page, §9.2) / Recommended (scoping rules)
+Search can be global, scoped to one tradition (the tradition page's search interface), or scoped to one work.
+**Acceptance:** Search from a tradition page defaults to that tradition. The scope is visible and can be changed.
+
+#### SRCH-11 · Server-side pagination of results
+`NF` · Must · P1 · Approved
+**Acceptance:** Results are paginated on the server, ordering is stable, and the total count (or a "more results" indicator) is shown.
+
+#### SRCH-12 · Search strategy abstraction
+`NF` · Must · P1 · Approved
+Reference, exact, phrase, lexical, semantic and hybrid strategies sit behind application-level abstractions (D-005).
+**Acceptance:** Adding semantic search (M11+) changes existing API contracts only additively.
+
+#### SRCH-13 · Multilingual semantic query search
+`F` · Could · Future · Approved (capability)
+A free-text query retrieves semantically related passages across languages and traditions.
+**Acceptance:** Results are labeled *semantic match* with their embedding configuration, are never mixed unlabeled with lexical matches, and the query itself is never translated silently.
+
+#### SRCH-14 · Hybrid search
+`F` · Could · Future · Approved (capability)
+**Acceptance:** The combined lexical and semantic ranking method is documented. Each result shows why it matched.
+
+#### SRCH-15 · Advanced filters
+`F` · Could · Future · Approved (capability)
+Filters by tradition, collection, work, text version kind, historical period and canonical status.
+**Acceptance:** Each filter narrows results on the server and combines with the language filter. Active filters are always visible and can be removed individually.
+
+#### SRCH-16 · Concept-based retrieval
+`F` · Could · P3 · Approved
+Retrieval by concept or theme, using Phase 3 classification.
+**Acceptance:** Selecting a concept returns passages classified under it across traditions. Each passage shows the origin of its classification (AI-generated or curated) and its confidence level.
+
+## 7. Historical Timeline — `TL`
+
+#### TL-01 · Tradition timeline
+`F` · Must · P1 · Approved
+Each tradition page shows a timeline of the dated events of its works.
+**Acceptance:** Every work with at least one dating hypothesis appears. Undated works are listed separately as *undated*, never placed arbitrarily.
+
+#### TL-02 · BCE/CE axis
+`F` · Must · P1 · Approved
+The axis spans BCE and CE, has no year zero, and uses localized era labels: en *BCE / CE*, uk *до н. е. / н. е.*, ru *до н. э. / н. э.* (D-046).
+**Acceptance:** (1) Entries that cross the BCE/CE boundary render correctly. (2) The labels follow the UI language.
+
+#### TL-03 · Approximate dates and ranges
+`F` · Must · P1 · Approved
+Ranges render as bands, approximate dates as points with a *c.* marker and soft extent, and termini as open-ended markers.
+**Acceptance:** (1) Range entries and point entries look clearly different. (2) Uncertainty is conveyed by shape or pattern plus text, never by color alone.
+
+#### TL-04 · Distinct event types
+`F` · Must · P1 · Approved
+Composition, redaction, manuscript, edition and translation dates are separate entry types, each explained in a legend.
+**Acceptance:** (1) Each type has its own marker shape and a text label. (2) **[Should]** Users can show or hide types. (3) A manuscript date is never labeled as a composition date.
+
+#### TL-05 · Disputed chronology
+`F` · Must · P1 · Approved
+When an event has several hypotheses, all of them are shown (stacked, or behind an expandable *disputed* indicator), each with its type (traditional or scholarly) and source.
+**Acceptance:** (1) A work with two composition hypotheses shows both, or a *disputed* indicator that expands to both. (2) Each hypothesis shows its source on request.
+
+#### TL-06 · Navigation to works
+`F` · Must · P1 · Approved
+**Acceptance:** Activating an entry by mouse, touch or keyboard opens the corresponding work.
+
+#### TL-07 · Accessible list alternative
+`NF` · Must · P1 · Recommended
+The same timeline data is also available as a list or table sorted by date, for screen readers and small screens.
+**Acceptance:** Every entry is available in list form with the same information as the graphical view.
+
+#### TL-08 · Scaling across long periods
+`NF` · Should · P1 · Approved
+The timeline stays meaningful for different traditions and periods. Spans from the first millennium BCE (or earlier) to modern translations must stay readable, for example through zoom or segmented axes.
+**Acceptance:** A tradition whose entries span more than 2,500 years remains readable. Any non-linear scaling is visibly indicated.
+
+#### TL-09 · Advanced timeline filtering and cross-tradition timeline
+`F` · Could · Future · Approved (capability)
+**Acceptance:** Users can filter entries by event type, period, collection and hypothesis type, and can view several traditions on one shared axis. Uncertainty markers and the list alternative (TL-07) are kept.
+
+## 8. Text Reader — `RDR`
+
+#### RDR-01 · Research-oriented reader layout
+`F` · Must · P1 · Approved
+On desktop, the main reading panel is on the left and the contextual research panel on the right. A header holds the breadcrumb, work title, version selector and language label.
+**Acceptance:** At widths of 1280 px and above, both panels sit side by side, with the reading panel wider (**[Recommended]** default ratio about 60/40). The research panel always reflects the selected passage.
+
+#### RDR-02 · Server-side pagination of passages
+`F` · Must · P1 · Approved
+Passages load from the server page by page. The pagination unit (structural division or fixed segment count) is decided in OQ-25.
+**Acceptance:** (1) Works of any size open without loading the whole text. (2) Users can go to the next or previous page and jump to a division. (3) The current position is reflected in the URL.
+
+#### RDR-03 · Default passage selection
+`F` · Must · P1 · Approved
+Opening a work without a passage reference selects the first visible passage.
+**Acceptance:** When a work opens, the first passage on the page is selected and the research panel shows it.
+
+#### RDR-04 · Selection updates the research panel
+`F` · Must · P1 · Approved
+Selecting any passage (click, tap or keyboard) updates the research panel without a full page navigation. The URL is updated for deep linking.
+**Acceptance:** (1) Selecting a passage never reloads the page. (2) The research panel content matches the selection. (3) **[Recommended]** A selection change replaces the current browser history entry; a page change adds a new one.
+
+#### RDR-05 · Direct links to passages
+`F` · Must · P1 · Approved
+Every passage has a shareable URL. The URL opens it in a specific text version, or in the default version for version-independent (work locus) links.
+**Acceptance:** (1) A passage URL loads the correct page and selects the passage. (2) A link without a version applies the default selection policy and shows the fallback notice when one applies.
+
+#### RDR-06 · Breadcrumb navigation
+`F` · Should · P1 · Approved
+The breadcrumb reads Tradition › (Collection) › Work › Division.
+**Acceptance:** The breadcrumb reflects the current position, every element is navigable, and every label is localized.
+
+#### RDR-07 · Version selector and labeling
+`F` · Must · P1 · Approved
+Users can select any available text version: translations, original-language editions or transcriptions. The active version's language, title, translator or editor, and kind are always visible.
+**Acceptance:** (1) The selector lists all publishable versions grouped by language, with original-language versions marked. (2) Switching versions keeps the current passage (through alignment or reference) where possible; otherwise it tells the user. (3) A manual selection persists in the reading context (CLP-06).
+
+#### RDR-08 · Original text section
+`F` · Must · P1 · Approved
+The research panel shows the aligned original-language passage for the selected passage, when one exists.
+**Acceptance:** (1) The aligned original is shown with correct `lang`/`dir` and font. (2) If the work has no original-language version, the panel shows *Original-language text not available*. (3) If one exists but is not aligned, the panel shows *Not aligned* with a link that opens the original version.
+
+#### RDR-09 · Translations section
+`F` · Should · P1 · Approved
+Shows the selected passage in the other available text versions (aligned), each labeled with its language and version.
+**Acceptance:** Aligned passages from other versions are listed, and the user can switch the main reader to any of them.
+
+#### RDR-10 · Similar passages section
+`F` · Must · P1 · Approved (delivered from M11)
+Shows the stored similar passages for the selected passage: within the work, across works, across traditions and across languages.
+**Acceptance:** (1) Each item shows the work, reference, tradition, language, basis of similarity and an AI label. (2) Passages without analysis show a *not yet analyzed* state. (3) Each item opens its passage.
+
+#### RDR-11 · AI analysis section
+`F` · Must · P1 · Approved (delivered from M12)
+Shows the AI-generated classifications and explanations for the selected passage's relationships, clearly labeled, with evidence and provenance.
+**Acceptance:** (1) Uses the AI container, label and icon (INT-04). (2) Cited passages are links. (3) Provenance (model, date, configuration) is available on request. (4) Unanalyzed passages show a *not yet analyzed* state.
+
+#### RDR-12 · Related concepts section
+`F` · Could · P3 · Approved
+Not rendered until concept classification exists (D-038).
+**Acceptance:** The section does not appear in the Phase 1 UI.
+
+#### RDR-13 · Adjustable reading font size
+`F` · Should · P1 · Approved
+**Acceptance:** At least five size steps, applied to the reading text and research-panel text excerpts. The setting persists locally.
+
+#### RDR-14 · Reading typography
+`NF` · Must · P1 · Approved
+Reading text uses a serif font, comfortable line height, limited line length, and fonts and sizes suited to each script (see UI_UX_GUIDELINES §4).
+**Acceptance:** Greek (including polytonic), pointed Hebrew, Devanagari and diacritic-rich romanized Pali or Sanskrit render without missing glyphs, using the reading typography tokens.
+
+#### RDR-15 · Selected-passage highlighting
+`F` · Must · P1 · Approved
+**Acceptance:** The selected passage has a background tint, a side marker meeting the 3:1 non-text contrast ratio, and a programmatic state for assistive technology.
+
+#### RDR-16 · Provenance and license display
+`F` · Must · P1 · Approved (traceable provenance, licensing) / Recommended (placement in the reader)
+The reader shows the source, license, attribution text and revision of the active text version.
+**Acceptance:** An *About this text* panel is reachable from the reader header. Any attribution the license requires is visible wherever the license demands it.
+
+#### RDR-17 · Work and version metadata
+`F` · Must · P1 · Approved
+Shows the work title (localized and original), attribution, typed dates, language, translator or editor, and translation basis.
+**Acceptance:** The metadata panel shows these fields together with their uncertainty markers (INT-07).
+
+#### RDR-18 · Keyboard navigation
+`NF` · Should · P1 · Approved (keyboard access, §9.8) / Recommended (specific interactions)
+**Acceptance:** The whole reader works without a mouse. Users can move the selection between passages, change pages, open the version selector and reach the research panel by keyboard, with visible focus at every step.
+
+#### RDR-19 · Parallel reading
+`F` · Could · Future · Approved (capability)
+Side-by-side display of several text versions, works or traditions, optionally with synchronized scrolling.
+**Acceptance:** Not part of the MVP. The alignment model and the reading context must not prevent it.
+
+#### RDR-20 · Adjustable panel widths
+`F` · Could · Future · Approved (capability)
+**Acceptance:** Users can resize the reading and research panels, by mouse or keyboard, within minimum widths. The layout persists locally.
+
+#### RDR-21 · Word-level lexical and morphological view
+`F` · Could · Future · Approved (capability)
+Selecting a word in an original-language text shows its lemma, morphology and dictionary meanings from licensed sources.
+**Acceptance:** Dictionary meaning, grammatical analysis, contextual interpretation, published translation and AI explanation appear as visually distinct, labeled categories.
+
+#### RDR-22 · Reader on small screens
+`F` · Must · P1 · Approved
+On tablets and phones the research panel becomes a tab, drawer or bottom sheet. Reading and selection stay fully functional.
+**Acceptance:** At a width of 360 px the user can read, select a passage, open the research panel and change the version.
+
+## 9. Comparative AI — `CAI`
+
+#### CAI-01 · Local AI
+`NF` · Must · P1 · Approved
+All Phase 1 AI features run on local inference (D-018).
+**Acceptance:** With no cloud AI available, embeddings, similarity, classification and explanations all work.
+
+#### CAI-02 · Provider independence
+`NF` · Must · P1 · Approved
+AI sits behind application interfaces for embedding generation, candidate retrieval, passage analysis and research answer generation (D-030).
+**Acceptance:** Replacing the runtime or model changes only infrastructure adapters and configuration.
+
+#### CAI-03 · Multilingual embeddings
+`F` · Must · P1 · Approved
+Embeddings are generated with a multilingual model for the analysis units of published text versions.
+**Acceptance:** All analysis units of the configured versions get embeddings. Generation runs as a background job with visible progress.
+
+#### CAI-04 · Embedding storage and versioning
+`F` · Must · P1 · Approved
+Embeddings are stored apart from text, together with their configuration (model ID and version, dimension, unit strategy).
+**Acceptance:** Every vector references its configuration and its text version revision. Deleting all embeddings leaves the texts untouched.
+
+#### CAI-05 · Multiple configurations and reindexing
+`F` · Should · P1 · Approved
+**Acceptance:** A new configuration can be computed alongside an old one. Switching the active configuration never mixes embedding spaces. A reindex job is available.
+
+#### CAI-06 · Similar passage retrieval
+`F` · Must · P1 · Approved
+Candidates are retrieved within the same work, across works, across traditions and across languages.
+**Acceptance:** For a selected passage, candidates can be retrieved in each scope (where data exists) using scope filters. Scores are only ever compared within one configuration.
+
+#### CAI-07 · Contextual analysis units
+`F` · Must · P1 · Approved
+Analysis units can be passage ranges or context windows, not only single verses (D-026).
+**Acceptance:** The unit strategy can be configured per work or reference scheme, and results map back to displayable passages.
+
+#### CAI-08 · Relationship classification
+`F` · Must · P1 · Approved
+Additional models or methods evaluate candidates and classify them using the provisional taxonomy ([glossary](DOMAIN_GLOSSARY.md) §3.8). Similarity alone never produces *equivalent*, *contradiction* or *influence*.
+**Acceptance:** (1) Each classified relationship stores its type, confidence level, explanation, method and provenance. (2) Unclassified candidates are shown as *similar by embedding only*, never as a typed relationship.
+
+#### CAI-09 · Explanations with evidence
+`F` · Must · P1 · Approved
+Each AI explanation cites the passages it relies on and notes linguistic or historical limits.
+**Acceptance:** (1) Explanations reference both passages by version and reference. (2) When the comparison was made on translations rather than originals, the explanation says so.
+
+#### CAI-10 · Persisted relationships
+`F` · Must · P1 · Approved
+**Acceptance:** Opening a passage reads stored results. Ordinary page views never trigger inference (D-031).
+
+#### CAI-11 · Asynchronous analysis
+`F` · Must · P1 · Approved
+**Acceptance:** Analysis jobs run in the background with status, progress, retries and recovery after restart (D-032).
+
+#### CAI-12 · Reanalysis after changes
+`F` · Should · P1 · Approved
+When a model, prompt or configuration changes, results can be recomputed. Earlier results are marked *superseded* and kept for traceability.
+**Acceptance:** Superseded results are hidden by default but can be retrieved.
+
+#### CAI-13 · Historical influence needs sourced evidence
+`NF` · Must · P1 · Approved
+AI may flag *possible historical influence* only as a hypothesis worth investigating. Claiming influence requires source-attested evidence.
+**Acceptance:** (1) No AI result is labeled as established influence. (2) UI wording for AI-flagged influence always says "possible".
+
+#### CAI-14 · Translation vs. original comparison
+`F` · Could · Future · Approved (capability)
+Compares how translations render a passage relative to the original-language text.
+**Acceptance:** Results are labeled as AI-generated and grounded in aligned passages.
+
+#### CAI-15 · Not-yet-analyzed state
+`F` · Must · P1 · Approved
+**Acceptance:** A passage without analysis shows an explicit state. An empty list must never imply "no relationships exist".
+
+#### CAI-16 · Lexically grounded word explanations
+`F` · Should · Future · Approved
+Word-level explanations rely on lexical and morphological data. LLM explanations are clearly separated, and an LLM never invents ancient word meanings or grammar (§5.5 of the brief).
+**Acceptance:** Where no lexical data exists, the UI says so instead of showing meanings an LLM produced.
+
+#### CAI-17 · Quality evaluation before exposure
+`NF` · Should · P1 · Recommended
+Before classifications and explanations appear in the UI, model quality is checked on a small, owner-reviewed sample, and the limitations are documented.
+**Acceptance:** Evaluation notes (model, sample, observed failure modes) are recorded in the docs before M12 is signed off.
+
+#### CAI-18 · Structured results and explanation localization
+`F` · Must · P1 · Approved (D-049, D-056) / Recommended (mechanism, R-18)
+Phase 1 explanations describe relationships between passages (D-056). Where practical, analysis keeps four things apart:
+- language-independent structured results: type, confidence, method;
+- evidence and source-passage references;
+- human-readable explanations;
+- localized representations of those explanations.
+
+Explanations do **not** have to be generated in every UI language during analysis. On-demand localization with persistent caching should be considered (R-18). Pre-generating languages is an optional optimization.
+**Acceptance:**
+1. Relationship type, confidence and evidence references are stored independently of any language.
+2. Each explanation text records its language, provenance and AI label. A localized version also records the explanation it was derived from.
+3. If no explanation exists in the UI language, the UI shows one in another language with a language marker, or produces a localization if that is implemented. It never shows a mix of languages silently.
+4. AI-localized explanations are labeled as AI-generated, and AI translations are never presented as published translations (INT-04).
+
+## 10. AI Research Assistant — `RA`
+
+#### RA-01 · Research questions
+`F` · Must · P3 · Approved
+Users ask complex natural-language questions, such as the examples in [PRODUCT_VISION](PRODUCT_VISION.md).
+**Acceptance:** The assistant accepts questions in en, uk and ru, and returns structured answers.
+
+#### RA-02 · Evidence-based answers
+`F` · Must · P3 · Approved
+Answers cite specific passages from the corpus, identified by text version and reference.
+**Acceptance:** Every primary-source statement has at least one citation that opens the reader.
+
+#### RA-03 · Separation of epistemic categories
+`F` · Must · P3 · Approved
+Statements are categorized (INT-05) and visually separated. Traditional and academic interpretations are attributed to sources.
+**Acceptance:** Every statement shows its category. Every interpretation shows its source.
+
+#### RA-04 · Uncertainty and insufficient evidence
+`F` · Must · P3 · Approved
+**Acceptance:** When the corpus lacks evidence, the answer says so explicitly. Sources are never invented.
+
+#### RA-05 · Citation verification
+`F` · Must · P3 · Approved
+Every citation is checked against the corpus before display.
+**Acceptance:** Every displayed citation resolves. Citations that cannot be verified are removed or visibly flagged.
+
+#### RA-06 · Answer language
+`F` · Must · P3 · Approved
+Answers use the UI language by default. An explicit user request for another language overrides it.
+**Acceptance:** A new question asked after a UI language change is answered in the new language by default. An explicit request for another language is honored.
+
+#### RA-07 · Language tracking
+`F` · Must · P3 · Approved
+The assistant records the question language, answer language, languages of the retrieved passages and original languages of the works.
+**Acceptance:** Answer metadata lists these. Evidence passages appear in their actual language, with labels.
+
+#### RA-08 · Labeling AI translations
+`F` · Must · P3 · Approved
+**Acceptance:** AI renderings of passages inside answers are labeled *AI-generated* and are never presented as published translations. Published translations appear with their identity.
+
+#### RA-09 · Traceability
+`F` · Must · P3 · Approved
+**Acceptance:** Each answer records the model and version, prompt or method version, retrieval parameters, retrieved passages and timestamp (INT-06).
+
+#### RA-10 · Foundations in Phase 1
+`NF` · Must · P1 · Approved
+The Phase 1 data model already supports the citations, epistemic categories, provenance and language metadata that the assistant needs (D-002).
+**Acceptance:** The M03 domain model review confirms this support. No Phase 3 feature requires redesigning Phase 1 identifiers.
+
+#### RA-11 · Conversational interface
+`F` · Could · P3 · Approved (capability)
+**Acceptance:** Follow-up questions keep the conversation context, and every answer meets RA-02 to RA-09.
+
+## 11. Infrastructure — `INF`
+
+#### INF-01 · .NET / ASP.NET Core backend
+`NF` · Must · P1 · Approved
+**Acceptance:** The backend is an ASP.NET Core application on the chosen .NET version (OQ-01).
+
+#### INF-02 · Separate Blazor + MudBlazor frontend
+`NF` · Must · P1 · Approved
+**Acceptance:** The frontend is its own project and deployable unit, and talks to the backend only through API contracts (D-021).
+
+#### INF-03 · Modular monolith with Onion Architecture and CQRS
+`NF` · Must · P1 · Approved
+**Acceptance:** M04 documents the module boundaries and layer rules, and the solution structure follows them. Domain and Application projects reference no infrastructure or web packages. Commands and queries are separate.
+
+#### INF-04 · Custom Mediator
+`NF` · Must · P1 · Approved
+**Acceptance:** Request/response dispatch with handler resolution through DI. No MediatR or other third-party mediator package appears in any project (checked against package references).
+
+#### INF-05 · Docker Compose environment
+`NF` · Must · P1 · Approved
+**Acceptance:** With the documented prerequisites, `docker compose up` starts the database, API and frontend (and the AI runtime once introduced) on a clean machine.
+
+#### INF-06 · Durable background processing
+`NF` · Must · P1 · Approved
+**Acceptance:** Jobs survive application restarts. Status, progress, retries and errors can be queried (D-032).
+
+#### INF-07 · Replaceable local AI runtime
+`NF` · Must · P1 · Approved
+**Acceptance:** The runtime endpoint and models come from configuration, never hardcoded. **[Recommended]** When the AI runtime is down, the application still starts and serves library features, and AI features show an *unavailable* state.
+
+#### INF-08 · Infrastructure simplicity
+`NF` · Must · P1 · Approved
+**Acceptance:** No excluded component (D-035) is present without a decision record.
+
+#### INF-09 · Configuration and secrets
+`NF` · Must · P1 · Recommended
+**Acceptance:** `.env.example` documents every variable. The repository contains no secrets. Configuration is validated at startup, and failures stop startup with clear messages.
+
+#### INF-10 · Health checks
+`NF` · Should · P1 · Recommended
+**Acceptance:** The API exposes liveness and readiness endpoints, with readiness covering database connectivity. AI runtime reachability is reported separately.
+
+#### INF-11 · Structured logging
+`NF` · Should · P1 · Recommended
+**Acceptance:** Logs are structured and correlated per request and per job. No secrets or personal data are logged.
+
+#### INF-12 · Verification strategy
+`NF` · Must · P1 · Approved (D-019, D-050)
+There are no unit tests. Automated smoke checks are used for technical verification. Integration tests are written where functionality or data-integrity risks justify them, for example the import pipeline, migrations, alignment and reference resolution. UI end-to-end tests follow in Phase 2 (INF-13). "No unit tests" never means "no automated testing".
+**Acceptance:**
+1. No unit-test projects exist.
+2. Each milestone has automated smoke checks for its technical behavior, such as health, API and startup checks.
+3. Every integration test states the risk it covers.
+4. Every implementation report lists the verification actually performed, with results.
+
+#### INF-13 · UI tests
+`NF` · Must · P2 · Approved
+**Acceptance:** A UI testing tool, with Playwright as the candidate, is evaluated and adopted, and automated tests cover the main MVP journeys (M15, D-020).
+
+#### INF-14 · Project documentation
+`NF` · Must · P1 · Approved
+**Acceptance:** The backend and frontend projects each contain `README.md` and `CLAUDE.md` from creation, and each `CLAUDE.md` instructs reading the `README.md` first (D-044).
+
+#### INF-15 · Explicit API contracts
+`NF` · Must · P1 · Approved (explicit contracts) / Recommended (OpenAPI, R-16)
+**Acceptance:** The API is described by an OpenAPI document, and the frontend uses only documented endpoints.
+
+#### INF-16 · Local performance baseline
+`NF` · Should · P1 · Recommended
+**Acceptance:** On the development machine with the initial corpus: a reader page request returns in under about 500 ms at p95, and a lexical search in under about 1.5 s at p95, both excluding cold start. Measured during smoke checks.
+
+#### INF-17 · Version control
+`NF` · Must · P1 · Approved (D-048)
+All work uses Git and the official GitHub repository `https://github.com/serhii-pitenko-dev/ReligionTexts.git`, with default branch `main`.
+**Acceptance:**
+1. `origin` points to the official repository.
+2. `.gitignore` excludes build outputs, IDE state, environment files, secrets, local AI models, downloaded corpora, generated datasets, database files and Docker volumes.
+3. Staged changes are checked for secrets and large files before every commit.
+4. No force pushes and no history rewriting of shared branches.
+
+#### INF-18 · Multi-user readiness
+`NF` · Must · P1 · Approved (D-054) / Recommended (criteria)
+Phase 1 is local-first and private, but nothing in the architecture may prevent a later deployment for multiple users.
+**Acceptance:** **[Recommended]**
+1. Per-user state (preferences, future notes) is scoped by a user or anonymous identity, never by global singletons.
+2. The API keeps no per-user state on the server between requests, unless that state is documented.
+3. No address or "single user" assumption is hardcoded in the core.
+4. Phase 2 authentication can be added without redesigning the domain model.
+
+## 12. Data Storage — `DATA`
+
+#### DATA-01 · PostgreSQL as primary database
+`NF` · Must · P1 · Approved
+**Acceptance:** All structured data lives in a single PostgreSQL database (D-003).
+
+#### DATA-02 · pgvector for embeddings
+`NF` · Must · P1 · Approved
+**Acceptance:** The `vector` extension is enabled, and similarity queries are served by pgvector (D-004).
+
+#### DATA-03 · Full-text search and `pg_trgm`
+`NF` · Must · P1 · Approved
+**Acceptance:** Lexical search uses PostgreSQL FTS and trigram indexes. No external search engine exists (D-005).
+
+#### DATA-04 · Relationships in PostgreSQL
+`NF` · Must · P1 · Approved
+**Acceptance:** Relationships between passages, works and concepts are stored relationally, with no graph database (D-033).
+
+#### DATA-05 · File storage outside the database
+`NF` · Must · P1 · Approved
+**Acceptance:** Large source files, images, PDFs and original import files can be stored outside PostgreSQL, preferably in local file storage or Docker volumes. Each has a metadata record: identity, origin, content hash (where appropriate), import metadata, license and links to database records (D-034).
+
+#### DATA-06 · Separation of authentic and derived data
+`NF` · Must · P1 · Approved
+**Acceptance:** Derived data (normalized forms, indexes, embeddings, AI results, counts) is stored separately from authentic text and can be regenerated (D-027).
+
+#### DATA-07 · Path to object storage
+`NF` · Could · Future · Approved
+**Acceptance:** All file access goes through a file-store abstraction.
+
+#### DATA-08 · Versioned migrations
+`NF` · Must · P1 · Recommended
+**Acceptance:** Schema changes happen only through migrations. Verification applies them successfully both to an empty database and on top of the previous schema version.
+
+#### DATA-09 · Backup and restore
+`NF` · Should · P1 · Recommended
+**Acceptance:** A documented procedure backs up and restores the database volume and the source files, and it has been run successfully at least once (M08).
+
+#### DATA-10 · Job metadata persistence
+`NF` · Must · P1 · Approved
+**Acceptance:** Job records keep their status history and error details for troubleshooting.
+
+#### DATA-11 · Criteria for graph storage
+`NF` · Should · Future · Approved
+**Acceptance:** The criteria are documented (TECHNICAL_CONSTRAINTS §7.4) and revisited during Phase 3 planning.
+
+#### DATA-12 · Historical date storage
+`NF` · Must · P1 · Approved
+**Acceptance:** Historical dates use a BCE-capable representation with precision and qualifiers. `DateTime` is never used for them (TECHNICAL_CONSTRAINTS §5).
+
+## 13. UI/UX — `UX`
+
+#### UX-01 · Modern Academic visual direction
+`NF` · Must · P1 · Approved
+**Acceptance:** Screens pass the review checklist in UI_UX_GUIDELINES §1: content first; no devotional imagery, heavy gradients or heavy animation; not a dense dashboard (D-009).
+
+#### UX-02 · Centralized theme with the approved palette
+`NF` · Must · P1 · Approved
+**Acceptance:** Every color comes from the MudBlazor theme or design tokens. The base colors match D-010 exactly. No component hardcodes a color.
+
+#### UX-03 · Light and dark themes
+`F` · Must · P1 · Approved
+**Acceptance:** A theme switcher sits in the main layout and the choice persists locally (D-011). **[Recommended]** With no stored choice, the theme follows the OS preference, and the page never flashes the wrong theme on load.
+
+#### UX-04 · Typography
+`NF` · Must · P1 · Approved
+**Acceptance:** The UI uses a sans-serif font and reading text a serif font. Every font is licensed for redistribution, with its license file included. Fallbacks cover Latin (including diacritics), Cyrillic, Greek, Hebrew and Devanagari (D-037).
+
+#### UX-05 · Home page layout
+`F` · Must · P1 · Approved
+**Acceptance:** Three areas: left navigation, a wide central traditions area, and a right panel about as wide as the left one. In the first iteration only the center is functional, and the reserved right panel shows no interactive controls.
+
+#### UX-06 · Tradition cards
+`F` · Must · P1 · Approved
+**Acceptance:** Christianity, Judaism and Buddhism each have a symbol or icon, a short introduction and a clickable element leading to the tradition page, all with equal visual treatment (INT-01).
+
+#### UX-07 · Tradition page
+`F` · Must · P1 · Approved
+**Acceptance:** Shows the tradition's name, description, search interface, historical timeline and list of works.
+
+#### UX-08 · Works list metadata
+`F` · Must · P1 · Approved
+**Acceptance:** Each work shows its title, author or attribution, typed date or range, character count (with its version), original language where known, and the availability of translations and original-language material. Long lists are paginated on the server.
+
+#### UX-09 · No misleading controls
+`NF` · Must · P1 · Approved
+**Acceptance:** No enabled-looking control exists for an unimplemented feature. Reserved areas are non-interactive (D-038).
+
+#### UX-10 · Responsive design
+`NF` · Must · P1 · Approved
+**Acceptance:** Layouts work on desktop, tablet and phone, with side panels becoming tabs, drawers or stacked sections on small screens (D-036). **[Recommended]** Breakpoints: desktop 1280 px and wider, tablet 600–1279 px, phone under 600 px. The page never scrolls horizontally at 360 px.
+
+#### UX-11 · Accessibility
+`NF` · Must · P1 · Approved (accessibility) / Recommended (WCAG 2.2 AA target, R-11)
+**Acceptance:**
+- Full keyboard operation with visible focus indicators.
+- Accessible names for all controls.
+- Contrast of at least 4.5:1 for text and 3:1 for non-text elements.
+- `lang` and `dir` set on mixed-language content.
+- Checked with an automated tool plus a manual keyboard pass for each new screen.
+
+#### UX-12 · UI states
+`F` · Must · P1 · Approved
+**Acceptance:** Every data-driven view has designed, localized states for loading, empty, error, no results, unavailable translation, unavailable original and not yet analyzed (UI_UX_GUIDELINES §16).
+
+#### UX-13 · Authentic vs. AI content
+`F` · Must · P1 · Approved
+**Acceptance:** AI content always uses the same container, label and icon. Authentic text never appears inside an AI container, and AI text never appears outside one (INT-04).
+
+#### UX-14 · Reusable components and design system
+`NF` · Must · P1 · Approved
+**Acceptance:** Recurring elements are each implemented once and reused: passage view, language badge, metadata list, state panels, AI container, historical date display.
+
+#### UX-15 · Color usage rules
+`NF` · Must · P1 · Approved
+**Acceptance:** No information is conveyed by color alone. No religion gets its own color without a recorded rationale (D-047).
+
+#### UX-16 · Interactive UI prototype
+`NF` · Should · P1 · Approved (prototype content: brief §13.4, D-055). The milestone itself (M05) is recommended by the owner.
+The interactive prototype is a functional UI implementation, so multilingual support applies to it in full (D-055).
+**Acceptance:** The prototype shows the Modern Academic design, light and dark themes, responsive behavior, en/uk/ru language switching and localized interface elements, using clearly labeled demonstration data (INT-03).
+
+#### UX-17 · Future UI capabilities
+`F` · Could · Future · Approved (capability)
+These are deliberately not implemented early: Research Workspace, resizable panels, interactive relationship graphs, advanced timeline filtering, AI conversational interface, personal notes and saved research, reading preferences synced with accounts, AI-assisted thematic exploration.
+**Acceptance:** None of these appear in the UI before they are scheduled (UX-09). Each one gets its own requirements and acceptance criteria when it is planned.
+
+## 14. Localization — `L10N`
+
+All requirements in this group are **mandatory Phase 1** requirements. None may be deferred (D-012).
+
+#### L10N-01 · Three UI languages from the first functional UI implementation
+`F` · Must · P1 · Approved
+**Acceptance:** English (`en`), Ukrainian (`uk`) and Russian (`ru`) are fully available from the **first functional UI implementation**, the interactive M05 prototype, and in every later UI (D-055). A release never ships a partially translated screen; a missing resource key fails verification.
+
+#### L10N-02 · Complete UI coverage
+`F` · Must · P1 · Approved
+**Acceptance:** All of the following are localized:
+- navigation and menus;
+- buttons and forms;
+- page titles and section headings;
+- search controls and filters;
+- historical timeline labels;
+- reader controls;
+- metadata labels;
+- validation messages;
+- loading, empty and error states;
+- AI analysis labels;
+- settings and language selection;
+- general application messages.
+
+#### L10N-03 · Standard .NET localization, no hardcoded strings
+`NF` · Must · P1 · Approved
+**Acceptance:** User-facing strings come only through `IStringLocalizer` and `.resx` resources (D-017). **[Recommended]** A key-completeness check confirms that every key exists in `en`, `uk` and `ru`.
+
+#### L10N-04 · Language selector
+`F` · Must · P1 · Approved
+**Acceptance:** The selector sits in the main layout on every page and lists **English, Українська, Русский** in their native forms. It shows the current language and is keyboard accessible (D-041). **[Recommended]** It uses no national flags.
+
+#### L10N-05 · Change at any time, persist everywhere
+`F` · Must · P1 · Approved
+**Acceptance:** Switching applies to the whole UI and keeps the current route and reading context. The choice persists across navigation, page refreshes and new browser sessions (D-013).
+
+#### L10N-06 · First-visit detection
+`F` · Must · P1 · Approved
+**Acceptance:** With no stored preference, the browser's preferred languages are checked in order, and the first supported one (matched by primary language subtag) is used. Otherwise English is used. **[Recommended]** One supported language is never inferred from a different, unsupported locale.
+
+#### L10N-07 · Extensibility
+`NF` · Must · P1 · Approved
+**Acceptance:** Adding a UI language needs only new resource files, culture registration and a selector entry.
+
+#### L10N-08 · Separation of the three content types
+`NF` · Must · P1 · Approved
+**Acceptance:** UI resources (`.resx`), localized bibliographic metadata (database) and religious text translations (text versions) are stored and handled separately. No religious text lives in `.resx`, and no UI strings live in metadata.
+
+#### L10N-09 · Localized metadata with documented fallback
+`F` · Must · P1 · Approved
+**Acceptance:** The fallback order for missing localized metadata is documented. Recommended order: UI language → English → original or any available language. A fallback value shows a visible language marker. Machine-translated values, if ever allowed (OQ-16), are labeled. A fallback is never presented as a professional translation.
+
+#### L10N-10 · Locale-aware formatting
+`F` · Must · P1 · Approved
+**Acceptance:** Numbers such as character counts and modern dates such as import dates use UI-culture formatting. Historical dates use localized era terms and qualifiers (*c.* / *бл.* / *ок.*).
+
+#### L10N-11 · Unicode, scripts and right-to-left text
+`NF` · Must · P1 · Approved
+**Acceptance:** Latin (with diacritics), Cyrillic, Greek (including polytonic), pointed Hebrew (RTL) and Devanagari render correctly. RTL passages render right-to-left inside the LTR UI, with correct punctuation and numerals. Text containers carry the correct `lang` and `dir`.
+
+#### L10N-12 · BCP 47 language tags
+`NF` · Must · P1 · Approved
+**Acceptance:** Every text version and every localized metadata value carries a valid BCP 47 tag. Language display names are localized into the UI languages.
+
+#### L10N-13 · Account sync of language preferences
+`F` · Should · P2 · Approved (optional)
+**Acceptance:** After signing in, the user can opt in to syncing UI language, content language and theme. Local preferences keep working without an account (D-042).
+
+#### L10N-14 · Phase 1 localization acceptance criteria
+`F` · Must · P1 · Approved
+Multilingual support is mandatory from the first functional UI implementation (D-055). Every UI milestone, from the M05 prototype onward, must let a user:
+1. Open ReligionTexts.
+2. Switch the interface between English, Ukrainian and Russian.
+3. See navigation and other implemented UI elements translated.
+4. Open a religious tradition.
+5. Open a work.
+6. Automatically receive an available translation in the preferred content language.
+7. Manually select another available translation.
+8. Access original-language text independently of the UI language.
+9. Change the UI language without losing an explicitly selected content language preference.
+10. Refresh the page without losing language settings.
+
+**Acceptance:**
+- **M05 prototype:** criteria 1–5, 9 and 10 are demonstrated, along with 6–8 where the labeled demonstration data allows it.
+- **M09**, the first UI release on real imported data, **and every later UI milestone:** all ten criteria are verified on real data and reported.
+
+These criteria are mandatory, not optional enhancements.
+
+#### L10N-15 · Terminology consistency
+`NF` · Should · P1 · Recommended
+**Acceptance:** A terminology table is maintained (UI_UX_GUIDELINES §17), and domain terms are translated consistently. The owner reviews the `uk` and `ru` wording before M09 sign-off.
+
+## 15. Content Language Preferences — `CLP`
+
+#### CLP-01 · Preferred Content Language as a separate setting
+`F` · Must · P1 · Approved
+**Acceptance:** Settings offer two separate controls: *Interface language* and *Preferred language of texts* (D-014).
+
+#### CLP-02 · Follows the UI language by default
+`F` · Must · P1 · Approved
+**Acceptance:** Without an explicit choice, the preferred content language equals the UI language and changes with it. The setting shows *Same as interface language* (D-040).
+
+#### CLP-03 · Explicit preference is preserved
+`F` · Must · P1 · Approved
+**Acceptance:** A user with an English UI who explicitly chooses Russian texts, then switches the UI to Ukrainian, still gets Russian texts. The user can return to *Same as interface language* at any time.
+
+#### CLP-04 · Default text version selection
+`F` · Must · P1 · Approved (order) / Recommended (tie-breakers)
+**Acceptance:** The order is: explicit selection in the reading context → Preferred Content Language → English → deterministic fallback (D-039). The same inputs always give the same result. Tie-breakers follow UI_UX_GUIDELINES §20.
+
+#### CLP-05 · The actual selection is always displayed
+`F` · Must · P1 · Approved
+**Acceptance:** The reader header always shows the language and version name. When the version is not in the preferred content language, a fallback notice explains why. A fallback is never presented silently as the preferred language.
+
+#### CLP-06 · Manual selection
+`F` · Must · P1 · Approved
+**Acceptance:** Any available version, translation or original, can be selected. The choice stays active for the reading context (encoded in the URL), including across UI language changes and page refreshes.
+
+#### CLP-07 · All translations accessible
+`F` · Must · P1 · Approved
+**Acceptance:** The version selector and the availability summaries list every publishable version, whatever the UI and preferred languages are (D-016).
+
+#### CLP-08 · Original-language access
+`F` · Must · P1 · Approved
+**Acceptance:** Original-language versions can be opened in the reader and shown in the research panel whatever the UI and preferred languages are. They are never auto-translated.
+
+#### CLP-09 · Clear unavailability, no AI-generated originals
+`F` · Must · P1 · Approved
+**Acceptance:**
+- When no original-language text exists, the reader shows an explicit state.
+- A translation is never labeled as the original.
+- When the original is lost, the *earliest attested language* is labeled as such.
+- AI never generates an "original".
+
+#### CLP-10 · Understandable settings
+`F` · Must · P1 · Approved
+**Acceptance:** The settings use plain-language labels plus helper text that explains the difference between interface language and text language (UI_UX_GUIDELINES §19). They are understandable without knowing the domain terminology.
+
+#### CLP-11 · Local persistence
+`F` · Must · P1 · Approved
+**Acceptance:** The preferred content language, including the *same as interface* state, is preserved locally and survives navigation, refreshes and new sessions (D-042). **[Recommended]** It is stored in browser local storage (R-17).
+
+## 16. Security — `SEC`
+
+#### SEC-01 · Administrative operations protected before authentication
+`NF` · Must · P1 · Recommended
+**Acceptance:** Import and administrative operations cannot be reached through the public HTTP surface. They use a local-only binding, a CLI, or a configuration switch that disables them, and the mechanism is documented (R-13).
+
+#### SEC-02 · Secrets management
+`NF` · Must · P1 · Recommended
+**Acceptance:** The repository contains no secrets. Secrets come from environment variables or user secrets.
+
+#### SEC-03 · Input validation and injection safety
+`NF` · Must · P1 · Recommended
+**Acceptance:** The API validates inputs (reference strings, pagination parameters, filters). SQL is always parameterized. Source and AI text is never rendered as raw, unsanitized HTML.
+
+#### SEC-04 · License-aware exposure
+`F` · Should · P1 · Recommended
+**Acceptance:** Text versions carry exposure permissions taken from their rights evaluation. A configuration switch hides restricted versions in a public deployment mode (OQ-14).
+
+#### SEC-05 · Safe processing of imported files
+`NF` · Must · P1 · Recommended
+**Acceptance:**
+- File size limits are enforced.
+- XML is parsed without DTD or external-entity resolution.
+- Archive extraction is protected against path traversal.
+- Imported content is never executed.
+
+#### SEC-06 · AI prompt hygiene
+`NF` · Should · P1 · Recommended
+**Acceptance:** Source and retrieved texts enter prompts as delimited data. AI output is rendered as sanitized text. Prompts are versioned.
+
+#### SEC-07 · Authentication
+`F` · Must · P2 · Approved
+**Acceptance:** Users can sign in. The mechanism is decided during Phase 2 planning.
+
+#### SEC-08 · Authorization
+`F` · Must · P2 · Approved
+**Acceptance:** Administrative operations require an administrative role. **[Recommended]** At least two roles: reader and curator/administrator.
+
+#### SEC-09 · Personal data minimization
+`NF` · Must · P2 · Recommended
+**Acceptance:** Only the data needed for accounts and preferences is stored, and that data is documented.
+
+#### SEC-10 · Dependency hygiene
+`NF` · Should · P1 · Recommended
+**Acceptance:** Only stable, maintained packages with compatible licenses are used. A known-vulnerability check (`dotnet list package --vulnerable`) is part of verification.
+
+## 17. Future User Features — `USR`
+
+#### USR-01 · Personal accounts
+`F` · Must · P2 · Approved
+**Acceptance:** Users can create an account, sign in and out, and delete the account together with its personal data (SEC-09).
+
+#### USR-02 · Preference sync across devices
+`F` · Should · P2 · Approved (optional)
+**Acceptance:** See L10N-13. Theme and reading preferences may also be synced.
+
+#### USR-03 · Personal notes and saved research
+`F` · Could · Future · Approved (capability)
+**Acceptance:** Users can attach private notes to passages and find them again. Notes are visibly the user's own content and never alter source texts.
+
+#### USR-04 · Research Workspace (several texts at once)
+`F` · Could · Future · Approved (capability)
+**Acceptance:** Users can open several texts side by side in a named workspace, save it, and restore it later (UI_UX_GUIDELINES §23).
+
+#### USR-05 · Reading preferences synced with the account
+`F` · Could · Future · Approved (capability)
+Covers font size, panel layout and theme.
+**Acceptance:** These preferences follow a signed-in user across devices.
+
+#### USR-06 · Bookmarks and saved searches
+`F` · Could · Future · Recommended
+**Acceptance:** Users can bookmark passages, save searches, and re-run a saved search with its filters.
+
+## 18. Requirement count by group
+
+| Group | Count | Group | Count |
+|---|---|---|---|
+| INT | 8 | DATA | 12 |
+| LIB | 19 | UX | 17 |
+| IMP | 10 | L10N | 15 |
+| SRCH | 16 | CLP | 11 |
+| TL | 9 | SEC | 10 |
+| RDR | 22 | USR | 6 |
+| CAI | 18 | | |
+| RA | 11 | | |
+| INF | 18 | **Total** | **202** |
+
+## 19. Review notes (Prompt 01A)
+
+- **Added** (4): LIB-19 (D-051), CAI-18 (D-049, D-056), INF-17 (D-048), INF-18 (D-054). No valid requirement was removed.
+- **Changed by owner decisions:** INF-12 (D-050), UX-16, L10N-01 and L10N-14 (D-055), INT-04 (Rule 21), IMP-04 and DATA-05 (aligned with the brief's wording, D-034), CLP-11 (D-042), and assumptions A-01, A-02, A-03, A-08.
+- **Prescriptive details downgraded to [Recommended]:**
+  - IMP-01 (no manual copy-and-paste)
+  - IMP-02 (two source formats)
+  - IMP-04 (SHA-256, unchanged storage)
+  - SRCH-01 (localized book names)
+  - SRCH-02 (diacritic-insensitive mode)
+  - SRCH-10 (scoping rules)
+  - RDR-01 (60/40 ratio)
+  - RDR-16 (placement)
+  - RDR-18 (specific keys)
+  - INF-07 (degraded mode)
+  - UX-10 (breakpoints)
+  - CLP-11 (local storage)
+- **Acceptance criteria added** where missing: SRCH-15, SRCH-16, TL-09, RDR-20, RA-11, UX-17, USR-01, USR-03–USR-06. Every requirement now has a phase, a priority and an acceptance criterion.
+- **Intentional overlaps** stay, because each requirement covers a different angle:
+  - INT-04 (principle and API) → UX-13 (UI container) → CAI-18 and RA-08 (specific contexts)
+  - INT-06 → RA-09 (traceability)
+  - INF-06 (general durability) → IMP-07 and CAI-11 (job-specific)
+  - DATA-01–DATA-04 make D-003–D-005 and D-033 testable
+  - L10N-13 ↔ USR-02 (USR-02 points to L10N-13)
+- **Contradictions:** none remain inside this document. Remaining tensions with the brief are tracked in [OPEN_QUESTIONS §4](OPEN_QUESTIONS.md).

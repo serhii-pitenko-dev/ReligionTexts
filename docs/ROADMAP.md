@@ -1,0 +1,262 @@
+# Roadmap — ReligionTexts
+
+**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
+Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
+
+## 1. Principles
+
+- The **product phases are fixed** (D-024). Milestones are **recommendations** that break the phases into small, independently verifiable steps (D-045).
+- Each milestone has a scope, dependencies, outputs, acceptance criteria and verification steps. It is usually started by one owner prompt. **Claude never starts the next milestone automatically.**
+- **Verification is mandatory**: build, startup, migrations and **automated smoke checks**, plus **integration tests where functionality or data-integrity risks justify them** (D-050). **Unit tests are excluded** (D-019). UI end-to-end tests come in Phase 2 (M15).
+- All work happens in the official GitHub repository `serhii-pitenko-dev/ReligionTexts`, branch `main` (D-048).
+- Milestones M01–M12 follow the owner's suggested list items 1–12. The suggested items 13 (advanced comparative features) and 14 (AI Research Assistant) belong to Phase 3, so they become **M16 and M17**. The Phase 2 milestones (M13–M15) sit between them, keeping the approved phase order. **The owner accepted this numbering (D-053)**, on condition that the product phases, goals and dependencies are preserved. The owner may still reorder milestones within the phase rules.
+
+## 2. Status overview
+
+| ID | Milestone | Phase | Status |
+|---|---|---|---|
+| M01 | Product documentation | Foundation | **Complete** (reconciled in Prompt 01A) |
+| M02 | Source repository and licensing research | P1 | Not started |
+| M03 | Domain and data model design | P1 | Not started |
+| M04 | Technical architecture | P1 | Not started |
+| M05 | UI prototype (Modern Academic, en/uk/ru) | P1 | Not started |
+| M06 | Project bootstrap | P1 | Not started |
+| M07 | Database foundation | P1 | Not started |
+| M08 | Text import pipeline and initial corpus | P1 | Not started |
+| M09 | Initial multilingual library UI (first UI release on real data) | P1 | Not started |
+| M10 | Search | P1 | Not started |
+| M11 | Local embeddings and similar passages | P1 | Not started |
+| M12 | Semantic analysis (classification and explanations) | P1 | Not started |
+| M13 | Hinduism expansion | P2 | Not started |
+| M14 | Authentication, authorization, accounts, preference sync | P2 | Not started |
+| M15 | UI test automation | P2 | Not started |
+| M16 | Advanced comparative features | P3 | Not started |
+| M17 | AI Research Assistant | P3 | Not started |
+
+## 3. Dependencies
+
+```
+M01 ─► M02 ─► M03 ─► M04 ─► M05 ─► M06 ─► M07 ─► M08 ─► M09 ─► M10
+                      │              ▲                    │
+                      └──────────────┘ (M06 needs M04)    └─► M11 ─► M12  ══ Phase 1 complete
+Phase 2:  M13 (needs M08, M09) · M14 (needs M09) · M15 (needs M09; best after M12)
+Phase 3:  M16 (needs M12) ─► M17 (needs M12, builds on M16)
+```
+
+Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per milestone as "Resolves".
+
+## 4. Milestones
+
+### M01 — Product documentation · Foundation · *Complete*
+- **Scope:** vision, requirements, journeys, glossary, constraints, UI/UX guidelines, roadmap, decisions, open questions; root `README.md` and `CLAUDE.md`. Prompt 01A added owner decisions D-048–D-057, the recovered Rules 21–22, `.gitignore`, and the connection to the official GitHub repository.
+- **Outputs:** `README.md`, `CLAUDE.md`, `.gitignore`, `docs/*.md`.
+- **Acceptance (brief §16 checklist):**
+  - all required files exist;
+  - the three pillars are equally important;
+  - every original requirement is represented;
+  - PostgreSQL, pgvector, Full-Text Search, Modern Academic and its palette are documented;
+  - the Text Reader is identified as a core UI component;
+  - Onion Architecture, CQRS and the custom Mediator are preserved;
+  - unit tests remain excluded;
+  - en/uk/ru localization is mandatory in Phase 1;
+  - UI language and preferred content language are independent;
+  - fallback behavior and original-language access are documented;
+  - search accounts for multilingual content;
+  - the documents are consistent;
+  - decisions, recommendations and open questions are kept apart.
+- **Verification:** automated cross-checks of IDs, ranges, links and section references, plus a check that every requirement has a phase, priority and acceptance criterion (run in M01 and again in Prompt 01A).
+
+### M02 — Source repository and licensing research · P1
+- **Scope:** for Christianity, Judaism and Buddhism (and a first look at Hinduism):
+  - identify candidate repositories, datasets and APIs;
+  - **actually verify** access methods, formats, structure and reference schemes;
+  - verify license texts and redistribution terms;
+  - verify original-language availability, and en/uk/ru translation availability;
+  - identify lexical and morphological datasets.
+
+  Then propose the initial corpus (OQ-13) and a rights evaluation template. Apply the owner's licensing acceptance policy (OQ-14) for local-first, private Phase 1 use (D-054). Record each source's terms for later multi-user exposure.
+- **Dependencies:** M01.
+- **Outputs:** `docs/SOURCES.md` (inventory with URLs and verification dates), licensing matrix, initial corpus proposal, rights evaluation template, proposed updates to DECISIONS and OPEN_QUESTIONS.
+- **Acceptance:**
+  1. Every recommended source has a recorded verification date and URL, plus a located license text. Anything not verified is labeled *unverified*.
+  2. The proposed corpus covers all three Phase 1 traditions and at least three structural patterns.
+  3. Gaps in uk/ru translations are documented honestly.
+  4. Nothing is ingested. Format inspection uses small samples only, and only with owner approval.
+- **Verification:** links rechecked, owner review.
+- **Resolves:** OQ-13, OQ-14 (policy), OQ-20 (data sources).
+- **Requirements:** IMP-02, IMP-03, LIB-13, INT-03.
+
+### M03 — Domain and data model design · P1
+- **Scope:** the conceptual and logical domain model:
+  - traditions, branches, canons, collections, works;
+  - text versions and revisions, witnesses;
+  - persons and attributions, dating hypotheses and the historical date model;
+  - reference schemes, segments, stable identifiers, work loci, ranges, versification mapping, alignment;
+  - provenance and rights;
+  - localized metadata;
+  - relationships, evidence, epistemic categories, AI results;
+  - embedding configurations, jobs;
+  - module ownership.
+- **Dependencies:** M01, M02 (samples and structures of the proposed corpus).
+- **Outputs:** `docs/DOMAIN_MODEL.md` (aggregates, entities, value objects, invariants, identifier formats, conceptual ER diagram) and worked sample records for each initial work.
+- **Acceptance:**
+  1. Every structural pattern in the corpus can be expressed.
+  2. The Phase 3 foundations (RA-10) are present.
+  3. Every glossary concept is mapped or deliberately excluded.
+  4. The owner approves.
+- **Verification:** a walkthrough of journeys J-02–J-08, J-14, J-16 and J-19 against the model.
+- **Resolves:** OQ-06–OQ-12, OQ-16, OQ-17, OQ-25 (model part), OQ-30 (model part).
+
+### M04 — Technical architecture · P1
+- **Scope:**
+  - .NET version, Blazor hosting model, solution and module layout, layer rules, custom Mediator design;
+  - API conventions and contract sharing, data access and migrations, background job mechanism, file store abstraction;
+  - search strategy abstractions, AI ports and runtime topology;
+  - localization and culture persistence, configuration and secrets, Docker Compose topology (including GPU);
+  - security baseline (admin exposure), logging and health checks, URL scheme, verification approach.
+- **Dependencies:** M03 (may overlap).
+- **Outputs:** `docs/ARCHITECTURE.md` and decision entries that approve or reject R-01–R-05, R-12, R-13 and R-16. Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
+- **Acceptance:** every decision M05–M08 needs is recorded and approved.
+- **Verification:** owner review; spike results recorded, if any were run.
+- **Resolves:** OQ-01–OQ-06, OQ-19, OQ-25, OQ-28 (target hardware), OQ-29 (topology). Also defines how multi-user readiness is achieved (INF-18, D-054).
+
+### M05 — UI prototype (Modern Academic, multilingual) · P1
+- **Scope:** the frontend project in its final structure (from M04), with its own `README.md` and `CLAUDE.md`. It covers the theme (light and dark tokens), fonts, shell, home, tradition page, reader layout with research panel, settings, state panels, responsive layouts, and **en/uk/ru** with a selector, persistence and browser detection. Demonstration data is isolated in a clearly named demo provider, labeled in the UI, and disabled in M09 (INT-03). **This is the first functional UI implementation, so language switching and localized UI elements are mandatory here and are not postponed to M09 (D-055).** Editorial drafts may appear, visibly marked as drafts (D-051).
+- **Dependencies:** M04; [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md).
+- **Outputs:** a runnable prototype; screenshots (3 languages × 2 themes × 3 widths); terminology review list; decisions on fonts, icons and script handling.
+- **Acceptance:**
+  1. The review checklist in UI_UX_GUIDELINES §1 passes.
+  2. No hardcoded UI strings remain.
+  3. Language and theme persist across refreshes and sessions.
+  4. Layouts work at 360, 768, 1280 and 1920 px.
+  5. Hebrew (RTL, pointed) and polytonic Greek render correctly (authentic excerpts with provenance only).
+  6. The keyboard and contrast checks pass.
+- **Verification:** build and run; journeys J-01, J-03 (layout), J-11, J-15, J-18; automated accessibility scan.
+- **Resolves:** OQ-21–OQ-24.
+- **Requirements:** UX-01–UX-16, L10N-01–L10N-07, L10N-10, L10N-11.
+
+### M06 — Project bootstrap · P1
+- **Scope:**
+  - **Backend:** the backend solution (module and layer skeleton, custom Mediator, DI, API host, OpenAPI, health checks, configuration validation, logging) with its own `README.md` and `CLAUDE.md`.
+  - **Environment:** Docker Compose (`postgres` with pgvector, `api`, `web`), `.env.example`, frontend↔API wiring.
+  - **Repository:** work in the official repository (D-048, already set up in Prompt 01A). Extend `.gitignore` as needed. **[Recommended]** Add `.gitattributes` to normalize line endings, since container scripts need LF.
+- **Dependencies:** M04, M05.
+- **Outputs:** a running stack; backend docs; updated status line in the root README.
+- **Acceptance:**
+  1. `docker compose up` brings all services up healthy, and readiness includes the database.
+  2. A sample query is dispatched end to end through the custom Mediator.
+  3. No MediatR and no test projects.
+  4. The frontend loads in all three languages.
+- **Verification:** build, compose up, health endpoints, HTTP smoke calls, frontend load.
+- **Requirements:** INF-01–INF-12, INF-14, INF-15, INF-17, INF-18, SEC-02.
+
+### M07 — Database foundation · P1
+- **Scope:** migrations for catalog, texts, references, provenance and licensing, dating, localized metadata and jobs; enable the `vector` and `pg_trgm` extensions; seed the traditions with owner-approved editorial descriptions, labeled *editorial*; read APIs for traditions and works.
+- **Dependencies:** M03, M06.
+- **Acceptance:**
+  1. Migrations apply to an empty database and on top of the previous version.
+  2. The extensions are enabled.
+  3. The M03 sample records can be stored.
+  4. The seed data carries provenance or *editorial* markers.
+- **Verification:** apply migrations, inspect the schema, API smoke checks.
+- **Requirements:** DATA-01–DATA-08, DATA-10, DATA-12, LIB-01, LIB-02, LIB-19 (seeded editorial content is reviewed and marked).
+
+### M08 — Text import pipeline and initial corpus · P1
+- **Scope:** source registry and rights evaluations; file store with hashes; the import adapter contract and adapters for the initial corpus; validation and reports; durable import jobs (retries, recovery); segmentation and reference schemes; reference-based alignment; character counts; curated metadata import; a local-only admin CLI or endpoints; a backup and restore procedure.
+- **Dependencies:** M02, M07.
+- **Acceptance:**
+  1. The initial corpus is imported end to end, with provenance and licenses.
+  2. A text without a rights evaluation is refused.
+  3. Re-importing is idempotent and identifiers stay stable.
+  4. A restart during an import is recovered.
+  5. Stored file hashes verify.
+  6. Backup and restore have been run once.
+- **Verification:** run the imports; restart mid-import; re-import; SQL spot checks; automated API smoke checks of works, versions and segments. Integration tests where data-integrity risk justifies them (D-050), for example idempotent re-import, stable identifiers, hashing and alignment.
+- **Requirements:** IMP-01–IMP-10, LIB-03–LIB-15, LIB-17, INT-02, INT-08, DATA-05, DATA-09, SEC-01, SEC-05.
+
+### M09 — Initial multilingual library UI (first UI release on real data) · P1
+- **Scope:** the UI on real data:
+  - home;
+  - tradition pages (description, timeline, works list);
+  - reader (pagination, selection, deep links, version selector with fallback, Original text and Translations sections, About this text, font size);
+  - settings (UI language, preferred language of texts, theme);
+  - localized metadata with fallback;
+  - every state.
+
+  The demo provider is removed or disabled.
+- **Dependencies:** M05, M08.
+- **Acceptance:**
+  1. **All ten L10N-14 criteria pass.**
+  2. Journeys J-01–J-03, J-05–J-07 and J-11–J-18 pass as smoke scripts.
+  3. The P1 requirements in TL, RDR (except RDR-10 and RDR-11), CLP and L10N pass.
+  4. The owner has reviewed the uk/ru wording.
+- **Verification:** run the stack; manual journeys; accessibility scan; screenshots in 3 languages × 2 themes.
+- **Requirements:** UX-05–UX-15, TL-01–TL-08, RDR-01–RDR-09, RDR-13–RDR-18, RDR-22, L10N-01–L10N-12, L10N-14, L10N-15, CLP-01–CLP-11, INT-07.
+
+### M10 — Search · P1
+- **Scope:** reference parsing per scheme (with localized names where available); exact, phrase and full-text search with language-aware configurations and derived normalization; preferred-language ranking; language filter; scopes; pagination; the search UI (app bar, tradition page, results page).
+- **Dependencies:** M08, M09.
+- **Acceptance:** SRCH-01–SRCH-12 pass on the initial corpus. Limitations are documented for languages without stemming. INF-16 performance baseline is met.
+- **Verification:** scripted queries per language; journey J-04.
+
+### M11 — Local embeddings and similar passages · P1
+- **Scope:**
+  - inference runtime and embedding model selection (with an evaluation for ancient languages);
+  - Compose integration, GPU passthrough checked;
+  - embedding configurations and versioning, analysis-unit strategy, embedding jobs, pgvector indexes;
+  - scoped candidate retrieval;
+  - the *Similar passages* section, labeled as similarity only, with *not yet analyzed* states.
+- **Dependencies:** M08, M09.
+- **Acceptance:**
+  1. CAI-01–CAI-07, CAI-10, CAI-11, CAI-15 and RDR-10 pass.
+  2. Embeddings are stored apart from text, and reindexing works.
+  3. Library features keep working when the AI runtime is down (INF-07).
+- **Verification:** job runs, vector query checks, journey J-08 (similarity part).
+- **Resolves:** OQ-28 (embedding model), OQ-29.
+
+### M12 — Semantic analysis · P1
+- **Scope:**
+  - candidate classification with local models;
+  - explanations of **relationships between passages** (D-056), with evidence and provenance;
+  - **structured, language-independent results with explanation localization** (D-049, CAI-18; recommended mechanism: on demand with persistent caching, R-18);
+  - reanalysis and superseding;
+  - the *AI analysis* section and *How was this generated?*;
+  - quality evaluation (CAI-17) and the final relationship taxonomy.
+- **Dependencies:** M11.
+- **Acceptance:**
+  1. CAI-08, CAI-09, CAI-12, CAI-13, CAI-17, CAI-18, RDR-11 and INT-04–INT-06 pass.
+  2. No unlabeled AI output exists.
+  3. The owner has reviewed sample outputs.
+- **Verification:** analysis job runs, output spot checks, journey J-08 in full.
+- **Resolves:** OQ-28 (generation model), OQ-30. **Phase 1 is complete after M12.**
+
+### M13 — Hinduism expansion · P2
+- **Scope:** source and licensing research for Hindu texts, reference schemes, Devanagari and IAST rendering, adapters, imports, and the tradition page.
+- **Dependencies:** M08, M09.
+- **Acceptance:** Hinduism is browsable and readable, with original-language text and translations where licensed. **LIB-18 is validated:** no core-model redesign; any change carries a decision record.
+
+### M14 — Authentication, authorization, accounts and preference sync · P2
+- **Scope:** decision on the authentication mechanism, roles, accounts, opt-in preference sync, admin operations behind an admin role, and a personal-data policy.
+- **Dependencies:** M09.
+- **Acceptance:** SEC-07–SEC-09, USR-01, USR-02, L10N-13 and journey J-20 pass. Anonymous local use keeps working.
+
+### M15 — UI test automation · P2
+- **Scope:** evaluate Playwright (.NET) against alternatives, automate the MVP journeys, and document how to run the tests locally.
+- **Dependencies:** M09 (best after M12).
+- **Acceptance:** INF-13 passes. The MVP journeys (J-01–J-07, J-11–J-18) run as automated UI tests.
+
+### M16 — Advanced comparative features · P3
+- **Scope:** concept and theme classification (for example cosmology, ethics, afterlife, meaning of life); cross-religious comparisons; the *Related concepts* section; translation-versus-original comparisons; semantic and hybrid search; candidate future UI (parallel reading, lexical and morphological view, relationship graphs) as scoped by the owner.
+- **Dependencies:** M12.
+- **Acceptance:** defined when the milestone is planned. Requirements: SRCH-13, SRCH-14, SRCH-16, CAI-14, CAI-16, RDR-12, RDR-19–RDR-21, UX-17 (selected).
+
+### M17 — AI Research Assistant · P3
+- **Scope:** question answering over the corpus with retrieval, evidence citations, epistemic categories, citation verification and language handling.
+- **Dependencies:** M12 (builds on M16).
+- **Acceptance:** RA-01–RA-11 pass. The example research questions in the brief are answered with verifiable citations, or with an explicit statement that the evidence is insufficient.
+
+## 5. Cross-cutting, at any time with owner approval
+
+- ~~Initialize Git~~ **Done** in Prompt 01A: the repository is connected to the official GitHub repository (D-048). Commit and push as each task requires; never force-push.
+- Keep the documentation current: README status, decisions, open questions.
+- Expand the corpus incrementally after M08, once the pipeline and domain model are validated.

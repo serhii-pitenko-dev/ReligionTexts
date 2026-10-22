@@ -1,0 +1,139 @@
+# ReligionTexts .gitignore
+# Policy: docs/DECISIONS.md D-048. Never commit secrets, local AI models, downloaded corpora,
+# generated datasets, database files or Docker volumes. Commit templates (e.g. .env.example) instead.
+
+# ---------------------------------------------------------------------------
+# .NET build outputs
+# ---------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+publish/
+artifacts/
+*.nupkg
+*.snupkg
+.nuget/
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# ---------------------------------------------------------------------------
+# Visual Studio, VS Code, JetBrains Rider, other IDE local state
+# ---------------------------------------------------------------------------
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.rsuser
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.code-workspace
+.idea/
+*.DotSettings.user
+*.sln.iml
+.history/
+
+# Claude Code: personal local settings (shared project settings may be committed)
+.claude/settings.local.json
+
+# ---------------------------------------------------------------------------
+# Environment-specific configuration, secrets and credentials
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+appsettings.*.local.json
+secrets.json
+*.secret
+*.secrets
+secrets/
+credentials.json
+*.pfx
+*.p12
+*.key
+*.pem
+*.publishsettings
+*.azurePubxml
+*.pubxml.user
+
+# ---------------------------------------------------------------------------
+# Temporary files, caches, OS files
+# ---------------------------------------------------------------------------
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+*.log
+tmp/
+temp/
+.cache/
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+node_modules/
+playwright-report/
+test-results/
+.playwright/
+
+# ---------------------------------------------------------------------------
+# Local AI models and runtime caches
+# ---------------------------------------------------------------------------
+# Root-anchored: Git on Windows ignores case, and .NET projects often have code folders named "Models/".
+/models/
+/ai-models/
+.ollama/
+*.gguf
+*.ggml
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+# ---------------------------------------------------------------------------
+# Downloaded religious text corpora, raw source files, large generated data
+# (provenance lives in the database and import records, not in Git)
+# ---------------------------------------------------------------------------
+/data/
+/corpora/
+/sources-raw/
+/downloads/
+/generated/
+/exports/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# ---------------------------------------------------------------------------
+# Local database storage, dumps and Docker volumes
+# ---------------------------------------------------------------------------
+/volumes/
+/.docker-data/
+pgdata/
+postgres-data/
+*.dump
+*.backup
+*.sql.gz
+/backups/

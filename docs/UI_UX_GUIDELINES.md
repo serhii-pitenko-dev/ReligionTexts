@@ -1,0 +1,750 @@
+# UI/UX Guidelines — ReligionTexts
+
+**Status:** v1.1 (reconciled in Prompt 01A) · **Last updated:** 2026-10-22
+Related: [REQUIREMENTS](REQUIREMENTS.md) (UX, RDR, TL, L10N, CLP) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
+
+This is the practical design specification for the Blazor + MudBlazor frontend. It defines principles, tokens, layouts and behavior. It contains **no component code**.
+
+**What is approved here:** only statements that cite an approved decision (D-xxx) or an approved requirement. Everything else is a **design proposal** that the M05 UI prototype must validate, whether or not it carries an explicit **[R]**. That covers layouts, wireframes, tokens beyond the approved palette, component names, sizes and wording examples (D-057).
+
+---
+
+## 1. Modern Academic design philosophy
+
+ReligionTexts should feel like a **modern scholarly research platform**: a digital humanities reading room. It must not look like a religious promotional site or an enterprise admin dashboard (D-009).
+
+**The interface communicates:** academic credibility · neutrality · clarity · readability · historical depth · modern technology · research orientation.
+
+**Principles:**
+1. **Content first.** Religious texts are the visual focus. Chrome recedes.
+2. **Calm, neutral surfaces**: warm off-white backgrounds, white reading surfaces, restrained accents.
+3. **Typography carries the design**: elegant serif for texts, clear sans-serif for the interface.
+4. **Structure through whitespace and thin borders**, not heavy shadows or boxes.
+5. **Explicit honesty**: uncertainty, language, provenance and AI origin are always visible and never decorative.
+6. **Equal treatment** of all traditions: the same layout, icon style and color treatment for each (INT-01).
+
+**Avoid:** heavy gradients · heavy or decorative animation · ornamental backgrounds · excessive religious iconography · dense dashboard grids · KPI tiles · color-coded religions (D-047) · stock imagery of worship.
+
+**Review checklist** (used in M05 and in every UI milestone):
+- [ ] Is the text, not the chrome, the first thing the eye lands on?
+- [ ] Is any tradition visually privileged?
+- [ ] Does anything rely on color alone?
+- [ ] Is every AI output labeled and contained (§12.3)?
+- [ ] Are the language and version of every displayed text stated?
+- [ ] Is anything clickable that doesn't work yet (D-038)?
+- [ ] Does the screen work in light and dark themes, in en, uk and ru, and at 360 px?
+
+## 2. Color palette
+
+### 2.1 Approved base palette (light theme, D-010)
+
+| Purpose | Color | Usage rules |
+|---|---|---|
+| Background | `#F7F6F2` | Page background, navigation drawer background |
+| Surface | `#FFFFFF` | Cards, reading panel, research panel, dialogs, app bar |
+| Primary | `#243C48` | Headings, primary buttons, active navigation indicator, wordmark |
+| Accent | `#237C7A` | Links (always underlined or otherwise marked), focus ring, selected tab indicator, interactive highlights |
+| Secondary Highlight | `#B3925D` | **Decorative accents** (D-052): rules, ornaments, timeline uncertainty bands. Never for text, required UI boundaries or other functional elements (see §2.3–§2.4). |
+
+### 2.2 Derived tokens, light theme **[R]** (R-09)
+
+Contrast ratios use the WCAG 2.x relative-luminance formula. They were recomputed with a script in Prompt 01A; the full matrix of backgrounds and states is in §2.4. Re-check them with the real components in M05.
+
+| Token | Value | Use | Contrast |
+|---|---|---|---|
+| `text-primary` | `#1F2529` | Body and reading text | 15.5:1 on surface · 14.3:1 on background |
+| `text-secondary` | `#5A6670` | Metadata, captions, passage numbers | 5.9:1 on surface · 5.4:1 on background |
+| `primary` (base) | `#243C48` | See above | 11.6:1 on surface · 10.7:1 on background |
+| `accent` (base) | `#237C7A` | Links, focus | 4.96:1 on surface · 4.58:1 on background (AA, tight margin: prefer links on surface) |
+| `highlight-strong` | `#8A6A35` | **Functional non-text elements** in the highlight hue, such as the selected-passage marker and icons (D-052). As text, only on surface, background or hover. | At least 3.96:1 on every light background and state (§2.4) |
+| `highlight-text` | `#7E6030` | Gold-colored **text** on any light background (R-19) | At least 4.61:1 everywhere (§2.4) |
+| `highlight-tint` | `#F1EBE2` | Selected-passage background | `text-primary` on it: 13.1:1 |
+| `hover` | `#F6F7F8` | Hover background for list rows and passages (primary at 4% over surface) | `text-primary` on it: 14.5:1 |
+| `selected-hover` | `#E9E4DC` | Hover on the selected passage (primary at 4% over `highlight-tint`) | `text-primary` on it: 12.3:1 |
+| `info-tint` | `#EDF2F6` | Background of informational notices (info at 8% over surface) | `text-primary` on it: 13.8:1 |
+| `border-subtle` | `#E3DFD6` | Card borders, dividers (decorative) | Not used for required boundaries |
+| `border-input` | `#7D858B` | Input outlines and other required component boundaries | 3.75:1 on surface · 3.47:1 on background |
+| `ai-surface` | `#EEF3F5` | Background of AI-generated content containers | `text-primary` on it: about 13.9:1 |
+| `ai-border` | `#5B7F95` | Dashed border of AI containers | 3.8:1 on `ai-surface` · 4.3:1 on surface |
+| `info` | `#245E8F` | Informational notices (for example fallback notices) | 6.8:1 on surface |
+| `success` | `#2E7D32` | Success states | 5.1:1 on surface |
+| `warning` | `#9A4D00` | Warnings | 6.1:1 on surface |
+| `error` | `#B3261E` | Errors, validation | 6.5:1 on surface |
+| `disabled` | `#9AA1A6` | Disabled controls (exempt from contrast rules; always paired with a disabled state) | n/a |
+
+### 2.3 Rules
+
+- **Secondary Highlight `#B3925D` is for decorative accents only (D-052).** It measures 2.31–2.92:1 on the light backgrounds, which fails both text contrast (4.5:1) and non-text contrast (3:1).
+- **Functional gold elements** use `highlight-strong` `#8A6A35` for non-text elements and `highlight-text` `#7E6030` for text (§2.4).
+- **Accent links** pass only on background, surface and hover (4.58–4.96:1). On tinted containers (selected passage, AI container, notices) they fall to 3.92–4.43:1, so links there use `primary`, always underlined.
+- Never encode meaning in color alone (D-047). Pair color with an icon, a label, a shape or a pattern.
+- No per-religion colors (D-047). Traditions share the same neutral treatment.
+- Hover and pressed states use the `hover` and `selected-hover` tokens, or MudBlazor's opacity overlays on the existing token, set to match those tokens. Do not introduce new hues.
+
+### 2.4 Contrast verification against backgrounds and component states (D-052)
+
+Computed on 2026-10-22 with the WCAG 2.x formula. Required minimums: **4.5:1** for normal text, **3:1** for large text and non-text elements (markers, borders, focus rings, icons). In the original, cells below the minimum for their intended use are bold.
+
+**Light theme**
+
+| Foreground | background `#F7F6F2` | surface `#FFFFFF` | selected `#F1EBE2` | ai-surface `#EEF3F5` | hover `#F6F7F8` | selected-hover `#E9E4DC` | info-tint `#EDF2F6` |
+|---|---|---|---|---|---|---|---|
+| text-primary `#1F2529` | 14.33 | 15.50 | 13.08 | 13.86 | 14.45 | 12.25 | 13.75 |
+| text-secondary `#5A6670` | 5.44 | 5.88 | 4.97 | 5.26 | 5.49 | 4.65 | 5.22 |
+| primary `#243C48` | 10.70 | 11.57 | 9.76 | 10.34 | 10.79 | 9.14 | 10.27 |
+| accent `#237C7A` (text) | 4.58 | 4.96 | **4.18** | **4.43** | 4.62 | **3.92** | **4.40** |
+| highlight `#B3925D` | **2.70** | **2.92** | **2.47** | **2.61** | **2.72** | **2.31** | **2.59** |
+| highlight-strong `#8A6A35` (as text) | 4.63 | 5.01 | **4.23** | **4.48** | 4.67 | **3.96** | **4.44** |
+| highlight-strong `#8A6A35` (non-text) | 4.63 | 5.01 | 4.23 | 4.48 | 4.67 | 3.96 | 4.44 |
+| highlight-text `#7E6030` | 5.39 | 5.83 | 4.92 | 5.21 | 5.43 | 4.61 | 5.17 |
+| border-input `#7D858B` (non-text) | 3.47 | 3.75 | 3.16 | 3.35 | 3.50 | **2.96** | 3.33 |
+| ai-border `#5B7F95` (non-text) | 3.95 | 4.27 | 3.61 | 3.82 | 3.98 | 3.38 | 3.79 |
+| info `#245E8F` | 6.32 | 6.83 | 5.77 | 6.11 | 6.37 | 5.40 | 6.06 |
+| success `#2E7D32` | 4.74 | 5.13 | **4.33** | 4.58 | 4.78 | **4.05** | 4.55 |
+| warning `#9A4D00` | 5.65 | 6.11 | 5.16 | 5.46 | 5.70 | 4.83 | 5.42 |
+| error `#B3261E` | 6.04 | 6.54 | 5.52 | 5.84 | 6.09 | 5.17 | 5.80 |
+
+**Dark theme**
+
+| Foreground | background `#161B1E` | surface `#1E2428` | raised `#252C31` | selected `#323431` | ai-surface `#1F2A30` | hover `#252D31` | selected-hover `#383C3A` |
+|---|---|---|---|---|---|---|---|
+| text-primary `#E6E3DC` | 13.55 | 12.24 | 11.05 | 9.80 | 11.44 | 10.94 | 8.74 |
+| text-secondary `#A9B1B6` | 7.98 | 7.21 | 6.51 | 5.78 | 6.74 | 6.44 | 5.15 |
+| primary `#8FB3C4` | 7.78 | 7.03 | 6.35 | 5.63 | 6.57 | 6.28 | 5.02 |
+| accent `#4FB3AF` | 6.94 | 6.28 | 5.66 | 5.03 | 5.87 | 5.61 | **4.48** |
+| highlight `#C9A974` (functional) | 7.78 | 7.03 | 6.34 | 5.63 | 6.57 | 6.28 | 5.02 |
+| highlight `#B3925D` (decorative) | 5.94 | 5.37 | 4.84 | 4.30 | 5.02 | 4.80 | 3.83 |
+| border-input `#6B757C` (non-text) | 3.69 | 3.33 | 3.01 | **2.67** | 3.11 | **2.98** | **2.38** |
+| ai-border `#7FA3B8` (non-text) | 6.48 | 5.85 | 5.28 | 4.69 | 5.47 | 5.23 | 4.18 |
+| success / warning / error | ≥ 8.63 | ≥ 7.80 | ≥ 7.04 | ≥ 6.24 | ≥ 7.29 | ≥ 6.96 | ≥ 5.56 |
+
+**Rules derived from the matrix:**
+1. `#B3925D` is never functional, in either theme (D-052). Dark-theme functional gold is `#C9A974`.
+2. `#8A6A35` is valid for **every non-text use** in the light theme, including the selected and hover states (minimum 3.96:1). It is valid for **text** only on background, surface and hover. Gold text elsewhere uses `#7E6030`.
+3. Links and accent-colored text inside tinted containers (selected passage, AI container, notices) use `primary`. In the dark theme, avoid accent text on `selected-hover`.
+4. Form inputs are never placed on the selected or hover backgrounds. Their borders fail there.
+5. Status colors (success, warning, error) are used as text only on background, surface, `ai-surface` or `info-tint`. Elsewhere, show an icon plus `text-primary`.
+6. Focus rings (`accent`) pass 3:1 against every background and state: at least 3.92:1 in light and 4.48:1 in dark.
+7. M05 re-checks these pairs with the real MudBlazor components, because hover, ripple and disabled overlays may differ from the tokens above.
+
+## 3. Light and dark themes
+
+**Requirements (D-011, UX-03):** both themes are complete, with the same Modern Academic character. A theme switcher sits in the app bar. The preference is preserved locally before authentication exists (D-042). **[R]** Use browser local storage (R-17).
+
+**Behavior [R]:**
+- Preference values: `light` | `dark` | `system`. With no stored choice, `system` applies (the OS `prefers-color-scheme`).
+- The app bar toggle switches between light and dark. Settings also offers *Use system setting*.
+- **No flash of the wrong theme.** Apply the stored theme before first render. For WebAssembly, a tiny inline script in the host page sets the root background and a theme attribute before Blazor starts.
+
+### 3.1 Dark theme tokens **[R]**
+
+Muted and comfortable for long reading. No pure black, no pure white.
+
+| Token | Value | Contrast |
+|---|---|---|
+| `background` | `#161B1E` | n/a |
+| `surface` | `#1E2428` | n/a |
+| `surface-raised` | `#252C31` | Dialogs, menus |
+| `text-primary` | `#E6E3DC` | 12.2:1 on surface · 13.5:1 on background |
+| `text-secondary` | `#A9B1B6` | 7.2:1 on surface |
+| `primary` | `#8FB3C4` | 7.0:1 on surface (filled buttons use dark text `#161B1E`) |
+| `accent` | `#4FB3AF` | 6.3:1 on surface |
+| `highlight` | `#C9A974` | 7.0:1 on surface |
+| `highlight-tint` | `#323431` | `text-primary` on it: about 9.8:1 |
+| `hover` | `#252D31` | `text-primary` on it: 10.9:1 (primary at 6% over surface) |
+| `selected-hover` | `#383C3A` | `text-primary` on it: 8.7:1 |
+| `border-subtle` | `#333B41` | Decorative |
+| `border-input` | `#6B757C` | 3.3:1 on surface |
+| `ai-surface` | `#1F2A30` | `text-primary` on it: about 11.4:1 |
+| `ai-border` | `#7FA3B8` | 5.5:1 on `ai-surface` |
+| `success` / `warning` / `error` | `#81C784` / `#E0B565` / `#F2B8B5` | 7.8:1 / 8.2:1 / 9.2:1 on surface |
+| `info` | uses dark `primary` | n/a |
+
+Dark theme rules: elevation is shown with slightly lighter surfaces, not shadows. Symbols and icons use `currentColor` so they adapt. Original-language fonts must stay legible: check thin Hebrew points and Greek diacritics at small sizes.
+
+## 4. Typography
+
+**Roles (D-037):**
+
+| Role | Family type | Used for |
+|---|---|---|
+| UI | Sans-serif | Navigation, controls, metadata, labels, tables, notices |
+| Reading | Serif | Religious texts, long descriptions, page titles (H1–H2) |
+| Script-specific | Per script | Greek (polytonic), Hebrew (pointed and cantillated), Devanagari, later CJK and Tibetan |
+
+**Candidate fonts [R]** (R-10, OQ-22). All are believed to be under the SIL Open Font License 1.1. Confirm the license file before adoption and self-host the fonts, with no third-party CDN.
+
+| Role | Candidates | Coverage notes |
+|---|---|---|
+| UI sans | Inter **or** IBM Plex Sans | Latin, Cyrillic, Greek |
+| Reading serif | Literata **or** Noto Serif | Latin (with diacritics for Pali and IAST), Cyrillic, Greek |
+| Greek (polytonic) | Gentium Plus (fallback: Noto Serif) | Full polytonic Greek |
+| Hebrew (pointed, cantillation) | Ezra SIL **or** Noto Serif Hebrew | Vowel points, cantillation marks |
+| Devanagari (Sanskrit) | Noto Serif Devanagari | Load on demand |
+| Later: CJK, Tibetan, Syriac | Noto Serif CJK / Tibetan / Syriac | Large files: load on demand only |
+
+**Script selection by language tag:** apply font stacks with `:lang()` selectors that match the BCP 47 `lang` attribute set on every text container. Examples: `:lang(hbo)`, `:lang(he)`, `:lang(arc)` → Hebrew stack; `:lang(grc)` → Greek stack; `:lang(sa)` → Devanagari stack, except `sa-Latn` (IAST), which uses the Latin reading serif.
+
+**Do not subset original-language fonts aggressively.** Subsetting can drop rare combining marks.
+
+**Type scale [R]** (base 16 px):
+
+| Style | Size / line height | Family |
+|---|---|---|
+| H1 (page title) | 2.0 rem / 1.25 | Reading serif |
+| H2 (section) | 1.5 rem / 1.3 | Reading serif |
+| H3 | 1.25 rem / 1.35 | UI sans, semibold |
+| H4 | 1.125 rem / 1.4 | UI sans, semibold |
+| Body | 1.0 rem / 1.5 | UI sans |
+| Body small | 0.875 rem / 1.45 | UI sans |
+| Caption / metadata | 0.8125 rem / 1.4 (minimum 12 px) | UI sans, `text-secondary` |
+| **Reading text (default)** | **1.125 rem (18 px) / 1.7** | Reading serif |
+
+**Reading rules:**
+- Measure: maximum about **70 characters** per line for Latin, Cyrillic and Greek.
+- Pointed Hebrew with cantillation needs a larger line height (about 1.9–2.0) and a size factor of about 1.1–1.15×. Devanagari needs a line height of about 1.8. Tune per font in M05.
+- Reader font-size steps: **16 · 18 (default) · 20 · 22 · 24 · 28 px** (RDR-13). The step applies to the reading text and to research-panel excerpts.
+- Passage numbers use the UI sans in small size, `text-secondary` and **tabular numerals**. They never touch the text baseline in a way that breaks RTL flow.
+- Avoid all-caps for long Cyrillic or Greek labels. Use italics sparingly.
+
+## 5. MudBlazor theming principles
+
+- **One theme definition** (`MudTheme`: light palette, dark palette, typography, layout properties) in a single place. `MudThemeProvider` switches dark mode from the stored preference. Components never hardcode colors (UX-02).
+- **Palette mapping [R]:**
+
+| Approved name | MudBlazor palette slot |
+|---|---|
+| Primary | `Primary` |
+| Accent | `Secondary` |
+| Secondary Highlight | `Tertiary` |
+| Background | `Background` |
+| Surface | `Surface` |
+
+  Also set `AppbarBackground` = Surface, `AppbarText` = Primary, `TextPrimary`/`TextSecondary` from §2.2, `Divider` = `border-subtle`, `LinesInputs` = `border-input`, and `Info`/`Success`/`Warning`/`Error` from §2.2 and §3.1.
+  ⚠ The approved name *Secondary Highlight* is **not** MudBlazor's `Secondary` slot. Keep this mapping documented in code comments to avoid confusion. Because `#B3925D` is decorative only (D-052), use the `Tertiary` slot only for decorative elements. Functional gold elements use the custom tokens `highlight-strong` and `highlight-text`.
+- Palette property names differ between MudBlazor versions. Verify them against the version chosen at bootstrap (M06).
+- **Custom tokens** not covered by MudBlazor (`highlight-strong`, `highlight-tint`, `ai-surface`, `ai-border`, reading font stacks) are CSS custom properties in one stylesheet, with light and dark values switched by the theme attribute on the root element.
+- **Calm components [R]:**
+  - Elevation 0–1. Prefer 1 px borders to shadows.
+  - Border radius 4–6 px.
+  - Disable the ripple effect or keep it subtle.
+  - Keep transitions short (≤150 ms) and respect `prefers-reduced-motion`.
+- **Button hierarchy:** one filled Primary button per view at most, for the main action. Secondary actions are outlined or text buttons.
+- **Shared components** (UX-14):
+
+| Component | Purpose |
+|---|---|
+| `PassageView` | One passage with its number, `lang`/`dir`, selection state |
+| `LanguageBadge` | The actual language of a text or value |
+| `VersionLabel` | Text version title, translator and year |
+| `HistoricalDate` | Localized BCE/CE date with qualifiers and uncertainty |
+| `MetadataList` | Consistent label/value lists |
+| `StatePanel` | Loading, empty, error, no results, unavailable, not analyzed |
+| `AiContentContainer` | The only way AI output is rendered |
+| `FallbackNotice` | Explains a fallback to another language or version |
+| `ProvenanceInfo` | *About this text* and *How was this generated?* |
+
+## 6. Spacing and visual hierarchy
+
+- **4 px base grid.** Spacing scale: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64. In MudBlazor's spacing classes one unit is 4 px.
+- **Page gutters:** desktop 32 px · tablet 24 px · phone 16 px.
+- **Max widths:** the three-column shell is about 1600 px. The reading column is limited by measure (about 70 ch). The research panel is at least 340 px wide.
+- **Hierarchy:** one H1 per page. Section headings follow a strict order. Metadata uses small secondary text. Visible separation between the *authentic text area* and *UI chrome* is a priority.
+- **Cards:** Surface background, 1 px `border-subtle`, radius 6 px, elevation 0, 16–24 px padding.
+- **Density:** comfortable. List rows have at least 44 px touch height. Avoid multi-column dense tables. Prefer stacked metadata for works.
+
+## 7. Navigation
+
+**App bar (top, all pages), left to right:**
+1. Wordmark *ReligionTexts*, linking home.
+2. *(From M10)* global search field. **Not shown before search exists** (D-038).
+3. Spacer.
+4. Language selector (§18).
+5. Theme toggle (labeled icon button).
+6. Settings link (preferences).
+
+**Left navigation panel (desktop):** shows **only implemented destinations**:
+- Home
+- Traditions: Christianity, Judaism, Buddhism, each a direct link
+- Search (from M10)
+- *(Later)* Sources and licenses
+
+The active item uses a Primary indicator bar together with a weight change, not color alone.
+
+**Breadcrumbs** on tradition, work and reader pages: Tradition › (Collection) › Work › Division (RDR-06).
+
+**Responsive behavior:**
+
+| Width | Navigation panel |
+|---|---|
+| ≥1280 px | Permanent drawer, 264–280 px. In the reader it collapses to a rail by default to give the text space [R]. |
+| 600–1279 px | Rail or temporary drawer |
+| <600 px | Temporary drawer opened from a menu button in the app bar |
+
+**URLs [R]** (finalized in M04, R-12):
+- URLs are culture-neutral: **no language prefix**. The UI language is a user preference, so links work across languages.
+- Readable keys, for example `/traditions/buddhism`, `/works/dhammapada`, and a reader route carrying the work, version key and reference.
+- The reading context lives entirely in the URL.
+
+**Focus management:** after navigation, focus moves to the page H1. Opening a drawer moves focus into it, and closing it returns focus to the trigger.
+
+## 8. Homepage layout
+
+Three unequal areas (UX-05). Only the center is functional in the first iteration.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ ReligionTexts                                        [English ▾]  [◐]  [⚙]        │ app bar
+├─────────────┬────────────────────────────────────────────────────┬───────────────┤
+│ Home        │  Religious traditions                    (H1 serif) │  RIGHT PANEL  │
+│ Traditions  │  Short neutral introduction to the platform         │  (reserved)   │
+│  Christian. │  (editorial, localized)                             │               │
+│  Judaism    │  ┌───────────────┐ ┌───────────────┐ ┌───────────────┐│  Phase 1:     │
+│  Buddhism   │  │   [symbol]    │ │   [symbol]    │ │   [symbol]    ││  static note  │
+│             │  │  ⟨Tradition⟩  │ │  ⟨Tradition⟩  │ │  ⟨Tradition⟩  ││  or empty —   │
+│             │  │  2–3 line     │ │  2–3 line     │ │  2–3 line     ││  no controls  │
+│             │  │  introduction │ │  introduction │ │  introduction ││               │
+│             │  │  Explore →    │ │  Explore →    │ │  Explore →    ││               │
+│             │  └───────────────┘ └───────────────┘ └───────────────┘│               │
+│   ~272 px   │               fluid, min ~640 px                    │   ~272 px     │
+└─────────────┴────────────────────────────────────────────────────┴───────────────┘
+```
+
+- **Left and right panels have about the same width.** The center is significantly wider.
+- **Tradition cards** (UX-06): equal size, the same monochrome symbol style (OQ-23) and the same structure. The whole card is one link whose accessible name is the tradition name. The introduction is localized **editorial content** (D-051, LIB-19), drafted from verifiable sources, styled as UI text rather than as a primary religious text, and visibly marked *draft* until reviewed.
+- **Card order [R]:** alphabetical by localized name, as a neutral rule. Alternatively, the fixed order from the brief (Christianity, Judaism, Buddhism). Owner to confirm in M05.
+- **Right panel (reserved for facts and quotations):**
+  - It must not contain interactive controls (D-038).
+  - **[R]** Phase 1: keep the column to preserve the approved proportions, and fill it with a short static, localized *About ReligionTexts* note (research tool, neutrality, provenance), or leave it visually empty.
+  - Quotations may appear only later, and only as authentic, sourced passages linked to the reader (INT-03).
+- **Tablet:** the left panel becomes a rail or drawer. Cards wrap to two columns. The right panel moves below the cards.
+- **Phone:** cards stack in one column. The right panel follows below or is hidden.
+
+## 9. Tradition overview page
+
+```
+Home › ⟨Tradition⟩
+[symbol]  ⟨Tradition⟩                                                    (H1)
+⟨Short description — editorial, localized; language marker if fallback⟩
+┌ Search in ⟨Tradition⟩ ──────────────────────────────────── [Search] ┐   ← from M10 only
+Historical timeline (H2)                [Timeline | List]   [legend / event-type toggles]
+┌──────────────────────────────────────────────────────────────────────┐
+│  (scaled BCE/CE axis — see §10)                                      │
+└──────────────────────────────────────────────────────────────────────┘
+Works (H2)          Sort: [Collection order ▾]               ⟨n⟩ works
+┌──────────────────────────────────────────────────────────────────────┐
+│ ⟨Work title⟩  ·  ⟨original title⟩                       [Read →]     │
+│ Attribution: ⟨traditional: …⟩ · ⟨scholarly: …⟩                      │
+│ Composition: ⟨date or range⟩  [disputed]                             │
+│ ⟨n⟩ characters (⟨version label⟩)                                     │
+│ Original: [⟨LANG⟩] available · Translations: [EN] [RU] …             │
+│ Canonical in: ⟨canon / community⟩  (or: non-canonical, …)            │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+- The description is neutral **editorial text** (D-051, LIB-19). It carries a small *Editorial* label, its sources are available on request, and drafts are marked *draft*. A metadata fallback shows a language marker (L10N-09).
+- The **search box** appears only once search exists (M10). Its scope defaults to this tradition (SRCH-10).
+- **Works list** (UX-08):
+  - Each entry shows title (localized plus original), attribution with its type, a typed date with uncertainty, character count with its version, original language, availability badges and canonical context.
+  - **[R]** Group entries by collection or canon section where defined (for example the divisions of a canon).
+  - Sort options: collection order (default), date, title.
+  - Long lists are paginated on the server.
+- **Shared works** appear in every associated tradition, with that tradition's naming and canonical context where available (LIB-05).
+
+## 10. Historical timeline
+
+**Goal:** show when texts were composed, redacted, copied, edited and translated, without overstating certainty (TL-01–TL-08, D-046).
+
+```
+          1000 BCE        500 BCE          1 BCE │ 1 CE          500 CE         1000 CE
+⟨Work A⟩     ├──────────────────┤ composition · scholarly             ◆ ms.
+             ┆  ●c. ⟨date⟩ composition · traditional          [Disputed ▾]
+⟨Work B⟩                          ├────╌╌╌┤ composition            ▲ translation
+⟨Work C⟩                                      ◁──── before ⟨date⟩ (terminus ante quem)
+Legend:  ├──┤ range   ● c. approximate   ╌╌ uncertain extent   ◆ manuscript   ▲ translation   ▨ redaction
+```
+
+- **Axis:** BCE/CE, no year zero, localized era labels (en *BCE/CE*, uk *до н. е./н. е.*, ru *до н. э./н. э.*). Ticks per century, finer when zoomed in.
+- **Marks** use distinct shapes and line styles, plus text labels. They never rely on color alone (TL-03, TL-04):
+
+| Event | Mark |
+|---|---|
+| Composition range | Solid band |
+| Approximate composition date | Point with *c.* |
+| Redaction | Hatched band |
+| Manuscript | Diamond |
+| Edition | Square |
+| Translation | Triangle |
+| Uncertain extent | Dashed ends |
+| Terminus | Open-ended arrow |
+
+- **Default layers [R]:** composition and redaction are shown. Manuscript, edition and translation layers can be switched on in the legend, to reduce clutter.
+- **Disputed chronology:** several hypotheses share one lane. Each is labeled *traditional* or *scholarly*, together with a **Disputed** badge. A keyboard-accessible popover shows the date text, hypothesis type, basis and source.
+- **Interaction:** activating an entry opens the work (TL-06). Zoom (fit all, in, out) and pan support long spans. Any non-linear or compressed section is visibly marked (TL-08).
+- **List view** (TL-07): a table with Work | Event | Date | Hypothesis type | Source. **[R]** It is the default on phones.
+- Undated works are listed under *Undated*, never placed arbitrarily.
+- **Implementation note [R]:** MudBlazor's timeline component is a vertical event list, not a scaled axis. Expect a custom SVG-based component. Add a charting library only if justified.
+
+## 11. Text Reader
+
+The most important screen (RDR-01–RDR-22). Desktop layout:
+
+```
+┌ app bar ───────────────────────────────────────────────────────────────────────────┐
+├rail┬───────────────────────────────────────────────────────────────────────────────┤
+│ ≡  │ ⟨Tradition⟩ › ⟨Collection⟩ › ⟨Work⟩ › ⟨Division⟩                    breadcrumb  │
+│    │ ⟨Work title⟩ (H1)   ⟨original title⟩                                           │
+│    │ [⟨Version title⟩ · ⟨translator, year⟩ ▾]  [EN]  [About this text]  [A− A+]     │
+│    │ ⓘ No Ukrainian translation is available. Showing: English — ⟨title⟩. [Change]  │ ← only on fallback
+│    ├───────────────────────────────────────────────┬───────────────────────────────┤
+│    │ MAIN READING PANEL (~60 %)                    │ RESEARCH PANEL (~40 %, ≥340px) │
+│    │  ⟨Division heading⟩                           │ ⟨ref⟩ · ⟨version⟩ · [EN]       │
+│    │  1  ⟨passage text⟩                            │ ───────────────────────────── │
+│    │  2  ⟨passage text⟩                            │ ▾ Original text    [GRC]       │
+│    │ ▌3  ⟨selected passage — tint + marker⟩        │    ⟨aligned original passage⟩  │
+│    │  4  ⟨passage text⟩                            │ ▸ Translations (⟨n⟩)           │
+│    │  …                                            │ ▸ Similar passages   (M11+)    │
+│    │                                               │ ▸ AI analysis        (M12+)    │
+│    │  [‹ Previous]   ⟨Division n of N⟩ ▾   [Next ›]│                               │
+└────┴───────────────────────────────────────────────┴───────────────────────────────┘
+```
+
+**Header:**
+- Breadcrumb, then the H1 with the localized title (and the original title in secondary style).
+- **Version selector** (RDR-07): grouped by language, with the preferred language first, then English, then the others. Original-language versions are marked *Original language*. Each option shows its kind, translator or editor, and year.
+- `LanguageBadge`, *About this text* (provenance and license, RDR-16) and the font-size control (RDR-13).
+- **Fallback notice** (CLP-05), only when the shown version is not in the preferred content language (§20).
+
+**Main reading panel:**
+- Passages appear in reading order. Each shows its number or reference (small sans, secondary) and its text (reading serif, with `lang`/`dir` set).
+- Structural division headings (chapter, vagga, tractate chapter) appear as headings within the text.
+- The reading column is limited to the reading measure and centered in its panel on very wide screens.
+- **Selection:** click, tap, Enter or Space. The arrow keys move the selection (RDR-18).
+  - *Selection* uses `highlight-tint` plus a 3 px `highlight-strong` marker plus a programmatic state.
+  - *Focus* uses the accent focus ring.
+  - The two are always visually distinct.
+- **Pagination** (RDR-02):
+  - **[R]** One page per structural division (chapter, vagga, …), with sub-pages for very long divisions (OQ-25).
+  - Previous and next buttons, plus a division picker.
+  - On a page change, the panel scrolls to the top and selects the first passage, unless a target reference was requested (RDR-03).
+- **URL:** reflects the work, version, division and selected passage (RDR-05, R-12). Selection changes replace the history entry; page changes push one **[R]**.
+
+**Research panel:**
+- A sticky header shows the selected passage's reference, version and language.
+- Sections are stacked and collapsible **[R]**, and their open or closed state is remembered locally. **A section appears only once its feature exists** (D-038):
+
+| Section | From |
+|---|---|
+| Original text | M09 |
+| Translations | M09 |
+| Similar passages | M11 |
+| AI analysis | M12 |
+| Related concepts | P3 |
+
+- Selecting a passage updates the panel without a navigation (RDR-04). The panel shows its own loading state while the rest of the reader stays interactive.
+
+## 12. Contextual analysis panels
+
+### 12.1 Original text
+- Shows the aligned original-language passage(s) with label *Original text · ⟨language⟩ · ⟨edition⟩*, RTL where needed and the script font stack.
+- **1:n alignments** show every aligned segment. Several original-language versions (for example a Hebrew edition and an ancient Greek version) are each labeled separately.
+- States: *not available*, *not aligned* (with an *Open original version* link), *earliest attested language* (CLP-09).
+
+### 12.2 Translations
+- Lists the aligned passage in the other versions. The preferred language comes first, then English, then the rest. Each entry shows `VersionLabel` and `LanguageBadge`, plus an action: *Read in this version*.
+- Shows the first ⟨n⟩ entries with a *Show all* link.
+
+### 12.3 AI content container (applies everywhere)
+
+```
+┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐  ai-surface, dashed ai-border
+╎ [AI icon] AI-generated · ⟨model short name⟩ · ⟨date⟩ ╎
+╎ ⟨AI prose⟩                                            ╎
+╎ Evidence: [⟨ref A, version⟩] [⟨ref B, version⟩]      ╎
+╎ Limitations: ⟨e.g., compared via English translations⟩╎
+╎ How was this generated? ›                             ╎
+└╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
+```
+
+- **All** AI output is rendered only through this container (UX-13, INT-04). The label is text, not only an icon or a color.
+- Authentic passage text is never rendered *inside* AI prose as if it were the AI's words. Passages are referenced through citation chips that open the reader.
+- AI renderings or paraphrases of a passage are labeled *AI rendering, not a published translation* (RA-08, D-029).
+- **Explanation language** (D-049, CAI-18):
+  - The header shows a language marker whenever an explanation is not in the UI language.
+  - A machine-localized explanation is labeled *AI-generated · translated by AI from ⟨language⟩*.
+  - One explanation never mixes languages silently.
+- Links inside the container use `primary`, underlined, because accent text fails contrast on `ai-surface` (§2.4).
+
+### 12.4 Similar passages
+- Scope filter chips: *This work · Other works · Other traditions · Other languages*.
+- Each item has:
+  - an **authentic snippet** from the related passage (outside the AI container), with work, reference, tradition, language and version;
+  - a **relationship chip**: either *Embedding similarity* (with a coarse level; the raw score appears on request with its configuration) or a classified type (*Similar*, *Textual parallel*, *Potential contradiction*, *Possible historical influence*). Each chip has an icon and the *AI-generated* marker.
+- Wording rules: always *Potential* contradiction and *Possible* influence (CAI-13).
+- States: *Not yet analyzed* (never an empty list implying "no relations"), *AI unavailable*, *No related passages found in analyzed scope*.
+
+### 12.5 AI analysis
+- Classification and explanation inside the AI container.
+- Confidence appears as text (*Low / Medium / High — AI estimate*), never as a probability of truth.
+- Limitations are always listed, for example a translation-based comparison or ancient-language model limits.
+- **Phase 1 scope:** explanations concern **relationships between passages** only (D-056). There is no free-form question box. The conversational assistant is Phase 3.
+- **Localization:** the classification (type, confidence, evidence) is language-independent and shown with localized UI labels. The explanation text appears in the UI language when available. Otherwise **[R]** it is shown in its available language with a marker, and a localized version is produced on demand and cached (R-18). Pre-generated languages are an optional optimization (D-049).
+
+### 12.6 Provenance displays
+- **About this text** (side sheet): source repository, upstream version or revision, import date, license and link, required attribution, editor or translator, translation basis, rights evaluation, character count.
+- **How was this generated?**: model ID and version, configuration, prompt or method version, run date, input passages and versions (INT-06).
+
+## 13. Future parallel reading (not in MVP)
+
+- Two to four columns of text versions side by side, aligned by work locus, with synchronized scrolling and selection. Each column has a version header. RTL columns are supported (RDR-19).
+- Tablet: at most two columns. Phone: tabs or swipe between versions.
+- **The MVP must not block this.** The reading context can hold several version keys, and the alignment data supports n:m mappings.
+
+## 14. Responsiveness
+
+Desktop-first, usable on tablets and phones (D-036). Breakpoints follow MudBlazor's defaults (xs <600, sm 600–959, md 960–1279, lg 1280–1919, xl ≥1920; verify for the version used).
+
+| Screen | ≥1280 (lg+) | 960–1279 (md) | 600–959 (sm) | <600 (xs) |
+|---|---|---|---|---|
+| Shell | Nav drawer + content (+ right panel on home) | Nav rail | Temporary drawer | Temporary drawer, menu button |
+| Home | 3 columns | 2 columns; right panel below | Cards in 2 columns | Single column |
+| Tradition | Full timeline + list | Same, compact | Timeline zoomable; list toggle | List view default |
+| Reader | Two panels side by side (60/40) | Reading full width; research panel as toggleable right sheet | Same as md | Reading full width; a **bottom bar** *⟨ref⟩ · Research ▸* opens a full-height sheet with tabs (Original · Translations · Similar · AI) |
+
+- Touch targets at least 44 px. No hover-only affordances.
+- No horizontal page scrolling at 360 px (UX-10). Content must reflow at 320 CSS px (WCAG 1.4.10).
+
+## 15. Accessibility
+
+Target: **WCAG 2.2 AA** **[R]** (R-11, UX-11).
+
+- **Keyboard:**
+  - A *Skip to content* link.
+  - Logical focus order.
+  - Roving focus in the passage list, with arrow keys to move and Enter or Space to select.
+  - Escape closes drawers, sheets and dialogs.
+  - No keyboard traps.
+- **Focus visible:** 2 px accent outline with offset, at least 3:1 against adjacent colors, never removed.
+- **Semantics:**
+  - Landmarks: `header`, `nav`, `main`, and `aside` for the research panel, labeled for example "Research panel for ⟨ref⟩".
+  - Correct heading levels.
+  - The selected passage exposes its state programmatically, for example `aria-current="true"` **[R]**, validated with a screen reader in M05.
+  - A concise polite live-region announcement when the research panel updates.
+- **Language:** `<html lang>` equals the UI culture. Every text container carries `lang` and `dir`, so screen readers switch pronunciation and the text renders correctly (L10N-11).
+- **Contrast:** text at least 4.5:1, large text at least 3:1, non-text at least 3:1 (§2.2).
+- **Motion and zoom:** honor `prefers-reduced-motion`. Support 200% zoom without loss of content.
+- **Timeline:** a list alternative, text labels on marks, no color-only meaning.
+- **Forms:** visible labels. Errors show as text plus an icon and are linked to their field.
+- **Target size:** at least 24×24 CSS px (WCAG 2.2 SC 2.5.8). The design uses 44 px for touch.
+- **Verification per screen:** an automated checker (axe-based browser tool), a manual keyboard pass, and an NVDA spot check on Windows **[R]**.
+
+## 16. Loading, empty, error and special states
+
+All states are localized, neutral in tone and use the shared `StatePanel` (UX-12). The example wording below is English; the final wording comes from the resource files.
+
+| State | When | Presentation | Example (en) |
+|---|---|---|---|
+| Loading | Data being fetched | Skeletons shaped like the content (lists, cards, passages); spinner only for small inline actions; `aria-busy`; no layout shift | n/a |
+| Empty | No data exists yet | Icon and short text | "No works have been added to this tradition yet." |
+| Error | Request failed | Message, **Retry**, collapsible technical details (correlation ID, no stack traces) | "Something went wrong while loading this page." |
+| No results | Search found nothing | Echo of query, scope and languages, plus suggestions | "No results for ⟨query⟩ in ⟨scope⟩. Try all languages or diacritic-insensitive search." |
+| Unavailable translation | No version in the requested language | Statement plus the list of what is available | "No Ukrainian translation of this work is available." |
+| Unavailable original | No original-language version | Statement; earliest attested language if known | "The original-language text is not available in the library." |
+| Original lost | Original does not survive | Explanatory label | "The original text has not survived; the earliest surviving text is in ⟨language⟩." |
+| Not aligned | Versions lack alignment | Statement plus a link to open the other version | "This version is not aligned with ⟨version⟩." |
+| Not yet analyzed | No AI analysis for a passage | Neutral statement; never implies absence of relations | "This passage has not been analyzed yet." |
+| AI unavailable | Runtime down | Notice; stored results still shown | "AI features are temporarily unavailable. Stored results are still shown." |
+| Restricted (public mode) | License forbids display | Statement plus license info | "This text can't be displayed under its license." |
+| Server unreachable | API down | Full-page state plus Retry | "Cannot reach the ReligionTexts server." |
+
+## 17. English, Ukrainian and Russian UI localization
+
+Mandatory from the **first functional UI implementation**, which is the interactive M05 prototype. It is not postponed to M09 (D-012, D-055, L10N-01–L10N-15).
+
+**Mechanics:**
+- `.resx` files with `IStringLocalizer` (D-017).
+- **[R]** Resources are grouped by feature (Shell, Home, Traditions, Timeline, Reader, Search, Settings, States, AI), plus a *Shared* resource for common terms.
+- Keys are semantic (`Reader.VersionSelector.Label`), never English sentences.
+- **Whole sentences only.** Never build sentences by concatenating fragments. Use format strings with placeholders, so translators control word order and grammatical case.
+- **Plurals:** Ukrainian and Russian have *one / few / many* forms, and `.resx` has no plural support. **[R]** Add a small plural helper that follows the CLDR rules, with keys such as `Works.Count.One`, `.Few`, `.Many` and `.Other`. Example (uk): *21 твір · 22 твори · 25 творів*.
+- **Text expansion:** Ukrainian and Russian strings often run 15–30% longer than English. Avoid fixed-width buttons and labels. Test every screen in the longest language.
+- **Numbers and modern dates** use the UI culture: en *21,345* · uk/ru *21 345*.
+- **Historical dates** use the `HistoricalDate` component with localized patterns **[R]**. A native speaker reviews them (L10N-15):
+
+| Meaning | en | uk | ru |
+|---|---|---|---|
+| Approximate year | c. 50 CE | бл. 50 р. н. е. | ок. 50 г. н. э. |
+| Century | 2nd century BCE | II ст. до н. е. | II в. до н. э. |
+| Century range | 1st–2nd century CE | I–II ст. н. е. | I–II вв. н. э. |
+| Year range | between 50 and 60 CE | між 50 і 60 рр. н. е. | между 50 и 60 гг. н. э. |
+| Terminus ante quem | before 70 CE | до 70 р. н. е. | до 70 г. н. э. |
+| Terminus post quem | after 200 BCE | після 200 р. до н. е. | после 200 г. до н. э. |
+
+**Terminology [R]** (L10N-15). The owner reviews this table before M09:
+
+| English | Українська | Русский |
+|---|---|---|
+| Religious tradition | Релігійна традиція | Религиозная традиция |
+| Work | Твір | Произведение |
+| Text version | Версія тексту | Версия текста |
+| Edition / Critical edition | Видання / Критичне видання | Издание / Критическое издание |
+| Manuscript | Рукопис | Рукопись |
+| Translation | Переклад | Перевод |
+| Original text / Original language | Оригінальний текст / Мова оригіналу | Оригинальный текст / Язык оригинала |
+| Passage | Уривок | Отрывок |
+| Reference (citation) | Посилання | Ссылка |
+| Canon / Canonical / Apocryphal | Канон / Канонічний / Апокрифічний | Канон / Канонический / Апокрифический |
+| Traditional / Scholarly attribution | Традиційна / Наукова атрибуція | Традиционная / Научная атрибуция |
+| Composition date | Дата створення | Дата создания |
+| Timeline | Хронологія | Хронология |
+| Disputed | Дискусійне | Дискуссионное |
+| Similar passages | Подібні уривки | Похожие отрывки |
+| AI analysis / AI-generated | ШІ-аналіз / Згенеровано ШІ | ИИ-анализ / Сгенерировано ИИ |
+| Not yet analyzed | Ще не проаналізовано | Ещё не проанализировано |
+| Interface language | Мова інтерфейсу | Язык интерфейса |
+| Preferred language of texts | Бажана мова текстів | Предпочитаемый язык текстов |
+| Same as interface language | Як мова інтерфейсу | Как язык интерфейса |
+| About this text | Про цей текст | Об этом тексте |
+| Search / Settings | Пошук / Налаштування | Поиск / Настройки |
+| Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема |
+
+Localized UI resources, localized bibliographic metadata and religious text translations stay separate (L10N-08). This table covers **UI terms only**.
+
+## 18. Language selector behavior
+
+- **Location:** the app bar on every page (L10N-04), and also in Settings.
+- **Trigger:** shows the current language's native name (on phones, a language icon plus a short code). **No flags**: flags stand for countries, not languages **[R]**.
+- **Options:** *English*, *Українська*, *Русский*, each marked with its own `lang` attribute so screen readers pronounce it correctly. The current option shows a check mark and a programmatic checked state.
+- **On change:**
+  1. Store the UI culture locally.
+  2. Apply the culture to the whole UI. A WebAssembly host reloads, keeping the URL.
+  3. Return focus to the selector.
+
+  The route, the selected passage and any manual version selection are kept (L10N-05, CLP-06).
+- **Interaction with content language:**
+  - If the preferred content language is *explicit*, nothing about content changes (D-040).
+  - If it *follows* the UI language, the new language becomes the preference for **newly opened works and for search ranking**.
+  - **[R]** The work currently open keeps its displayed version, because the URL holds the version key, so the text never jumps unexpectedly. If the new language has a version of the current work, a subtle notice offers to switch.
+- **First visit:** browser language detection (L10N-06), with English as the fallback. The detected value is not stored as an explicit choice **[R]**.
+- **Local storage keys [R]:** `rt.ui-culture`, `rt.content-language` (`follow` or a BCP 47 tag), `rt.theme` (`light` | `dark` | `system`), `rt.reader.font-size`, `rt.reader.sections`. Every read and write tolerates storage being unavailable.
+
+## 19. Preferred content language settings
+
+The settings page, section *Languages*:
+
+```
+Interface language                 [ English                         ▾ ]
+  Language of menus, buttons and messages.
+
+Preferred language of texts        [ Same as interface language (English) ▾ ]
+  Used to choose which translation opens first.
+  You can always pick another translation or the original text in the reader.
+```
+
+- **Options [R]** (A-04, OQ-18):
+  1. *Same as interface language* (default).
+  2. The UI languages.
+  3. Every other language that has at least one publishable text version, such as Ancient Greek, Biblical Hebrew or Pali.
+
+  Language names are localized, for example `grc` → *Давньогрецька* in Ukrainian.
+- **Effect:** applies immediately to newly opened works and to search ranking (SRCH-07). An established reading context is never altered (§18).
+- *Same as interface language* restores following the UI language (CLP-03).
+- Plain wording, with no jargon such as "content language" in the UI (CLP-10).
+
+## 20. Translation selection and fallback behavior
+
+**Approved order (D-039):** explicit reading-context selection → Preferred Content Language → English → deterministic fallback. **Detailed algorithm [R]** (OQ-17):
+
+```
+Given work W, reading context C, preferred content language P, publishable versions V(W):
+1. Explicit: if C names version v and v ∈ V(W) → show v.
+   If C names a version that is unavailable or restricted → show a notice, continue at 2.
+2. Preferred: candidates = versions in V(W) whose language matches P → pick by tie-breakers.
+3. English: candidates = English versions in V(W) → pick by tie-breakers; show fallback notice.
+4. Deterministic fallback: (a) the curator-designated primary version of W
+   (usually the principal original-language edition); else (b) the first version
+   ordered by (language tag, version key), ordinal comparison → show fallback notice.
+After display, the chosen version key is written to the URL, which fixes the reading context.
+```
+
+- **Language matching:** BCP 47 lookup on the primary language subtag (`uk-UA` matches `uk`). Different languages never match: `uk` ≠ `ru`, `he` ≠ `hbo`, `el` ≠ `grc`.
+- Steps 2 and 3 consider **any** text version in that language, translation or original-language edition (A-05).
+- **Tie-breakers [R]:**
+  1. The curator-designated default for that language.
+  2. Completeness: a version covering the whole work beats a partial one.
+  3. Ordinal order of version key.
+
+  Never "most recently imported", because that is not stable.
+- **Fallback notice:** `FallbackNotice`, *info* styling, text plus icon. Example: "No Ukrainian translation is available. Showing: English — ⟨title⟩." with a *Choose another version* action. It can be dismissed for the session, but the language badge always stays (CLP-05).
+- **Never silent:** the actual language and version are visible in the header at all times.
+- **Entry points set an explicit version:** a search result, a *Translations* entry or a similar-passage link opens that specific version.
+
+## 21. Original-language presentation
+
+- **Labels by kind** (LIB-11):
+
+| Kind | Label |
+|---|---|
+| Original-language edition | *Original language · ⟨edition⟩* |
+| Critical reconstruction | *Critical edition (reconstructed text)* |
+| Manuscript transcription | *Manuscript transcription · ⟨siglum⟩* |
+| Ancient version | *Ancient translation · ⟨language⟩* |
+| Earliest surviving form when the original is lost | *Earliest surviving text · ⟨language⟩* (CLP-09) |
+
+- **RTL:**
+  - Hebrew, Aramaic and Syriac containers use `dir="rtl"` and align to the start (right) of their column.
+  - **[R]** Passage numbers sit on the start (right) side for RTL passages.
+  - Inline mixed-direction fragments use `<bdi>` or `dir="auto"`.
+- **Fonts:** script-specific stacks selected with `:lang()` (§4). Rendering of combining marks (niqqud, cantillation, polytonic diacritics) is verified in M05 and M09.
+- **Display transformations (Future, Could):** toggles that hide Hebrew cantillation or vowel points, or Greek accents, are computed **on the fly** for display. Stored text is never changed (D-027). Default: show the text exactly as stored.
+- **Transliteration (Future):** shown only when it comes from a source or from a documented deterministic scheme, and always labeled *transliteration*.
+- **Never** translate an original automatically, and **never** generate an "original" with AI (CLP-08, CLP-09).
+- Original-language metadata can be complex, for example *Hebrew, with Aramaic portions*, or *disputed*. Show it as recorded, with uncertainty markers.
+
+## 22. MVP UI scope
+
+| Milestone | UI delivered |
+|---|---|
+| **M05 UI prototype** (first functional UI implementation, D-055) | Shell (app bar, navigation, language selector, theme toggle); home; tradition page (description, timeline, works list); reader layout with research panel; settings (languages, theme); all state panels; responsive layouts; **en/uk/ru**; light and dark. Clearly labeled demonstration data (INT-03). |
+| **M09 first UI release on real data** | Everything from M05 on real data: traditions, tradition pages with timeline and works list, reader (pagination, selection, version selector, fallback notice, Original text and Translations sections, About this text, font size), settings. **All ten L10N-14 criteria pass.** |
+| **M10** | Global search in the app bar, tradition-scoped search, results page with language filter and preferred-language ranking |
+| **M11** | *Similar passages* section |
+| **M12** | *AI analysis* section; *How was this generated?* |
+
+**Not shown in the MVP** (D-038):
+- Related concepts
+- Parallel reading
+- Research Workspace
+- Resizable panels
+- Relationship graphs
+- AI chat
+- Notes and bookmarks
+- Accounts
+- Quotations in the right panel (until authentic, sourced content exists)
+- Word-level morphology
+- Semantic query search
+- Diacritic display toggles
+
+## 23. Future Research Workspace
+
+**Vision:** a multi-pane workspace for serious comparative work. It brings together:
+- parallel reading of several versions, works and traditions;
+- saved research sets and personal notes;
+- relationship graphs and concept maps;
+- AI-assisted thematic exploration;
+- resizable, synchronized panes, with the workspace state saved to the account (Phase 2+).
+
+```
+┌ Workspace: ⟨name⟩ ───────────────────────────────────────────────────────────────┐
+│ [+ Add pane]  [Sync scrolling ☐]  [Save]                                          │
+├───────────────────────┬───────────────────────┬──────────────────────────────────┤
+│ Pane 1: ⟨Work/version⟩ │ Pane 2: ⟨Work/version⟩ │ Pane 3: Relationships / Notes /  │
+│ (PassageView list)     │ (PassageView list)     │ AI exploration (AI container)    │
+└───────────────────────┴───────────────────────┴──────────────────────────────────┘
+```
+
+**Constraints already in force, so the MVP does not block it:**
+- The reading context can be serialized (URL or state object) and can hold several versions.
+- `PassageView`, research sections and `AiContentContainer` work in any pane. No global state may assume a single reader.
+- The alignment model supports n:m mappings.
+- Preferences and workspace state are designed to move from local storage to the account (D-042).

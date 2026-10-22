@@ -1,0 +1,72 @@
+# CLAUDE.md — ReligionTexts
+
+Standing instructions for Claude Code. Claude is the primary implementation agent. The owner (an experienced .NET backend developer) sets requirements, reviews results and makes architectural and product decisions.
+
+## Before any task
+
+1. Read [README.md](README.md). Then read the documents that apply to the task:
+   - Scope and acceptance: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md), [docs/ROADMAP.md](docs/ROADMAP.md)
+   - Approved decisions: [docs/DECISIONS.md](docs/DECISIONS.md) (authoritative), [docs/TECHNICAL_CONSTRAINTS.md](docs/TECHNICAL_CONSTRAINTS.md)
+   - Domain terms: [docs/DOMAIN_GLOSSARY.md](docs/DOMAIN_GLOSSARY.md)
+   - Any UI work: [docs/UI_UX_GUIDELINES.md](docs/UI_UX_GUIDELINES.md)
+   - Unresolved items: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)
+2. In `backend/` or `frontend/`, also read that project's own `README.md` and `CLAUDE.md` first.
+3. Inspect the existing code before planning. Do not assume structure.
+
+## Non-negotiable rules
+
+- **Approved decisions are binding.** Never silently change an approved technology, architecture, scope or phase. If a change seems necessary, explain why and propose a new entry in `docs/DECISIONS.md` (status: Proposed). Wait for owner approval. **Never add a new approved decision yourself** (Rule 22, D-057). Your own ideas are recommendations or open questions.
+- **Stack:** .NET / ASP.NET Core backend as a modular monolith (Onion Architecture, CQRS, DI). Blazor + MudBlazor frontend as a separate application. PostgreSQL with pgvector, Full-Text Search and `pg_trgm`. Docker Compose for the local environment.
+- **Mediator:** use the project's own custom Mediator (request/response dispatch, handler resolution through DI). **Never add MediatR** or any other third-party mediator library. Do not rebuild MediatR's full feature set.
+- **No new infrastructure without a decision record.** That includes Redis, RabbitMQ, Elasticsearch, Neo4j, separate vector databases, Kubernetes, microservices and AI orchestration frameworks.
+- **No unit tests** (D-019). Do not create unit-test projects. "No unit tests" does **not** mean "no automated testing" (D-050). Use automated smoke checks for technical verification. Write integration tests where functionality or data-integrity risks justify them, and name the risk each one covers. UI end-to-end tests come in Phase 2.
+- **Source integrity:** never modify authentic source text through normalization, indexing, embeddings or AI. Derived data is stored separately.
+- **Provenance and licensing:** every imported text records its source repository, file identity or hash, retrieval date, version and license. Do not ingest a source until its rights status has been evaluated and recorded.
+- **No fabrication:** never invent religious texts, quotations, translations, manuscript references, academic sources, dates, authorship claims or textual relationships. This applies to code, seed data, documentation and demo data. Demonstration data must be clearly labeled. Use only authentic excerpts with recorded provenance, or neutral placeholders.
+- **AI output is always labeled** as AI-generated and is traceable: source passages, text versions, model ID and version, configuration, prompt or method version, and date. A similarity score is never presented as equivalence, contradiction or historical influence. **AI-generated translations are never presented as authentic published translations** (Rule 21).
+- **Local AI first:** core features must work with local inference. Paid cloud AI must never be mandatory.
+- **Phase 1 AI scope:** explanations of relationships between passages (D-056). The conversational Research Assistant is Phase 3. Keep structured results language-independent and localize explanation text separately. Generating every language up front is not required (D-049).
+- **Editorial content** (tradition descriptions, introductions) may be drafted **from verifiable sources only**. Mark it as editorial, never fabricate facts or references, and treat drafts as unapproved until the owner reviews them (D-051).
+- **Local-first, multi-user-ready:** Phase 1 is private and local, but make no single-user assumptions in the architecture (D-054).
+
+## Localization and UI rules
+
+- UI languages are **en, uk, ru**. All three are mandatory from the first functional UI implementation, including the interactive prototype (D-055). Never hardcode user-facing strings in components. Use `.resx` resources, `IStringLocalizer` and `CultureInfo`.
+- UI localization, localized bibliographic metadata and religious text translations are three separate things. Never mix them.
+- UI Language and Preferred Content Language are separate settings. Changing the UI language never overrides an explicitly chosen content language or a manually selected translation.
+- Never hide translations because of the UI language. Always show the actual language and text version on screen. Never pass off a fallback as the preferred language.
+- Follow the Modern Academic guidelines. Theme colors come only from the centralized MudBlazor theme, with no ad-hoc colors. Support light and dark themes. Never use color as the only signal. Do not assign colors to specific religions.
+- Never show working-looking controls for features that are not implemented.
+- Support Unicode, right-to-left text inside the left-to-right UI (`dir`/`lang` attributes), and the original-language scripts listed in the UI guidelines.
+
+## Verification (mandatory for every code change)
+
+Do as much of this as the task allows, and report what was actually run:
+
+1. Restore dependencies and build every affected project with no errors. Review new warnings.
+2. Validate configuration. Apply and verify database migrations where relevant.
+3. Start the affected components: `docker compose up` and/or `dotnet run`. Check health endpoints.
+4. Run the automated smoke checks for the changed behavior: API calls (`curl` / `.http` files), page loads and health checks. For UI changes, check language switching and translated UI.
+5. Where functionality or data-integrity risks justify it, add or run integration tests, for example on imports, migrations, alignment or reference resolution.
+6. Investigate and fix failures. Never report unverified work as done. State clearly what could not be verified and why.
+
+## Working style
+
+- One milestone or task at a time. **Do not proceed to the next milestone automatically.**
+- Prefer small, explicit, maintainable code over speculative abstraction.
+- Update documentation when behavior, decisions or status change: requirements, decisions, open questions, the README status line and roadmap status.
+- When a new backend or frontend project is created, give it its own `README.md` and `CLAUDE.md`. That `CLAUDE.md` must tell Claude to read the matching `README.md` before implementation.
+- Ask before destructive or sensitive operations, such as deleting data or volumes, force operations, or anything outside `D:\ReligionTexts`.
+- Finish each task with a concise report: what changed, what was verified (with results), open issues, and the suggested next step.
+
+## Git (D-048)
+
+- The only repository is the official one: `https://github.com/serhii-pitenko-dev/ReligionTexts.git` (remote `origin`, branch `main`). Do not create other repositories or remotes.
+- Commit and push only when the task asks for it. Before committing, review the staged files for secrets and large files, and keep `.gitignore` current.
+- Never commit secrets, credentials, `.env` files, local AI models, downloaded corpora, generated datasets, database files or Docker volumes. Commit templates such as `.env.example` instead.
+- Never force-push, hard-reset shared history or rewrite published history. If authentication or permissions block a push, report it. Never work around security.
+
+## Environment notes
+
+- Host: Windows 11. Shells: PowerShell and Git Bash. Project root: `D:\ReligionTexts`.
+- Observed on 2026-10-22: .NET SDK 10.0.302, Docker 29.2.1, Docker Compose v5.1.0, NVIDIA RTX 5070 Laptop GPU (8 GB VRAM), about 32 GB RAM, Git 2.53 with Git Credential Manager. `gh` (GitHub CLI) is not installed.
