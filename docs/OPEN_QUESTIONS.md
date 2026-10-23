@@ -36,9 +36,9 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 
 | ID | Topic | Decide by |
 |---|---|---|
-| OQ-01 | Exact .NET version | M04 |
-| OQ-02 | Blazor hosting model | M04 |
-| OQ-03 | API contract sharing (no shared contracts project without approval, D-085) | M04 |
+| OQ-01 | Exact .NET version (M04A blueprint: .NET 10) | M04 (with blueprint acceptance) |
+| OQ-02 | Blazor hosting model (M04A blueprint: WebAssembly served by the Api) | M04 (with blueprint acceptance) |
+| OQ-03 | API contract sharing (M04A blueprint: linked contract source files, no extra project) | M04 (with blueprint acceptance) |
 | OQ-04 | Data access approach (**resolved → D-081, D-079**) | Done |
 | OQ-05 | Background job mechanism (recommendation: R-37) | M04 |
 | OQ-06 | Database schema organization (**resolved in principle → D-089**; recommendation R-33) | M04 (confirm) |
@@ -83,12 +83,12 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-45 | Which use governs private local reading (**resolved → D-094**) | Done |
 | OQ-46 | Display of rule-derived *absent where text survives* before review (**resolved → D-095**) | Done |
 | OQ-47 | Character count for transcriptions with several reading layers (**resolved → D-096**) | Done |
-| OQ-48 | Database key types | M04 / M07 |
+| OQ-48 | Database key types (M04A blueprint applies the recommended default) | M04 (with blueprint acceptance) |
 | OQ-49 | Host storage locations for source files and backups | M06 |
 | OQ-50 | Migration execution in local development; database roles (**partly resolved → D-092**) | M04 / M06 |
 | OQ-51 | Backend solution granularity (**resolved → D-085**: five production projects) | Done |
-| OQ-52 | Where justified integration tests live (non-production project) | M06 / M08 |
-| OQ-53 | May Application reference the provider-independent EF Core package? | M04 |
+| OQ-52 | Where justified integration tests live (**answered by the owner, M04A**: one optional test project, outside the five) | Done |
+| OQ-53 | May Application reference the provider-independent EF Core package? (**answered by the owner, M04A**: yes, through `IAppDbContext`) | Done |
 
 ### 2.1 What blocks the next work (updated at the end of M02, 2026-10-23)
 
@@ -133,6 +133,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 ### Platform and architecture
 
 #### OQ-01 · Exact .NET version
+- **M04A blueprint (2026-10-23):** .NET 10 (R-01), SDK 10.0.302. Final when the owner accepts the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md).
 - **Why it matters:** sets the support lifetime, the available Blazor and ASP.NET Core features, and package compatibility (MudBlazor, Npgsql).
 - **Alternatives:**
   - .NET 10 (LTS, released November 2025, three-year support);
@@ -141,12 +142,14 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 - **Decide by:** M04.
 
 #### OQ-02 · Blazor hosting model
+- **M04A blueprint (2026-10-23):** standalone Blazor WebAssembly served by the Api from the same origin (one backend image, D-092); fallback: a small static-file container. Final when the owner accepts the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) §5.
 - **Why it matters:** affects how strictly the API boundary holds, first-load time, how culture switching and local-storage preferences work, theme flicker, and hosting in Compose.
 - **Alternatives:** standalone Blazor WebAssembly; Blazor Web App with Interactive Server; Blazor Web App with WebAssembly or Auto plus prerendering (see TECHNICAL_CONSTRAINTS §4).
 - **Recommended default:** **standalone WebAssembly** (R-02). A culture change reloads the app and the URL keeps the reading context.
 - **Decide by:** M04, before the M05 prototype, so the prototype is not throwaway.
 
 #### OQ-03 · API contract sharing
+- **M04A blueprint (2026-10-23):** contract records in `ReligionTexts.Application/Contracts`, compiled into Web as linked source files (BCL types only, enforced by the Web build). This replaces the earlier "models inside Web" recommendation. Final when the owner accepts the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) §6.
 - **Constraint (D-085, D-087):** a shared `Contracts` assembly would be a sixth production project and needs owner approval. The remaining options are request and response models inside Web (hand-written, or generated from the Api's OpenAPI document), or Web referencing Application, which would put Domain types and EF Core into the browser bundle. **Recommended:** models inside Web, checked against the OpenAPI document ([ONION_CQRS_MODULES §2.2](architecture/ONION_CQRS_MODULES.md)).
 - **Why it matters:** keeps the frontend and backend contracts in sync without leaking domain logic into the frontend.
 - **Alternatives:**
@@ -655,6 +658,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Decide by:** M03 sign-off; needed by M08.
 
 #### OQ-48 · Database key types
+- **M04A blueprint (2026-10-23):** applies the recommended default (UUIDv7 for aggregate roots, `bigint` for segments and divisions). Final when the owner accepts the blueprint.
 - **Alternatives:** UUIDv7 everywhere; `bigint` identity everywhere; UUIDv7 for aggregates plus `bigint` for high-volume rows inside a revision.
 - **Recommended default:** the mixed option ([PERSISTENCE_DESIGN §5](architecture/PERSISTENCE_DESIGN.md)). Public identifiers are stable keys in every case (LIB-07).
 - **Decide by:** M04; needed by M07.
@@ -680,6 +684,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 ### Added with the owner decision "Simplify the Monolith" (2026-10-23)
 
 #### OQ-52 · Where justified integration tests live
+- **Status: Answered by the owner in the M04A brief (2026-10-23).** A single optional integration-test project does not count toward the five-production-project limit. It is created only when a risk justifies it (D-050).
 - **Why it matters:** D-085 allows exactly five **production** projects. D-050 allows integration tests where a functionality or data-integrity risk justifies them (for example imports, attestation derivation, the rights policy). An integration test needs code that runs against a real PostgreSQL. Unit-test projects stay excluded (D-019).
 - **Alternatives:**
   - (a) one non-production integration-test project, created only when the first justified test is written;
@@ -689,6 +694,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Decide by:** M06 (approach), M08 (first data-integrity risks).
 
 #### OQ-53 · May Application reference the provider-independent EF Core package?
+- **Status: Answered by the owner in the M04A brief (2026-10-23).** Yes: provider-independent EF Core types may be used in Application through `IAppDbContext` where this avoids unnecessary abstraction; Domain stays persistence-independent. INF-03 acceptance updated accordingly.
 - **Why it matters:** D-088 says that EF Core is already an appropriate persistence abstraction and that there should be no repository per entity, and the handlers live in Application (D-085). The simplest way to satisfy both is an `IAppDbContext` interface in Application exposing `DbSet<T>`, which needs the `Microsoft.EntityFrameworkCore` package in Application. D-078 says that Application stays independent of infrastructure **implementations**. The provider (Npgsql), PostgreSQL SQL and Dapper would stay in Infrastructure. INF-03's acceptance criterion says "Domain and Application projects reference no infrastructure or web packages", and its wording would need an update.
 - **Alternatives:**
   - (a) Application references `Microsoft.EntityFrameworkCore` only; handlers use `IAppDbContext` (R-32);

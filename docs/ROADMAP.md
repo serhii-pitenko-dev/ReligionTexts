@@ -1,6 +1,6 @@
 # Roadmap — ReligionTexts
 
-**Status:** v1.7 (M03 design simplified by the owner decision "Simplify the Monolith"; final sign-off pending) · **Last updated:** 2026-10-23
+**Status:** v1.8 (M03 complete; M04A implementation blueprint delivered; the first vertical slice is next) · **Last updated:** 2026-10-23
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
@@ -23,10 +23,10 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_Q
 |---|---|---|---|
 | M01 | Product documentation | Foundation | **Complete** (reconciled in Prompt 01A; scope updated in Prompt 02A) |
 | M02 | Source repository and licensing research | P1 | **Complete (research, 2026-10-23).** 02A–02E completed. Permission decisions OQ-13 and OQ-40–OQ-44 are open and block ingestion of the affected datasets only |
-| M03 | Domain and data model design | P1 | **In progress.** 03A design delivered and simplified by the owner (D-085–D-097) on 2026-10-23; final sign-off pending |
-| M04 | Technical architecture | P1 | Not started |
+| M03 | Domain and data model design | P1 | **Complete (2026-10-23).** Simplified five-project foundation approved by the owner (M04A brief) |
+| M04 | Technical architecture | P1 | **In progress.** M04A: [implementation blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice delivered 2026-10-23 |
 | M05 | UI prototype (Modern Academic, en/uk/ru) | P1 | Not started |
-| M06 | Project bootstrap | P1 | Not started |
+| M06 | Project bootstrap | P1 | Not started. **Next task:** the first vertical slice of the M04A blueprint |
 | M07 | Database foundation | P1 | Not started |
 | M08 | Text import pipeline and initial corpus | P1 | Not started |
 | M09 | Initial multilingual library UI (first UI release on real data) | P1 | Not started |
@@ -50,6 +50,8 @@ M01 ─► M02 ─► M03 ─► M04 ─► M05 ─► M06 ─► M07 ─► M08
 Phase 2:  M13 (needs M08, M09) · M14 (needs M09) · M15 (needs M09; best after M12)
 Phase 3:  M16 (needs M12) ─► M17 (needs M12, builds on M16)
 ```
+
+**Order change (owner, M04A brief, 2026-10-23):** after M04A, the first implementation task is the **first vertical slice** of the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md). It covers the M06 bootstrap scope plus a thin part of M07 (the first tables) and M09 (a basic reader in en/uk/ru) on demonstration data. M05's full prototype then continues on the same `ReligionTexts.Web` project. The phase order is unchanged (D-024).
 
 Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per milestone as "Resolves".
 
@@ -184,7 +186,8 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - architectural provisions for word-level translation analysis (TRA-03, TRA-04). The functionality itself is built later (D-073).
 - **Already settled by the owner:** EF Core Code First with Npgsql (D-081, adopting R-04), the migration principles (D-082, D-083), the Mediator scope (D-080), and the simplified architecture of "Simplify the Monolith": **exactly five production projects** (D-085), logical modules (D-086), Onion between the projects (D-087), CQRS without per-entity repositories (D-088), one database and one DbContext (D-089), simple module communication (D-090), simple Docker with migrations from the backend image (D-092) and the final review decisions (D-093). M04 builds on the documents in `docs/architecture/` instead of repeating them, and adds no projects.
 - **Dependencies:** M03 (may overlap).
-- **Outputs:** `docs/ARCHITECTURE.md` and decision entries that approve or reject R-01–R-03, R-05, R-12, R-13, R-16 and R-31–R-37; answers to OQ-02, OQ-03, OQ-48, OQ-50, OQ-52 (approach) and OQ-53. Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
+- **M04A (2026-10-23): delivered.** [M04_IMPLEMENTATION_BLUEPRINT](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) covers the solution layout, project references, Blazor WebAssembly served by the Api, contracts shared as linked source files, DI and Mediator, `AppDbContext` and the migration workflow, Compose services, the first vertical slice and its acceptance criteria. Choices made there: .NET 10 (R-01), hosting (OQ-02), contracts (OQ-03), key types (OQ-48 default). The owner answered OQ-52 and OQ-53 in the M04A brief.
+- **Outputs:** `docs/ARCHITECTURE.md` and decision entries that approve or reject R-01–R-03, R-05, R-12, R-13, R-16 and R-31–R-37; answers to OQ-02, OQ-03, OQ-48, OQ-50, OQ-52 (approach) and OQ-53. *The M04A blueprint covers the first slice; the remaining M04 topics (background jobs, file store, search and AI ports, security baseline) are completed when the milestones that need them begin (D-093).* Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
 - **Acceptance:** every decision M05–M08 needs is recorded and approved.
 - **Verification:** owner review; spike results recorded, if any were run.
 - **Resolves:** OQ-01–OQ-06, OQ-19, OQ-25, OQ-28 (target hardware), OQ-29 (topology). Also defines how multi-user readiness is achieved (INF-18, D-054).

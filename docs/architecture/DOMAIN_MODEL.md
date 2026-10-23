@@ -609,4 +609,4 @@ Every term in [DOMAIN_GLOSSARY §3](../DOMAIN_GLOSSARY.md) is mapped:
 
 - **Resolved by the owner:** OQ-45 (→ D-094), OQ-46 (→ D-095), OQ-47 (→ D-096), OQ-13 as target scope (→ D-097).
 - **Still to sign off:** R-23 (work granularity), R-24 (parallels), R-25 (attestation rules, with D-095), R-27 (identifiers and alignment), R-30 (dates), and the mechanisms R-31–R-39 that replace R-20, R-21, R-22, R-26, R-28 and R-29 ([DECISIONS §2](../DECISIONS.md)).
-- **Open:** OQ-48 (database key types), OQ-53 (EF Core in Application).
+- **Open:** OQ-48 (database key types; the M04A blueprint applies the recommended default). OQ-53 was answered by the owner in the M04A brief.

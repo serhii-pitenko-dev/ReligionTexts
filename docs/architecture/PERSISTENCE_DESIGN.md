@@ -31,7 +31,7 @@ Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE
 
 - **One `AppDbContext`** in `ReligionTexts.Infrastructure/Persistence`.
 - Entity configurations live in `Persistence/Configurations/<Area>/` and are applied with `modelBuilder.ApplyConfigurationsFromAssembly(...)`. No contributor or plug-in mechanism.
-- Application handlers use it through `IAppDbContext` (**[R] R-32**, **[O] OQ-53**): `DbSet<T>` properties for the aggregates the use cases need, plus `SaveChangesAsync`. No repositories and no Unit-of-Work wrapper (D-088).
+- Application handlers use it through `IAppDbContext` (**[R] R-32**; allowed by the owner, OQ-53): `DbSet<T>` properties for the aggregates the use cases need, plus `SaveChangesAsync`. No repositories and no Unit-of-Work wrapper (D-088).
 - PostgreSQL-specific queries run in Infrastructure query services on the same context or its connection (ONION_CQRS_MODULES §5.3).
 - A second DbContext would need a concrete justification and an owner decision (D-081, D-089).
 
@@ -210,4 +210,4 @@ PostgreSQL's default tokenization is not sufficient for the Phase 1 originals (D
 | Revision content | **EF Core batched inserts** in batches per checkpoint. Npgsql `COPY` only if INF-16 measurements show a need (D-093) |
 | Vector queries (M11) | SQL with pgvector operators, or the pgvector EF Core plugin |
 
-**Packages (pinned at M06, reviewed under SEC-10):** `Npgsql.EntityFrameworkCore.PostgreSQL` (Infrastructure); `Microsoft.EntityFrameworkCore` (Application, OQ-53); `Microsoft.EntityFrameworkCore.Design` (Api, tooling); `Dapper` only where used; `EFCore.NamingConventions` optional; `Pgvector.EntityFrameworkCore` from M11.
+**Packages (pinned at M06, reviewed under SEC-10):** `Npgsql.EntityFrameworkCore.PostgreSQL` (Infrastructure); `Microsoft.EntityFrameworkCore` (Application, allowed by the owner: OQ-53); `Microsoft.EntityFrameworkCore.Design` (Api, tooling); `Dapper` only where used; `EFCore.NamingConventions` optional; `Pgvector.EntityFrameworkCore` from M11.

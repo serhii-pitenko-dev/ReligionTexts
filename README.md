@@ -15,7 +15,9 @@ It is a **research tool, not a devotional application**, and it is **evidence-fi
 >
 > The recommended MVP corpus is in [INITIAL_CORPUS](docs/research/INITIAL_CORPUS.md), and all sources are listed in [SOURCE_CATALOG](docs/research/SOURCE_CATALOG.md). **The corpus is approved as the target MVP scope (D-097), not as a blanket import authorization.** Each dataset still needs its rights record and authorizations, and permission decisions OQ-40–OQ-44 are open. No dataset is authorized for ingestion yet. The **Phase 1 corpus is not complete** (D-070).
 >
-> Milestone **M03 — Domain and data model design** is **in progress**. Prompt 03A delivered the domain model and the architecture, persistence, text-storage, rights and deployment design in [docs/architecture/](docs/architecture/DOMAIN_MODEL.md). The owner's architecture requirements are recorded as **D-077–D-084**. The owner then **simplified the architecture** ("Simplify the Monolith", **D-085–D-097**): a straightforward modular monolith with **exactly five production projects**, logical modules, one PostgreSQL database and one DbContext. The remaining design recommendations (R-23–R-25, R-27, R-30, R-31–R-39) await final sign-off.
+> Milestone **M03 — Domain and data model design** is **complete**. The design is in [docs/architecture/](docs/architecture/DOMAIN_MODEL.md). The owner's architecture requirements are recorded as **D-077–D-084**. The owner then **simplified the architecture** ("Simplify the Monolith", **D-085–D-097**) and approved the resulting foundation: a straightforward modular monolith with **exactly five production projects**, logical modules, one PostgreSQL database and one DbContext.
+>
+> Milestone **M04 — Technical architecture** is **in progress**. M04A delivered the [implementation blueprint](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice: one demonstration work and edition, stored in PostgreSQL, served by a CQRS query and shown in a basic en/uk/ru reader. Implementing that slice is the next task.
 >
 > No application code, database schema, migrations, Docker infrastructure or imported texts exist yet.
 
@@ -59,7 +61,7 @@ The user interface is fully localized in **English, Ukrainian and Russian** from
 
 | Area | Approved | Still open (see [OPEN_QUESTIONS](docs/OPEN_QUESTIONS.md)) |
 |---|---|---|
-| Backend | .NET, ASP.NET Core, modular monolith, Onion Architecture, CQRS, custom Mediator (**no MediatR**); **five production projects** (Domain, Application, Infrastructure, Api, Web) with logical modules as folders (D-085–D-088, D-090) | Exact .NET version (recommended: .NET 10 LTS); EF Core in Application (OQ-53) |
+| Backend | .NET, ASP.NET Core, modular monolith, Onion Architecture, CQRS, custom Mediator (**no MediatR**); **five production projects** (Domain, Application, Infrastructure, Api, Web) with logical modules as folders (D-085–D-088, D-090) | Exact .NET version (M04A blueprint: .NET 10) |
 | Frontend | Blazor, MudBlazor, separate from the backend; standard .NET localization (`.resx`, `IStringLocalizer`) | Blazor hosting model (recommended: standalone WebAssembly) |
 | Data | PostgreSQL (primary), pgvector, PostgreSQL Full-Text Search, `pg_trgm`; **EF Core Code First with Npgsql**, migrations in Git, separate from text import (D-081, D-082); SQL or Dapper for reads (D-079); **one database, one DbContext** (D-089); `text` for ordinary segments, `jsonb` only for structured content (D-091) | Schema details (recommended: one schema, R-33); key types (OQ-48) |
 | AI | Local inference; providers replaceable behind application interfaces | Inference runtime and models (Ollama is an option, not a requirement) |
@@ -93,7 +95,7 @@ The product phases are fixed. Milestones are recommendations. See [docs/ROADMAP.
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decision register (approved vs provisional) |
 | [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) | Unresolved questions with recommended defaults and deadlines |
 | [docs/research/](docs/research/INITIAL_CORPUS.md) | M02 source, licensing, format and textual-history research |
-| [docs/architecture/](docs/architecture/DOMAIN_MODEL.md) | M03 design: [domain model](docs/architecture/DOMAIN_MODEL.md), [modules, Onion, CQRS, Mediator](docs/architecture/ONION_CQRS_MODULES.md), [persistence](docs/architecture/PERSISTENCE_DESIGN.md), [text storage](docs/architecture/TEXT_STORAGE_STRATEGY.md), [provenance and rights](docs/architecture/PROVENANCE_AND_RIGHTS.md), [Docker deployment](docs/architecture/DOCKER_DEPLOYMENT.md) |
+| [docs/architecture/](docs/architecture/DOMAIN_MODEL.md) | M03 design: [domain model](docs/architecture/DOMAIN_MODEL.md), [modules, Onion, CQRS, Mediator](docs/architecture/ONION_CQRS_MODULES.md), [persistence](docs/architecture/PERSISTENCE_DESIGN.md), [text storage](docs/architecture/TEXT_STORAGE_STRATEGY.md), [provenance and rights](docs/architecture/PROVENANCE_AND_RIGHTS.md), [Docker deployment](docs/architecture/DOCKER_DEPLOYMENT.md); M04A [implementation blueprint](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) |
 
 ### Status vocabulary used in all documents
 

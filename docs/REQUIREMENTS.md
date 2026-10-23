@@ -846,7 +846,7 @@ The Phase 1 data model already supports the citations, epistemic categories, pro
 
 #### INF-03 · Modular monolith with Onion Architecture and CQRS
 `NF` · Must · P1 · Approved
-**Acceptance:** M04 documents the module boundaries and layer rules, and the solution structure follows them. Domain and Application projects reference no infrastructure or web packages. Commands and queries are separate.
+**Acceptance:** M04 documents the module boundaries and layer rules, and the solution structure follows them. Domain references no infrastructure, web or AI packages. Application references no database provider, web framework or AI SDK; it may use the provider-independent EF Core package through `IAppDbContext` (owner answer to OQ-53, M04A). Commands and queries are separate.
 
 #### INF-04 · Custom Mediator
 `NF` · Must · P1 · Approved
@@ -1358,3 +1358,4 @@ Covers font size, panel layout and theme.
   - TXH-02: acceptance 5, status and review status separate; unreviewed inferred findings are *provisional* (D-095).
 - **Not changed, flagged:** INF-03 acceptance says "Domain and Application projects reference no infrastructure or web packages". If the owner confirms that Application may reference the provider-independent EF Core package (OQ-53, R-32), this wording is updated as proposed in OQ-53.
 - The five-project structure (D-085) is consistent with INF-02 (separate frontend project), INF-03 (modular monolith, Onion, CQRS) and INF-14 (backend and frontend documentation).
+- **Update (M04A, 2026-10-23):** the owner answered OQ-53, so the INF-03 acceptance wording is updated: Domain references no infrastructure, web or AI packages; Application references no database provider, web framework or AI SDK and may use the provider-independent EF Core package through `IAppDbContext`.

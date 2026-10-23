@@ -38,12 +38,12 @@ Separate projects for modules, contracts, the Mediator, migrations, importers, b
 | Project | References | Typical packages |
 |---|---|---|
 | Domain | — | None beyond the .NET base library |
-| Application | Domain | `Microsoft.Extensions.DependencyInjection.Abstractions`, `Microsoft.Extensions.Logging.Abstractions`; **`Microsoft.EntityFrameworkCore`** (provider-independent) for `IAppDbContext` **[R] R-32, [O] OQ-53** |
+| Application | Domain | `Microsoft.Extensions.DependencyInjection.Abstractions`, `Microsoft.Extensions.Logging.Abstractions`; **`Microsoft.EntityFrameworkCore`** (provider-independent) for `IAppDbContext` (**[R] R-32**; allowed by the owner, OQ-53) |
 | Infrastructure | Application, Domain | `Npgsql.EntityFrameworkCore.PostgreSQL`; `Microsoft.Extensions.Hosting.Abstractions` (background worker); `Dapper` only where used; pgvector and AI client packages from M11 |
 | Api | Application, Infrastructure | ASP.NET Core, OpenAPI, health checks; `Microsoft.EntityFrameworkCore.Design` (migration tooling) |
 | Web | No backend project **[R]** (OQ-03) | Blazor, MudBlazor, localization |
 
-The Web-to-API integration (standalone WebAssembly served by the Api or by its own container, DTO sharing) is decided in M04 **without adding projects** (D-087, OQ-02, OQ-03). Recommended: Web keeps its own request and response models for the API, checked against the Api's OpenAPI document, so the browser bundle never contains Domain or EF Core.
+The Web-to-API integration (standalone WebAssembly served by the Api or by its own container, DTO sharing) is decided in M04 **without adding projects** (D-087, OQ-02, OQ-03). The M04A choice: Web compiles the API contract records from `Application/Contracts` as linked source files, so the browser bundle never contains Domain or EF Core ([M04_IMPLEMENTATION_BLUEPRINT §5–§6](M04_IMPLEMENTATION_BLUEPRINT.md)).
 
 ### 2.3 Folder layout **[R] R-31** (confirmed in M04)
 
@@ -148,7 +148,7 @@ Curated catalogue and rights data enter as version-controlled data files importe
 - **Ordinary queries:** LINQ projections with `AsNoTracking` through the same interface. Keyset paging of the reader works in LINQ.
 - **PostgreSQL-specific reads** (range overlap, full-text and trigram search, pgvector, large SQL) live in **a few Infrastructure query services** behind task-specific interfaces (for example `IWitnessAttestationQueries`, `ITextSearch` in M10). They may use Dapper or `Database.SqlQuery<T>` (D-088). This keeps PostgreSQL SQL out of Application.
 - **Other interfaces with concrete value:** `IFileStore` (file system now, object storage later, D-034), one `ISourceAdapter` per source family, the AI ports from M11. Time comes from .NET's `TimeProvider`, so no custom clock interface is needed.
-- Whether Application may reference the provider-independent EF Core package is **[O] OQ-53**. The alternative is a few task-specific persistence interfaces instead of `IAppDbContext`.
+- The owner allowed provider-independent EF Core types in Application through `IAppDbContext` (OQ-53, M04A brief). Domain stays persistence-independent.
 
 ## 6. Custom Mediator [A] D-007, D-080, D-088
 
@@ -223,7 +223,7 @@ public interface IMediator
 | 1. Can this be implemented with the five approved projects? | **Yes.** Areas are folders; migrations, adapters, jobs and the Mediator live in existing projects; the admin verbs live in the Api |
 | 2. Can it run against one PostgreSQL database? | **Yes.** One database, one DbContext, one schema (R-33) |
 | 3. Does it work without distributed infrastructure? | **Yes.** No broker, cache or extra service. An external AI runtime from M11 is a tool, not a business service (D-092) |
-| 4. Are the abstractions justified? | **Yes, with one open point:** `IAppDbContext` (Onion boundary, OQ-53), PostgreSQL query services (keep provider SQL out of Application), `IFileStore` (D-034), source adapters (one per format, IMP-01). Nothing else is planned |
+| 4. Are the abstractions justified? | **Yes:** `IAppDbContext` (allowed by the owner, OQ-53), PostgreSQL query services (keep provider SQL out of Application), `IFileStore` (D-034), source adapters (one per format, IMP-01). Nothing else is planned |
 | 5. Can another experienced .NET developer understand it without studying a module framework? | **Yes.** It is a standard layered solution with feature folders, EF Core and a small Mediator |
 | 6. Can one useful vertical slice be built without infrastructure for future features? | **Yes.** For example: one open-licence Greek edition and one translation of John, imported, stored and readable with the Translations section. That needs only Sources, Library and Corpus, plus one adapter. Textual History, jobs beyond the import, search and AI come later |
 
