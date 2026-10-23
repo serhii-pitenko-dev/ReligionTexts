@@ -1,6 +1,6 @@
 # M04 Implementation Blueprint — First Vertical Slice (M04A)
 
-**Status:** blueprint for owner review · **Date:** 2026-10-23
+**Status:** approved by the owner as the implementation baseline (Prompt 04B) · step 1 of 8 implemented (§12.1) · **Date:** 2026-10-23
 Related: [ONION_CQRS_MODULES](ONION_CQRS_MODULES.md) · [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE_STRATEGY.md) · [DOCKER_DEPLOYMENT](DOCKER_DEPLOYMENT.md) · [DOMAIN_MODEL §5.8](DOMAIN_MODEL.md) · [DECISIONS D-085–D-097](../DECISIONS.md)
 
 This document turns the approved M03 architecture into the first running application. It adds no new architecture. Where M03 left a choice to M04, the choice is made here (§4).
@@ -210,6 +210,21 @@ builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
 | 6 | `backend/Dockerfile`, `docker-compose.yml`, `docker-compose.dev.yml`, `.env.example`; pin the PostgreSQL image after the extension check | The first-run sequence in §9 works |
 | 7 | Web: hosting in Api, theme, layout, localization, Home and Reader pages, API client | The reader shows the demonstration passages in all three UI languages |
 | 8 | `scripts/smoke.ps1`; root README status line | Every criterion in §13 passes and is reported |
+
+### 12.1 Implementation notes
+
+**Step 1 (2026-10-23, Prompt 04B): done.** The solution builds with five production projects, 0 warnings and 0 errors. Pinned versions are in the root `Directory.Packages.props` and listed in [backend/README.md](../../backend/README.md) and [frontend/README.md](../../frontend/README.md). Findings that refine §2–§4 without changing the architecture:
+
+- **Solution format:** .NET 10 creates `.slnx` by default; `ReligionTexts.sln` was created with `--format sln`.
+- **Tool manifest:** the .NET 10 `tool-manifest` template writes `dotnet-tools.json` to the current directory; it was moved to `.config/dotnet-tools.json` as in §2. The SDK finds it in either place.
+- **Package versions:** the Microsoft packages use the latest .NET 10 servicing release (10.0.13), newer than the runtime bundled with the installed SDK 10.0.302 (10.0.10). The SDK's implicit WebAssembly packages stay at 10.0.10. The build is clean and the WebAssembly app boots with this combination. Transitive pinning keeps the EF Core family on 10.0.13; without it, `Microsoft.EntityFrameworkCore.Relational` resolved to Npgsql's lower bound, 10.0.4.
+- **`nuget.config`** (not in §2): restore uses nuget.org only. The development machine has additional user-level package sources.
+- **Api → Web reference:** a plain project reference is required. With `ReferenceOutputAssembly="false"`, Web's own files are still served, but its package assets (`_content/MudBlazor/…`) are not.
+
+**Carried forward:**
+
+- **Step 5:** once `Application/Contracts` is linked into Web, the Api will see each contract type in two assemblies, Application and Web. That causes CS0433 if Api code names a contract type. A candidate fix is an `Aliases` attribute on the Api → Web reference; check it when contracts are introduced. `AddDbContextCheck` (§7) also needs the `Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore` package, which §3 does not list.
+- **Step 6:** the template's `UseHttpsRedirection` logs "Failed to determine the https port" under the HTTP profile. Decide on it together with the HTTP-only Compose binding (§9).
 
 ## 13. Acceptance criteria for the first running application
 

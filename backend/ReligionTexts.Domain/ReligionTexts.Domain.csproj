@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain has no project or package references: no EF Core, PostgreSQL, ASP.NET Core or AI SDK (D-078, D-087). -->
+
+</Project>

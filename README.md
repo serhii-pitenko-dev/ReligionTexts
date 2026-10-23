@@ -17,9 +17,11 @@ It is a **research tool, not a devotional application**, and it is **evidence-fi
 >
 > Milestone **M03 — Domain and data model design** is **complete**. The design is in [docs/architecture/](docs/architecture/DOMAIN_MODEL.md). The owner's architecture requirements are recorded as **D-077–D-084**. The owner then **simplified the architecture** ("Simplify the Monolith", **D-085–D-097**) and approved the resulting foundation: a straightforward modular monolith with **exactly five production projects**, logical modules, one PostgreSQL database and one DbContext.
 >
-> Milestone **M04 — Technical architecture** is **in progress**. M04A delivered the [implementation blueprint](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice: one demonstration work and edition, stored in PostgreSQL, served by a CQRS query and shown in a basic en/uk/ru reader. Implementing that slice is the next task.
+> Milestone **M04 — Technical architecture** is **in progress**. M04A delivered the [implementation blueprint](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice: one demonstration work and edition, stored in PostgreSQL, served by a CQRS query and shown in a basic en/uk/ru reader. The owner approved the blueprint as the implementation baseline, and it is implemented one step at a time:
+> - **Step 1** (solution foundation, Prompt 04B): completed. `ReligionTexts.sln` holds exactly five production projects with the approved references, central package management and the `dotnet-ef` tool manifest. See [backend/README.md](backend/README.md) and [frontend/README.md](frontend/README.md).
+> - **Steps 2–8** (Mediator, domain, persistence, use cases and API, Docker, Web, smoke script): not started.
 >
-> No application code, database schema, migrations, Docker infrastructure or imported texts exist yet.
+> The projects are still empty shells: no domain model, use cases, database schema, migrations, Docker infrastructure or imported texts exist yet.
 
 ## Repository
 
@@ -103,27 +105,32 @@ The product phases are fixed. Milestones are recommendations. See [docs/ROADMAP.
 - **Recommended**: a proposal made during documentation or architecture work. It is not binding until the owner approves it.
 - **Open**: unresolved. Each open item is tracked in [OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
 
-## Planned repository layout
+## Repository layout
 
-Today the repository contains only the documentation and `.gitignore`. The `backend/` and `frontend/` folders and `docker-compose.yml` are created in M05 and M06, after the architecture decisions in M04.
+The solution and its five projects exist since blueprint step 1. `docker-compose.yml` and the other Docker files are added in blueprint step 6 ([M04_IMPLEMENTATION_BLUEPRINT §2](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md)).
 
 ```
 D:\ReligionTexts
-├── README.md            ← this file
+├── README.md                 ← this file
 ├── CLAUDE.md
-├── .gitignore           ← excludes secrets, models, corpora, generated data, volumes (D-048)
-├── docs/                ← product, requirements and planning documents
-│   ├── research/        ← M02 source and licensing research
-│   └── architecture/    ← M03 domain model and architecture design
-├── ReligionTexts.sln    ← exactly five production projects (D-085)
-├── backend/             ← own README.md + CLAUDE.md
+├── .gitignore                ← excludes secrets, models, corpora, generated data, volumes (D-048)
+├── .gitattributes            ← line endings (LF for files run in containers)
+├── docs/                     ← product, requirements and planning documents
+│   ├── research/             ← M02 source and licensing research
+│   └── architecture/         ← M03 domain model and architecture design, M04 blueprint
+├── ReligionTexts.sln         ← exactly five production projects (D-085)
+├── Directory.Build.props     ← net10.0, nullable, implicit usings
+├── Directory.Packages.props  ← central, pinned NuGet versions
+├── nuget.config              ← restore from nuget.org only
+├── .config/dotnet-tools.json ← dotnet-ef (pinned)
+├── backend/                  ← own README.md + CLAUDE.md
 │   ├── ReligionTexts.Domain/
 │   ├── ReligionTexts.Application/
 │   ├── ReligionTexts.Infrastructure/
 │   └── ReligionTexts.Api/
-├── frontend/            ← own README.md + CLAUDE.md
+├── frontend/                 ← own README.md + CLAUDE.md
 │   └── ReligionTexts.Web/
-└── docker-compose.yml   ← local environment (PostgreSQL + pgvector, backend image, optional local AI runtime)
+└── docker-compose.yml        ← (step 6) PostgreSQL + pgvector, backend image
 ```
 
 The folder split is recommended (R-31) and confirmed in M04. Business modules are folders inside these projects, not separate projects (D-086).

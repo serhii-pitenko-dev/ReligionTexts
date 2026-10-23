@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReligionTexts.Application\ReligionTexts.Application.csproj" />
+    <ProjectReference Include="..\ReligionTexts.Infrastructure\ReligionTexts.Infrastructure.csproj" />
+    <!-- Hosting only: the Api serves Web's compiled static files (M04 blueprint §3, §5). Api code never uses Web types.
+         A plain reference is required: with ReferenceOutputAssembly="false", Web's package assets (_content/MudBlazor) are not served. -->
+    <ProjectReference Include="..\..\frontend\ReligionTexts.Web\ReligionTexts.Web.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

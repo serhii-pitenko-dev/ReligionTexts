@@ -137,3 +137,8 @@ postgres-data/
 *.backup
 *.sql.gz
 /backups/
+
+# ---------------------------------------------------------------------------
+# MSBuild binary logs (may contain environment variables and secrets)
+# ---------------------------------------------------------------------------
+*.binlog
