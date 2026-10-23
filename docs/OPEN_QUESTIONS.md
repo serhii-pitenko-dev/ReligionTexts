@@ -1,6 +1,6 @@
 # Open Questions — ReligionTexts
 
-**Status:** v1.4 (owner decision on SuttaCentral sources) · **Last updated:** 2026-10-23
+**Status:** v1.5 (end of M02) · **Last updated:** 2026-10-23
 Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
 
 ## 1. How to use this document
@@ -17,7 +17,12 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 
   They also added OQ-38 (Phase 1 completion criteria) and OQ-39 (terminology review).
 - **The owner decision of 2026-10-23** (D-076) excludes SuttaCentral and Bilara datasets. OQ-13 now carries this source constraint.
-- What blocks M02 and the early architecture work, and the near-term shortlist, are in §2.1–§2.3.
+- **The end of M02 (Prompt 02E, 2026-10-23):**
+  - OQ-13 has a recommendation awaiting approval.
+  - OQ-20 and OQ-36 have their data findings recorded.
+  - OQ-38 has its availability input.
+  - The licensing and acquisition decisions are OQ-40–OQ-44.
+- What blocks the next work, and the near-term shortlist, are in §2.1–§2.3.
 
 ## 2. Summary
 
@@ -35,14 +40,14 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-10 | Historical date representation | M03 |
 | OQ-11 | Character count definition | M03 |
 | OQ-12 | Text alignment strategy | M03 (model), M08 |
-| OQ-13 | Initial corpus selection | M02 |
+| OQ-13 | Initial corpus selection (**M02 recommendation ready** → research/INITIAL_CORPUS.md) | Owner approval |
 | OQ-14 | Licensing policy and deployment mode (**resolved → D-054, D-074**) | Done. Exposure rules are applied before any public deployment. |
 | OQ-15 | Editorial content: authorship and sourcing (**resolved → D-051**) | Done |
 | OQ-16 | Localized bibliographic metadata | M03/M07 |
 | OQ-17 | Translation fallback details | M03/M09 |
 | OQ-18 | Options for the preferred content language | M05/M09 |
 | OQ-19 | Persistence and sync of preferences | M04 (P1), M14 (P2) |
-| OQ-20 | Ancient language processing | M02 (data), M10 |
+| OQ-20 | Ancient language processing (**data inventory done in M02**) | M10 |
 | OQ-21 | Original-language script handling in the UI | M05 |
 | OQ-22 | Fonts and font licensing | M05 |
 | OQ-23 | Tradition symbols and presentation order | M05 |
@@ -58,21 +63,26 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-33 | Version control and repository hygiene (**resolved → D-048**) | Done |
 | OQ-34 | Project code license and public availability | Before any public release |
 | OQ-35 | Parallel discourses and textual traditions (**resolved in principle → D-071**; physical modeling still open) | M03 |
-| OQ-36 | Attestation data sources and status rules (**resolved in principle → D-072**; sources and exact rules still open) | M02 (sources), M03 (rules) |
+| OQ-36 | Attestation data sources and status rules (**resolved in principle → D-072**; sources identified in M02; exact rules still open) | M03 (rules) |
 | OQ-37 | Timing of word-level translation analysis (**resolved → D-073**) | Done |
-| OQ-38 | Phase 1 completion criteria | After M02 |
+| OQ-38 | Phase 1 completion criteria (M02 availability report ready) | Owner, after M02 |
 | OQ-39 | Review of provisional uk/ru textual-criticism terminology | Before M09 sign-off |
+| OQ-40 | PTS edition on GRETIL: conflicting terms | Before importing PTS text (M08) |
+| OQ-41 | SLTP / BJT text: rights basis | Before importing BJT text |
+| OQ-42 | AI processing of non-commercial sources (VRI, CBETA, …) | Before Buddhist AI processing (M11) |
+| OQ-43 | INTF contact for NTVMR retrieval | Before M08 imports |
+| OQ-44 | Commercial outlook | Before any business-model change or public deployment |
 
-### 2.1 What blocks M02 and early architecture work
+### 2.1 What blocks the next work (updated at the end of M02, 2026-10-23)
 
 | Next work | Blocking questions | What the owner needs to provide |
 |---|---|---|
-| **M02**: source and licensing research | None. **OQ-14 is resolved** (D-074). | Nothing. The licensing research policy is in place. |
-| M02 (scope) | OQ-13 (priorities within the D-059 scope), OQ-20 (ancient-language data), OQ-36 (attestation and parallels data) | Optional: which works go first within the approved categories (for example which Gospel, which non-canonical Gospels, which discourses and sūtras); whether M02 also inventories lexical and morphological datasets (recommended: yes). Without input, M02 proceeds with the recommended defaults. |
-| **M03**: domain model | OQ-07, OQ-08, OQ-09, OQ-10, OQ-11, OQ-12, OQ-16, OQ-17, **OQ-35**, **OQ-36** (rules) | Nothing in advance. M03 resolves them and asks for sign-off at the end. |
-| **M04/M05**: architecture and prototype | OQ-01, OQ-02, OQ-19, OQ-24 (and OQ-21–OQ-23 for M05) | Approval of the M04 proposals. The hosting model (OQ-02) and preference persistence (OQ-19) shape the M05 prototype. |
+| ~~M02: source and licensing research~~ | **Completed** (Prompts 02A–02E) | — |
+| **M03**: domain model | OQ-07, OQ-08, OQ-09, OQ-10, OQ-11, OQ-12, OQ-16, OQ-17, **OQ-35**, **OQ-36** (rules). Input: [research/DOMAIN_IMPLICATIONS.md](research/DOMAIN_IMPLICATIONS.md) | Nothing in advance. M03 resolves them and asks for sign-off at the end. **Licensing questions do not block M03** |
+| **M04/M05**: architecture and prototype | OQ-01, OQ-02, OQ-19, OQ-24 (and OQ-21–OQ-23 for M05) | Approval of the M04 proposals |
+| **M08**: imports of the initial corpus | **OQ-13** (corpus approval); for restricted datasets **OQ-40, OQ-41, OQ-42, OQ-43** | Approval of the corpus and the permission decisions. Restricted datasets stay blocked until then |
 
-**Nothing blocks M02 any more.** The licensing research policy (D-074), the attestation evidence rule (D-072) and the parallels principle (D-071) are decided. Owner priorities (OQ-13) are optional input.
+**M02 is complete as research.** Unresolved permissions are recorded and block only the ingestion of the affected datasets (Prompt 02E §8).
 
 ### 2.2 Questions not blocking yet, grouped by when they are needed
 
@@ -82,25 +92,25 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | M05 (prototype) | OQ-18, OQ-21, OQ-22, OQ-23 |
 | M10 (search) | OQ-26, OQ-27 |
 | M11–M12 (AI) | OQ-28 (models), OQ-29 (runtime), OQ-30, OQ-31 (localization mechanism) |
-| After M02 (data availability known) | OQ-38 (Phase 1 completion criteria) |
+| After M02 (data availability now known) | OQ-38 (Phase 1 completion criteria), OQ-44 (commercial outlook) |
 | Before M09 sign-off | OQ-39 (terminology review) |
 | M17 (assistant) | OQ-31 (answer language) |
 | Before any public or multi-user deployment | OQ-34. Applying the exposure rules (D-074, SEC-04) is a deployment task, not an open question. |
 
 ### 2.3 Near-term shortlist (priority order)
 
-1. **OQ-13**: priorities within the D-059 scope: which Gospels, witnesses, discourses and sūtras come first (M02).
-2. **OQ-36**: which verifiable attestation and parallels data exists (M02), and the exact status rules under D-072 (M03).
-3. **OQ-20**: should M02 also inventory lexical and morphological datasets? (Recommended: yes, given D-064 and D-073.)
-4. **OQ-38**: Phase 1 completion criteria. Decided after M02 reports realistic availability (D-070).
-5. **OQ-35**: physical modeling of parallel discourses, under D-071 (M03).
-6. **OQ-07**: what counts as a "work" (M03).
-7. **OQ-09**: reference schemes, physical locators and stable identifiers (M03).
-8. **OQ-10**: historical date model (M03).
-9. **OQ-02**: Blazor hosting model. It determines how the M05 prototype is built (M04).
-10. **OQ-19**: preference persistence mechanism, needed by the M05 prototype (M04).
+1. **OQ-13**: approve the recommended MVP corpus ([research/INITIAL_CORPUS.md](research/INITIAL_CORPUS.md)).
+2. **OQ-42**: AI processing of VRI and CBETA texts (decide, or ask the rights holders).
+3. **OQ-43**: contact the INTF before NTVMR retrieval.
+4. **OQ-40**: PTS clarification (or locators only).
+5. **OQ-38**: Phase 1 completion criteria, based on the M02 availability report.
+6. **OQ-35**: physical modelling of parallel discourses, under D-071 (M03).
+7. **OQ-07**: what counts as a "work" (M03).
+8. **OQ-09**: reference schemes, physical locators and stable identifiers, including derived Pali/Chinese segmentation (M03).
+9. **OQ-36**: exact attestation status rules (M03).
+10. **OQ-10**: historical date model (M03).
 
-Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-39 (terminology review).
+Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), OQ-16 (localized metadata), OQ-39 (terminology review).
 
 ## 3. Questions
 
@@ -198,6 +208,10 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-39 (termin
 ### Sources and content
 
 #### OQ-13 · Initial corpus selection
+- **M02 outcome (2026-10-23): recommendation ready, awaiting owner approval.** See [research/INITIAL_CORPUS.md](research/INITIAL_CORPUS.md).
+  - Christianity: Gospel of John (P66, P75, 01, 03, 05; SBLGNT; RP2018; WEB, Synodal, Kulish/Puluj) and Gospel of Thomas (Coptic SCRIPTORIUM; Mattison).
+  - Buddhism: MN 10 (VRI) ↔ MA 98 (CBETA), with SN 56.11 ↔ SA 379 as the fallback.
+  - The candidate table below is the pre-M02 list, kept for the record. No dataset is authorized for ingestion until the owner approves the corpus and the permissions in OQ-40–OQ-43 are settled for the restricted datasets.
 - **Why it matters:** the corpus validates the domain model and the import pipeline (A-09). It must be authentic, licensed and structurally diverse, and it must stay **within the Phase 1 scope (D-059) and outside the excluded categories (D-060)**. *Revised in Prompt 02A:* the earlier candidates Genesis and Pirkei Avot move to Phase 2 (D-061), and the Didache is out of the initial scope (D-060).
 - **Candidates for M02 to evaluate.** None has been verified. Every license and every data availability is unconfirmed:
 
@@ -311,6 +325,13 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-39 (termin
   - plus external NLP tools run at import time.
 - **Recommended default:** derived normalization per script from P1 (M10). Lemma-based search only where licensed morphological data exists (identified in M02). Character n-grams or trigrams for Classical Chinese. **LLMs never generate lemmas or morphology** (CAI-16).
 - **Decide by:** M02 (data availability), M10 (implementation).
+- **M02 outcome (2026-10-23): data availability recorded.**
+  - Coptic SCRIPTORIUM: lemma and part of speech per word (CC BY).
+  - Digital Pāḷi Dictionary (CC BY-NC-SA).
+  - STEPBible TAGNT (CC BY, no redistribution of raw files).
+  - Nestle 1904 morphology (CC0).
+  - No openly licensed Classical Chinese lemmatization was evaluated.
+  - See [research/SOURCE_CATALOG.md](research/SOURCE_CATALOG.md). The implementation choice remains for M10.
 
 #### OQ-21 · Original-language script handling in the UI
 - **Why it matters:** the Phase 1 scripts need specific handling: Greek, Coptic, Han, Devanagari and possibly Kharoṣṭhī (RTL). So do lacuna and uncertainty markings in transcriptions, combining marks, passage number placement, optional diacritic display toggles and transliteration display. Hebrew RTL follows in Phase 2.
@@ -500,6 +521,11 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-39 (termin
   - Any uncertainty gives *insufficient evidence*.
   - When a witness's original extent is unknown, passages beyond its surviving text are *outside manuscript coverage*, with the note "original extent unknown". They are never *physically missing* and never *absent*.
 - **Decide by:** M02 (which data exists), M03 (rules and model).
+- **M02 outcome (2026-10-23):** the data sources are identified.
+  - Christianity: NTVMR transcriptions (lacuna, supplied text, correction layers and "no data" semantics); CNTR presence/absence codes; the SBLGNT apparatus.
+  - Buddhism: edition apparatus (Taishō notes via CBETA; BJT footnotes; VRI notes).
+  - See [research/SOURCE_FORMAT_ANALYSIS.md](research/SOURCE_FORMAT_ANALYSIS.md) and [research/TEXTUAL_VARIANTS_CASE_STUDIES.md](research/TEXTUAL_VARIANTS_CASE_STUDIES.md).
+  - The precedence rules remain for M03.
 
 #### OQ-37 · Timing of word-level translation analysis
 - **Status: Resolved → D-073.** Word-level translation analysis stays in the domain and architectural requirements (M03, M04). The full functionality is built **after** the foundational witness and translation comparison capabilities. An earlier, limited version happens only if later planning justifies it. The analysis below is kept for context.
@@ -522,6 +548,7 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-39 (termin
   - (d) a combination.
 - **Recommended default:** do not decide before M02. Base the criteria on the M02 availability report (per category, with licenses). Keep documented gaps visible as gaps.
 - **Decide by:** after M02, before planning any post-MVP Phase 1 work.
+- **M02 outcome (2026-10-23):** the availability report per D-059 category is in [research/SOURCE_CATALOG.md](research/SOURCE_CATALOG.md) §4 and [research/LANGUAGE_COVERAGE.md](research/LANGUAGE_COVERAGE.md). The owner can now decide the criteria.
 
 #### OQ-39 · Review of provisional uk/ru textual-criticism terminology
 - **Why it matters:** the Ukrainian and Russian terms for textual criticism in UI_UX_GUIDELINES §17 are proposals, for example the words for witness, variant, lacuna and the five attestation statuses. They must stay reviewable and must not be presented as final (D-075).
@@ -531,6 +558,44 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-39 (termin
   - (c) adopt terms from established Ukrainian and Russian scholarly literature, with references.
 - **Recommended default:** (b), using (c) where references exist. Record the chosen term and its basis, and keep the provisional marker until the review is recorded (L10N-15).
 - **Decide by:** before M09 sign-off. The M05 prototype may show the terms as provisional.
+
+### Added at the end of M02 (Prompt 02E): licensing and acquisition decisions
+
+These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT.md) §7. They block the **ingestion** of the affected datasets, not M03 domain modelling.
+
+#### OQ-40 · Pali Text Society edition on GRETIL
+- **Why it matters:** the PTS MN file states both "licensed under … CC BY-SA 4.0" and "provided … for scholarly purposes only". Neither statement is treated as overriding the other.
+- **Alternatives:**
+  - (a) ask the PTS (info@palitextsociety.org) which statement governs, and whether storage, display, indexing, embeddings and non-training LLM analysis count as scholarly use;
+  - (b) use PTS page numbers as locators only.
+- **Recommended default:** (b) now; (a) in parallel. VRI is the primary Pali text meanwhile.
+- **Decide by:** before importing any PTS text (M08).
+
+#### OQ-41 · Sri Lanka Tripitaka Project (BJT) text
+- **Why it matters:** the distributor's archived statement mixes "non-commercial", "public domain" and an unspecified "GNU license". The rights in the printed edition were not determined.
+- **Recommended default:** catalogue only. Consider tipitaka.lk (CC BY-ND 4.0, Sinhala script, verbatim only) if a BJT witness is needed.
+- **Decide by:** before importing any BJT text.
+
+#### OQ-42 · AI processing of non-commercial sources (VRI, CBETA, Bingenheimer, Ṭhānissaro, Barkovskyi)
+- **Why it matters:** VRI's terms and CBETA's statement are silent on AI.
+  - CBETA's CC BY-NC-SA licence covers non-commercial processing under a conservative reading (ShareAlike applies to publicly shared adapted outputs).
+  - VRI's one-line terms leave embeddings and LLM analysis **uncertain**.
+- **Alternatives:**
+  - (a) accept the conservative reading for CBETA, and decide on VRI;
+  - (b) ask VRI and CBETA for written confirmation;
+  - (c) exclude these texts from AI processing.
+- **Recommended default:** (b) for VRI before AI processing. (a) for CBETA, with the ShareAlike handling recorded.
+- **Decide by:** before any embeddings or AI analysis of Buddhist texts (M11).
+
+#### OQ-43 · INTF contact for NTVMR retrieval
+- **Why it matters:** the NTVMR robots.txt disallows the API path for crawlers and asks bulk data consumers to contact the INTF.
+- **Recommended default:** contact the INTF before automated retrieval, and agree the method (API with throttling, or documented exports).
+- **Decide by:** before M08 imports.
+
+#### OQ-44 · Commercial outlook
+- **Why it matters:** the Christianity MVP sources allow commercial use. **No verified source of Chinese Āgama text does**, and the Pali options are non-commercial, unresolved or verbatim-only.
+- **Recommended default:** confirm that non-commercial terms are acceptable for the foreseeable project. Keep commercial suitability recorded per dataset (LICENSING_ASSESSMENT §6).
+- **Decide by:** before any change of business model or public deployment (D-054).
 
 ## 4. Tensions found in the brief and how the documents resolve them
 

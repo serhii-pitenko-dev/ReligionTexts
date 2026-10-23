@@ -1,6 +1,6 @@
 # Requirements — ReligionTexts
 
-**Status:** v1.3 (final clarifications before M02) · **Last updated:** 2026-10-22
+**Status:** v1.4 (end of M02; LIB-21 added) · **Last updated:** 2026-10-23
 Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md)
 
 ## 1. Conventions
@@ -238,6 +238,27 @@ The Phase 1 corpus stays within the approved scope:
 2. No work from an excluded category is imported in Phase 1 without an owner decision.
 3. M02 reports, for each category, which sources are available, or documents the gap.
 4. A documented availability gap **never counts as an implemented work or category** (D-070). The Phase 1 completion criteria are defined after M02 (OQ-38).
+
+#### LIB-21 · Translation editions and revision history
+`F` · Must · P1 · Approved (owner, Prompt 02E §5)
+A work can have **many translations into the same language**, made by different translators in different periods, and one translation can have **several revised editions**. Translations are never modelled as one record per language. Each identifiable translation edition records:
+- translator or translators;
+- language;
+- translation date and publication date (separately);
+- edition and revision history;
+- source textual edition, when known;
+- intermediate translation language, when applicable;
+- source provenance;
+- attribution and licence;
+- passage alignment.
+
+Different textual editions, manuscript transcriptions and translation editions each carry their **own rights and provenance metadata** (LIB-13). This extends LIB-03 and LIB-12.
+
+**Acceptance:**
+1. Two translations of one work into the same language by different translators, and two revised editions of one translation, can be stored and are shown as distinct, with their dates and revision relationship.
+2. An indirect translation records its intermediate language and the translation it was made from (for example Pali → English → Russian).
+3. Rights, attribution and provenance are recorded per translation edition, never inherited from the work.
+4. Passage alignments are recorded per translation edition.
 
 ## 5. Textual History — `TXH`
 
@@ -1248,14 +1269,14 @@ Covers font size, panel layout and theme.
 | Group | Count | Group | Count |
 |---|---|---|---|
 | INT | 9 | RA | 11 |
-| LIB | 20 | INF | 18 |
+| LIB | 21 | INF | 18 |
 | TXH | 7 | DATA | 12 |
 | TRA | 4 | UX | 17 |
 | IMP | 11 | L10N | 15 |
 | SRCH | 16 | CLP | 11 |
 | TL | 10 | SEC | 10 |
 | RDR | 25 | USR | 6 |
-| CAI | 18 | **Total** | **220** |
+| CAI | 18 | **Total** | **221** |
 
 ## 21. Review notes (Prompt 01A)
 
@@ -1315,3 +1336,8 @@ Covers font size, panel layout and theme.
   - TXH-02: evidence basis, and AI hypotheses never shown as observations (D-072).
   - TRA-03 and TRA-04: word-level analysis stays in the domain and architecture, and is built after the foundational capabilities (D-073).
   - L10N-15: textual-criticism terms are provisional (D-075).
+
+## 24. Review notes (Prompt 02E, end of M02)
+
+- **Added (1):** LIB-21, translation editions and revision history. It was stated by the owner as a mandatory domain requirement in Prompt 02E §5. The total is now 221.
+- **No other requirement changed.** The M02 handoff to M03 is in [research/DOMAIN_IMPLICATIONS.md](research/DOMAIN_IMPLICATIONS.md).

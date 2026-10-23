@@ -1,6 +1,6 @@
 # Roadmap — ReligionTexts
 
-**Status:** v1.4 (M02 in progress: Prompts 02A–02D completed) · **Last updated:** 2026-10-23
+**Status:** v1.5 (M02 complete as research; M03 next on the owner's request) · **Last updated:** 2026-10-23
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
@@ -22,7 +22,7 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_Q
 | ID | Milestone | Phase | Status |
 |---|---|---|---|
 | M01 | Product documentation | Foundation | **Complete** (reconciled in Prompt 01A; scope updated in Prompt 02A) |
-| M02 | Source repository and licensing research | P1 | **In progress.** 02A, 02B, 02C and 02D completed; owner decisions and remaining outputs open (see §M02 progress) |
+| M02 | Source repository and licensing research | P1 | **Complete (research, 2026-10-23).** 02A–02E completed. Permission decisions OQ-13 and OQ-40–OQ-44 are open and block ingestion of the affected datasets only |
 | M03 | Domain and data model design | P1 | Not started |
 | M04 | Technical architecture | P1 | Not started |
 | M05 | UI prototype (Modern Academic, en/uk/ru) | P1 | Not started |
@@ -108,24 +108,40 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
 - **Resolves:** OQ-13, OQ-20 (data sources), OQ-36 (data sources). Provides the input for OQ-38. OQ-14 was already resolved by D-074, before M02.
 - **Requirements:** IMP-02, IMP-03, LIB-13, LIB-20, INT-03.
 - **Source constraint (D-076, 2026-10-23):** SuttaCentral and Bilara datasets, their parallel mappings and their mirrors are excluded from acquisition. The Buddhism corpus uses independent sources.
-- **M02 progress (2026-10-23):**
+- **M02 status (2026-10-23): complete as research.** Owner decisions on permissions remain open, and they block the ingestion of the affected datasets only.
 
   | Step | Status | Outputs |
   |---|---|---|
   | 02A: scope reconciliation (before research) | Completed | D-058–D-067; updated documentation |
-  | 02B: Christianity sources | Completed | [CHRISTIAN_SOURCES](research/CHRISTIAN_SOURCES.md), [CHRISTIAN_WITNESSES](research/CHRISTIAN_WITNESSES.md), [CHRISTIAN_VARIANTS](research/CHRISTIAN_VARIANTS.md) (Christianity MVP dataset) |
-  | 02C: Buddhism sources | Completed; SuttaCentral parts superseded by D-076 | [BUDDHIST_SOURCES](research/BUDDHIST_SOURCES.md), [BUDDHIST_PARALLELS](research/BUDDHIST_PARALLELS.md) (Buddhism MVP dataset, revised for D-076), [BUDDHIST_CHRONOLOGY](research/BUDDHIST_CHRONOLOGY.md) |
-  | 02D: licensing, translations, formats | Completed | [LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md) (the licensing matrix), [LANGUAGE_COVERAGE](research/LANGUAGE_COVERAGE.md), [SOURCE_FORMAT_ANALYSIS](research/SOURCE_FORMAT_ANALYSIS.md) |
+  | 02B: Christianity sources | Completed | [CHRISTIAN_SOURCES](research/CHRISTIAN_SOURCES.md), [CHRISTIAN_WITNESSES](research/CHRISTIAN_WITNESSES.md), [CHRISTIAN_VARIANTS](research/CHRISTIAN_VARIANTS.md) |
+  | 02C: Buddhism sources | Completed; SuttaCentral parts superseded by D-076 | [BUDDHIST_SOURCES](research/BUDDHIST_SOURCES.md), [BUDDHIST_PARALLELS](research/BUDDHIST_PARALLELS.md), [BUDDHIST_CHRONOLOGY](research/BUDDHIST_CHRONOLOGY.md) |
+  | 02D: licensing, translations, formats | Completed | [LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md), [LANGUAGE_COVERAGE](research/LANGUAGE_COVERAGE.md), [SOURCE_FORMAT_ANALYSIS](research/SOURCE_FORMAT_ANALYSIS.md) |
+  | 02E: final synthesis | Completed | [SOURCE_CATALOG](research/SOURCE_CATALOG.md), [INITIAL_CORPUS](research/INITIAL_CORPUS.md), [HISTORICAL_CHRONOLOGY](research/HISTORICAL_CHRONOLOGY.md), [TEXTUAL_VARIANTS_CASE_STUDIES](research/TEXTUAL_VARIANTS_CASE_STUDIES.md), [DOMAIN_IMPLICATIONS](research/DOMAIN_IMPLICATIONS.md), [RIGHTS_EVALUATION_TEMPLATE](research/RIGHTS_EVALUATION_TEMPLATE.md) |
 
-  The research documents in `docs/research/` serve as the planned source inventory (`docs/SOURCES.md` was not created separately, to avoid duplication).
+  **Planned outputs and where they ended up:**
 
-  **Still open before M02 is complete:**
-  - owner decisions on the licensing questions (LICENSING_ASSESSMENT §7);
-  - a rights evaluation template;
-  - the owner's acceptance of the initial corpus proposal (OQ-13);
-  - proposed updates resolving OQ-13, OQ-20 and OQ-36;
-  - realistic-availability input for OQ-38 (Gāndhārī, Sanskrit and Mahāyāna coverage researched only partly);
-  - link recheck and owner review.
+  | Planned output | Delivered as |
+  |---|---|
+  | `docs/SOURCES.md` | `research/SOURCE_CATALOG.md` |
+  | Licensing matrix | `research/LICENSING_ASSESSMENT.md` |
+  | Initial corpus proposal | `research/INITIAL_CORPUS.md` (OQ-13, awaiting approval) |
+  | Rights evaluation template | `research/RIGHTS_EVALUATION_TEMPLATE.md` |
+  | Proposed updates to DECISIONS and OPEN_QUESTIONS | D-076 (owner) recorded; OQ-40–OQ-44 added; OQ-13, OQ-20, OQ-36 and OQ-38 annotated; LIB-21 added (owner requirement) |
+
+  **Completion check (Prompt 02E §8):**
+  1. MVP corpus for both religions: met.
+  2. Sources and acquisition methods: met.
+  3. Licensing blockers explicit: met.
+  4. Translation availability and gaps: met.
+  5. Evidence-based chronology: met. Gospel composition dates are labelled as reported and need a reference work before display.
+  6. Reproducible comparison examples: met.
+  7. Enough for M03: met.
+  8. Legal issues separated from architectural blockers: met.
+
+  **Not complete:**
+  - the Phase 1 corpus (D-070);
+  - Gāndhārī, Sanskrit-Āgama and Mahāyāna coverage beyond the inventory;
+  - owner decisions OQ-13 and OQ-40–OQ-44.
 
 ### M03 — Domain and data model design · P1
 - **Scope:** the conceptual and logical domain model:

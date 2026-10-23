@@ -6,13 +6,16 @@ It is a **research tool, not a devotional application**, and it is **evidence-fi
 
 > **Project status (2026-10-23):** Milestone **M01 — Product documentation** is **complete**. It was reconciled with the owner's decisions in Prompt 01A, and its product scope was updated in Prompt 02A (D-058–D-067). The project is connected to its official GitHub repository (see [Repository](#repository)).
 >
-> Milestone **M02 — Source repository and licensing research** is **in progress, not yet complete**:
-> - **02A** (scope reconciliation): **completed**.
-> - **02B** (Christianity sources): **completed**.
-> - **02C** (Buddhism sources): **completed**. Its SuttaCentral parts are superseded by D-076.
-> - **02D** (licensing, translation coverage and data formats): **completed**.
+> Milestone **M02 — Source repository and licensing research** is **complete as research**:
+> - **02A** (scope reconciliation): completed.
+> - **02B** (Christianity sources): completed.
+> - **02C** (Buddhism sources): completed. Its SuttaCentral parts are superseded by D-076.
+> - **02D** (licensing, translation coverage and data formats): completed.
+> - **02E** (final synthesis): completed.
 >
-> The results are in [`docs/research/`](docs/research/). Owner decisions on the remaining licensing questions are still open (see [LICENSING_ASSESSMENT](docs/research/LICENSING_ASSESSMENT.md) §7).
+> The recommended MVP corpus is in [INITIAL_CORPUS](docs/research/INITIAL_CORPUS.md), and all sources are listed in [SOURCE_CATALOG](docs/research/SOURCE_CATALOG.md). **The corpus awaits owner approval (OQ-13), and permission decisions OQ-40–OQ-44 are open.** No dataset is authorized for ingestion yet. The **Phase 1 corpus is not complete** (D-070).
+>
+> The next milestone is **M03 — Domain and data model design** (input: [DOMAIN_IMPLICATIONS](docs/research/DOMAIN_IMPLICATIONS.md)). It starts only when the owner explicitly asks for it.
 >
 > No application code, database schema, Docker infrastructure or imported texts exist yet.
 
