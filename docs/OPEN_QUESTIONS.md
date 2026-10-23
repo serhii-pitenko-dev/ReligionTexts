@@ -1,6 +1,6 @@
 # Open Questions — ReligionTexts
 
-**Status:** v1.5 (end of M02) · **Last updated:** 2026-10-23
+**Status:** v1.6 (M03, Prompt 03A) · **Last updated:** 2026-10-23
 Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
 
 ## 1. How to use this document
@@ -22,6 +22,10 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
   - OQ-20 and OQ-36 have their data findings recorded.
   - OQ-38 has its availability input.
   - The licensing and acquisition decisions are OQ-40–OQ-44.
+- **M03, Prompt 03A (2026-10-23):**
+  - OQ-04 is resolved by the owner's architecture requirements (D-081, D-079).
+  - Model recommendations are ready for OQ-06–OQ-12, OQ-16, OQ-17, OQ-25, OQ-30, OQ-35 and OQ-36 (R-20–R-30, [docs/architecture/](architecture/DOMAIN_MODEL.md)). They are **not decided** until the owner signs off M03.
+  - OQ-45–OQ-51 were added.
 - What blocks the next work, and the near-term shortlist, are in §2.1–§2.3.
 
 ## 2. Summary
@@ -31,20 +35,20 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-01 | Exact .NET version | M04 |
 | OQ-02 | Blazor hosting model | M04 |
 | OQ-03 | API contract sharing | M04 |
-| OQ-04 | Data access approach | M04 |
+| OQ-04 | Data access approach (**resolved → D-081, D-079**) | Done |
 | OQ-05 | Background job mechanism | M04 |
-| OQ-06 | Database schema organization | M03/M04 |
-| OQ-07 | Work granularity and collections | M03 |
-| OQ-08 | Canon and community modeling scope | M03 |
-| OQ-09 | Reference schemes, stable IDs, versification | M03 |
-| OQ-10 | Historical date representation | M03 |
-| OQ-11 | Character count definition | M03 |
-| OQ-12 | Text alignment strategy | M03 (model), M08 |
+| OQ-06 | Database schema organization (**M03 recommendation: R-21**) | M03 sign-off; M04 |
+| OQ-07 | Work granularity and collections (**M03 recommendation: R-23**) | M03 sign-off |
+| OQ-08 | Canon and community modeling scope (**M03 recommendation: R-23**) | M03 sign-off |
+| OQ-09 | Reference schemes, stable IDs, versification (**M03 recommendation: R-27**) | M03 sign-off |
+| OQ-10 | Historical date representation (**M03 recommendation: R-07, R-30**) | M03 sign-off |
+| OQ-11 | Character count definition (R-08; per projection, see OQ-47) | M03 sign-off |
+| OQ-12 | Text alignment strategy (**M03 model recommendation: R-27**) | M03 sign-off (model), M08 |
 | OQ-13 | Initial corpus selection (**M02 recommendation ready** → research/INITIAL_CORPUS.md) | Owner approval |
 | OQ-14 | Licensing policy and deployment mode (**resolved → D-054, D-074**) | Done. Exposure rules are applied before any public deployment. |
 | OQ-15 | Editorial content: authorship and sourcing (**resolved → D-051**) | Done |
-| OQ-16 | Localized bibliographic metadata | M03/M07 |
-| OQ-17 | Translation fallback details | M03/M09 |
+| OQ-16 | Localized bibliographic metadata (model in DOMAIN_MODEL §5.1) | M03 sign-off (model), M07 |
+| OQ-17 | Translation fallback details (model in DOMAIN_MODEL §5.4) | M03 sign-off (model), M09 |
 | OQ-18 | Options for the preferred content language | M05/M09 |
 | OQ-19 | Persistence and sync of preferences | M04 (P1), M14 (P2) |
 | OQ-20 | Ancient language processing (**data inventory done in M02**) | M10 |
@@ -52,18 +56,18 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-22 | Fonts and font licensing | M05 |
 | OQ-23 | Tradition symbols and presentation order | M05 |
 | OQ-24 | UI prototype scope and demonstration data | Before M05 |
-| OQ-25 | Reader pagination unit and URL scheme | M03/M04 |
+| OQ-25 | Reader pagination unit and URL scheme (model in TEXT_STORAGE_STRATEGY §4, §7) | M03 sign-off (model), M04 |
 | OQ-26 | Search implementation details | M10 |
 | OQ-27 | Multilingual search behavior | M10/M11 |
 | OQ-28 | Hardware profile and AI model selection | M04 (hardware), M11/M12 (models) |
 | OQ-29 | Local inference runtime | M04 (topology), M11 |
-| OQ-30 | Relationship taxonomy and review workflow | M03 (model), M12 |
+| OQ-30 | Relationship taxonomy and review workflow (model in DOMAIN_MODEL §5.6) | M03 sign-off (model), M12 |
 | OQ-31 | AI output and response language (**resolved in principle → D-049**; mechanism still open) | M12 (mechanism), M17 (assistant) |
 | OQ-32 | Verification without unit tests (**resolved → D-050**) | Done |
 | OQ-33 | Version control and repository hygiene (**resolved → D-048**) | Done |
 | OQ-34 | Project code license and public availability | Before any public release |
-| OQ-35 | Parallel discourses and textual traditions (**resolved in principle → D-071**; physical modeling still open) | M03 |
-| OQ-36 | Attestation data sources and status rules (**resolved in principle → D-072**; sources identified in M02; exact rules still open) | M03 (rules) |
+| OQ-35 | Parallel discourses and textual traditions (**resolved in principle → D-071**; **M03 modelling recommendation: R-24**) | M03 sign-off |
+| OQ-36 | Attestation data sources and status rules (**resolved in principle → D-072**; sources identified in M02; **M03 rules recommendation: R-25**) | M03 sign-off |
 | OQ-37 | Timing of word-level translation analysis (**resolved → D-073**) | Done |
 | OQ-38 | Phase 1 completion criteria (M02 availability report ready) | Owner, after M02 |
 | OQ-39 | Review of provisional uk/ru textual-criticism terminology | Before M09 sign-off |
@@ -72,13 +76,20 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-42 | AI processing of non-commercial sources (VRI, CBETA, …) | Before Buddhist AI processing (M11) |
 | OQ-43 | INTF contact for NTVMR retrieval | Before M08 imports |
 | OQ-44 | Commercial outlook | Before any business-model change or public deployment |
+| OQ-45 | Which use governs private local reading | M03 sign-off / M07 |
+| OQ-46 | Display of rule-derived *absent where text survives* before review | M03 sign-off / M08 |
+| OQ-47 | Character count for transcriptions with several reading layers | M03 sign-off / M08 |
+| OQ-48 | Database key types | M04 / M07 |
+| OQ-49 | Host storage locations for source files and backups | M06 |
+| OQ-50 | Migration execution in local development; database roles | M04 / M06 |
+| OQ-51 | Backend solution granularity (projects per module) | M04 |
 
 ### 2.1 What blocks the next work (updated at the end of M02, 2026-10-23)
 
 | Next work | Blocking questions | What the owner needs to provide |
 |---|---|---|
 | ~~M02: source and licensing research~~ | **Completed** (Prompts 02A–02E) | — |
-| **M03**: domain model | OQ-07, OQ-08, OQ-09, OQ-10, OQ-11, OQ-12, OQ-16, OQ-17, **OQ-35**, **OQ-36** (rules). Input: [research/DOMAIN_IMPLICATIONS.md](research/DOMAIN_IMPLICATIONS.md) | Nothing in advance. M03 resolves them and asks for sign-off at the end. **Licensing questions do not block M03** |
+| **M03**: domain model | **Design delivered in Prompt 03A** ([docs/architecture/](architecture/DOMAIN_MODEL.md)). Recommendations R-20–R-30 cover OQ-06–OQ-12, OQ-16, OQ-17, OQ-25 (model), OQ-30 (model), **OQ-35**, **OQ-36**; new OQ-45–OQ-47 | **Owner sign-off** of R-20–R-30 and answers to OQ-45–OQ-47 (M03 acceptance criterion 4). **Licensing questions do not block M03** |
 | **M04/M05**: architecture and prototype | OQ-01, OQ-02, OQ-19, OQ-24 (and OQ-21–OQ-23 for M05) | Approval of the M04 proposals |
 | **M08**: imports of the initial corpus | **OQ-13** (corpus approval); for restricted datasets **OQ-40, OQ-41, OQ-42, OQ-43** | Approval of the corpus and the permission decisions. Restricted datasets stay blocked until then |
 
@@ -88,7 +99,8 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 
 | Needed by | Questions |
 |---|---|
-| M04 (architecture) | OQ-03, OQ-04, OQ-05, OQ-06, OQ-25, OQ-28 (target hardware), OQ-29 (topology) |
+| M04 (architecture) | OQ-03, OQ-05, OQ-06 (confirm), OQ-25, OQ-28 (target hardware), OQ-29 (topology), OQ-48, OQ-50, OQ-51 |
+| M06 (bootstrap) | OQ-49, OQ-50 (roles) |
 | M05 (prototype) | OQ-18, OQ-21, OQ-22, OQ-23 |
 | M10 (search) | OQ-26, OQ-27 |
 | M11–M12 (AI) | OQ-28 (models), OQ-29 (runtime), OQ-30, OQ-31 (localization mechanism) |
@@ -140,6 +152,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
 - **Decide by:** M04.
 
 #### OQ-04 · Data access approach
+- **Status: Resolved → D-081** (EF Core Code First with the official Npgsql provider, migrations in Git) **and D-079** (optimized read models, direct SQL or Dapper for reads). Owner requirements in Prompt 03A. The analysis below is kept for context.
 - **Why it matters:** migrations, productivity and efficient search or vector SQL.
 - **Alternatives:** EF Core with Npgsql only; EF Core plus hand-written SQL for search and vectors; Dapper or plain Npgsql only.
 - **Recommended default:** **EF Core with Npgsql** for the domain model and migrations. Parameterized hand-written SQL for full-text, trigram and vector queries. Verify the pgvector integration package for EF Core at bootstrap (R-04).
@@ -159,7 +172,8 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
 - **Why it matters:** module boundaries in a modular monolith and the clarity of migrations.
 - **Alternatives:** one PostgreSQL schema per module; a single schema with table prefixes; a single schema without prefixes.
 - **Recommended default:** **one schema per module** (for example `catalog`, `texts`, `ingestion`, `search`, `analysis`, `jobs`), with snake_case naming and cross-module references by identifier only.
-- **Decide by:** M03/M04.
+- **M03 recommendation (Prompt 03A, R-21):** one application DbContext; schemas `sources`, `library`, `corpus`, `history`, `ingestion`, `search`, `analysis`, `platform`; foreign keys only from downstream to upstream modules; cross-module reads through published views ([PERSISTENCE_DESIGN §3–§4](architecture/PERSISTENCE_DESIGN.md)).
+- **Decide by:** M03 sign-off; confirm in M04.
 
 ### Domain and data
 
@@ -170,19 +184,22 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
   - (b) a work is the large corpus (Bible, Nikāya), with deep internal hierarchies;
   - (c) a mixture, decided case by case.
 - **Recommended default:** **(a)** with nested collections and canons for grouping. Test it against Psalms, the Dhammapada, Majjhima Nikāya suttas and Mishnah tractates.
-- **Decide by:** M03.
+- **M03 recommendation (Prompt 03A, R-23):** (a). Ancient versions that scholarship treats as independent texts (MA 98) are works of their own; their translation events are dated on the work or collection ([DOMAIN_MODEL §6.1](architecture/DOMAIN_MODEL.md)).
+- **Decide by:** M03 sign-off.
 
 #### OQ-08 · Canon and community modeling scope
 - **Why it matters:** canonical status is relative (D-025), but modeling every historical canon is unbounded work.
 - **Alternatives:** model all major canons from the start; model only the canons the initial corpus needs; record canonical status as free text.
 - **Recommended default:** a full **tradition → branch/community → canon** model, populated only for the canons the initial corpus needs. In Phase 1 these are the Christian New Testament canon or canons needed to classify canonical and non-canonical Gospels, the Pali Tipiṭaka, and the Chinese Buddhist canon for the Āgamas and Mahāyāna sūtras. The Tanakh and the Christian Old Testament canons follow in Phase 2 (D-061). Expand as the corpus grows.
-- **Decide by:** M03.
+- **M03 recommendation (Prompt 03A, R-23):** as above: `Tradition` → `Community` → `Canon` with `CanonEntry` statuses ([DOMAIN_MODEL §5.3](architecture/DOMAIN_MODEL.md)).
+- **Decide by:** M03 sign-off.
 
 #### OQ-09 · Reference schemes, stable identifiers, versification
 - **Why it matters:** deep links, search by reference, alignment and AI evidence all depend on it (LIB-07, LIB-08).
 - **Alternatives:** use schemes and identifiers from source repositories directly; define a project-owned scheme per work with mappings; a hybrid.
 - **Recommended default:** a **project-owned scheme per work**, reusing established conventions where their licenses allow. Examples: OSIS-style book codes, sutta identifiers in common scholarly use, and canon numbering for Chinese texts, all to verify in M02. Stable segment ID = version key + structural path. Versification mapping tables between schemes. Witness transcriptions also keep **physical locators** (folio or page, column, line), mapped to the work's scheme (IMP-11).
-- **Decide by:** M03.
+- **M03 recommendation (Prompt 03A, R-27):** project-owned keys `{versionKey}:{segmentKey}` and work loci `{work}:{scheme}:{path}`; source locators kept verbatim; derived segmentation for Pali (VRI paragraph → sentence) and Chinese (Taishō line anchor, CBETA punctuation) with method versions and key crosswalks; physical locators as milestones inside content ([DOMAIN_MODEL §6.11](architecture/DOMAIN_MODEL.md), [TEXT_STORAGE_STRATEGY §4–§5](architecture/TEXT_STORAGE_STRATEGY.md)).
+- **Decide by:** M03 sign-off.
 
 #### OQ-10 · Historical date representation
 - **Why it matters:** BCE dates, ranges, precision and disputed hypotheses (LIB-10, TL-*). `DateTime` cannot represent BCE years.
@@ -191,19 +208,22 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
   - EDTF strings (ISO 8601-2) stored and parsed;
   - separate year and era fields.
 - **Recommended default:** **astronomical year integers** (1 BCE = 0) for earliest and latest bounds, plus precision (year, decade, century, millennium), qualifiers (circa, before, after) and the display text derived from them. Consider EDTF for import and export (R-07).
-- **Decide by:** M03.
+- **M03 recommendation (Prompt 03A, R-30):** R-07 plus the verbatim source expression, `DateClaim` (event type, claim type, basis, status, verification level), and a display rule that keeps RS-level claims hidden until confirmed ([DOMAIN_MODEL §6.10](architecture/DOMAIN_MODEL.md)).
+- **Decide by:** M03 sign-off.
 
 #### OQ-11 · Character count definition
 - **Why it matters:** counts must be comparable and honest across scripts and versions (LIB-14).
 - **Alternatives:** UTF-16 code units (.NET `string.Length`); Unicode code points; extended grapheme clusters; letters only (no spaces or punctuation).
 - **Recommended default:** **extended grapheme clusters** of the authentic leaf-segment text, including spaces and punctuation, excluding markup, notes and reference labels. Counted per text version and shown with its version (R-08).
-- **Decide by:** M03.
+- **M03 note (Prompt 03A):** counts are stored per revision and per projection. Which projection is shown for multi-layer transcriptions is OQ-47.
+- **Decide by:** M03 sign-off.
 
 #### OQ-12 · Text alignment strategy
 - **Why it matters:** *Original text*, *Translations* and future parallel reading all need alignment (RDR-08, RDR-09, RDR-19).
 - **Alternatives:** reference-based alignment (shared scheme plus versification mapping); source-provided alignment datasets; algorithmic (embedding or statistical) alignment; manual curation.
 - **Recommended default:** **reference-based first** (IMP-10, M08), then source-provided datasets where licensed. Algorithmic alignment comes later (M16), always labeled by origin.
-- **Decide by:** M03 (model), M08 (first implementation).
+- **M03 recommendation (Prompt 03A, R-27):** reference-based alignment is **computed** from shared loci (not stored); manual, source-provided and algorithmic alignments are stored sets with n:m, partial, *no counterpart*, non-monotonic links, certainty and citations ([DOMAIN_MODEL §6.9](architecture/DOMAIN_MODEL.md)).
+- **Decide by:** M03 sign-off (model), M08 (first implementation).
 
 ### Sources and content
 
@@ -500,7 +520,8 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
   - (b) separate works linked by source-attested parallel relations;
   - (c) a hybrid: separate works by default, optionally grouped into a *parallel cluster* that asserts no identity, and one work with several textual traditions only where scholarship treats them as the same text.
 - **Recommended default:** **(c)**. It avoids asserting identity where scholarship sees independent transmissions (D-058, D-063). Coptic and Greek Thomas would be one work with two textual traditions. Pali and Āgama discourses would be separate works linked as parallels.
-- **Decide by:** M03.
+- **M03 recommendation (Prompt 03A, R-24):** separate works linked by an undirected `TextualRelation` whose type comes from its evidence (Taishō note, catalogue cluster, Anālayo & Bucknell, Anālayo 2011 for MN 10 ↔ MA 98); one work with several textual traditions only with a cited scholarly basis (Thomas); catalogue clusters stay evidence, never transitive groups; section correspondences as a manual alignment with *no counterpart* links ([DOMAIN_MODEL §6.8, §9 D](architecture/DOMAIN_MODEL.md)).
+- **Decide by:** M03 sign-off.
 
 #### OQ-36 · Attestation data sources and status rules
 - **Status: Resolved in principle → D-072.**
@@ -526,6 +547,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
   - Buddhism: edition apparatus (Taishō notes via CBETA; BJT footnotes; VRI notes).
   - See [research/SOURCE_FORMAT_ANALYSIS.md](research/SOURCE_FORMAT_ANALYSIS.md) and [research/TEXTUAL_VARIANTS_CASE_STUDIES.md](research/TEXTUAL_VARIANTS_CASE_STUDIES.md).
   - The precedence rules remain for M03.
+- **M03 recommendation (Prompt 03A, R-25):** default (d), made concrete: per-locus attestation records with evidence items; derivation rules per status (for example *physically missing* needs gap markup or a cited loss of material, not just missing transcription); disagreeing evidence resolves to *insufficient evidence* with a conflict flag unless a cited, reviewed resolution exists; three coverage concepts (transcription coverage, extant coverage, original extent) ([DOMAIN_MODEL §6.5–§6.6](architecture/DOMAIN_MODEL.md)). Display of unreviewed rule-derived absence: OQ-46.
 
 #### OQ-37 · Timing of word-level translation analysis
 - **Status: Resolved → D-073.** Word-level translation analysis stays in the domain and architectural requirements (M03, M04). The full functionality is built **after** the foundational witness and translation comparison capabilities. An earlier, limited version happens only if later planning justifies it. The analysis below is kept for context.
@@ -596,6 +618,52 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Why it matters:** the Christianity MVP sources allow commercial use. **No verified source of Chinese Āgama text does**, and the Pali options are non-commercial, unresolved or verbatim-only.
 - **Recommended default:** confirm that non-commercial terms are acceptable for the foreseeable project. Keep commercial suitability recorded per dataset (LICENSING_ASSESSMENT §6).
 - **Decide by:** before any change of business model or public deployment (D-054).
+
+### Added in M03 (Prompt 03A): domain, persistence and deployment details
+
+#### OQ-45 · Which use governs private local reading
+- **Why it matters:** D-084 lists eight uses but no separate "private reading". In the Phase 1 profile (local, private, D-054), reading a stored text is private research use. If it also required *public display*, datasets whose display terms are unclear could not even be read locally.
+- **Alternatives:**
+  - (a) private reading requires *local storage* only; *public display* applies only to a public or multi-user profile;
+  - (b) private reading requires both *local storage* and *public display*.
+- **Recommended default:** (a) ([PROVENANCE_AND_RIGHTS §5](architecture/PROVENANCE_AND_RIGHTS.md)).
+- **Decide by:** M03 sign-off; needed by M07.
+
+#### OQ-46 · Display of rule-derived *absent where text survives* before review
+- **Why it matters:** M02 found that an empty verse container means *absent where corresponding text survives* only if the page context supports it, and that "automatic rules can propose it; a reviewer confirms" (TEXTUAL_VARIANTS_CASE_STUDIES §2.4, D-072).
+- **Alternatives:**
+  - (a) show the proposed status with a visible *derived, not yet reviewed* marker and its evidence;
+  - (b) show *insufficient evidence (review pending)* until a reviewer confirms;
+  - (c) show nothing until review.
+- **Recommended default:** (b) for *absent where text survives*, because it is the status most easily over-read as removal. *Present* and lacuna-based *physically missing or damaged* are shown when derived.
+- **Decide by:** M03 sign-off; needed by M08.
+
+#### OQ-47 · Character count for transcriptions with several reading layers
+- **Why it matters:** a witness with corrections has more than one text (first hand, corrected). LIB-14 shows one count per text version.
+- **Alternatives:** the first-hand projection; the final (corrected) projection; both.
+- **Recommended default:** show the **first-hand** count (supplied text excluded), labelled with its layer, and offer the corrected count on request. Single-layer versions show their `base` count.
+- **Decide by:** M03 sign-off; needed by M08.
+
+#### OQ-48 · Database key types
+- **Alternatives:** UUIDv7 everywhere; `bigint` identity everywhere; UUIDv7 for aggregates plus `bigint` for high-volume rows inside a revision.
+- **Recommended default:** the mixed option ([PERSISTENCE_DESIGN §5](architecture/PERSISTENCE_DESIGN.md)). Public identifiers are stable keys in every case (LIB-07).
+- **Decide by:** M04; needed by M07.
+
+#### OQ-49 · Host storage locations for source files and backups
+- **Why it matters:** D-083 requires source archives to stay apart from the PostgreSQL data directory and out of the application image. On Windows, a named volume is fast but less visible from the host; a host directory is easy to inspect and back up but slower through Docker's file sharing.
+- **Recommended default:** a host directory outside the repository (for example under `D:\ReligionTexts-data\`) for source files and backups, mounted into the API container; a named volume for PostgreSQL data ([DOCKER_DEPLOYMENT §4](architecture/DOCKER_DEPLOYMENT.md)). Paths outside `D:\ReligionTexts` need the owner's approval.
+- **Decide by:** M06.
+
+#### OQ-50 · Migration execution in local development; database roles
+- **Alternatives (execution):** a one-off `migrator` Compose service only; additionally a Development-only opt-in flag that lets the API apply migrations at startup; manual `dotnet ef database update` only.
+- **Recommended default:** the `migrator` service plus manual updates for IDE work; **no** automatic migration in the API, also in Development, so local practice matches deployment (D-083).
+- **Roles:** an owner role for migrations (DDL) and an application role for the API (DML only).
+- **Decide by:** M04; implemented in M06.
+
+#### OQ-51 · Backend solution granularity
+- **Alternatives:** Domain, Application and Infrastructure projects per module (compiler-enforced Onion rules); one project per module with folders (fewer projects, rules enforced only by review and scripts); a separate Contracts project per module in addition.
+- **Recommended default:** three projects per module, contracts as the public namespace of Application ([ONION_CQRS_MODULES §3.2](architecture/ONION_CQRS_MODULES.md)).
+- **Decide by:** M04.
 
 ## 4. Tensions found in the brief and how the documents resolve them
 

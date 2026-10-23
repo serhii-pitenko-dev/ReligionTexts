@@ -8,6 +8,7 @@ Standing instructions for Claude Code. Claude is the primary implementation agen
    - Scope and acceptance: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md), [docs/ROADMAP.md](docs/ROADMAP.md)
    - Approved decisions: [docs/DECISIONS.md](docs/DECISIONS.md) (authoritative), [docs/TECHNICAL_CONSTRAINTS.md](docs/TECHNICAL_CONSTRAINTS.md)
    - Domain terms: [docs/DOMAIN_GLOSSARY.md](docs/DOMAIN_GLOSSARY.md)
+   - Domain model and architecture (M03): [docs/architecture/](docs/architecture/DOMAIN_MODEL.md) — domain model, modules/Onion/CQRS/Mediator, persistence, text storage, provenance and rights, Docker deployment
    - Any UI work: [docs/UI_UX_GUIDELINES.md](docs/UI_UX_GUIDELINES.md)
    - Unresolved items: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)
 2. In `backend/` or `frontend/`, also read that project's own `README.md` and `CLAUDE.md` first.
@@ -16,12 +17,12 @@ Standing instructions for Claude Code. Claude is the primary implementation agen
 ## Non-negotiable rules
 
 - **Approved decisions are binding.** Never silently change an approved technology, architecture, scope or phase. If a change seems necessary, explain why and propose a new entry in `docs/DECISIONS.md` (status: Proposed). Wait for owner approval. **Never add a new approved decision yourself** (Rule 22, D-057). Your own ideas are recommendations or open questions.
-- **Stack:** .NET / ASP.NET Core backend as a modular monolith (Onion Architecture, CQRS, DI). Blazor + MudBlazor frontend as a separate application. PostgreSQL with pgvector, Full-Text Search and `pg_trgm`. Docker Compose for the local environment.
+- **Stack:** .NET / ASP.NET Core backend as a modular monolith (Onion Architecture, CQRS, DI; module and layer rules D-077–D-079). Blazor + MudBlazor frontend as a separate application. PostgreSQL with pgvector, Full-Text Search and `pg_trgm`, accessed through **EF Core Code First with the official Npgsql provider** (D-081); SQL or Dapper are allowed for reads (D-079). Schema migrations never contain religious corpora (D-082). Docker Compose for the local environment, with the application and PostgreSQL/pgvector in **separate containers and images** (D-083).
 - **Mediator:** use the project's own custom Mediator (request/response dispatch, handler resolution through DI). **Never add MediatR** or any other third-party mediator library. Do not rebuild MediatR's full feature set.
-- **No new infrastructure without a decision record.** That includes Redis, RabbitMQ, Elasticsearch, Neo4j, separate vector databases, Kubernetes, microservices and AI orchestration frameworks.
+- **No new infrastructure without a decision record.** That includes Redis, RabbitMQ, Elasticsearch, Neo4j, RavenDB, MongoDB, separate vector databases, Kubernetes, Helm, distributed caches, cloud-specific infrastructure, microservices and AI orchestration frameworks.
 - **No unit tests** (D-019). Do not create unit-test projects. "No unit tests" does **not** mean "no automated testing" (D-050). Use automated smoke checks for technical verification. Write integration tests where functionality or data-integrity risks justify them, and name the risk each one covers. UI end-to-end tests come in Phase 2.
 - **Source integrity:** never modify authentic source text through normalization, indexing, embeddings or AI. Derived data is stored separately.
-- **Provenance and licensing:** every imported text records its source repository, file identity or hash, retrieval date, version and license. Do not ingest a source until its rights status has been evaluated and recorded.
+- **Provenance and licensing:** every imported text records its source repository, file identity or hash, retrieval date, version and license. Do not ingest a source until its rights status has been evaluated and recorded. Rights are per dataset and edition, never per work, with eight separate usage decisions; an unknown permission is never granted (D-084).
 - **No fabrication:** never invent religious texts, quotations, translations, manuscript references, academic sources, dates, authorship claims or textual relationships. This applies to code, seed data, documentation and demo data. Demonstration data must be clearly labeled. Use only authentic excerpts with recorded provenance, or neutral placeholders.
 - **AI output is always labeled** as AI-generated and is traceable: source passages, text versions, model ID and version, configuration, prompt or method version, and date. A similarity score is never presented as equivalence, contradiction or historical influence. **AI-generated translations are never presented as authentic published translations** (Rule 21).
 - **Local AI first:** core features must work with local inference. Paid cloud AI must never be mandatory.

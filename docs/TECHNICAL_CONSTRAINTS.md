@@ -1,11 +1,11 @@
 # Technical Constraints — ReligionTexts
 
-**Status:** v1.2 (scope updated in Prompt 02A; no architecture changes) · **Last updated:** 2026-10-22
+**Status:** v1.3 (Prompt 03A: owner architecture decisions D-077–D-084 recorded; M03 design in [architecture/](architecture/DOMAIN_MODEL.md)) · **Last updated:** 2026-10-23
 Related: [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [REQUIREMENTS](REQUIREMENTS.md)
 
 ## 1. Purpose and legend
 
-This document lists the approved technologies and architectural constraints that bind all implementation. It also records provisional recommendations, kept clearly apart. It deliberately contains **no concrete schemas, class designs or project layouts**. Those belong to milestones M03 (domain and data model) and M04 (technical architecture).
+This document lists the approved technologies and architectural constraints that bind all implementation. It also records provisional recommendations, kept clearly apart. It deliberately contains **no concrete schemas, class designs or project layouts**. Those belong to milestones M03 (domain and data model) and M04 (technical architecture). The M03 design is in [docs/architecture/](architecture/DOMAIN_MODEL.md): DOMAIN_MODEL, ONION_CQRS_MODULES, PERSISTENCE_DESIGN, TEXT_STORAGE_STRATEGY, PROVENANCE_AND_RIGHTS and DOCKER_DEPLOYMENT.
 
 | Marker | Meaning |
 |---|---|
@@ -29,15 +29,17 @@ A section heading marked **[A]** means its core constraint is approved. Mechanis
 | Docker + Docker Compose | **[A]** D-022 | Local environment. Docker 29.2.1 and Compose v5.1.0 are installed. |
 | Local AI inference | **[A]** D-018 | Runtime **[O]** OQ-29. Models **[O]** OQ-28. Ollama is optional (D-030). |
 | Custom Mediator | **[A]** D-007 | In-house. No MediatR, no other mediator libraries. |
-| EF Core + Npgsql | **[R]** R-04 | Persistence and migrations. Raw SQL is allowed for search and vector queries. |
+| EF Core Code First + Npgsql | **[A]** D-081 | Official Npgsql provider; Fluent API configurations in Infrastructure; EF Core Migrations in Git, reviewed before they are applied; no Database First. Adopts R-04. |
+| Direct SQL / Dapper for reads | **[A]** D-079 | Permitted for optimized read models. Dapper is added only where it is used (package review, SEC-10). |
 | Playwright | Candidate for Phase 2 (D-020) | Evaluate in M15 |
 
 ## 3. Backend architecture
 
 ### 3.1 Modular monolith **[A]**
 - One deployable backend process (plus optional worker hosts of the same codebase, see §8). No microservices without an explicit, documented requirement (D-035).
-- The backend is split into **modules** with explicit boundaries. **[R]** Modules talk to each other through application-level contracts, never by reaching into each other's persistence internals.
-- Candidate modules **[R]**, finalized in M04:
+- The backend is split into **modules** with explicit boundaries. **[A]** D-077: explicit responsibilities and ownership, no circular module dependencies, no microservices, distributed transactions or databases per module without demonstrated necessity, few cohesive modules. **[R]** Modules talk to each other through application-level contracts, never by reaching into each other's persistence internals. M03 refines this (R-20): database foreign keys only from downstream to upstream modules, and cross-module reads only through views that the upstream module publishes ([ONION_CQRS_MODULES §4](architecture/ONION_CQRS_MODULES.md)).
+- **M03 proposal (R-20):** Sources, Library, Corpus, Textual History, Ingestion, Search (M10), Analysis (M11), plus platform building blocks ([ONION_CQRS_MODULES §2](architecture/ONION_CQRS_MODULES.md)). Once approved it replaces the candidate list below, which is kept for the record.
+- Candidate modules **[R]** (M01 list), finalized in M04:
 
 | Module (candidate) | Responsibility |
 |---|---|
@@ -52,16 +54,16 @@ A section heading marked **[A]** means its core constraint is approved. Mechanis
 
 ### 3.2 Onion Architecture **[A]**
 - Layers: **Domain** (entities, value objects, domain rules; no dependencies on frameworks or infrastructure) ← **Application** (use cases, commands and queries, handler contracts, ports/interfaces) ← **Infrastructure** (PostgreSQL, file storage, AI runtimes, external repositories) and **API** (HTTP endpoints, composition root).
-- Dependencies point inward only. Domain and Application never reference Infrastructure or ASP.NET Core types.
+- Dependencies point inward only. Domain and Application never reference Infrastructure or ASP.NET Core types. **[A]** D-078: the Domain layer depends on none of EF Core, PostgreSQL, ASP.NET Core, Blazor, Docker, AI SDKs or external data repositories; the Application layer is independent of infrastructure implementations.
 - External systems (database, AI runtimes, source repositories, file system) are reached through interfaces defined in Application and implemented in Infrastructure.
 
 ### 3.3 CQRS **[A]**
 - Commands (state changes) and queries (reads) are separate request types with separate handlers.
-- **[R]** Queries may use read-optimized projections or SQL for reading, search and pagination. Commands go through the domain model.
-- One primary database is used (D-003). **[R]** CQRS here means a separation in code, not separate databases or event sourcing.
+- **[A]** D-079: queries may use optimized read models, direct SQL or Dapper; complex read-only queries do not load full aggregates. **[R]** Commands go through the domain model.
+- One primary database is used (D-003). **[A]** D-079: CQRS here means a separation in code, not separate read/write databases, event sourcing, message brokers or microservices.
 
 ### 3.4 Custom Mediator **[A]**
-- Required capabilities: request/response dispatch (commands and queries), and handler resolution through the .NET DI container (`IServiceProvider`).
+- Required capabilities: request/response dispatch (commands and queries), and handler resolution through the .NET DI container (`IServiceProvider`). **[A]** D-080 adds: cancellation tokens and predictable exception propagation; no unnecessary middleware, reflection frameworks or abstractions. Design: [ONION_CQRS_MODULES §6](architecture/ONION_CQRS_MODULES.md).
 - Optional, only when a concrete need appears: a small pipeline for cross-cutting behaviors (for example validation or logging), and handler registration helpers (assembly scanning or explicit registration).
 - Out of scope unless justified: notifications and publish/subscribe, streaming requests, pre/post processors, and anything else from MediatR's broader feature set.
 - **Forbidden:** MediatR and any other third-party mediator package.
@@ -141,7 +143,8 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 ### 7.1 PostgreSQL **[A]**
 - One primary database for the MVP. It holds traditions, canons, collections, works, text versions, segments, references, historical metadata, provenance, licensing, textual and semantic relationships, AI results and their metadata, job records, and later accounts and preferences.
 - Versioned, reviewable schema migrations, verified against a fresh database and against an upgraded one **[R]**.
-- **[R]** Each module owns its tables, possibly in one PostgreSQL schema per module (OQ-06).
+- **[R]** Each module owns its tables, possibly in one PostgreSQL schema per module (OQ-06). M03 recommends one application DbContext with one schema per module (R-21, [PERSISTENCE_DESIGN](architecture/PERSISTENCE_DESIGN.md)).
+- **[A]** D-082: schema migrations are separate from religious-text ingestion; corpora are never embedded in migrations.
 - Required extensions: `vector` (pgvector) and `pg_trgm`. `unaccent` or custom normalization functions are **[R]** for diacritic-insensitive search.
 
 ### 7.2 Vector search **[A]**
@@ -196,11 +199,14 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 
 ## 9. Infrastructure and Docker Compose **[A]**
 
-**[R]** Planned services:
+**[A]** D-083: the application and PostgreSQL run in **separate containers from separate images** (PostgreSQL from a PostgreSQL/pgvector image); the application reaches the database by Compose service name; a dedicated persistent volume holds the database; source archives stay apart from the database data directory and out of the application image; configuration from environment variables or secrets; health checks, startup ordering, internal networking and minimal exposed ports; planned backups (a volume is not a backup); controlled, reviewed migrations rather than unconditional schema changes at API startup. Design: [DOCKER_DEPLOYMENT](architecture/DOCKER_DEPLOYMENT.md).
+
+**[R]** Planned services (M03 adds a one-off `migrator` service, R-29):
 
 | Service (planned) | Purpose | Notes |
 |---|---|---|
-| `postgres` | PostgreSQL with pgvector and `pg_trgm` | An image that bundles pgvector **[R]**; named data volume |
+| `postgres` | PostgreSQL with pgvector and `pg_trgm` | A separate PostgreSQL/pgvector image and a dedicated persistent volume **[A]** D-083; exact tag pinned in M06 |
+| `migrator` | One-off EF Core migration bundle, run before `api` starts | **[R]** R-29; exits after applying migrations |
 | `api` | ASP.NET Core backend, including background workers | Health endpoints |
 | `web` | Blazor frontend | Static file hosting if standalone WebAssembly (R-02) |
 | `ai-runtime` | Local inference runtime (embeddings and generation) | Introduced in M11, possibly as an optional Compose profile. GPU passthrough to be verified. Runtime **[O]** OQ-29 |
@@ -234,7 +240,7 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 
 - Root `README.md` and `CLAUDE.md`. Each project (backend, frontend) gets its own pair, and each `CLAUDE.md` requires reading the matching `README.md` first (D-044).
 - These documents are the source of truth. Approved decisions change only through [DECISIONS.md](DECISIONS.md).
-- Planned additional documents: `docs/SOURCES.md` (M02), `docs/DOMAIN_MODEL.md` (M03), `docs/ARCHITECTURE.md` (M04).
+- Planned additional documents: `docs/SOURCES.md` (M02, delivered as `docs/research/SOURCE_CATALOG.md`), `docs/DOMAIN_MODEL.md` (M03, delivered as `docs/architecture/DOMAIN_MODEL.md` with five companion architecture documents), `docs/ARCHITECTURE.md` (M04).
 - The official GitHub repository (§15, D-048) holds the authoritative version of every document.
 
 ## 13. Development environment (observed 2026-10-22)
@@ -256,6 +262,9 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 | Unit tests and unit-test projects | D-019 |
 | Mandatory paid cloud AI | D-018 |
 | Microservices, Redis, RabbitMQ, Elasticsearch, Neo4j, separate vector databases, Kubernetes (MVP) | D-035 |
+| RavenDB, MongoDB; Database First; entities generated from a schema | D-081 |
+| Helm, message brokers, distributed caches, cloud-specific infrastructure; PostgreSQL and the application in one image or container | D-083 |
+| Religious corpora inside migrations or inside the application image | D-082, D-083 |
 | AI orchestration frameworks without documented need | D-030 |
 | Fonts without confirmed redistribution rights | D-037 |
 | `DateTime`/`DateOnly` for historical (BCE-capable) dates | §5 |

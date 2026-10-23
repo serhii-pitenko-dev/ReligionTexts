@@ -1,6 +1,6 @@
 # Roadmap — ReligionTexts
 
-**Status:** v1.5 (M02 complete as research; M03 next on the owner's request) · **Last updated:** 2026-10-23
+**Status:** v1.6 (M03 in progress: Prompt 03A design delivered, awaiting owner sign-off) · **Last updated:** 2026-10-23
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
@@ -23,7 +23,7 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_Q
 |---|---|---|---|
 | M01 | Product documentation | Foundation | **Complete** (reconciled in Prompt 01A; scope updated in Prompt 02A) |
 | M02 | Source repository and licensing research | P1 | **Complete (research, 2026-10-23).** 02A–02E completed. Permission decisions OQ-13 and OQ-40–OQ-44 are open and block ingestion of the affected datasets only |
-| M03 | Domain and data model design | P1 | Not started |
+| M03 | Domain and data model design | P1 | **In progress.** 03A (domain model, architecture, persistence, deployment design) delivered 2026-10-23; owner sign-off pending |
 | M04 | Technical architecture | P1 | Not started |
 | M05 | UI prototype (Modern Academic, en/uk/ru) | P1 | Not started |
 | M06 | Project bootstrap | P1 | Not started |
@@ -166,6 +166,12 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
 - **Verification:** a walkthrough of journeys J-02–J-08, J-14, J-16, J-19, J-21 and J-22 against the model.
 - **Resolves:** OQ-06–OQ-12, OQ-16, OQ-17, OQ-25 (model part), OQ-30 (model part), OQ-35, OQ-36 (model part).
 - **Requirements:** TXH-01, TXH-02, TXH-07, TRA-03 and TRA-04 (model), LIB-16 (model), LIB-20, RA-10.
+- **M03 status (2026-10-23): Prompt 03A delivered, awaiting owner sign-off.**
+  - **Outputs** (in `docs/architecture/`, replacing the planned single `docs/DOMAIN_MODEL.md`): [DOMAIN_MODEL](architecture/DOMAIN_MODEL.md) (concepts, aggregates, invariants, ER diagrams, scenarios A–F, worked samples, journey walkthrough, glossary coverage), [ONION_CQRS_MODULES](architecture/ONION_CQRS_MODULES.md), [PERSISTENCE_DESIGN](architecture/PERSISTENCE_DESIGN.md), [TEXT_STORAGE_STRATEGY](architecture/TEXT_STORAGE_STRATEGY.md), [PROVENANCE_AND_RIGHTS](architecture/PROVENANCE_AND_RIGHTS.md), [DOCKER_DEPLOYMENT](architecture/DOCKER_DEPLOYMENT.md).
+  - **Owner decisions recorded:** D-077–D-084 (module rules, Onion layers, CQRS and Mediator scope, EF Core Code First with Npgsql, migrations separate from ingestion, Docker deployment, rights model).
+  - **Recommendations awaiting sign-off:** R-20–R-30. **New open questions:** OQ-45–OQ-51.
+  - **Acceptance check:** (1) the Gospel verse, saying, Pali paragraph and Taishō line structures are expressible (DOMAIN_MODEL §9–§10); (2) RA-10 foundations are present (citations, epistemic categories, provenance, language metadata); (3) every glossary concept is mapped or deliberately excluded (DOMAIN_MODEL §12); (4) **owner approval: pending**.
+  - **Verification run:** the journey walkthrough (DOMAIN_MODEL §11) and the six M02 scenarios (§9). No code, migrations, databases, importers or containers were created.
 
 ### M04 — Technical architecture · P1
 - **Scope:**
@@ -175,8 +181,9 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - localization and culture persistence, configuration and secrets, Docker Compose topology (including GPU);
   - security baseline (admin exposure), logging and health checks, URL scheme, verification approach;
   - architectural provisions for word-level translation analysis (TRA-03, TRA-04). The functionality itself is built later (D-073).
+- **Already settled by the owner in Prompt 03A:** EF Core Code First with Npgsql (D-081, adopting R-04), the migration principles (D-082, D-083), the Docker topology principles (D-083), the Mediator scope (D-080) and the module and layer rules (D-077–D-079). M04 builds on the M03 design documents in `docs/architecture/` instead of repeating them.
 - **Dependencies:** M03 (may overlap).
-- **Outputs:** `docs/ARCHITECTURE.md` and decision entries that approve or reject R-01–R-05, R-12, R-13 and R-16. Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
+- **Outputs:** `docs/ARCHITECTURE.md` and decision entries that approve or reject R-01–R-03, R-05, R-12, R-13, R-16 and the M04-level parts of R-20–R-30; answers to OQ-48, OQ-50 and OQ-51. Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
 - **Acceptance:** every decision M05–M08 needs is recorded and approved.
 - **Verification:** owner review; spike results recorded, if any were run.
 - **Resolves:** OQ-01–OQ-06, OQ-19, OQ-25, OQ-28 (target hardware), OQ-29 (topology). Also defines how multi-user readiness is achieved (INF-18, D-054).

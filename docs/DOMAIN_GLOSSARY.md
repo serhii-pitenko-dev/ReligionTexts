@@ -1,11 +1,11 @@
 # Domain Glossary — ReligionTexts
 
-**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
+**Status:** v1.3 (M03 terms added, Prompt 03A) · **Last updated:** 2026-10-23
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [DECISIONS](DECISIONS.md)
 
 ## 1. Purpose and conventions
 
-This glossary defines the shared vocabulary for requirements, design, code and UI. The terms are **conceptual**. They are **not** database tables or C# classes. The concrete model is designed in milestone M03 (`docs/DOMAIN_MODEL.md`).
+This glossary defines the shared vocabulary for requirements, design, code and UI. The terms are **conceptual**. They are **not** database tables or C# classes. The concrete model is designed in milestone M03: [architecture/DOMAIN_MODEL.md](architecture/DOMAIN_MODEL.md) (its §12 maps every term below). Terms introduced by M03 are in §3.13.
 
 - *(Proposed term)* marks vocabulary introduced in M01 for clarity. It needs owner confirmation (R-06).
 - Examples illustrate concepts only. They are not a commitment to import any particular source. Some examples come from traditions scheduled for Phase 2 (Judaism, Hinduism; D-061). The Phase 1 corpus is Christianity and Buddhism (D-059).
@@ -379,7 +379,29 @@ Both are expressed in the work's reference scheme. How they map to statuses is p
 
 **External Archive Link.** A link from a witness record to an external archive's page, for verification. The app itself shows no manuscript images in Phases 1–3 (D-066).
 
+### 3.13 Terms introduced in M03 *(proposed, R-20–R-30)*
+
+**Publication** *(Proposed term)*. A bibliographic edition or translation edition as a whole, which may contain many works: SBLGNT (2010), the CBETA digital edition of the Taishō, an eBible translation package. A text version is "work W in publication P". Publications are linked by *revision of*, *reprint of*, *digitization of* and *derived from*.
+
+**Translation (lineage)** *(Proposed term)*. The intellectual translation that groups its published editions and revisions (LIB-21), for example the World English Bible, derived from the American Standard Version.
+
+**Reading Layer** *(Proposed term)*. A view of a segment's content: `base` (single-layer sources), `firsthand` (original scribe), `final` (last recorded correction), a named hand, or an editorial layer of a digital edition. Every comparison and count names its layer.
+
+**Projection** *(Proposed term)*. Derived plain text of a segment in one reading layer, with supplied text excluded where it is used as witness evidence. Never authoritative.
+
+**Transcription Coverage** *(Proposed term)*. The loci a digital transcription covers. Distinct from *extant coverage* (what survives in the witness) and *original extent* (what the witness is thought to have contained). A locus outside transcription coverage gives *insufficient evidence*, never *absent*.
+
+**Siglum** *(Proposed term)*. A label used by an apparatus for a manuscript, a printed edition, a group of editions or a corrector. An edition siglum (Taishō 【宋】, BJT *syā*) is not a manuscript witness.
+
+**Usage Decision** *(Proposed term)*. The assessment of one of the eight uses of D-084 for a dataset: local storage, public display, redistribution, lexical indexing, embeddings, RAG/LLM inference, AI model training, commercial use. *Unknown* is a valid value and never means permission.
+
+**Usage Authorization** *(Proposed term)*. The owner's decision (*pending*, *approved*, *refused*) for one dataset and one use, with its basis. Kept apart from the licence assessment.
+
+**Effective Usage** *(Proposed term)*. The computed verdict for a dataset, a use and the deployment profile. Jobs and queries use it to keep restricted material out of storage, search, embeddings and AI analysis.
+
 ## 4. Which concepts remain independent (recommendations for M03)
+
+*M03 outcome (Prompt 03A):* the recommendations below are adopted in the M03 design, with two refinements: parallel discourses are modelled as separate works linked by evidence-backed relations (R-24), and source-attested relations and AI relationship results are **separate aggregates** that share value objects, instead of one shared relationship core ([DOMAIN_MODEL §5.6](architecture/DOMAIN_MODEL.md)).
 
 | Concept | Recommendation | Reasoning |
 |---|---|---|

@@ -15,9 +15,9 @@ It is a **research tool, not a devotional application**, and it is **evidence-fi
 >
 > The recommended MVP corpus is in [INITIAL_CORPUS](docs/research/INITIAL_CORPUS.md), and all sources are listed in [SOURCE_CATALOG](docs/research/SOURCE_CATALOG.md). **The corpus awaits owner approval (OQ-13), and permission decisions OQ-40–OQ-44 are open.** No dataset is authorized for ingestion yet. The **Phase 1 corpus is not complete** (D-070).
 >
-> The next milestone is **M03 — Domain and data model design** (input: [DOMAIN_IMPLICATIONS](docs/research/DOMAIN_IMPLICATIONS.md)). It starts only when the owner explicitly asks for it.
+> Milestone **M03 — Domain and data model design** is **in progress**. Prompt 03A delivered the domain model and the architecture, persistence, text-storage, rights and deployment design in [docs/architecture/](docs/architecture/DOMAIN_MODEL.md). The owner's architecture requirements are recorded as **D-077–D-084**. The design recommendations **R-20–R-30** and the new questions **OQ-45–OQ-51** await owner sign-off.
 >
-> No application code, database schema, Docker infrastructure or imported texts exist yet.
+> No application code, database schema, migrations, Docker infrastructure or imported texts exist yet.
 
 ## Repository
 
@@ -59,11 +59,11 @@ The user interface is fully localized in **English, Ukrainian and Russian** from
 
 | Area | Approved | Still open (see [OPEN_QUESTIONS](docs/OPEN_QUESTIONS.md)) |
 |---|---|---|
-| Backend | .NET, ASP.NET Core, modular monolith, Onion Architecture, CQRS, custom Mediator (**no MediatR**) | Exact .NET version (recommended: .NET 10 LTS) |
+| Backend | .NET, ASP.NET Core, modular monolith, Onion Architecture, CQRS, custom Mediator (**no MediatR**); module and layer rules D-077–D-080 | Exact .NET version (recommended: .NET 10 LTS); module set (recommended: R-20) |
 | Frontend | Blazor, MudBlazor, separate from the backend; standard .NET localization (`.resx`, `IStringLocalizer`) | Blazor hosting model (recommended: standalone WebAssembly) |
-| Data | PostgreSQL (primary), pgvector, PostgreSQL Full-Text Search, `pg_trgm` | Schema design, data-access library |
+| Data | PostgreSQL (primary), pgvector, PostgreSQL Full-Text Search, `pg_trgm`; **EF Core Code First with Npgsql**, migrations in Git, separate from text import (D-081, D-082); SQL or Dapper for reads (D-079) | Schema details (M03 design awaiting sign-off: R-21–R-27) |
 | AI | Local inference; providers replaceable behind application interfaces | Inference runtime and models (Ollama is an option, not a requirement) |
-| Infrastructure | Docker, Docker Compose, local file storage / Docker volumes (preferred for large files) | Background job mechanism |
+| Infrastructure | Docker, Docker Compose; **application and PostgreSQL/pgvector in separate containers and images**, persistent database volume, source files outside the database and the image, planned backups (D-083) | Background job mechanism |
 | Version control | Git, hosted on GitHub ([official repository](https://github.com/serhii-pitenko-dev/ReligionTexts)) | n/a |
 
 Approved decisions are listed in [docs/DECISIONS.md](docs/DECISIONS.md).
@@ -92,6 +92,8 @@ The product phases are fixed. Milestones are recommendations. See [docs/ROADMAP.
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Incremental milestones, dependencies, acceptance criteria |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decision register (approved vs provisional) |
 | [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) | Unresolved questions with recommended defaults and deadlines |
+| [docs/research/](docs/research/INITIAL_CORPUS.md) | M02 source, licensing, format and textual-history research |
+| [docs/architecture/](docs/architecture/DOMAIN_MODEL.md) | M03 design: [domain model](docs/architecture/DOMAIN_MODEL.md), [modules, Onion, CQRS, Mediator](docs/architecture/ONION_CQRS_MODULES.md), [persistence](docs/architecture/PERSISTENCE_DESIGN.md), [text storage](docs/architecture/TEXT_STORAGE_STRATEGY.md), [provenance and rights](docs/architecture/PROVENANCE_AND_RIGHTS.md), [Docker deployment](docs/architecture/DOCKER_DEPLOYMENT.md) |
 
 ### Status vocabulary used in all documents
 
@@ -108,7 +110,9 @@ D:\ReligionTexts
 ├── README.md            ← this file
 ├── CLAUDE.md
 ├── .gitignore           ← excludes secrets, models, corpora, generated data, volumes (D-048)
-├── docs/                ← product, requirements, architecture and planning documents
+├── docs/                ← product, requirements and planning documents
+│   ├── research/        ← M02 source and licensing research
+│   └── architecture/    ← M03 domain model and architecture design
 ├── backend/             ← ASP.NET Core modular monolith (own README.md + CLAUDE.md)
 ├── frontend/            ← Blazor + MudBlazor application (own README.md + CLAUDE.md)
 └── docker-compose.yml   ← local environment (PostgreSQL + pgvector, API, frontend, local AI runtime)

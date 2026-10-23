@@ -1,6 +1,6 @@
 # Requirements — ReligionTexts
 
-**Status:** v1.4 (end of M02; LIB-21 added) · **Last updated:** 2026-10-23
+**Status:** v1.5 (M03, Prompt 03A: LIB-13 and IMP-03 aligned with D-084) · **Last updated:** 2026-10-23
 Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md)
 
 ## 1. Conventions
@@ -190,8 +190,8 @@ The library records what each translation was made from: an edition, a witness t
 
 #### LIB-13 · Licensing and rights metadata
 `F` · Must · P1 · Approved
-Each source and each text version records a license identifier, attribution text, restrictions and the evidence (license URL and date). Following D-074, it records **four permissions separately**: AI processing, storage, public display and redistribution.
-**Acceptance:** (1) Every text version shows its license and required attribution. (2) A text version cannot be published to the UI without a recorded rights evaluation outcome. (3) Restrictions can be queried, which license-aware exposure needs (SEC-04). (4) Each of the four permissions is recorded and queried separately. No permission is inferred from another.
+Each source and each text version records a license identifier, attribution text, restrictions and the evidence (license URL and date). Following D-074 as refined by **D-084**, it records **eight usage decisions separately**: local storage, public display, redistribution, lexical indexing, embeddings, RAG/LLM inference, AI model training and commercial use. Unknown permission is never treated as granted.
+**Acceptance:** (1) Every text version shows its license and required attribution. (2) A text version cannot be published to the UI without a recorded rights evaluation outcome. (3) Restrictions can be queried, which license-aware exposure needs (SEC-04). (4) Each of the eight usage decisions is recorded and queried separately. No permission is inferred from another, and an unknown permission counts as not granted (D-084).
 
 #### LIB-14 · Character count per text version
 `F` · Must · P1 · Approved
@@ -359,9 +359,9 @@ The internal model does not depend on any single repository's format. Repository
 An import cannot publish text unless the source has a recorded rights evaluation (D-028). Rights are evaluated under the licensing research policy (D-074):
 - public domain, CC0 and CC BY have priority, under their conditions;
 - CC BY-SA, CC BY-NC and special licenses are evaluated individually;
-- AI processing, storage, public display and redistribution are assessed separately.
+- the eight uses of D-084 are assessed separately (local storage, public display, redistribution, lexical indexing, embeddings, RAG/LLM inference, AI model training, commercial use).
 
-**Acceptance:** (1) Importing a source without a rights evaluation fails with a clear message. (2) The evaluation is stored: outcome, license, evidence URL, date and evaluator, with the four permissions recorded separately. (3) A source with **unclear rights** may be catalogued in the source registry, but its ingestion is refused until a sufficient legal basis is recorded.
+**Acceptance:** (1) Importing a source without a rights evaluation fails with a clear message. (2) The evaluation is stored: outcome, license, evidence URL, date and evaluator, with the eight usage decisions (D-084) recorded separately. (3) A source with **unclear rights** may be catalogued in the source registry, but its ingestion is refused until a sufficient legal basis is recorded.
 
 #### IMP-04 · Source file preservation and identity
 `F` · Must · P1 · Approved (D-034) / Recommended (mechanism)
@@ -1341,3 +1341,9 @@ Covers font size, panel layout and theme.
 
 - **Added (1):** LIB-21, translation editions and revision history. It was stated by the owner as a mandatory domain requirement in Prompt 02E §5. The total is now 221.
 - **No other requirement changed.** The M02 handoff to M03 is in [research/DOMAIN_IMPLICATIONS.md](research/DOMAIN_IMPLICATIONS.md).
+
+## 25. Review notes (Prompt 03A, M03)
+
+- **No IDs added or removed** (still 221).
+- **Changed by owner decision D-084:** LIB-13 and IMP-03 now record **eight usage decisions** (local storage, public display, redistribution, lexical indexing, embeddings, RAG/LLM inference, AI model training, commercial use) instead of four permissions, and state that an unknown permission is never granted. This refines D-074; it does not relax it.
+- The other Prompt 03A decisions (D-077–D-083) concern architecture, persistence and deployment. They match INF-03, INF-04, INF-05, DATA-01–DATA-09 and SEC-02 without changing their wording. The M03 domain model is in [architecture/DOMAIN_MODEL.md](architecture/DOMAIN_MODEL.md).
