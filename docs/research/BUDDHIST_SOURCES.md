@@ -12,7 +12,7 @@ Related: [BUDDHIST_PARALLELS.md](BUDDHIST_PARALLELS.md) (contains the **Recommen
 | ID | Source | What it provides | Licence / terms (verified wording) | AI-use statement | Avail. |
 |---|---|---|---|---|---|
 | BS-20 | GRETIL: PTS edition of the Pali canon (input by the Dhammakaya Foundation, 1989–1996) | E.g. MN vol. I (ed. Trenckner 1888), SN vol. V (ed. Feer 1898), with PTS page layout | "(C) Copyright the Pali Text Society and the Dhammakaya Foundation, 2015. This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License." The same notice says the files are provided "for scholarly purposes only" | None found | **VD** (HTML) |
-| BS-21 | GRETIL: Buddha Jayanti (BJT) edition (input by the Sri Lanka Tripitaka Project) | BJT text with BJT and PTS page markers and variant footnotes | GRETIL: "for reference purposes only! Copyright and terms of usage as for source file". **No SLTP licence statement found.** Public domain is asserted by third parties (BS-22, BS-23) | None found | **VD** (HTML) |
+| BS-21 | GRETIL: Buddha Jayanti (BJT) edition (input by the Sri Lanka Tripitaka Project) | BJT text with BJT and PTS page markers and variant footnotes | GRETIL: "for reference purposes only! Copyright and terms of usage as for source file". **Corrected 2026-10-23 (Prompt 02D):** the original distributor (Journal of Buddhist Ethics, "in association with the Sri Lanka Tripitaka Project") stated: "freely available for non-commercial purposes as public domain material under the terms of a GNU license" (VA, archived 2000 and 2007). That wording is internally inconsistent; see [LICENSING_ASSESSMENT](LICENSING_ASSESSMENT.md) §5.2 | None found | **VD** (HTML) |
 | BS-22 | Access to Insight: SLTP files | The same SLTP text | "The Sri Lanka Tripitaka Project is a public domain electronic version of the Pali Canon" | None found | VD (HTML) |
 | BS-23 | Ancient Buddhist Texts (Ānandajoti Bhikkhu) | Edited Pali texts with variant readings (e.g. DN 22 compared across BJT, Thai, PTS and Chaṭṭha Saṅgāyana) and translations | SLTP-derived Pali texts on a stated list: public domain. Everything else: CC BY-SA 3.0, attribution to Anandajoti Bhikkhu (notice of 26 May 2013) | None found | IW (HTML) |
 | BS-06 | VRI tipitaka.org XML (see §4) | Chaṭṭha Saṅgāyana edition | "freely available for non-commericial [sic] use. Please attribute Vipassana Research Institute" | None found | **VD** |
@@ -23,6 +23,7 @@ Related: [BUDDHIST_PARALLELS.md](BUDDHIST_PARALLELS.md) (contains the **Recommen
 | BS-28 | Ṭhānissaro Bhikkhu translations (Access to Insight; dhammatalks.org) | English MN 10 and SN 56.11 | **CC BY-NC 4.0** (page licence; site-wide statement on dhammatalks.org) | None found | IW (HTML) |
 | BS-29 | Buddhist Publication Society translations on Access to Insight (Nyanasatta, Soma) | English MN 10 | Limited free-distribution terms ending "Otherwise, all rights reserved" | — | **Not ingestible** |
 | BS-30 | BDK English Tripiṭaka, *The Madhyama Āgama*, vol. II (2020) | English MA 72–131, which includes MA 98 | Reported "© 2020 by Bukkyō Dendō Kyōkai and BDK America … all rights reserved" (RS; bdkamerica.org returned HTTP 403) | — | **UNV** |
+| BS-32 | tipitaka.lk (Path Nirvana Foundation), `pathnirvana/tipitaka.lk` (added in Prompt 02D) | **Proofread** Buddha Jayanti Pali text in **Sinhala script**, with a Sinhala translation, as JSON (`public/static/text/mn-1.json`: MN 10 at BJT p. 134) | `LICENSE.md`: CC BY-ND 4.0 for "the Buddha Jayanthi Pali text"; "Modifications are not allowed"; keep in sync; attribute tipitaka.lk | None found | **VD** (JSON) |
 | BS-31 | Mirrors and aggregators of SuttaCentral data | E.g. the dhammatalks.**net** copy of the 2016 SuttaCentral site (path `suttacentral/sc2016`, seen in search results). Not to be confused with dhammatalks.**org** (BS-28) | — | — | **Excluded (D-076)** |
 
 **What changes:**
@@ -361,7 +362,7 @@ Whether embeddings count as "adapted material" under share-alike licences remain
 *Items 1–4 and 6 of the original list concerned SuttaCentral data. They are closed by D-076 and kept below only as a record.*
 
 **Current open issues (independent sources):**
-1. **PTS digital edition (BS-20):** the GRETIL notice says CC BY-SA 4.0, but also "for scholarly purposes only". The Pali Text Society's own copyright page uses CC BY-NC terms for its translations. **[R]** Owner review of which statement governs, or a clarification from the Pali Text Society (contacting the PTS is not excluded by D-076).
+1. **PTS digital edition (BS-20):** the GRETIL notice says CC BY-SA 4.0, but also "for scholarly purposes only". The Pali Text Society's own copyright page uses CC BY-NC terms for its translations. **[R]** Owner review of which statement governs, or a clarification from the Pali Text Society (contacting the PTS is not excluded by D-076). The PTS contact is info@palitextsociety.org (V). See [LICENSING_ASSESSMENT](LICENSING_ASSESSMENT.md) §5.1.
 2. **SLTP/BJT (BS-21, BS-22):**
    - No licence was ever stated by the project.
    - Public domain is asserted only by third parties (Access to Insight; Ānandajoti, who writes that the intended licence "seems to have never been stated").
@@ -416,7 +417,8 @@ All URLs are inline above. Additional pages consulted for orientation only (RS):
 - **URL (V):** `gretil/2_pali/1_tipit/2_sut/2_majjh/majjhi1u.htm` (MN part 1, suttas 1–76): 1,733,018 bytes; Last-Modified 2016-04-04; SHA-256 `68de54a6826264edfb17c0ec090a054427f7a9d85538272038924eb9bbc37392`.
 - **Header (V):** "Input by the Sri Lanka Tripitaka Project", with BJT and PTS volume and page markers (`[BJT Page 134]`, `[PTS Page 055]`) and numbered variant footnotes. The footnotes cite *syā*, *PTS*, *sī.1*, *sī.2* and *machasaṃ*.
 - **MN 10 (V):** "1.1.10 Satipaṭṭhānasuttaṃ", BJT pp. 134–154. The noble-truths section is the **short** form. A footnote records that the *machasaṃ* edition (Chaṭṭha Saṅgāyana) titles it **"Mahāsatipaṭṭhānasuttaṃ"**.
-- **Licence:** GRETIL: "for reference purposes only … copyright and terms of usage as for source file". **No licence statement by the SLTP was found.**
+- **Licence:** GRETIL: "for reference purposes only … copyright and terms of usage as for source file". No licence document by the SLTP itself was found.
+  - **Added 2026-10-23 (Prompt 02D, VA):** the original distributor, the Journal of Buddhist Ethics, "in association with the Sri Lanka Tripitaka Project", stated: "It is freely available for non-commercial purposes as public domain material under the terms of a GNU license" (archived pages of 2000 and 2007). Analysis: [LICENSING_ASSESSMENT](LICENSING_ASSESSMENT.md) §5.2.
   - Access to Insight (BS-22) calls it "a public domain electronic version of the Pali Canon" (V).
   - Ānandajoti (BS-23) writes that the SLTP databases "were released under the terms of the GNU licence, and remain in the public domain (which licence was originally intended is not clear, as it seems to have never been stated …)" (V).
   - **D-074: unclear rights.**

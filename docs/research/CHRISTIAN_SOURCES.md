@@ -113,6 +113,7 @@ Values: ✓ allowed · ✓* allowed with conditions · ✗ not allowed · ? uncl
 
 Not published for John: 019, 032. No data for John 7:52–8:12: 02, 04 (lacuna regions; see CHRISTIAN_VARIANTS).
 - **D-074:** AI ✓* · ST ✓* · PD ✓* · RD ✓*. Each requires attribution to the INTF and the CC BY 4.0 notice, plus change notes. Before automated bulk retrieval, contact the INTF out of courtesy, because no API usage policy was found.
+- **Correction (V, 2026-10-23, Prompt 02D):** <https://ntvmr.uni-muenster.de/robots.txt> sets `Disallow: /community/vmr/api/` and `Crawl-delay: 10` for all user agents. It explains: "The web-service API is not for search-engine crawling … Bulk data consumers: please contact the INTF, or use the documented exports rather than walking the API." Contacting the INTF before automated retrieval is therefore **requested by the site**, not just a courtesy. See [LICENSING_ASSESSMENT](LICENSING_ASSESSMENT.md) C1.
 - **Feasibility: High.** Documented HTTP API, standard TEI, verse-level IDs, version hashes for reproducibility. **[R]** Throttle requests, store raw responses with their SHA-256, record `versionHash`, and keep the license text from each header.
 
 ### S-02 · NTVMR metadata API (INTF)
@@ -333,7 +334,7 @@ All reachable on 2026-10-22 (V, HTTP 200):
 
 ## 7. Open issues and blockers
 
-1. **NTVMR API terms:** none published (as far as found). **[R]** Contact the INTF before automated bulk retrieval, and confirm attribution wording.
+1. **NTVMR API terms:** no terms-of-use page was found. However, the robots.txt asks bulk data consumers to contact the INTF and disallows the API path for crawlers (correction of 2026-10-23, see S-01). **[R]** Contact the INTF before automated retrieval, and confirm the attribution wording.
 2. **IGNTP data inaccessible** (server down). Re-check later. It is needed for W/L John and for Latin and Coptic John witnesses.
 3. **Greek fragments** of Thomas, Mary and Peter: no openly licensed machine-readable text was verified (S-18).
 4. **Mary and Judas in Coptic:** no openly licensed machine-readable text was verified. Only public-domain English translations exist (S-14).

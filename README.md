@@ -4,9 +4,17 @@ ReligionTexts is a non-commercial, AI-assisted platform for comparative religiou
 
 It is a **research tool, not a devotional application**, and it is **evidence-first**: **the application provides evidence, and users form their own conclusions** (D-058). It does not promote any religion or theological interpretation. AI never declares which religion is true and never tells users what to believe.
 
-> **Project status (2026-10-22):** Milestone **M01 — Product documentation** is **complete**. It was reconciled with the owner's decisions in Prompt 01A, and its product scope was updated in Prompt 02A (D-058–D-067). The project is connected to its official GitHub repository (see [Repository](#repository)).
+> **Project status (2026-10-23):** Milestone **M01 — Product documentation** is **complete**. It was reconciled with the owner's decisions in Prompt 01A, and its product scope was updated in Prompt 02A (D-058–D-067). The project is connected to its official GitHub repository (see [Repository](#repository)).
+>
+> Milestone **M02 — Source repository and licensing research** is **in progress, not yet complete**:
+> - **02A** (scope reconciliation): **completed**.
+> - **02B** (Christianity sources): **completed**.
+> - **02C** (Buddhism sources): **completed**. Its SuttaCentral parts are superseded by D-076.
+> - **02D** (licensing, translation coverage and data formats): **completed**.
+>
+> The results are in [`docs/research/`](docs/research/). Owner decisions on the remaining licensing questions are still open (see [LICENSING_ASSESSMENT](docs/research/LICENSING_ASSESSMENT.md) §7).
+>
 > No application code, database schema, Docker infrastructure or imported texts exist yet.
-> The next recommended milestone is **M02 — Source repository and licensing research**. It starts only when the owner explicitly asks for it.
 
 ## Repository
 

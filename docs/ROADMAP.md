@@ -1,6 +1,6 @@
 # Roadmap — ReligionTexts
 
-**Status:** v1.3 (final clarifications before M02) · **Last updated:** 2026-10-22
+**Status:** v1.4 (M02 in progress: Prompts 02A–02D completed) · **Last updated:** 2026-10-23
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
@@ -22,7 +22,7 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_Q
 | ID | Milestone | Phase | Status |
 |---|---|---|---|
 | M01 | Product documentation | Foundation | **Complete** (reconciled in Prompt 01A; scope updated in Prompt 02A) |
-| M02 | Source repository and licensing research | P1 | Not started |
+| M02 | Source repository and licensing research | P1 | **In progress.** 02A, 02B, 02C and 02D completed; owner decisions and remaining outputs open (see §M02 progress) |
 | M03 | Domain and data model design | P1 | Not started |
 | M04 | Technical architecture | P1 | Not started |
 | M05 | UI prototype (Modern Academic, en/uk/ru) | P1 | Not started |
@@ -107,6 +107,25 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
 - **Verification:** links rechecked, owner review.
 - **Resolves:** OQ-13, OQ-20 (data sources), OQ-36 (data sources). Provides the input for OQ-38. OQ-14 was already resolved by D-074, before M02.
 - **Requirements:** IMP-02, IMP-03, LIB-13, LIB-20, INT-03.
+- **Source constraint (D-076, 2026-10-23):** SuttaCentral and Bilara datasets, their parallel mappings and their mirrors are excluded from acquisition. The Buddhism corpus uses independent sources.
+- **M02 progress (2026-10-23):**
+
+  | Step | Status | Outputs |
+  |---|---|---|
+  | 02A: scope reconciliation (before research) | Completed | D-058–D-067; updated documentation |
+  | 02B: Christianity sources | Completed | [CHRISTIAN_SOURCES](research/CHRISTIAN_SOURCES.md), [CHRISTIAN_WITNESSES](research/CHRISTIAN_WITNESSES.md), [CHRISTIAN_VARIANTS](research/CHRISTIAN_VARIANTS.md) (Christianity MVP dataset) |
+  | 02C: Buddhism sources | Completed; SuttaCentral parts superseded by D-076 | [BUDDHIST_SOURCES](research/BUDDHIST_SOURCES.md), [BUDDHIST_PARALLELS](research/BUDDHIST_PARALLELS.md) (Buddhism MVP dataset, revised for D-076), [BUDDHIST_CHRONOLOGY](research/BUDDHIST_CHRONOLOGY.md) |
+  | 02D: licensing, translations, formats | Completed | [LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md) (the licensing matrix), [LANGUAGE_COVERAGE](research/LANGUAGE_COVERAGE.md), [SOURCE_FORMAT_ANALYSIS](research/SOURCE_FORMAT_ANALYSIS.md) |
+
+  The research documents in `docs/research/` serve as the planned source inventory (`docs/SOURCES.md` was not created separately, to avoid duplication).
+
+  **Still open before M02 is complete:**
+  - owner decisions on the licensing questions (LICENSING_ASSESSMENT §7);
+  - a rights evaluation template;
+  - the owner's acceptance of the initial corpus proposal (OQ-13);
+  - proposed updates resolving OQ-13, OQ-20 and OQ-36;
+  - realistic-availability input for OQ-38 (Gāndhārī, Sanskrit and Mahāyāna coverage researched only partly);
+  - link recheck and owner review.
 
 ### M03 — Domain and data model design · P1
 - **Scope:** the conceptual and logical domain model:
