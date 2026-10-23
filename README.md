@@ -13,9 +13,9 @@ It is a **research tool, not a devotional application**, and it is **evidence-fi
 > - **02D** (licensing, translation coverage and data formats): completed.
 > - **02E** (final synthesis): completed.
 >
-> The recommended MVP corpus is in [INITIAL_CORPUS](docs/research/INITIAL_CORPUS.md), and all sources are listed in [SOURCE_CATALOG](docs/research/SOURCE_CATALOG.md). **The corpus awaits owner approval (OQ-13), and permission decisions OQ-40–OQ-44 are open.** No dataset is authorized for ingestion yet. The **Phase 1 corpus is not complete** (D-070).
+> The recommended MVP corpus is in [INITIAL_CORPUS](docs/research/INITIAL_CORPUS.md), and all sources are listed in [SOURCE_CATALOG](docs/research/SOURCE_CATALOG.md). **The corpus is approved as the target MVP scope (D-097), not as a blanket import authorization.** Each dataset still needs its rights record and authorizations, and permission decisions OQ-40–OQ-44 are open. No dataset is authorized for ingestion yet. The **Phase 1 corpus is not complete** (D-070).
 >
-> Milestone **M03 — Domain and data model design** is **in progress**. Prompt 03A delivered the domain model and the architecture, persistence, text-storage, rights and deployment design in [docs/architecture/](docs/architecture/DOMAIN_MODEL.md). The owner's architecture requirements are recorded as **D-077–D-084**. The design recommendations **R-20–R-30** and the new questions **OQ-45–OQ-51** await owner sign-off.
+> Milestone **M03 — Domain and data model design** is **in progress**. Prompt 03A delivered the domain model and the architecture, persistence, text-storage, rights and deployment design in [docs/architecture/](docs/architecture/DOMAIN_MODEL.md). The owner's architecture requirements are recorded as **D-077–D-084**. The owner then **simplified the architecture** ("Simplify the Monolith", **D-085–D-097**): a straightforward modular monolith with **exactly five production projects**, logical modules, one PostgreSQL database and one DbContext. The remaining design recommendations (R-23–R-25, R-27, R-30, R-31–R-39) await final sign-off.
 >
 > No application code, database schema, migrations, Docker infrastructure or imported texts exist yet.
 
@@ -59,11 +59,11 @@ The user interface is fully localized in **English, Ukrainian and Russian** from
 
 | Area | Approved | Still open (see [OPEN_QUESTIONS](docs/OPEN_QUESTIONS.md)) |
 |---|---|---|
-| Backend | .NET, ASP.NET Core, modular monolith, Onion Architecture, CQRS, custom Mediator (**no MediatR**); module and layer rules D-077–D-080 | Exact .NET version (recommended: .NET 10 LTS); module set (recommended: R-20) |
+| Backend | .NET, ASP.NET Core, modular monolith, Onion Architecture, CQRS, custom Mediator (**no MediatR**); **five production projects** (Domain, Application, Infrastructure, Api, Web) with logical modules as folders (D-085–D-088, D-090) | Exact .NET version (recommended: .NET 10 LTS); EF Core in Application (OQ-53) |
 | Frontend | Blazor, MudBlazor, separate from the backend; standard .NET localization (`.resx`, `IStringLocalizer`) | Blazor hosting model (recommended: standalone WebAssembly) |
-| Data | PostgreSQL (primary), pgvector, PostgreSQL Full-Text Search, `pg_trgm`; **EF Core Code First with Npgsql**, migrations in Git, separate from text import (D-081, D-082); SQL or Dapper for reads (D-079) | Schema details (M03 design awaiting sign-off: R-21–R-27) |
+| Data | PostgreSQL (primary), pgvector, PostgreSQL Full-Text Search, `pg_trgm`; **EF Core Code First with Npgsql**, migrations in Git, separate from text import (D-081, D-082); SQL or Dapper for reads (D-079); **one database, one DbContext** (D-089); `text` for ordinary segments, `jsonb` only for structured content (D-091) | Schema details (recommended: one schema, R-33); key types (OQ-48) |
 | AI | Local inference; providers replaceable behind application interfaces | Inference runtime and models (Ollama is an option, not a requirement) |
-| Infrastructure | Docker, Docker Compose; **application and PostgreSQL/pgvector in separate containers and images**, persistent database volume, source files outside the database and the image, planned backups (D-083) | Background job mechanism |
+| Infrastructure | Docker, Docker Compose; **application and PostgreSQL/pgvector in separate containers and images**, persistent database volume, source files outside the database and the image, planned backups (D-083); one backend image that also runs the one-off `migrate` (D-092) | Background job mechanism (recommended: R-37) |
 | Version control | Git, hosted on GitHub ([official repository](https://github.com/serhii-pitenko-dev/ReligionTexts)) | n/a |
 
 Approved decisions are listed in [docs/DECISIONS.md](docs/DECISIONS.md).
@@ -113,10 +113,18 @@ D:\ReligionTexts
 ├── docs/                ← product, requirements and planning documents
 │   ├── research/        ← M02 source and licensing research
 │   └── architecture/    ← M03 domain model and architecture design
-├── backend/             ← ASP.NET Core modular monolith (own README.md + CLAUDE.md)
-├── frontend/            ← Blazor + MudBlazor application (own README.md + CLAUDE.md)
-└── docker-compose.yml   ← local environment (PostgreSQL + pgvector, API, frontend, local AI runtime)
+├── ReligionTexts.sln    ← exactly five production projects (D-085)
+├── backend/             ← own README.md + CLAUDE.md
+│   ├── ReligionTexts.Domain/
+│   ├── ReligionTexts.Application/
+│   ├── ReligionTexts.Infrastructure/
+│   └── ReligionTexts.Api/
+├── frontend/            ← own README.md + CLAUDE.md
+│   └── ReligionTexts.Web/
+└── docker-compose.yml   ← local environment (PostgreSQL + pgvector, backend image, optional local AI runtime)
 ```
+
+The folder split is recommended (R-31) and confirmed in M04. Business modules are folders inside these projects, not separate projects (D-086).
 
 ## Working principles (short form)
 

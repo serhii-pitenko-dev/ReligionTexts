@@ -1,101 +1,96 @@
-# Docker Deployment Architecture — ReligionTexts (M03, Prompt 03A)
+# Docker Deployment Architecture — ReligionTexts (M03)
 
-**Status:** design proposal for owner review · **Date:** 2026-10-23
-Related: [PERSISTENCE_DESIGN §6](PERSISTENCE_DESIGN.md) · [TEXT_STORAGE_STRATEGY §10](TEXT_STORAGE_STRATEGY.md) · [TECHNICAL_CONSTRAINTS §9](../TECHNICAL_CONSTRAINTS.md) · [DECISIONS D-022, D-034, D-035, D-048, D-083](../DECISIONS.md)
+**Status:** revised after the owner decision "Simplify the Monolith" (D-092) · **Date:** 2026-10-23
+Related: [PERSISTENCE_DESIGN §6](PERSISTENCE_DESIGN.md) · [TEXT_STORAGE_STRATEGY §10](TEXT_STORAGE_STRATEGY.md) · [TECHNICAL_CONSTRAINTS §9](../TECHNICAL_CONSTRAINTS.md) · [DECISIONS D-022, D-034, D-035, D-048, D-083, D-092](../DECISIONS.md)
 
-**Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-29) · **[O]** open (OQ-xx). **No Dockerfile or Compose file is created in M03.** They are created in M06 from this design.
+**Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-36) · **[O]** open (OQ-xx). **No Dockerfile or Compose file is created in M03.** They are created in M06 from this design.
 
 ## 1. Approved constraints
 
 | Constraint | Decision |
 |---|---|
-| Docker and Docker Compose provide the local environment; practical to run locally | [A] D-022 |
-| **PostgreSQL runs in its own container from a separate PostgreSQL + pgvector image.** It is never packaged with the .NET application. The application container (ASP.NET Core modular monolith with EF Core) is separate | [A] D-083 |
-| The application reaches PostgreSQL over the Compose network **by service name**; `localhost` inside the application container is not the database | [A] D-083 |
-| A **dedicated persistent volume** holds the PostgreSQL data and survives container rebuilds. Original source archives are kept **apart from the PostgreSQL data directory** and **never inside the application image** | [A] D-083, D-034 |
-| Environment-specific configuration; connection strings from environment variables or secret mechanisms; no hardcoded passwords; no secrets in Git | [A] D-083, D-048 |
-| PostgreSQL health checks, startup ordering, internal networking, minimal exposed ports | [A] D-083 |
-| **A volume is not a backup.** Backups and recovery are planned | [A] D-083 |
-| Controlled migrations; production prefers reviewed deployment-time migrations to unconditional schema changes at API startup | [A] D-083 |
-| No Kubernetes, Helm, message brokers, distributed caches, microservices or cloud-specific infrastructure without an approved requirement | [A] D-083, D-035 |
-| Serving the Blazor frontend from the backend or separately stays an M04 question | [O] OQ-02 |
+| Docker and Docker Compose for the local environment | [A] D-022 |
+| **One .NET application image for the backend.** The Blazor hosting arrangement is decided in M04 | [A] D-092 |
+| **One separate PostgreSQL/pgvector image with one data volume.** PostgreSQL is never packaged with the application | [A] D-083, D-092 |
+| The application reaches PostgreSQL by Compose service name, never `localhost` | [A] D-083 |
+| Source archives apart from the PostgreSQL data directory and never in the application image | [A] D-083, D-034 |
+| Configuration from environment variables or secret files; no secrets in Git; health checks; startup ordering; internal network; minimal exposed ports | [A] D-083, D-048 |
+| A volume is not a backup; backups and recovery are planned | [A] D-083 |
+| **A one-off migration process may use the existing application image**; no separate project or image. **No automatic migration during normal API startup** | [A] D-092 |
+| Importers and background tasks run inside the monolith. External AI runtimes are tools, not ReligionTexts business services | [A] D-092 |
+| No Kubernetes, Helm, message brokers, distributed caches or unnecessary infrastructure | [A] D-083, D-092, D-035 |
 
-## 2. Service topology **[R] R-29**
+## 2. Service topology **[R] R-36**
 
 ```mermaid
 flowchart LR
     Browser["Browser"]
     subgraph Host["Developer machine (Windows 11, Docker Desktop / WSL 2)"]
-        subgraph Net["Compose network: internal"]
-            Web["web<br/>Blazor frontend<br/>(OQ-02)"]
-            Api["api<br/>ASP.NET Core modular monolith<br/>+ background workers"]
-            Mig["migrator<br/>one-off: EF Core migration bundle"]
+        subgraph Net["Compose network"]
+            Api["api<br/>backend image: ASP.NET Core monolith<br/>+ background worker (from M08)"]
+            Mig["migrate (one-off)<br/>same backend image, command: migrate"]
             Db[("postgres<br/>PostgreSQL + pgvector")]
-            Ai["ai-runtime (M11, optional profile)"]
+            Ai["ai-runtime (M11, optional)"]
         end
         PgVol[("volume: pgdata")]
-        SrcVol[("volume or host dir: source-files")]
-        Bak[("host dir: backups")]
+        SrcDir[("source files")]
+        Bak[("backups")]
     end
-    Browser -->|127.0.0.1 only| Web
     Browser -->|127.0.0.1 only| Api
-    Web -->|HTTP API| Api
     Api -->|"Host=postgres:5432"| Db
     Mig -->|"Host=postgres:5432"| Db
     Api -->|HTTP| Ai
     Db --- PgVol
-    Api --- SrcVol
+    Api --- SrcDir
     Bak -.-|pg_dump / restore| Db
 ```
 
 | Service | Image | Role | Ports |
 |---|---|---|---|
-| `postgres` | An image that bundles pgvector for the chosen PostgreSQL major version (for example the `pgvector/pgvector` images). **Exact tag and digest pinned in M06** after verifying that `vector`, `pg_trgm` and `btree_gist` are available | Primary database | **Not published** by default. A development override may publish `127.0.0.1:5432` for database tools |
-| `migrator` | Built from the backend source: the EF Core migration bundle (`efbundle`) | Runs pending migrations once, then exits | None |
-| `api` | Built from the backend source with a multi-stage Dockerfile (SDK image to build, ASP.NET Core runtime image to run) | API, hosted job workers, health endpoints | `127.0.0.1:<port>` |
-| `web` | Static file host for a standalone WebAssembly build, or none if the API serves the frontend (OQ-02) | Frontend | `127.0.0.1:<port>` |
-| `ai-runtime` | Chosen in M11 (OQ-29) | Local inference | Internal only |
+| `postgres` | An image that bundles pgvector for the chosen PostgreSQL major version (for example `pgvector/pgvector`). **Tag and digest pinned in M06** after checking that `vector`, `pg_trgm` and `btree_gist` are available | The one application database | Not published by default; a development override may publish `127.0.0.1:5432` |
+| `api` | **The backend image**, built from the four backend projects with a multi-stage Dockerfile | API, background worker (from M08), health endpoints | `127.0.0.1:<port>` |
+| `migrate` | **The same backend image**, started with the `migrate` command | Applies pending migrations, then exits | None |
+| Web | Decided in M04 (OQ-02): served as static files by `api`, or by a small static-file container | Frontend | `127.0.0.1:<port>` if separate |
+| `ai-runtime` | Chosen in M11 (OQ-29) | Local inference, internal only | None |
 
-The application image contains **only built application code**. Corpora, source files, model weights and secrets are never copied into any image.
+The backend image contains only built application code. Corpora, source files, model weights and secrets are never copied into an image.
 
 ## 3. Images
 
-- **Separate images** for the database and the application (D-083). The database image is used as published; no custom database image is built unless an extension requires one (that would need a decision record, PERSISTENCE_DESIGN §11).
-- **Application image:** multi-stage build; the runtime stage runs as a non-root user; `.dockerignore` excludes `bin/`, `obj/`, `.env*`, `data/`, `corpora/` and other ignored folders (D-048).
-- **Migrator image:** the same build pipeline, producing a self-contained migration bundle. Keeping it separate from the API means the API image needs no EF tooling and no DDL rights.
-- **Pinning:** base images by exact tag (and digest where practical); upgrades are deliberate changes with a verification run.
+- **Two images in Phase 1:** the published PostgreSQL/pgvector image (used as is) and the backend image. A web image only if M04 chooses separate static hosting; an AI runtime image only from M11.
+- **Backend image:** multi-stage build (SDK to build, ASP.NET Core runtime to run), non-root user, `.dockerignore` excluding `bin/`, `obj/`, `.env*`, `data/`, `corpora/` and other ignored folders (D-048).
+- **Pinning:** base images by exact tag, and digest where practical. Upgrades are deliberate changes followed by a verification run.
 
 ## 4. Volumes and storage
 
 | Data | Storage | Notes |
 |---|---|---|
-| PostgreSQL data directory | **Named volume `pgdata`** mounted at the image's data directory | Survives `docker compose down` and image rebuilds. **Do not bind-mount the data directory onto NTFS**: performance and file-permission semantics are poor through the Windows file-sharing layer |
-| Original source files (file store) | Separate volume `source-files`, or a host directory outside the repository (for example under `D:\ReligionTexts-data\`) mounted into `api` | Content-addressed layout (TEXT_STORAGE_STRATEGY §10). Choice: **[O] OQ-49** |
-| Backups | Host directory outside every Docker volume and outside the Git working tree (or the gitignored `/backups/`) | §8 |
-| AI model cache (M11) | Named volume used by `ai-runtime` | Never in Git (D-048) |
+| PostgreSQL data directory | **Named volume `pgdata`** | Survives rebuilds and `docker compose down`. Not bind-mounted onto NTFS (performance and permission problems through the Windows file-sharing layer) |
+| Original source files | A host directory outside the repository, or a separate volume, mounted into `api` | Content-addressed layout (TEXT_STORAGE_STRATEGY §10). Choice: **[O] OQ-49** |
+| Backups | Host directory outside every volume and outside the Git working tree (or the gitignored `/backups/`) | §8 |
+| AI model cache (M11) | Named volume of `ai-runtime` | Never in Git |
 
-- `docker compose down` keeps named volumes. **`docker compose down -v` deletes them**; it is a destructive operation that needs the owner's explicit confirmation (CLAUDE.md).
-- PostgreSQL major-version upgrades need a dump and restore (or `pg_upgrade`); the major version is pinned and changed only deliberately.
+`docker compose down -v` deletes volumes. It is destructive and needs the owner's explicit confirmation (CLAUDE.md). PostgreSQL major-version upgrades need a dump and restore; the major version is pinned.
 
 ## 5. Networking
 
-- One user-defined Compose network. Services address each other by **service name**: the API's connection string uses `Host=postgres;Port=5432`.
-- The database port is not published. Only the API (and `web`, if separate) are published, and only on `127.0.0.1`, which fits the private Phase 1 deployment (D-054) and keeps admin surfaces local (R-13).
-- No reverse proxy in Phase 1 unless same-origin hosting needs one (TECHNICAL_CONSTRAINTS §9; decided in M04).
+- One Compose network; services use service names (`Host=postgres;Port=5432`).
+- Only the API (and a separate web container, if any) is published, and only on `127.0.0.1`. This fits the private Phase 1 deployment (D-054) and keeps local-only admin verbs local (R-13).
+- No reverse proxy in Phase 1 unless same-origin hosting needs one (decided in M04).
 
-## 6. Startup ordering and health
+## 6. Migrations and startup
 
 | Step | Mechanism |
 |---|---|
-| 1. `postgres` becomes healthy | Health check `pg_isready -U $POSTGRES_USER -d $POSTGRES_DB` with interval, timeout, retries and a start period |
-| 2. `migrator` applies migrations | `depends_on: postgres: condition: service_healthy`; exits 0 on success |
-| 3. `api` starts | `depends_on: postgres: service_healthy` **and** `migrator: service_completed_successfully` |
-| 4. `api` reports readiness | `/health/live` (process) and `/health/ready` (database reachable, no pending migrations; AI runtime reported separately, INF-07, INF-10) |
-| 5. `web` starts | After `api` is healthy (if a separate service) |
+| `postgres` becomes healthy | Health check `pg_isready -U $POSTGRES_USER -d $POSTGRES_DB` with interval, retries and start period |
+| Migrations are applied **explicitly** | `docker compose run --rm migrate` (the backend image's `migrate` command, with the owner credentials). Runs after `postgres` is healthy; exits when done |
+| `api` starts | `depends_on: postgres: condition: service_healthy`. **The API never migrates at startup** (D-092) |
+| `api` reports readiness | `/health/live`; `/health/ready` checks the database **and fails with a clear message if migrations are pending** (INF-10) |
 
-The API image needs a way to run its own health check (for example a small probe command); the method depends on the chosen runtime image and is settled in M06.
+- **Local convenience [O] OQ-50:** the explicit two-step start (`migrate`, then `up`) is recommended because it matches every other environment. If you prefer a single `docker compose up` locally, `migrate` can run as a dependency of `api` (`service_completed_successfully`). That is still a separate, visible step, not API startup.
+- **Shared or production deployments:** a reviewed idempotent script or the same `migrate` command, after a backup (PERSISTENCE_DESIGN §6.3).
 
-**Illustrative excerpt** (documentation only, not a file; names and values are placeholders):
+**Illustrative excerpt** (documentation only; names and values are placeholders):
 
 ```yaml
 services:
@@ -109,14 +104,15 @@ services:
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U religiontexts_owner -d religiontexts"]
-  migrator:
-    build: { context: ./backend, target: migrator }
+  migrate:
+    image: religiontexts-backend:local
+    command: ["migrate"]
     depends_on: { postgres: { condition: service_healthy } }
+    profiles: ["tools"]
   api:
-    build: { context: ./backend, target: api }
-    depends_on:
-      postgres: { condition: service_healthy }
-      migrator: { condition: service_completed_successfully }
+    build: { context: ., dockerfile: backend/Dockerfile }
+    image: religiontexts-backend:local
+    depends_on: { postgres: { condition: service_healthy } }
     ports: ["127.0.0.1:8080:8080"]
 volumes: { pgdata: {} }
 secrets: { pg_owner_password: { file: ./secrets/pg_owner_password.txt } }
@@ -124,34 +120,34 @@ secrets: { pg_owner_password: { file: ./secrets/pg_owner_password.txt } }
 
 ## 7. Configuration and secrets
 
-- **Configuration sources:** `appsettings.json` (no secrets) → `appsettings.{Environment}.json` → environment variables → secret files. ASP.NET Core binds `ConnectionStrings__Main` or builds the connection string from parts (`Database__Host`, `Database__Name`, `Database__User`, password from a file).
-- **Secrets:** passwords come from **Compose secrets** (files mounted at `/run/secrets/…`; the PostgreSQL image supports `POSTGRES_PASSWORD_FILE`) or from a gitignored `.env` file. `secrets/` and `.env` are already gitignored; a committed `.env.example` documents every variable (INF-09). For running the API from the IDE, .NET user secrets are used.
-- **Validation at startup:** missing or invalid configuration stops startup with a clear message (INF-09).
-- **Database roles [O] OQ-50:** recommended an owner role used only by `migrator` (DDL) and an application role used by `api` (DML on module schemas, no DDL).
+- **Sources:** `appsettings.json` (no secrets) → `appsettings.{Environment}.json` → environment variables → secret files. The connection string is built from parts (`Database__Host`, `Database__Name`, `Database__User`, password from a file).
+- **Secrets:** Compose secrets (files under `/run/secrets/`; the PostgreSQL image supports `POSTGRES_PASSWORD_FILE`) or a gitignored `.env`. `secrets/` and `.env` are already gitignored; a committed `.env.example` documents every variable (INF-09). .NET user secrets when running the API from the IDE.
+- **Validation:** missing or invalid configuration stops startup with a clear message (INF-09).
+- **Database roles [O] OQ-50:** recommended an owner role (DDL) used only by `migrate`, and an application role (DML) used by `api`.
 
 ## 8. Backups and recovery
 
 | Item | Plan |
 |---|---|
-| Database | Logical backups with `pg_dump --format=custom` (run with `docker compose exec postgres …` or a one-off backup service), written to the backup directory, named with timestamp and migration ID |
-| Source files | Copy of the file-store directory or volume (content-addressed, so incremental copies are simple) |
-| When | Before every migration in a shared deployment, before and after each import batch in M08, and on demand. Automated scheduling can follow later |
-| Restore | `pg_restore` into a fresh database, then verify: migrations history matches, row counts, revision content digests and file hashes (INT-08) |
-| Drill | A full backup-and-restore run is part of M08 acceptance (DATA-09) |
-| Not planned for Phase 1 | WAL archiving and point-in-time recovery (no multi-user write load yet) |
+| Database | `pg_dump --format=custom` (via `docker compose exec postgres …`), written to the backup directory with timestamp and migration ID |
+| Source files | Copy of the file-store directory (content-addressed, so incremental copies are simple) |
+| When | Before every migration in a shared deployment, around import batches in M08, and on demand |
+| Restore | `pg_restore` into a fresh database, then check the migration history, row counts, revision content digests and file hashes (INT-08) |
+| Drill | One full backup-and-restore run is part of M08 acceptance (DATA-09) |
+| Not in Phase 1 | WAL archiving and point-in-time recovery |
 
-A persistent volume protects against container recreation, **not** against deletion, corruption, a bad migration or disk loss. Only tested backups do.
+A volume protects against container recreation, not against deletion, corruption, a bad migration or disk loss. Only tested backups do.
 
 ## 9. Local development workflow
 
-- `docker compose up` starts `postgres`, runs `migrator`, then starts `api` (and `web`) (INF-05).
-- Developing the API in the IDE: start only `postgres` (with the development override that publishes `127.0.0.1:5432`), run migrations explicitly, and run the API with user secrets.
+- First run: `docker compose build`, `docker compose up -d postgres`, `docker compose run --rm migrate`, `docker compose up -d`.
+- IDE work: run `postgres` with the development override (`127.0.0.1:5432`), apply migrations with `dotnet run --project ReligionTexts.Api -- migrate` or `dotnet ef database update`, then run the API from the IDE with user secrets.
 - Resetting the database (dropping volumes) is destructive and needs the owner's explicit approval.
-- GPU access for `ai-runtime` through WSL 2 is verified in M11 (TECHNICAL_CONSTRAINTS §6.4).
+- GPU access for an AI runtime through WSL 2 is checked in M11.
 
 ## 10. Future deployment implications
 
-- **Same images, different configuration.** A multi-user deployment (D-054) keeps the separation: the application container plus a PostgreSQL service (self-hosted from the same image, or a managed PostgreSQL that offers pgvector, verified at that time).
-- **Migrations** become a reviewed release step (idempotent script or bundle) after a backup, run with the owner role (PERSISTENCE_DESIGN §6.3).
+- **Same images, different configuration.** A multi-user deployment (D-054) keeps the backend image and a PostgreSQL service (self-hosted from the same image, or a managed PostgreSQL that offers pgvector, verified then).
+- **Migrations** are a reviewed release step after a backup.
 - **TLS and a reverse proxy** are added for any non-local exposure. The deployment profile switches to `Public`, which changes rights verdicts (PROVENANCE_AND_RIGHTS §9).
-- **Scaling:** a separate worker host from the same image and database is the first step if inference load hurts API responsiveness; it needs a decision record (TECHNICAL_CONSTRAINTS §8). Kubernetes, Helm, brokers and distributed caches remain excluded (D-083).
+- **Scaling:** if background or AI work hurts API responsiveness, the first step is running the same backend image a second time in a worker mode against the same database. That is a deployment change, not a new project, and it needs a decision record. Kubernetes, Helm, brokers and distributed caches stay excluded (D-092).

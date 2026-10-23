@@ -1,17 +1,19 @@
-# Domain Model — ReligionTexts (M03, Prompt 03A)
+# Domain Model — ReligionTexts (M03)
 
-**Status:** design proposal for owner review · **Date:** 2026-10-23
+**Status:** design for owner review, revised after the owner decision "Simplify the Monolith" (D-085–D-097) · **Date:** 2026-10-23
 Related: [ONION_CQRS_MODULES](ONION_CQRS_MODULES.md) · [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE_STRATEGY.md) · [PROVENANCE_AND_RIGHTS](PROVENANCE_AND_RIGHTS.md) · [DOCKER_DEPLOYMENT](DOCKER_DEPLOYMENT.md) · [DOMAIN_GLOSSARY](../DOMAIN_GLOSSARY.md) · [research/DOMAIN_IMPLICATIONS](../research/DOMAIN_IMPLICATIONS.md) · [DECISIONS](../DECISIONS.md)
 
 **Markers:** **[A]** approved (cites D-xxx) · **[R]** recommendation awaiting owner approval (cites R-xx) · **[O]** open (cites OQ-xx). Everything not marked [A] in this document is a design recommendation. Owner sign-off is M03 acceptance criterion 4 (ROADMAP).
 
-Example records in this document use **only facts recorded in the M02 research** (cited per row). Keys such as `ntvmr-p66-john` are **illustrative key formats**, not final identifiers. Nothing here authorizes ingestion (OQ-13, OQ-40–OQ-44).
+Example records in this document use **only facts recorded in the M02 research** (cited per row). Keys such as `ntvmr-p66-john` are **illustrative key formats**, not final identifiers. Nothing here authorizes ingestion: the M02 corpus is the target MVP scope (D-097), and each dataset still needs its rights record and authorizations (OQ-40–OQ-44).
+
+**The domain concepts are kept in full; the software is kept simple** (D-091). Areas such as *Library* or *Corpus* are folders inside the five projects (D-085, D-086), not separate assemblies. Aggregates, tables and services are built only when a feature needs them (D-093); §5.8 gives the order.
 
 ---
 
 ## 1. Scope
 
-This document defines the conceptual and logical domain model: concepts, aggregates, entities, value objects, invariants and relationships. Physical tables and indexes are in [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) and [TEXT_STORAGE_STRATEGY](TEXT_STORAGE_STRATEGY.md). Module boundaries and use cases are in [ONION_CQRS_MODULES](ONION_CQRS_MODULES.md).
+This document defines the conceptual and logical domain model: concepts, aggregates, entities, value objects, invariants and relationships. Physical tables and indexes are in [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) and [TEXT_STORAGE_STRATEGY](TEXT_STORAGE_STRATEGY.md). The five-project structure, the logical areas and the use cases are in [ONION_CQRS_MODULES](ONION_CQRS_MODULES.md).
 
 It covers Phase 1 (Christianity and Buddhism, D-059) and keeps the Phase 2 and 3 foundations (D-061, RA-10) without modelling them in detail.
 
@@ -22,23 +24,23 @@ It covers Phase 1 (Christianity and Buddhism, D-059) and keeps the Phase 2 and 3
 | Work ≠ manuscript ≠ transcription ≠ edition ≠ translation | Separate concepts with separate identities. A transcription points to its witness; it is never the witness | [A] D-063, TXH-01 |
 | Absence is not removal; older is not original; transmission is not linear | Five attestation statuses, each with evidence. No genealogy, no "original reading" field | [A] D-063, D-072, TXH-03 |
 | Rights belong to concrete datasets and editions | Rights evaluations attach to datasets and dataset versions, never to works | [A] D-084, LIB-21 |
-| Authentic text is never changed | Authoritative segment content is stored once; every projection, index, count and embedding is derived and regenerable | [A] D-027, INT-08 |
+| Authentic text is never changed | Authoritative segment content (plain `text`, or `markup` where the source is structured) is stored once; every rendering, index, count and embedding is derived and regenerable | [A] D-027, D-091, INT-08 |
 | Evidence first | Every claim (date, attribution, attestation, parallel) carries citations or dataset provenance. AI output is a separate kind of data | [A] D-058, D-072, D-029 |
-| Small aggregates | No aggregate contains a whole work's text. Segment content is written in bulk and read by paging queries | [A] D-079 (no full aggregates for complex reads), prompt §11 |
+| Small aggregates, built when needed | No aggregate contains a whole work's text. Segment content is written in batches and read by paging queries. No repository per aggregate | [A] D-079, D-088, D-091, D-093 |
 | Many translations per language | No uniqueness on (work, language) | [A] LIB-21 |
 
 ## 3. Core concepts and how each is modelled
 
 Not every concept becomes a table or an aggregate. The table below gives the classification and the reason.
 
-| Concept | Modelled as | Module | Why |
+| Concept | Modelled as | Area | Why |
 |---|---|---|---|
 | Religion / Tradition | `Tradition` aggregate root (AR), with `Community` (branch) entities | Library | Small, curated. A community exists only inside its tradition |
 | Canon | `Canon` AR with `CanonEntry` entities (work, canonical status, order, citation) | Library | Canonical status is relative to a canon (D-025). It lives on the entry, never on the work (LIB-04) |
 | Collection | `Collection` AR with ordered `CollectionMember` entities; nesting by reference to a parent collection | Library | Organisational grouping (Nikāya, Āgama, New Testament as a collection). No authority claim |
 | Work | `Work` AR: titles, language claims, tradition associations, attributions, canonical reference scheme | Library | Language- and version-independent identity (LIB-02) |
 | Person | `Person` AR; roles appear where the person is used (attribution, contributor) | Library | One person, many roles (glossary §4) |
-| Manuscript witness | `Witness` AR: identifiers, holdings, scribal hands, archive links | Library | Physical artefact. Transcriptions (Corpus) and attestations (Textual History) both reference it, so it sits upstream of both |
+| Manuscript witness | `Witness` AR: identifiers, holdings, scribal hands, archive links | Library | Physical artefact catalogued like a work. Transcriptions (Corpus) and attestations (Textual History) reference it |
 | Textual tradition | `TextualTradition` AR with sourced membership claims | Library | A witness belongs to zero or more traditions. Membership is a cited claim, not a genealogy |
 | Dating hypothesis | `DatingHypothesis` AR (subject: work, collection or witness); `DateClaim` value objects on publications | Library / Corpus | Competing scholarly claims need their own lifecycle. Edition dates are bibliographic facts |
 | Text edition | `Publication` AR (edition kinds) plus one `TextVersion` per work it contains | Corpus | An edition is a bibliographic object that spans works. The readable unit is "work W in publication P" |
@@ -46,36 +48,36 @@ Not every concept becomes a table or an aggregate. The table below gives the cla
 | Translation | `Translation` AR: a lineage grouping of translation editions | Corpus | Groups the editions and revisions of one translation (LIB-21) |
 | Translation edition | `Publication` of kind *TranslationEdition* (plus a `TextVersion` per work) with basis, intermediate language, dates and a revision-of link | Corpus | Each edition has its own dates, basis and rights (LIB-21) |
 | Text Version revision | `TextVersionRevision` AR: one imported state of a text version | Corpus | Re-imports, upstream updates, reproducibility (IMP-06) |
-| Text segment | `Division` and `Segment` rows plus `SegmentLocator` rows in the revision content store. Entities of a revision, written in bulk, **never loaded as an aggregate collection** | Corpus | Volume, immutability after import, paging reads |
-| Passage | Value object: `PassageRange` (version + segment keys) or `LocusRange` (work + scheme + loci) | Shared kernel | A selection or a citation, not a stored thing |
+| Text segment | `Division`, `Segment` and `SegmentLocator` rows of a revision. A segment has plain `text`; segments with structured source content also have `jsonb` markup (D-091). Written in batches, **never loaded as an aggregate collection** | Corpus | Volume, immutability after import, paging reads |
+| Passage | Value object: `PassageRange` (version + segment keys) or `LocusRange` (work + scheme + loci) | `Domain/Common` | A selection or a citation, not a stored thing |
 | Passage alignment | `Alignment` AR (one alignment set between two revisions) with `AlignmentLink` entities. **Reference-based alignment is computed, not stored** | Corpus | Manual and source-provided alignments are small, explicit sets. Verse alignment is derivable from shared loci |
 | Textual variant | `VariationUnit` AR with `Reading` entities; `ApparatusSource` AR with `Siglum` entities and declared coverage | Textual History | Variants come from apparatus data or a labelled derivation (TXH-07) |
 | Historical attestation | `Attestation` AR (witness × locus range) with `AttestationEvidence` entities; `WitnessCoverage` AR | Textual History | Five statuses, each backed by evidence (D-063, D-072) |
 | Source-attested parallel | `TextualRelation` AR with one or more `RelationEvidence` entities | Textual History | Evidence-supported parallels without assumed identity (D-071) |
 | Scholarly hypothesis | `ScholarlyHypothesis` AR: an attributed, undated interpretive claim | Textual History | Keeps hypotheses (for example on textual formation) apart from observations (D-058) |
-| Source / bibliographic reference | `SourceRepository`, `Dataset`, `DatasetVersion` (with `SourceFile` entities) ARs; `BibliographicReference` AR; `Citation` value object | Sources | Every other module cites them |
-| Licence / usage policy | `RightsEvaluation` AR with eight `UsageDecision` value objects; `UsageAuthorization` AR (owner decisions); `UsagePolicy` domain service; `EffectiveUsage` projection | Sources | Per dataset version, eight uses, unknown ≠ granted (D-084) |
+| Source / bibliographic reference | `SourceRepository` AR; `Dataset` AR with `DatasetVersion` and `SourceFile` entities; `BibliographicReference` AR; `Citation` value object | Sources | Every other area cites them |
+| Licence / usage policy | `RightsEvaluation` (nine `UsageDecision` value objects) and `UsageAuthorization` (owner decisions) as entities of the `Dataset` aggregate; `UsagePolicy` domain service; a small verdict table recomputed synchronously | Sources | Per dataset version, nine uses, unknown ≠ granted (D-084, D-093, D-094) |
 | Localized metadata | `LocalizedText` value-object collections owned by the entity they describe | Library | Three content types stay separate (L10N-08) |
 | Editorial content | `EditorialText` AR (subject, language, sources, review status) | Library | Distinguishable, sourced, reviewed (D-051, LIB-19) |
-| AI results | Separate aggregates in the Analysis module (§5.6) | Analysis | Never mixed with source-attested data (D-029, D-072) |
+| AI results | Separate aggregates in the Analysis area (§5.6) | Analysis | Never mixed with source-attested data (D-029, D-072) |
 
-## 4. Module ownership (summary)
+## 4. Logical areas (summary)
 
-Detail and dependency rules are in [ONION_CQRS_MODULES §2](ONION_CQRS_MODULES.md). **[R]** R-20.
+Areas are folders and namespaces inside the five projects (D-085, D-086; [ONION_CQRS_MODULES §3](ONION_CQRS_MODULES.md), **[R] R-31**). The "Uses" column is guidance for keeping domain types free of cycles; it is checked in code review, not enforced by a framework. Read-only joins across areas are allowed (D-090).
 
-| Module | Owns | Depends on |
+| Area | Owns | Uses |
 |---|---|---|
-| **Sources** | Repositories, datasets, dataset versions, source files, rights evaluations, usage authorizations, exclusions, bibliographic references | — |
+| **Sources** | Repositories, datasets (versions, files, rights evaluations, usage authorizations), exclusions, bibliographic references | — |
 | **Library** | Traditions, communities, canons, collections, works, persons, attributions, witnesses, textual traditions, dating hypotheses, reference schemes, versification mappings, localized metadata, editorial texts | Sources |
-| **Corpus** | Publications, translations, text versions, revisions, divisions, segments, locators, layer projections, alignments | Library, Sources |
-| **Textual History** | Witness coverage, attestations, apparatus sources, variation units, textual relations (parallels), scholarly hypotheses, timeline read models | Corpus, Library, Sources |
-| **Ingestion** | Import runs, validation reports, adapter registry | All four above (through their contracts) |
-| **Search** (M10) | Derived normalized forms, lexical indexes, search strategies | Corpus, Library, Sources, (Analysis for semantic search) |
-| **Analysis** (M11–M12) | Embedding configurations, embeddings, candidates, AI relationship results, explanations | Corpus, Library, Sources, Textual History (read only) |
+| **Corpus** | Publications, translations, text versions, revisions, divisions, segments, locators, alignments | Library, Sources |
+| **Textual History** | Witness coverage, attestations, apparatus sources, variation units, textual relations (parallels), scholarly hypotheses | Corpus, Library, Sources |
+| **Ingestion** | Import runs, validation findings (adapters live in Infrastructure) | Sources, Library, Corpus, Textual History |
+| **Search** (M10) | Derived normalized forms and lexical indexes | Corpus, Library, Sources. **Not Analysis** (D-093) |
+| **Analysis** (M11–M12) | Embedding configurations, embeddings, candidates, AI relationship results, explanations | Corpus, Library, Sources; Textual History only if needed |
 
 ## 5. Aggregates, entities and value objects
 
-### 5.1 Shared value objects (shared kernel)
+### 5.1 Shared value objects (`ReligionTexts.Domain/Common`)
 
 | Value object | Content | Notes |
 |---|---|---|
@@ -93,21 +95,19 @@ Detail and dependency rules are in [ONION_CQRS_MODULES §2](ONION_CQRS_MODULES.m
 | `ContentDigest` | SHA-256 | Files and revision content |
 | `ArchiveLink` | URL, institution, link kind, retrieval date | External only (D-066) |
 
-### 5.2 Sources module
+### 5.2 Sources (provenance and rights)
 
 | Aggregate root | Entities / value objects | Purpose |
 |---|---|---|
-| `SourceRepository` | `AccessRule` VOs (robots.txt rules, contact required, crawl delay, required headers), `MaintainerRequest` entities | Institution or site (INTF NTVMR, eBible, CBETA, VRI on GitHub, GRETIL). Keeps technical access restrictions and maintainer requests apart from licences |
-| `Dataset` | Identity, description, layers covered (printed edition, digital input, file), verbatim licence statement | A distributable dataset ("NTVMR transcriptions", "SBLGNT text and apparatus", "eBible `engwebp`", "CBETA XML P5") |
-| `DatasetVersion` | Version anchor (commit SHA, API release `2026R2`, `Last-Modified`, package date), retrieval timestamp, `SourceFile` entities (storage key, SHA-256, size, media type, original name, URL) | One acquired state. Revisions point to it (IMP-04, IMP-06) |
-| `RightsEvaluation` | Eight `UsageDecision` VOs, `LicenceCondition` set, classification (VS/CS/RC/EX/NS/IE), verbatim terms, evidence URLs, evaluator, dates, review date, supersedes | The research assessment (RIGHTS_EVALUATION_TEMPLATE) as data |
-| `UsageAuthorization` | Dataset, use, status (*pending*, *approved*, *refused*), basis (owner acceptance of terms; written confirmation from the rights holder), decision reference (D-xxx or OQ-xx), valid for evaluation | Owner-approved decisions, kept apart from licence assessment (D-084) |
-| `SourceExclusion` | URL or name patterns, reason, decision reference | D-076 blocklist (SuttaCentral, Bilara, mirrors) |
+| `SourceRepository` | `AccessRule` VOs (robots.txt rules, contact required, crawl delay, required headers; *open* or *satisfied*), `MaintainerRequest` entities | Institution or site (INTF NTVMR, eBible, CBETA, VRI on GitHub, GRETIL). Keeps technical access restrictions and maintainer requests apart from licences |
+| `Dataset` | Identity, description, layers covered (printed edition, digital input, file), verbatim licence statement; **`DatasetVersion` entities** (version anchor: commit SHA, API release `2026R2`, `Last-Modified`, package date; retrieval time; `SourceFile` entities with storage key, SHA-256, size, media type, original name, URL); **`RightsEvaluation` entities** (nine `UsageDecision` VOs, `LicenceCondition` set, classification VS/CS/RC/EX/NS/IE, verbatim terms, evidence URLs, evaluator, dates, review date, supersedes); **`UsageAuthorization` entities** (use, status *pending* / *approved* / *refused*, basis, decision reference, evaluation it approves) | A distributable dataset ("NTVMR transcriptions", "SBLGNT text and apparatus", "eBible `engwebp`", "CBETA XML P5"). One aggregate, because a verdict needs the current evaluation and the authorizations together **[R] R-35** |
 | `BibliographicReference` | Authors, title, container, year, pages, identifiers (DOI, URL), verification level (V / VA / RS) | Secondary scholarship and catalogues cited as evidence (Anālayo 2011; INTF *Liste*; NASSCAL; Bingenheimer catalogue) |
 
-**Domain service** `UsagePolicy`: computes the effective verdict for a dataset and a use from the evaluation, the authorizations and the deployment profile. Details: [PROVENANCE_AND_RIGHTS §5](PROVENANCE_AND_RIGHTS.md).
+**Source exclusions** (D-076 blocklist: SuttaCentral, Bilara, mirrors) are a plain table of patterns with the decision reference; they need no aggregate.
 
-### 5.3 Library module
+**Domain service** `UsagePolicy`: computes the verdict for a dataset, a use and the deployment profile from the evaluation, the authorizations, maintainer requests and exclusions. Verdicts are stored in a small table, recomputed in the same transaction as any change (D-093). Details: [PROVENANCE_AND_RIGHTS §5](PROVENANCE_AND_RIGHTS.md).
+
+### 5.3 Library
 
 | Aggregate root | Entities / value objects | Notes |
 |---|---|---|
@@ -123,26 +123,26 @@ Detail and dependency rules are in [ONION_CQRS_MODULES §2](ONION_CQRS_MODULES.m
 | `VersificationMapping` | Two schemes, `MappingEntry` entities (locus ↔ locus or range, kind: *equal*, *split*, *merge*, *shifted*), citation | LIB-08. Needed for Phase 2 versification; trivial in the Phase 1 Gospels checked so far (SOURCE_FORMAT_ANALYSIS §5) |
 | `EditorialText` | Subject (tradition, collection, work), language, text, factual-claim citations, review status (*draft*, *reviewed*), AI-assisted flag | D-051, LIB-19 |
 
-### 5.4 Corpus module
+### 5.4 Corpus
 
 | Aggregate root | Entities / value objects | Notes |
 |---|---|---|
 | `Publication` | Key, kind (*critical edition*, *textform edition*, *canonical-collection edition*, *diplomatic edition*, *transcription set*, *translation edition*), title as published, language, `Contributor` VOs (person, role: editor, translator, reviser, transcriber, digitizer), publisher, edition statement, `DateClaim` VOs (publication, translation completed, revision, digital input), `PublicationRelation` VOs (*revision of*, *reprint of*, *digitization of*, *derived from*), bibliographic identifiers (DOI, ISBN, URL), translation lineage (optional), `TranslationBasis` (for translation editions), base-text statement (for digital editions), status (*catalogued only*, *active*) | "SBLGNT (ed. M. W. Holmes, 2010)"; "Taishō Tripiṭaka (1924–1934)" and "CBETA digital edition (release 2026R2)" linked by *digitization of*; "PTS Majjhima Nikāya vol. I (ed. Trenckner 1888)" as *catalogued only* (locators, OQ-40) |
-| `Translation` | Localized title, principal translators, target language, `derived from` (another translation) | Lineage grouping: World English Bible *derived from* American Standard Version (T-X1, T-X2) |
+| `Translation` | Localized title, principal translators, target language, `derived from` (another translation) | Lineage grouping: World English Bible *derived from* American Standard Version (T-X1, T-X2). Built when a second edition of the same translation is first imported; until then *revision of* links between publications carry the history (D-093) |
 | `TextVersion` | Key, work, publication, kind (*Edition*, *Transcription*, *Translation*), language tag, witness (required for transcriptions), textual tradition (optional), reference schemes used, completeness (*whole work*, *partial* with declared extent), curated default for its language (tie-breaker, OQ-17), editorial-apparatus notes (for example "saying titles are the translator's additions"), current published revision, status | The unit the reader, the version selector and the fallback policy operate on. **No uniqueness on (work, language)** (LIB-21) |
-| `TextVersionRevision` | Text version, contributing dataset versions, import run, content schema version, segmentation method + version, transcription coverage (§6.5), stats (segment counts, character counts per projection), content digest, status (*importing*, *validated*, *published*, *superseded*, *rejected*), key crosswalk from the previous revision | Content (divisions, segments, locators) is **attached to the revision but not part of the aggregate object graph** (§6.2, TEXT_STORAGE_STRATEGY §2) |
+| `TextVersionRevision` | Text version, contributing dataset versions, import run, content schema version, segmentation method + version, default reading layer, transcription coverage (§6.5), character count with its layer and counting method (D-096), content digest, status (*importing*, *validated*, *published*, *superseded*, *rejected*), key crosswalk from the previous revision (built when a re-import first changes keys) | Content (divisions, segments, locators) is **attached to the revision but not part of the aggregate object graph** (§6.2, TEXT_STORAGE_STRATEGY §2) |
 | `Alignment` | Side A revision, side B revision, origin (*source-provided*, *reference-based (materialized)*, *algorithmic*, *manual*), granularity (*section*, *segment*, *token*), method + version, provenance, review status, `AlignmentLink` entities (A ranges, B ranges, kind: *corresponds*, *partially corresponds*, *no counterpart*; certainty: *certain*, *probable*, *uncertain*; note; citations; source locators as given) | Order is not monotonic. One side may be empty (*no corresponding section*). n:m through several ranges per side (§6.9) |
 
-**Revision content (not aggregates):** `Division` (hierarchy node: level, label, ordinal, parent, first and last segment sequence), `Segment` (segment key, sequence, division, authoritative inline content, empty-container flag), `SegmentLocator` (scheme or source label, locator as given, normalized locus, sort key), `SegmentProjection` (derived plain text per reading layer). Written in bulk by the import pipeline after validation; immutable once the revision is validated.
+**Revision content (not aggregates):** `Division` (hierarchy node: level, label, ordinal, parent, first and last segment sequence), `Segment` (segment key, sequence, division, `text`, optional `markup` for structured source content, empty-container flag; TEXT_STORAGE_STRATEGY §3), `SegmentLocator` (scheme or source label, locator as given, normalized locus, sort key). Written in EF Core batches by the checkpointed import workflow; immutable once the revision is validated. Reading layers other than the default are computed from `markup` in code when needed.
 
-**Later (data model in P1, functionality later, D-073):** `Token` (derived or source-provided tokenization per segment and layer), `TokenAlignmentLink`, `MorphAnnotation` (from a licensed dataset, for example Coptic SCRIPTORIUM lemma and part of speech), `LexicalEntry` (from a licensed lexicon). Never LLM-generated as authoritative data (LIB-16, CAI-16). A separate Lexicon module may be proposed when TRA-04 is planned.
+**Later (data model in P1, functionality later, D-073):** `Token` (derived or source-provided tokenization per segment and layer), `TokenAlignmentLink`, `MorphAnnotation` (from a licensed dataset, for example Coptic SCRIPTORIUM lemma and part of speech), `LexicalEntry` (from a licensed lexicon). Never LLM-generated as authoritative data (LIB-16, CAI-16). A separate Lexicon area may be proposed when TRA-04 is planned.
 
-### 5.5 Textual History module
+### 5.5 Textual History
 
 | Aggregate root | Entities / value objects | Notes |
 |---|---|---|
 | `WitnessCoverage` | Witness, work, extant ranges (`LocusRange` list), original extent (*known ranges* or *unknown*), basis (catalogue statement, derived from transcription), citations | What survives, as opposed to what a transcription covers (§6.5) |
-| `Attestation` | Witness, target (`LocusRange`, or a variation unit), resolved status (five values), resolution note, `AttestationEvidence` entities (observed status, basis, evidence pointer, reading layer, derivation method + version, review state, provenance) | §6.6. Never AI-derived (D-072) |
+| `Attestation` | Witness, target (`LocusRange`, or a variation unit), resolved status (five values), **review state** (*provisional*, *confirmed*, *rejected*; D-095), conflict flag, resolution note, `AttestationEvidence` entities (observed status, finding kind *observation* or *inferred*, basis, evidence pointer, reading layer, derivation method + version, review state, provenance) | §6.6. Never AI-derived (D-072) |
 | `ApparatusSource` | Publication or dataset, `Siglum` entities (siglum as printed, kind: *manuscript*, *printed edition*, *edition group*, *corrector*, *unresolved*; optional link to a witness or a publication; description; citation), coverage declaration (loci covered, *selective* or *exhaustive*) | SBLGNT apparatus; Taishō apparatus (via CBETA); BJT footnotes; VRI notes (DOMAIN_IMPLICATIONS §3.9) |
 | `VariationUnit` | Work, anchor locus, lemma as printed (if any), `Reading` entities (reading text exactly as recorded, or a described reading with citation where the text is not ingestible; support: sigla or witnesses, each with reading layer), source (apparatus entry, or derivation method + version) | TXH-07. No reading is marked "original" |
 | `TextualRelation` | Kind (*full parallel*, *partial parallel*, *untyped catalogue parallel*, *cross-reference*, *quotation*, *mention*, *retelling*), two endpoints (work, `LocusRange` or `PassageRange`), no direction, `RelationEvidence` entities (kind: *editorial apparatus note*, *catalogue cluster*, *scholarly table*, *study*; citation; dataset provenance; asserted type, if the evidence asserts one), optional section alignment, status | §6.8. Never AI-originated |
@@ -154,13 +154,26 @@ Detail and dependency rules are in [ONION_CQRS_MODULES §2](ONION_CQRS_MODULES.m
 
 ### 5.6 Analysis and Search (outline only; designed in M10–M12)
 
-- **Analysis:** `EmbeddingConfiguration` AR (model ID and version, dimension, unit strategy, input projection and layer, distance metric); embeddings as bulk rows linked to a revision and a passage range; `AnalysisRun` AR; candidate pairs as bulk rows; `AnalysisRelationship` AR (type from the provisional taxonomy, coarse confidence, method, evidence passages, provenance, rights snapshot, review state, superseded flag); `Explanation` and `LocalizedExplanation` entities (D-049); epistemic-category statements (INT-05, RA-10).
+- **Analysis:** `EmbeddingConfiguration` AR (model ID and version, dimension, unit strategy, input reading layer, distance metric); embeddings as bulk rows linked to a revision and a passage range; `AnalysisRun` AR; candidate pairs as bulk rows; `AnalysisRelationship` AR (type from the provisional taxonomy, coarse confidence, method, evidence passages, provenance, rights snapshot, review state, superseded flag); `Explanation` and `LocalizedExplanation` entities (D-049); epistemic-category statements (INT-05, RA-10).
 - **Why separate from `TextualRelation`:** the glossary (§4) suggested one shared relationship core. This model keeps two aggregates with shared value objects instead. Their invariants differ (scholarly evidence against model provenance), their lifecycles differ (reviewed records against superseded runs), and a shared table invites accidental mixing in queries (RDR-25, D-072). A read model shows both, each with its origin.
-- **Search:** derived normalized forms and lexical indexes per segment projection; search strategies behind application abstractions (SRCH-12). No authoritative data.
+- **Search:** derived normalized forms and lexical indexes built from segment text; search strategies behind application abstractions (SRCH-12). No authoritative data. **Lexical search does not depend on Analysis** (D-093).
 
-### 5.7 Ingestion module
+### 5.7 Ingestion
 
-`ImportRun` AR: dataset version, adapter ID and version, configuration, status, produced revisions, `ValidationFinding` entities (severity, code, location, message), timings. Adapters are Infrastructure code (one per source family, IMP-01). The import pipeline is described in [TEXT_STORAGE_STRATEGY §9](TEXT_STORAGE_STRATEGY.md) and [PERSISTENCE_DESIGN §8](PERSISTENCE_DESIGN.md).
+`ImportRun` AR: dataset version, adapter ID and version, configuration, status, checkpoint, produced revisions, `ValidationFinding` entities (severity, code, location, message), timings. Adapters are Infrastructure code (one per source family, IMP-01). The checkpointed, idempotent import workflow is described in [TEXT_STORAGE_STRATEGY §9](TEXT_STORAGE_STRATEGY.md) and [ONION_CQRS_MODULES §7](ONION_CQRS_MODULES.md).
+
+### 5.8 Implementation phasing [A] D-093
+
+The model above is the target. Aggregates, tables and handlers are created when the first feature needs them:
+
+| When | Built | Waits |
+|---|---|---|
+| **M07** (database foundation) and the first vertical slice | `Tradition`, `Collection`, `Work`, `ReferenceScheme`, `Publication`, `TextVersion`, `TextVersionRevision` with plain segments and locators; `Dataset` with rights evaluations, authorizations and verdicts; `BibliographicReference`; `DatingHypothesis` for works | Everything below |
+| **M08** (imports) | `ImportRun` and the job table; `DatasetVersion` and files; segment `markup`; `Witness`; `WitnessCoverage`; `Attestation`; `TextualRelation` and `Alignment` (MN 10 ↔ MA 98); revision coverage | Apparatus, variants, hypotheses until their data is imported |
+| **With the data that needs them** | `ApparatusSource`, `VariationUnit`, `TextualTradition`, `Translation` lineage, `Canon`, `ScholarlyHypothesis`, `VersificationMapping`, `EditorialText`, key crosswalks | — |
+| **M10, M11–M12** | Search data; Analysis aggregates | — |
+
+## 6. Key modelling decisions explained
 
 ## 6. Key modelling decisions explained
 
@@ -176,7 +189,7 @@ Detail and dependency rules are in [ONION_CQRS_MODULES §2](ONION_CQRS_MODULES.m
 - The reader, the version selector, the fallback policy (D-039), character counts and search all operate on "a readable text of a work". Three separate roots would triplicate that behaviour.
 - Kind-specific rules are invariants: a *Transcription* must reference exactly one witness; a *Translation* must state a basis (which may be explicitly *unknown*); an *Edition* states its edition kind through its publication.
 - The UI and the API always expose the kind, so a transcription is never shown as the manuscript and an edition never as a manuscript (TXH-01).
-- **Content is not inside the aggregate.** A `TextVersionRevision` holds metadata and invariants. Its segments are written in bulk by the import pipeline after validation, and read through paging queries. The revision enforces content invariants at validation time (unique segment keys, contiguous sequences, every segment in a division, schema version known). After validation the content is immutable, so no in-memory aggregate has to guard it later.
+- **Content is not inside the aggregate.** A `TextVersionRevision` holds metadata and invariants. Its segments are written in EF Core batches by the checkpointed import workflow, and read through paging queries (D-091, D-093). The revision enforces content invariants at validation time (unique segment keys, contiguous sequences, every segment in a division, schema version known). After validation the content is immutable, so no in-memory aggregate has to guard it later.
 
 ### 6.3 Publications, translations and revision history (LIB-21)
 
@@ -202,14 +215,14 @@ Translation (lineage)  ──<  Publication (translation edition)  ──<  Text
 
 ### 6.4 Reading layers and corrections
 
-- **Authoritative segment content** is an inline content model (TEXT_STORAGE_STRATEGY §3). It records text runs exactly as extracted, plus nodes for alternatives (`app` with readings per hand), gaps (reason, unit, extent), supplied text, unclear text, abbreviations (nomina sacra), milestones (page, column and line breaks), notes, editorial signs (SBLGNT `⟦ ⟧`) and editorial punctuation (CBETA).
+- **Segment storage** (TEXT_STORAGE_STRATEGY §3, D-091, **[R] R-34**): ordinary segments store their authentic text in `text`. Segments whose source has inline structure also store `markup` (`jsonb`), which is then authoritative. Markup records text runs exactly as extracted, plus nodes for alternatives (`app` with readings per hand), gaps (reason, unit, extent), supplied text, unclear text, abbreviations (nomina sacra), milestones (page, column and line breaks), notes, editorial signs (SBLGNT `⟦ ⟧`) and editorial punctuation (CBETA). For these segments `text` is the deterministic rendering of the revision's default reading layer.
 - **Reading layers** are views of that content:
   - `base`: the only layer of a single-layer source (most editions and translations);
   - `firsthand`: every alternative resolved to the original scribe's reading;
   - `final`: every alternative resolved to the last recorded correction;
   - `hand:<id>`: resolved up to a named hand (for example `corrector2`), computed when needed;
   - `editorial:<resp>`: editorial layers of digital editions, for example CBETA corrections 【CB】 against the Taishō base 【大】. These are **editorial corrections, not scribal ones**, and the layer kind says so.
-- **Projections** (plain text per layer, with supplied text excluded) are derived and stored for search, counts and comparison (`SegmentProjection`). Every comparison, count and AI input names its layer (TEXTUAL_VARIANTS_CASE_STUDIES §2.2).
+- **Plain text of other layers** (supplied text excluded) is computed from `markup` in code when a comparison or a layer switch needs it. It is not stored until a measured need appears (D-093). Every comparison, count and AI input names its layer (TEXTUAL_VARIANTS_CASE_STUDIES §2.2). Character counts belong to a revision and a layer and include the displayed whitespace and punctuation (D-096).
 - **Hands are dated separately.** A correction's date is never assumed to be the manuscript's production date. If scholarship dates a hand, the `ScribalHand` has its own `DatingHypothesis`; otherwise its date is *unknown*.
 
 ### 6.5 Coverage: three different things
@@ -244,7 +257,7 @@ A "no data" placeholder is **never** stored as a segment. An empty verse contain
 1. AI output is never evidence. There is no AI basis in the type system (D-072, TXH-02).
 2. If all evidence items agree, that is the resolved status.
 3. If items disagree, the resolved status is *insufficient evidence* with a **conflict** flag, and every item stays visible. A curated resolution may override this only with a citation to scholarly evidence and a reviewer (D-072).
-4. Rule-derived *absent where corresponding text survives* stays **proposed** until a reviewer confirms the page context (TEXTUAL_VARIANTS_CASE_STUDIES §2.4). How unconfirmed proposals are displayed is open: **[O] OQ-46**.
+4. **Status and review state are separate** (D-095). An **inferred** finding (derived by a rule, for example absence from empty containers plus page context, or coverage derived from a transcription) is **provisional** until a reviewer confirms it (TEXTUAL_VARIANTS_CASE_STUDIES §2.4); it keeps its status and is labelled *provisional*. A direct source statement (transcribed text, lacuna markup, CNTR `-`, an NTVMR "no data" response, an apparatus entry) is an **observation** and is not provisional (**[R] R-38**). Rejected findings are hidden but kept. *Insufficient evidence* remains an evidence outcome, never a review state.
 5. A witness without any attestation record shows "no attestation data" (*insufficient evidence*), never *absent*. An absent apparatus note is never agreement (D-072).
 
 ### 6.7 Variants, apparatus and sigla
@@ -297,7 +310,7 @@ A version with neither shared loci nor an alignment is shown as *not aligned* (I
 | Database keys | UUIDv7 for aggregates; `bigint` for high-volume rows **[O] OQ-48** | Never public (LIB-07) |
 
 - **Source locators are kept verbatim** next to normalized loci (NTVMR uses both `B04K8V12` and `John.8.12`; CNTR `43008012`; USFX `JHN.8.12`).
-- **Derived segmentation** (Pali and Chinese have no sentence-level IDs) records its method and version. Changing the method creates a new revision **with a key crosswalk**, so existing links resolve (LIB-07). No SuttaCentral scheme is used (D-076).
+- **Derived segmentation** (Pali and Chinese have no sentence-level IDs) records its method and version. Changing the method creates a new revision **with a key crosswalk**, so existing links resolve (LIB-07). The crosswalk is built when a re-import first changes keys (D-093). No SuttaCentral scheme is used (D-076).
 
 ## 7. Domain invariants (consolidated)
 
@@ -308,17 +321,17 @@ A version with neither shared loci nor an alignment is shown as *not aligned* (I
 | I-03 | Witness | At least one identifier; holdings and contents carry provenance |
 | I-04 | DatingHypothesis | Exactly one subject; earliest ≤ latest; event type valid for the subject kind; at least one citation; RS claims are not displayable |
 | I-05 | TextVersion | Key unique and immutable; valid BCP 47 language; *Transcription* ⇒ exactly one witness; *Translation* ⇒ a basis (possibly *unknown*); no uniqueness on (work, language) |
-| I-06 | TextVersion | Can be published only with a validated revision **and** an effective storage verdict of *allowed* for every contributing dataset (D-084, IMP-03) |
+| I-06 | TextVersion | Can be published only with a validated revision **and** a storage verdict of *allowed* for every contributing dataset; it is readable only where the reading verdict of the deployment profile is *allowed* (D-084, D-094, IMP-03) |
 | I-07 | TextVersionRevision | At most one *published* revision per text version; content immutable after validation; segment keys unique; sequence contiguous; a key crosswalk exists whenever keys differ from the previous revision |
-| I-08 | Segment content | Text runs are byte-identical to extraction (no Unicode normalization); "no data" placeholders never become segments; supplied text is marked and excluded from evidence projections |
-| I-09 | Attestation | Status ∈ five values; ≥ 1 evidence item; no AI basis; disagreeing items resolve to *insufficient evidence* unless a cited, reviewed resolution exists |
+| I-08 | Segment content | Authentic text (`text` of plain segments, text runs in `markup`) is byte-identical to extraction (no Unicode normalization); the `text` of a structured segment is only ever regenerated from its markup; "no data" placeholders never become segments; supplied text is marked and excluded from evidence comparisons |
+| I-09 | Attestation | Status ∈ five values; review state separate from status; inferred findings are *provisional* until reviewed (D-095); ≥ 1 evidence item; no AI basis; disagreeing items resolve to *insufficient evidence* unless a cited, reviewed resolution exists |
 | I-10 | Attestation | *Absent* needs continuous-text or explicit-absence evidence; *physically missing* needs gap markup or a cited loss of material; *outside coverage* needs a coverage record |
 | I-11 | VariationUnit | Every reading has a source (apparatus entry) or a labelled derivation method; support names a layer for witnesses with corrections; no "original" flag |
 | I-12 | TextualRelation | Two distinct endpoints; unordered; ≥ 1 evidence item; never AI-originated; type taken from evidence or *untyped* |
 | I-13 | Alignment | Both sides are revisions of existing text versions; link ranges resolve inside their revisions; a *no counterpart* link has exactly one empty side; origin and method recorded |
-| I-14 | RightsEvaluation | All eight uses have an explicit decision (*unknown* is allowed, missing is not); verbatim terms with URL and date; immutable once superseded |
-| I-15 | UsageAuthorization | *Approved* requires a basis and a decision reference; it is bound to the evaluation it approves |
-| I-16 | Dataset | A dataset matching a `SourceExclusion` cannot get an *approved* authorization for any use (D-076) |
+| I-14 | Dataset (rights evaluation) | All nine uses have an explicit decision (*unknown* is allowed, missing is not); verbatim terms with URL and date; immutable once superseded (D-084, D-094) |
+| I-15 | Dataset (usage authorization) | *Approved* requires a basis and a decision reference; it is bound to the evaluation it approves; verdicts are recomputed in the same transaction (D-093) |
+| I-16 | Dataset | A dataset matching a source exclusion cannot get an *approved* authorization for any use (D-076) |
 | I-17 | EditorialText | Draft texts are never served as approved content; factual claims cite sources |
 
 ## 8. Conceptual ER diagrams
@@ -402,7 +415,7 @@ erDiagram
 
 | Witness | Resolved status | Evidence items |
 |---|---|---|
-| P66 | *Absent where corresponding text survives* | (1) NTVMR: empty containers; the end of 7:52 and 8:12 are on the same page (page ID 480), no gap markup; rule `continuous-page-context v1`, proposed → reviewed. (2) CNTR: lines `43007053`–`43008011` coded `-` |
+| P66 | *Absent where corresponding text survives* | (1) NTVMR: empty containers; the end of 7:52 and 8:12 are on the same page (page ID 480), no gap markup; rule `continuous-page-context v1`: an **inferred** finding, *provisional* until reviewed (D-095). (2) CNTR: lines `43007053`–`43008011` coded `-`: an **observation** stated by the source |
 | P75 | *Absent where corresponding text survives* | (1) NTVMR: empty containers between 7:52 and 8:12 with text. (2) CNTR: `-`, no page-break code between 7:52 and 8:12 |
 | 01 (ℵ) | *Absent where corresponding text survives* | NTVMR: 7:52 and 8:12 on the same page (page ID 1050), empty containers |
 | 03 (B) | *Absent where corresponding text survives* | NTVMR: same page (page ID 1300), empty containers |
@@ -419,7 +432,7 @@ erDiagram
 
 **P66, John 7:52** (CHRISTIAN_VARIANTS §5.4): the first hand reads `εκ της γαλιλαιας ο προφητης`; a corrector changed it to `προφητης εκ της γαλιλαιας`. The NTVMR `<app>` wraps several words and changes their order.
 
-Stored as one `app` node in the segment content (structure illustrative, surrounding text elided):
+The segment is structured, so it has `markup` with one `app` node (structure illustrative, surrounding text elided); its `text` holds the default-layer rendering:
 
 ```json
 [
@@ -433,7 +446,7 @@ Stored as one `app` node in the segment content (structure illustrative, surroun
 ```
 
 - **Identifiability:** the original scribe's reading is the `firsthand` reading; the correction is identified by its hand label as the source gives it (`corrector`, `corrector2`). CNTR's `x{…}` (uncorrected original) maps to the same `firsthand` layer, so the two transcriptions can be compared layer by layer.
-- **Projections:** `firsthand` and `final` plain texts are derived per segment. Comparisons state the layer: with first-hand readings, P66 and 01 differ at three places in 8:12; with the recorded corrections applied they are identical (TEXTUAL_VARIANTS_CASE_STUDIES §2.2).
+- **Layers:** `firsthand` and `final` plain texts are computed from the markup when a comparison needs them. Comparisons state the layer: with first-hand readings, P66 and 01 differ at three places in 8:12; with the recorded corrections applied they are identical (TEXTUAL_VARIANTS_CASE_STUDIES §2.2).
 - **Variation unit** at John 7:52 (word order): readings `εκ της γαλιλαιας ο προφητης` (P66, layer *firsthand*), `προφητης εκ της γαλιλαιας` (P66, layer *corrector*; 01), `εκ της γαλειλαιας προφητης` (03). Source: derivation from aligned NTVMR transcriptions (method and version recorded); plus the SBLGNT apparatus entry, which lists editions (WH Treg NA28 against RP) through edition sigla.
 - **Dating:** the `ScribalHand` *corrector* of P66 has no date unless scholarship provides one. The correction is never dated to 200–225 by default.
 - **Editorial corrections** (CBETA 【CB】 against the Taishō 【大】) use an `editorial:CBETA` layer, so they are never confused with scribal corrections.
@@ -483,23 +496,27 @@ Stored as one `app` node in the segment content (structure illustrative, surroun
 
 `vri-mn10` comes from the VRI dataset (`tipitaka-xml` at commit `05d5d3c`). Its `RightsEvaluation` (LICENSING_ASSESSMENT B2): storage, display, redistribution and text search **Y-NC**; embeddings, RAG/LLM and training **?**; commercial **N**.
 
-| Use | Licence assessment | Owner authorization | Effective verdict (private, non-commercial profile) |
+The table shows the verdicts **after** the owner authorizes the dataset at import time. D-097 approves the corpus as a target scope only, so today every use is still *pending* and therefore denied.
+
+| Use | Licence assessment | Owner authorization (at import) | Verdict (private, non-commercial profile) |
 |---|---|---|---|
-| Local storage | Y-NC | NC terms accepted (OQ-13 corpus approval) | Allowed, conditions: non-commercial, attribute VRI |
-| Lexical indexing | Y-NC | As above | Allowed |
+| Local storage | Y-NC | NC terms accepted | Allowed, conditions: non-commercial, attribute VRI |
+| Private reading (D-094) | Y-NC (starts from the storage assessment, R-39) | NC terms accepted | Allowed, because storage is allowed too |
+| Public display | Y-NC | Not needed in the private profile | Not used in the private profile |
+| Lexical indexing | Y-NC | NC terms accepted | Allowed |
 | Embeddings | ? | Pending (OQ-42) | **Denied: unknown permission** |
 | RAG / LLM inference | ? | Pending (OQ-42) | **Denied** |
 | Model training | ? | — | Denied (no feature uses it) |
 | Commercial use | N | — | Denied |
 
-- The verdicts live in the `EffectiveUsage` projection. Embedding and analysis jobs **select** only revisions whose datasets allow the use, **re-check** the verdict before calling the AI port, and **record** the rights snapshot in each AI result (PROVENANCE_AND_RIGHTS §6).
+- The verdicts live in a small table recomputed synchronously whenever the evaluation or an authorization changes (D-093). Embedding and analysis steps **select** only revisions whose datasets allow the use, **re-check** the verdict through the policy service before calling the AI port, and **record** the verdicts in each AI result (PROVENANCE_AND_RIGHTS §6). Unknown stays denied.
 - MN 10 stays readable and lexically searchable. Its *Similar passages* and *AI analysis* sections show "AI processing not permitted for this text version (rights unresolved)", never "no relationships".
 - A relationship analysis needing MN 10 **and** MA 98 is blocked as a whole; SBLGNT John (CC BY) and the eBible translations are unaffected.
 
 ### Scenario F — "When does John 7:53–8:11 first appear in surviving witnesses?"
 
 1. Resolve the target: `john:nt-verse:John.7.53` to `John.8.11` (ordinal sort-key range).
-2. Read the attestations that overlap the range for every witness, with their resolved status, conflict flag and evidence.
+2. Read the attestations that overlap the range for every witness, with their resolved status, review state, conflict flag and evidence. Provisional (inferred, unreviewed) findings are included only with their *provisional* label (D-095).
 3. Join displayable dating hypotheses of each witness (and of correcting hands, where relevant).
 4. Present the result as **attestations ordered by date range**, not as an event:
 
@@ -511,7 +528,7 @@ Stored as one `app` node in the segment content (structure illustrative, surroun
 | 400–499 | 02, 04 | Physically missing or damaged |
 | 400–499; 700–799 | 032; 019 | Insufficient evidence |
 
-**The answer the application gives:** "Among the witnesses recorded in this corpus, the earliest witness in which the passage is present is 05 (D), dated by the INTF to 400–499." It adds: the dates are ranges; the result is limited to the witnesses with recorded data; absence where text survives is an observation, not evidence of removal; the lost leaves of 02 and 04 are not observable.
+**The answer the application gives:** "Among the witnesses recorded in this corpus, the earliest witness in which the passage is present is 05 (D), dated by the INTF to 400–499." It adds: the dates are ranges; the result is limited to the witnesses with recorded data; absence where text survives is an observation, not evidence of removal; the lost leaves of 02 and 04 are not observable; and, where a status is still provisional, that it rests on an unreviewed inference.
 
 **What it never does:** draw an insertion date between 225 and 499, or call any form "original". Scholarly views on the passage's origin (H-X2) appear only as attributed `ScholarlyHypothesis` records in a separate lane. Editions (SBLGNT 2010 with `⟦ ⟧`; RP2018) and translations are a separate lane with their own event types (D-065).
 
@@ -533,11 +550,11 @@ Stored as one `app` node in the segment content (structure illustrative, surroun
 |---|---|---|
 | J-02 Finding a work | Works per tradition and collection, localized titles, availability summary, typed dates | `Work`, `Collection`, `TextVersion` (published), `DatingHypothesis` |
 | J-03 Reading passages | Paged divisions, segments, stable segment IDs, rendering of markup | Revision content, `Division`, segment content model |
-| J-04 Searching | Reference resolution per scheme; derived normalized forms per layer | `ReferenceScheme`, `SegmentLocator`, Search projections |
+| J-04 Searching | Reference resolution per scheme; derived normalized forms per layer | `ReferenceScheme`, `SegmentLocator`, Search data (M10) |
 | J-05 Timeline | Typed dated events with uncertainty and sources | `DatingHypothesis`, `DateClaim`, eligibility rules |
 | J-06 Comparing translations | All translations of a passage, any number per language, labelled | `TextVersion`, computed alignment, `Alignment` |
 | J-07 Original-language text | Original-language versions, earliest attested language | `Work.LanguageClaim`, `TextVersion` kind and language |
-| J-08 Related passages | AI results separate from source-attested relations, rights-gated | Analysis aggregates, `TextualRelation`, `EffectiveUsage` |
+| J-08 Related passages | AI results separate from source-attested relations, rights-gated | Analysis aggregates, `TextualRelation`, usage verdicts |
 | J-14 No translation in the preferred language | Deterministic fallback with tie-breakers | `TextVersion` curated default, completeness, key |
 | J-16 Direct link to a passage | Public stable IDs; version-independent work loci | Keys (§6.11), locus index |
 | J-19 Importing a source | Rights gate, file hashes, validation report, idempotent re-import | Sources aggregates, `ImportRun`, revision digest and crosswalk |
@@ -569,7 +586,7 @@ Every term in [DOMAIN_GLOSSARY §3](../DOMAIN_GLOSSARY.md) is mapped:
 | Concept/Theme, Research Question, Research Answer | Phase 3. **Not modelled now**; RA-10 foundations are citations, epistemic categories, provenance and language metadata, which exist |
 | UI Language, Content Language, Preferred Content Language, Default Text Version Selection, Fallback Notice, Reading Context, Manual Selection, UI Resource | Client and API concerns; the model supplies language tags, curated defaults and keys. **Not domain entities** |
 | Localized Metadata, Editorial Content, Metadata Fallback, Localized vs Original Title | `LocalizedText` collections, `EditorialText` |
-| Character Count | Revision stats per projection (§6.4; OQ-11, OQ-47) |
+| Character Count | A count per revision and reading layer, including displayed whitespace and punctuation (§6.4; D-096) |
 
 ## 13. Weaknesses found during validation, and refinements made
 
@@ -580,7 +597,7 @@ Every term in [DOMAIN_GLOSSARY §3](../DOMAIN_GLOSSARY.md) is mapped:
 | W-03 | Passage-level attestation alone cannot answer "which witnesses have this verse", and verse-level alone cannot hold range-level citations | Per-locus records by default, range targets when evidence is range-level, computed summaries without a sixth status |
 | W-04 | Apparatus sigla mistaken for manuscripts (Taishō 【宋】, BJT *syā*) | `Siglum` records with explicit kinds |
 | W-05 | Edition dates and translation dates stored per text version would duplicate cross-work bibliographic facts | Dates on `Publication`; work-level translation events for ancient versions (§6.1) |
-| W-06 | Supplied text counted as witness evidence | Evidence projections exclude supplied text; layers named everywhere |
+| W-06 | Supplied text counted as witness evidence | Evidence comparisons exclude supplied text; layers named everywhere |
 | W-07 | Correction dates silently equal to manuscript dates | `ScribalHand` with its own dating, *unknown* by default |
 | W-08 | Rights inherited from works, or mixed layers (CBETA text against the Taishō base) | Rights per dataset; a revision with several contributing datasets gets the most restrictive verdict |
 | W-09 | RS-level composition dates displayed as facts | Verification level and display eligibility (§6.10) |
@@ -590,7 +607,6 @@ Every term in [DOMAIN_GLOSSARY §3](../DOMAIN_GLOSSARY.md) is mapped:
 
 ## 14. Open points for the owner
 
-- **OQ-46:** display of rule-derived *absent where text survives* before review.
-- **OQ-47:** which projection the character count uses for multi-layer transcriptions.
-- **OQ-48:** database key types.
-- **R-20 to R-30:** the recommendations listed in [DECISIONS §2](../DECISIONS.md), including module set, aggregate boundaries, work granularity, parallels, attestation precedence and the content model.
+- **Resolved by the owner:** OQ-45 (→ D-094), OQ-46 (→ D-095), OQ-47 (→ D-096), OQ-13 as target scope (→ D-097).
+- **Still to sign off:** R-23 (work granularity), R-24 (parallels), R-25 (attestation rules, with D-095), R-27 (identifiers and alignment), R-30 (dates), and the mechanisms R-31–R-39 that replace R-20, R-21, R-22, R-26, R-28 and R-29 ([DECISIONS §2](../DECISIONS.md)).
+- **Open:** OQ-48 (database key types), OQ-53 (EF Core in Application).

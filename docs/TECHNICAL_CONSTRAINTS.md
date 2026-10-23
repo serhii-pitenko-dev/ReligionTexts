@@ -1,6 +1,6 @@
 # Technical Constraints — ReligionTexts
 
-**Status:** v1.3 (Prompt 03A: owner architecture decisions D-077–D-084 recorded; M03 design in [architecture/](architecture/DOMAIN_MODEL.md)) · **Last updated:** 2026-10-23
+**Status:** v1.4 (owner decisions D-077–D-084 and "Simplify the Monolith" D-085–D-097 recorded; M03 design in [architecture/](architecture/DOMAIN_MODEL.md)) · **Last updated:** 2026-10-23
 Related: [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [REQUIREMENTS](REQUIREMENTS.md)
 
 ## 1. Purpose and legend
@@ -28,7 +28,8 @@ A section heading marked **[A]** means its core constraint is approved. Mechanis
 | PostgreSQL Full-Text Search + `pg_trgm` | **[A]** D-005 | Lexical search, fuzzy and substring matching |
 | Docker + Docker Compose | **[A]** D-022 | Local environment. Docker 29.2.1 and Compose v5.1.0 are installed. |
 | Local AI inference | **[A]** D-018 | Runtime **[O]** OQ-29. Models **[O]** OQ-28. Ollama is optional (D-030). |
-| Custom Mediator | **[A]** D-007 | In-house. No MediatR, no other mediator libraries. |
+| Custom Mediator | **[A]** D-007, D-088 | In-house, lightweight, inside `ReligionTexts.Application`. No MediatR, no other mediator libraries. |
+| .NET solution structure | **[A]** D-085 | Exactly five production projects: Domain, Application, Infrastructure, Api, Web. A sixth needs owner approval. |
 | EF Core Code First + Npgsql | **[A]** D-081 | Official Npgsql provider; Fluent API configurations in Infrastructure; EF Core Migrations in Git, reviewed before they are applied; no Database First. Adopts R-04. |
 | Direct SQL / Dapper for reads | **[A]** D-079 | Permitted for optimized read models. Dapper is added only where it is used (package review, SEC-10). |
 | Playwright | Candidate for Phase 2 (D-020) | Evaluate in M15 |
@@ -36,10 +37,13 @@ A section heading marked **[A]** means its core constraint is approved. Mechanis
 ## 3. Backend architecture
 
 ### 3.1 Modular monolith **[A]**
-- One deployable backend process (plus optional worker hosts of the same codebase, see §8). No microservices without an explicit, documented requirement (D-035).
-- The backend is split into **modules** with explicit boundaries. **[A]** D-077: explicit responsibilities and ownership, no circular module dependencies, no microservices, distributed transactions or databases per module without demonstrated necessity, few cohesive modules. **[R]** Modules talk to each other through application-level contracts, never by reaching into each other's persistence internals. M03 refines this (R-20): database foreign keys only from downstream to upstream modules, and cross-module reads only through views that the upstream module publishes ([ONION_CQRS_MODULES §4](architecture/ONION_CQRS_MODULES.md)).
-- **M03 proposal (R-20):** Sources, Library, Corpus, Textual History, Ingestion, Search (M10), Analysis (M11), plus platform building blocks ([ONION_CQRS_MODULES §2](architecture/ONION_CQRS_MODULES.md)). Once approved it replaces the candidate list below, which is kept for the record.
-- Candidate modules **[R]** (M01 list), finalized in M04:
+- **A straightforward .NET modular monolith, not a microservice-style system packaged inside a monolith** (D-085). One deployable backend. No microservices without an explicit, documented requirement (D-035).
+- **[A]** D-085: **exactly five production projects**: `ReligionTexts.Domain`, `ReligionTexts.Application`, `ReligionTexts.Infrastructure`, `ReligionTexts.Api`, `ReligionTexts.Web`. A sixth needs explicit owner approval and a demonstrated need. No separate projects for modules, contracts, the mediator, migrations, importers, background workers or shared utilities.
+- **[A]** D-077, D-086: modules have explicit responsibilities and no circular dependencies, but they are **logical**: folders and namespaces inside the five projects, encapsulated with C# access modifiers and kept clean by code review. No mandatory `InternalsVisibleTo`, contracts assemblies or module-communication framework.
+- **[A]** D-090: cross-module calls need not go through the Mediator; cross-module reads need not use views; read-only SQL joins across modules are allowed; restrictions are enforced by explicit application policies.
+- *Superseded:* the M03 rules of R-20 (contracts via the Mediator only, foreign keys only "downstream to upstream", reads only through published views).
+- **Logical areas [R] R-31:** Sources, Library, Corpus, Textual History, Ingestion, Search (M10), Analysis (M11) ([ONION_CQRS_MODULES §3](architecture/ONION_CQRS_MODULES.md)). They replace the M01 candidate list below, which is kept for the record.
+- Candidate modules (M01 list, superseded by the logical areas):
 
 | Module (candidate) | Responsibility |
 |---|---|
@@ -55,21 +59,24 @@ A section heading marked **[A]** means its core constraint is approved. Mechanis
 ### 3.2 Onion Architecture **[A]**
 - Layers: **Domain** (entities, value objects, domain rules; no dependencies on frameworks or infrastructure) ← **Application** (use cases, commands and queries, handler contracts, ports/interfaces) ← **Infrastructure** (PostgreSQL, file storage, AI runtimes, external repositories) and **API** (HTTP endpoints, composition root).
 - Dependencies point inward only. Domain and Application never reference Infrastructure or ASP.NET Core types. **[A]** D-078: the Domain layer depends on none of EF Core, PostgreSQL, ASP.NET Core, Blazor, Docker, AI SDKs or external data repositories; the Application layer is independent of infrastructure implementations.
-- External systems (database, AI runtimes, source repositories, file system) are reached through interfaces defined in Application and implemented in Infrastructure.
+- External systems (database, AI runtimes, source repositories, file system) are reached through interfaces defined in Application and implemented in Infrastructure, where an interface adds concrete value (D-088).
+- **[A]** D-087: the layers are the projects. Domain has no dependencies on application infrastructure; Application depends on Domain; Infrastructure depends on Application and Domain; Api is the composition root; Web is a presentation project. Onion does not require separate assemblies per feature. Whether Application may reference the provider-independent EF Core package is **[O]** OQ-53.
 
 ### 3.3 CQRS **[A]**
 - Commands (state changes) and queries (reads) are separate request types with separate handlers.
 - **[A]** D-079: queries may use optimized read models, direct SQL or Dapper; complex read-only queries do not load full aggregates. **[R]** Commands go through the domain model.
 - One primary database is used (D-003). **[A]** D-079: CQRS here means a separation in code, not separate read/write databases, event sourcing, message brokers or microservices.
+- **[A]** D-088: no repositories or interfaces for every entity merely to satisfy a pattern; EF Core is the persistence abstraction; specialized interfaces only where they add concrete value.
 
 ### 3.4 Custom Mediator **[A]**
 - Required capabilities: request/response dispatch (commands and queries), and handler resolution through the .NET DI container (`IServiceProvider`). **[A]** D-080 adds: cancellation tokens and predictable exception propagation; no unnecessary middleware, reflection frameworks or abstractions. Design: [ONION_CQRS_MODULES §6](architecture/ONION_CQRS_MODULES.md).
 - Optional, only when a concrete need appears: a small pipeline for cross-cutting behaviors (for example validation or logging), and handler registration helpers (assembly scanning or explicit registration).
 - Out of scope unless justified: notifications and publish/subscribe, streaming requests, pre/post processors, and anything else from MediatR's broader feature set.
+- **[A]** D-088: the Mediator handles CQRS use cases. It is not a mandatory message bus between classes; ordinary C# service interfaces are used when needed. It lives in `ReligionTexts.Application` (D-085).
 - **Forbidden:** MediatR and any other third-party mediator package.
 
 ### 3.5 Feature organization **[R]** (R-03)
-Use vertical slices (feature folders such as `Works/GetWorkDetails`, `Search/SearchByReference`) **within** the Onion layers, so each use case's command or query, handler, validator and DTOs sit together. Onion dependency rules still apply. The owner has marked this as a recommendation, not an approved requirement.
+Use vertical slices (feature folders such as `Works/GetWorkDetails`, `Search/SearchByReference`) **within** the Onion layers, so each use case's command or query, handler, validator and DTOs sit together. Onion dependency rules still apply. The owner has marked this as a recommendation, not an approved requirement. Since D-086 the feature folders sit inside the area folders of the five projects ([ONION_CQRS_MODULES §2.3](architecture/ONION_CQRS_MODULES.md)).
 
 ### 3.6 API conventions **[R]**, finalized in M04
 - REST/JSON over HTTP, with an OpenAPI document as the explicit contract (R-16).
@@ -143,7 +150,8 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 ### 7.1 PostgreSQL **[A]**
 - One primary database for the MVP. It holds traditions, canons, collections, works, text versions, segments, references, historical metadata, provenance, licensing, textual and semantic relationships, AI results and their metadata, job records, and later accounts and preferences.
 - Versioned, reviewable schema migrations, verified against a fresh database and against an upgraded one **[R]**.
-- **[R]** Each module owns its tables, possibly in one PostgreSQL schema per module (OQ-06). M03 recommends one application DbContext with one schema per module (R-21, [PERSISTENCE_DESIGN](architecture/PERSISTENCE_DESIGN.md)).
+- **[A]** D-089: **one PostgreSQL instance, one logical database, one initial EF Core DbContext.** No database or DbContext per module. Schemas only where useful, never one per module by rule; no views or cross-schema indirection to simulate boundaries; foreign keys and joins used normally. **[R]** R-33: a single `public` schema ([PERSISTENCE_DESIGN §3–§4](architecture/PERSISTENCE_DESIGN.md)). *Superseded:* R-21's schema per module.
+- **[A]** D-091: `text` for ordinary segments; `jsonb` only where structured source content requires it.
 - **[A]** D-082: schema migrations are separate from religious-text ingestion; corpora are never embedded in migrations.
 - Required extensions: `vector` (pgvector) and `pg_trgm`. `unaccent` or custom normalization functions are **[R]** for diacritic-insensitive search.
 
@@ -195,18 +203,21 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
   - idempotent steps where possible.
 - Job types: text import, embedding generation, semantic analysis, reindexing, reanalysis after model changes.
 - Mechanism **[O]** OQ-05. Recommendation (R-05): a project-owned job table, claimed with `SELECT … FOR UPDATE SKIP LOCKED` and processed by `BackgroundService` workers. A third-party job library is a new dependency that needs a decision record.
-- If inference or analysis load hurts API responsiveness, the same codebase may run a **separate worker host** sharing the database. That is still a modular monolith, and it needs a decision record.
+- If inference or analysis load hurts API responsiveness, the same backend image may run a second time in a worker mode sharing the database. That is still a modular monolith, and it needs a decision record. A separate worker **project** would be a sixth production project and needs owner approval (D-085).
+- **[A]** D-093: background jobs are created only when needed; the first is the checkpointed, idempotent import in M08 (**[R]** R-37).
 
 ## 9. Infrastructure and Docker Compose **[A]**
 
 **[A]** D-083: the application and PostgreSQL run in **separate containers from separate images** (PostgreSQL from a PostgreSQL/pgvector image); the application reaches the database by Compose service name; a dedicated persistent volume holds the database; source archives stay apart from the database data directory and out of the application image; configuration from environment variables or secrets; health checks, startup ordering, internal networking and minimal exposed ports; planned backups (a volume is not a backup); controlled, reviewed migrations rather than unconditional schema changes at API startup. Design: [DOCKER_DEPLOYMENT](architecture/DOCKER_DEPLOYMENT.md).
 
-**[R]** Planned services (M03 adds a one-off `migrator` service, R-29):
+**[A]** D-092: one backend application image and one PostgreSQL/pgvector image with one data volume; a one-off migration process may use the backend image; no automatic migration at normal API startup; importers and background tasks inside the monolith.
+
+**[R]** Planned services (R-36):
 
 | Service (planned) | Purpose | Notes |
 |---|---|---|
 | `postgres` | PostgreSQL with pgvector and `pg_trgm` | A separate PostgreSQL/pgvector image and a dedicated persistent volume **[A]** D-083; exact tag pinned in M06 |
-| `migrator` | One-off EF Core migration bundle, run before `api` starts | **[R]** R-29; exits after applying migrations |
+| `migrate` | One-off run of the backend image's `migrate` command | **[A]** D-092: no separate project or image; exits after applying migrations |
 | `api` | ASP.NET Core backend, including background workers | Health endpoints |
 | `web` | Blazor frontend | Static file hosting if standalone WebAssembly (R-02) |
 | `ai-runtime` | Local inference runtime (embeddings and generation) | Introduced in M11, possibly as an optional Compose profile. GPU passthrough to be verified. Runtime **[O]** OQ-29 |
@@ -265,6 +276,10 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 | RavenDB, MongoDB; Database First; entities generated from a schema | D-081 |
 | Helm, message brokers, distributed caches, cloud-specific infrastructure; PostgreSQL and the application in one image or container | D-083 |
 | Religious corpora inside migrations or inside the application image | D-082, D-083 |
+| More than five production projects without owner approval; separate projects for modules, contracts, the mediator, migrations, importers, workers or shared utilities | D-085 |
+| A repository or interface for every entity merely to satisfy a pattern | D-088 |
+| A database or DbContext per module; views or schemas only to simulate service boundaries; distributed-consistency mechanisms | D-089 |
+| A dedicated migrator image or project; automatic migration at normal API startup | D-092 |
 | AI orchestration frameworks without documented need | D-030 |
 | Fonts without confirmed redistribution rights | D-037 |
 | `DateTime`/`DateOnly` for historical (BCE-capable) dates | §5 |

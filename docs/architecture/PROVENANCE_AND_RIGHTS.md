@@ -1,19 +1,23 @@
-# Provenance and Rights — ReligionTexts (M03, Prompt 03A)
+# Provenance and Rights — ReligionTexts (M03)
 
-**Status:** design proposal for owner review · **Date:** 2026-10-23
-Related: [DOMAIN_MODEL §5.2](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN §7.1](PERSISTENCE_DESIGN.md) · [research/LICENSING_ASSESSMENT](../research/LICENSING_ASSESSMENT.md) · [research/RIGHTS_EVALUATION_TEMPLATE](../research/RIGHTS_EVALUATION_TEMPLATE.md) · [research/INITIAL_CORPUS §6](../research/INITIAL_CORPUS.md) · [DECISIONS D-028, D-074, D-076, D-084](../DECISIONS.md)
+**Status:** revised after the owner decisions D-090, D-093, D-094 and D-097 · **Date:** 2026-10-23
+Related: [DOMAIN_MODEL §5.2](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN §7.1](PERSISTENCE_DESIGN.md) · [research/LICENSING_ASSESSMENT](../research/LICENSING_ASSESSMENT.md) · [research/RIGHTS_EVALUATION_TEMPLATE](../research/RIGHTS_EVALUATION_TEMPLATE.md) · [research/INITIAL_CORPUS §6](../research/INITIAL_CORPUS.md) · [DECISIONS D-028, D-074, D-076, D-084, D-094, D-097](../DECISIONS.md)
 
-**Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx). The policy algorithm and enforcement design are **[R] R-28**. **This design records research assessments and owner decisions; it makes no legal determination.**
+**Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx). The enforcement mechanism is **[R] R-35**. **This design records research assessments and owner decisions; it makes no legal determination.**
 
 ## 1. Approved constraints
 
 | Constraint | Decision |
 |---|---|
-| Provenance and licensing are recorded for every imported source; rights are evaluated **before** ingestion | [A] D-028, IMP-03 |
-| Public domain, CC0, CC BY first; CC BY-SA, CC BY-NC and special terms individually; unclear rights catalogued, not ingested; uses assessed separately | [A] D-074 |
-| SuttaCentral and Bilara datasets, their parallel mappings and mirrors are excluded from acquisition and from every use | [A] D-076 |
-| **Rights are recorded per dataset version and edition, never only at the work level. Separate decisions for local storage, public display, redistribution, lexical indexing, embeddings, RAG/LLM inference, AI model training and commercial use. Unknown permission never means permission granted. Licence conditions, maintainer requests, technical access restrictions and owner-approved ingestion decisions are kept distinct. The model supports today's non-commercial operation and future differently licensed sources** | [A] D-084 |
-| Translation editions, textual editions and transcriptions each carry their own rights and provenance | [A] LIB-21 |
+| Provenance and licensing recorded for every imported source; rights evaluated **before** ingestion | [A] D-028, IMP-03 |
+| Public domain, CC0, CC BY first; other terms individually; unclear rights catalogued, not ingested | [A] D-074 |
+| SuttaCentral and Bilara datasets, their parallel mappings and mirrors are excluded from acquisition and every use | [A] D-076 |
+| Rights per dataset version and edition, never only per work. **Unknown permission never means permission granted.** Licence conditions, maintainer requests, technical access restrictions and owner-approved decisions are kept apart | [A] D-084 |
+| **PrivateReading is a usage type separate from PublicDisplay**; it requires the appropriate storage and private-reading rights | [A] D-094 |
+| Restrictions are enforced through **explicit application policies**, not module boundaries | [A] D-090 |
+| Permissions are recomputed synchronously when practical; unknown rights stay denied by default | [A] D-093 |
+| The M02 corpus is the **target MVP scope**, not a blanket authorization to import every dataset | [A] D-097 |
+| Each translation edition, textual edition and transcription carries its own rights and provenance | [A] LIB-21 |
 
 ## 2. Provenance chain
 
@@ -21,153 +25,168 @@ Related: [DOMAIN_MODEL §5.2](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN §7.1](PER
 SourceRepository ─► Dataset ─► DatasetVersion ─► SourceFile (SHA-256)
                                     │
                                     ▼
-                                ImportRun (adapter + version + configuration, validation report)
+                                ImportRun (adapter + version + configuration, validation findings)
                                     │
                                     ▼
                          TextVersionRevision ─► divisions, segments, locators
                                     │
                                     ▼
-                derived data (projections, attestations, search, embeddings, AI results)
-                each with method/version and the revision it came from
+                derived data (counts, attestations, search data, embeddings, AI results)
+                each with its method/version and the revision it came from
 ```
 
-- **Text:** every segment belongs to a revision; every revision lists its contributing dataset versions and the import run that produced it (INT-02 acceptance 3: no text version without a source record).
-- **Claims** (dates, attributions, witness facts, canonical status, parallels, attestations) carry a `ProvenanceRef`: a dataset version with a locator, a citation to a `BibliographicReference`, or *editorial* (project-authored, with review status).
-- **AI results** carry the analysis run, model and version, configuration, prompt or method version, inputs (revision + passage range + layer) and a **rights snapshot** (§6.3).
-- **Witness metadata from the NTVMR metadata API** is RC (LICENSING_ASSESSMENT C2). Until the INTF clarifies (OQ-43), witness records are entered as **cited facts** (citation to the INTF *Liste* as a bibliographic reference), not as a bulk import of that dataset.
+- **Text:** every segment belongs to a revision; every revision lists its contributing dataset versions and its import run (INT-02: no text version without a source record).
+- **Claims** (dates, attributions, witness facts, canonical status, parallels, attestations) carry a provenance reference: a dataset version with a locator, a citation to a bibliographic reference, or *editorial* (project-authored, with review status).
+- **AI results** (M11+) carry the analysis run, model and version, configuration, prompt or method version, inputs (revision + passage range + layer) and the usage verdicts they were produced under.
+- **Witness metadata from the NTVMR metadata API** is RC (LICENSING_ASSESSMENT C2). Until the INTF clarifies (OQ-43), witness records are entered as **cited facts** (citation to the INTF *Liste*), not as a bulk import of that dataset.
 
 ## 3. Dataset versions and checksums
 
 | Anchor | Sources (SOURCE_FORMAT_ANALYSIS §8) | Recorded as |
 |---|---|---|
-| Git commit SHA | CNTR, SBLGNT, RP2018, Coptic SCRIPTORIUM, VRI (`05d5d3c`), CBETA XML (`dbdea41`) | `dataset_version.anchor_kind = commit` |
+| Git commit SHA | CNTR, SBLGNT, RP2018, Coptic SCRIPTORIUM, VRI (`05d5d3c`), CBETA XML (`dbdea41`) | `anchor_kind = commit` |
 | API data release | CBETA API `2026R2`; NTVMR `versionHash` (format still to inspect) | `api_release` |
 | HTTP `Last-Modified` | GRETIL files, eBible zips | `last_modified` |
-| Package metadata and signatures | eBible `signature.txt.asc` + `keys.asc` | `package_date`; signature verified at acquisition where available |
+| Package metadata and signatures | eBible `signature.txt.asc` + `keys.asc` | `package_date`; signature checked at acquisition where available |
 
-- Every acquired file gets a **SHA-256**; identical bytes are detected (IMP-04).
-- **Terms are re-checked before each re-import** (`rights_evaluation.review_on`). Changed terms create a new evaluation that supersedes the old one; the old one stays for traceability.
+Every acquired file gets a SHA-256. Terms are re-checked before each re-import; changed terms create a new evaluation that supersedes the old one, which is kept.
 
 ## 4. Licence model
 
-### 4.1 `RightsEvaluation`
+### 4.1 Aggregates **[R] R-35**
 
-One evaluation per dataset (optionally scoped to one dataset version when terms changed between versions). It mirrors the RIGHTS_EVALUATION_TEMPLATE:
+- **`Dataset`** is the aggregate root for its **versions** (with files), its **rights evaluations** and its **usage authorizations**. The verdict for a use needs the current evaluation and the authorizations together, so they change in one place and one transaction.
+- **`SourceRepository`** holds access rules and maintainer requests.
+- **`source_exclusion`** is a plain table of patterns with the decision reference (D-076). It needs no aggregate.
+- **`BibliographicReference`** holds cited scholarship and catalogues.
+
+### 4.2 Rights evaluation
+
+One evaluation per dataset (optionally per dataset version when terms changed). It mirrors the RIGHTS_EVALUATION_TEMPLATE:
 
 | Part | Content |
 |---|---|
-| Identity | Dataset, layers evaluated (printed edition, digital input, acquired file), underlying printed edition, digital input |
-| Terms | Licence identifier (SPDX where it exists), terms URL, **verbatim statements** with retrieval dates, copyright holders as stated, conflicts between statements (described, never resolved silently), third-party statements (labelled) |
-| Conditions | Attribution string to display; non-commercial (with the maintainer's definition of commercial, if any, for example dhammatalks.org); share-alike and its trigger; no-derivatives / verbatim only; keep notice or header; no substantive change (CBETA); sync obligations (VRI, tipitaka.lk); trademark rules (WEB) |
-| **Eight usage decisions** | One `UsageDecision` per use with an assessment and a one-line reason |
+| Identity | Dataset; layers evaluated (printed edition, digital input, acquired file) |
+| Terms | Licence identifier (SPDX where it exists), terms URL, **verbatim statements** with retrieval dates, holders as stated, conflicts described (never resolved silently), third-party statements labelled |
+| Conditions | Attribution string; non-commercial (with the maintainer's definition of commercial, if any); share-alike and its trigger; no-derivatives / verbatim only; keep notice; no substantive change (CBETA); sync obligations (VRI, tipitaka.lk); trademark rules (WEB) |
+| **Nine usage decisions** | One per use, with assessment and a one-line reason |
 | Outcome | Classification (VS, CS, RC, EX, NS, IE), evaluator, date, review date |
 
 **Assessment codes** (LICENSING_ASSESSMENT §2): `Y`, `Y-NC`, `Y-SA`, `Y-NC-SA`, `Y-V`, `?` (unknown), `N`, `EX`.
 
-**The eight uses** (D-084): `LocalStorage`, `PublicDisplay`, `Redistribution`, `LexicalIndexing`, `Embeddings`, `LlmInference` (RAG and non-training analysis), `ModelTraining`, `CommercialUse`. They refine the four permissions of D-074 (storage, public display, redistribution, AI processing): AI processing is split into embeddings, LLM inference and training, and lexical indexing and commercial use get their own decisions.
+**The nine uses** (D-084, D-094): `LocalStorage`, `PrivateReading`, `PublicDisplay`, `Redistribution`, `LexicalIndexing`, `Embeddings`, `LlmInference` (RAG and non-training analysis), `ModelTraining`, `CommercialUse`.
 
-### 4.2 Four kinds of rights-related facts, kept apart (D-084)
+**Private reading [R] R-39:** *private* means display to the local operator only. Any display to other people, including a small invited group in a later multi-user deployment, counts as public display until the owner decides otherwise. M02 did not assess private reading separately; for existing datasets it starts from the storage assessment and is reviewed when each dataset's rights record is created.
+
+### 4.3 Four kinds of rights-related facts, kept apart (D-084)
 
 | Kind | Example from M02 | Stored as | Effect |
 |---|---|---|---|
-| **Licence conditions** (legal terms) | CBETA CC BY-NC-SA 3.0 TW + statement; Ṭhānissaro CC BY-NC 4.0; SBLGNT CC BY 4.0 | `RightsEvaluation` usage decisions and conditions | Determine what is permissible at all |
-| **Maintainer requests** (not licence conditions) | VRI asks users to keep in sync with corrections; STEPBible asks not to redistribute raw files; SuttaCentral's AI requests | `MaintainerRequest` on the repository or dataset, with the uses it concerns | **Honoured by default**: the affected uses are denied unless an authorization explicitly acknowledges the request with a reason. SuttaCentral's requests led to the exclusion D-076 |
-| **Technical access restrictions** | NTVMR robots.txt disallows `/community/vmr/api/` and asks bulk consumers to contact the INTF; CBETA API asks for a `Referer` header; crawl delays | `AccessRule` on the repository, each *open* or *satisfied* with evidence (for example the INTF contact record) | Govern **acquisition** only. The acquisition command refuses while a required rule is open (OQ-43) |
-| **Owner decisions** | Corpus approval (OQ-13); acceptance of non-commercial terms; the AI-processing decision for VRI and CBETA (OQ-42) | `UsageAuthorization` per dataset and use: *pending*, *approved*, *refused*, with basis and decision reference | Required for every use (§5) |
+| **Licence conditions** | CBETA CC BY-NC-SA 3.0 TW + statement; Ṭhānissaro CC BY-NC 4.0; SBLGNT CC BY 4.0 | Rights evaluation: usage decisions and conditions | What is permissible at all |
+| **Maintainer requests** (not licence conditions) | VRI asks users to keep in sync; STEPBible asks not to redistribute raw files; SuttaCentral's AI requests | `maintainer_request`, with the uses it concerns | **Honoured by default:** the affected uses are denied unless an authorization acknowledges the request with a reason. SuttaCentral's requests led to D-076 |
+| **Technical access restrictions** | NTVMR robots.txt and INTF contact; CBETA `Referer`; crawl delays | `source_access_rule`, *open* or *satisfied* with evidence | Govern **acquisition** only; acquisition refuses while a required rule is open (OQ-43) |
+| **Owner decisions** | Target corpus (D-097); acceptance of non-commercial terms; AI decisions for VRI and CBETA (OQ-42) | `usage_authorization` per dataset and use: *pending*, *approved*, *refused*, with basis and decision reference | Required for every use (§5) |
 
-## 5. Usage policy (deny by default) — [R] R-28
+## 5. Usage policy (deny by default)
 
-`UsagePolicy` is a pure domain service in Sources. It computes a verdict for (dataset, use, deployment profile).
+`UsagePolicy` is a domain service. `UsagePolicyService` (Application) applies it and stores the results.
 
 ```
 Verdict(dataset, use, profile):
-  if dataset matches a SourceExclusion                     → Denied("excluded", D-076)
-  evaluation := current RightsEvaluation(dataset)
+  if dataset matches a source exclusion                    → Denied("excluded", D-076)
+  evaluation := current rights evaluation of the dataset
   if evaluation is none                                     → Denied("no rights evaluation")      (IMP-03)
   decision := evaluation.Decision(use)
   if decision.Assessment in {N, EX}                         → Denied("not permitted by terms")
+  if use = PrivateReading and Verdict(dataset, LocalStorage, profile) is not Allowed
+                                                            → Denied("storage not allowed")       (D-094)
   if profile.Commercial and decision forbids commercial use → Denied("non-commercial terms")
-  if an open MaintainerRequest concerns this use and is not acknowledged → Denied("maintainer request")
-  authorization := UsageAuthorization(dataset, use, evaluation)
+  if an open maintainer request concerns this use and is not acknowledged → Denied("maintainer request")
+  authorization := authorization(dataset, use, evaluation)
   if authorization is not Approved                          → Denied("owner decision pending" | "refused")
   if decision.Assessment = ?  and authorization.Basis is not
        (RightsHolderConfirmation | OwnerAcceptanceWithRationale) → Denied("unknown permission")
   → Allowed(conditions = evaluation.Conditions ∪ authorization.Conditions)
 ```
 
-- **Unknown never means granted.** A `?` assessment is allowed only with an explicit, reasoned owner authorization or a written confirmation from the rights holder (D-084, OQ-42).
-- **Every use needs an owner authorization.** For a fully open dataset (R1 in INITIAL_CORPUS) the owner's corpus approval creates the authorizations for all permitted uses at once. No dataset is authorized today (OQ-13).
-- **Deployment profile.** Phase 1 runs as `PrivateLocal, NonCommercial` (D-054). Reading is not a ninth use: in this profile it is private research use and checks `LocalStorage`; a future `Public` profile checks `PublicDisplay` as well. Whether private reading should also require `PublicDisplay` is **[O] OQ-45**. Changing the profile recomputes every verdict.
-- **Several contributing datasets** (for example a text and an annotation layer): the verdict for a revision is the **most restrictive** verdict over its datasets, and conditions are combined.
+- **Unknown never means granted** (D-084, D-093).
+- **Every use needs an owner authorization.** D-097 approves the corpus as a target scope only: authorizations are recorded dataset by dataset when each one is imported (M08). For fully open datasets one owner step can approve all their permitted uses at once. **No dataset is authorized today.**
+- **Reading depends on the deployment profile:**
+
+  | Profile | Reading requires |
+  |---|---|
+  | `PrivateLocal` (Phase 1, D-054) | `PrivateReading` (which itself requires `LocalStorage`) |
+  | `Public` (later) | `PublicDisplay` and `LocalStorage` |
+- **Several contributing datasets:** a revision gets the most restrictive verdict over its datasets, with their conditions combined.
 
 ## 6. Enforcement
 
-### 6.1 Where the gate applies
+### 6.1 Where the policy applies
 
-| Use | Enforcement point | Mechanism |
-|---|---|---|
-| Acquisition | `RecordDatasetVersion`, acquisition jobs | `SourceExclusion` and open `AccessRule`s block it |
-| `LocalStorage` | Ingestion: storing raw files and content; `PublishRevision` (I-06) | Gate in the command; without it the dataset stays catalogue-only |
-| Reading (private) | Reader and library queries | Queries join `corpus.v_version_usage`; restricted versions are absent from selectors and availability counts (LIB-15) |
-| `PublicDisplay` | Public deployment profile | Same join with the public reading rule (SEC-04) |
-| `LexicalIndexing` | Search projection jobs; search queries | Jobs select only allowed revisions; queries filter again |
-| `Embeddings` | Embedding jobs; candidate retrieval | Jobs select allowed revisions; retrieval filters units whose verdict is still allowed |
-| `LlmInference` | Analysis runs; explanation localization; Phase 3 RAG retrieval | Gate checks **every input passage**; a run needing a denied input does not start for that pair |
-| `ModelTraining` | No feature exists | Denied for all datasets; recorded for completeness |
-| `Redistribution` | Export features (future), public dataset dumps | Gate in the export command |
-| `CommercialUse` | Deployment profile | A commercial profile denies every NC dataset (LICENSING_ASSESSMENT §6) |
+| Use | Enforcement point |
+|---|---|
+| Acquisition | Recording a dataset version; open access rules and exclusions block it |
+| `LocalStorage` | Import: storing raw files and content; `PublishRevision` (I-06). Without it the dataset stays catalogue-only |
+| `PrivateReading` / `PublicDisplay` | Reader, library and availability queries join `usage_verdict`; restricted versions are absent from selectors and counts (LIB-15) |
+| `LexicalIndexing` | Building search data (M10); search queries filter again |
+| `Embeddings` | Embedding generation and candidate retrieval (M11) |
+| `LlmInference` | Analysis runs, explanation localization (M12), Phase 3 retrieval. **Every input passage** is checked |
+| `ModelTraining` | No feature exists; denied for all datasets |
+| `Redistribution` | Export features (future) |
+| `CommercialUse` | The deployment profile; a commercial profile denies every NC dataset |
 
-### 6.2 Defence in depth
+### 6.2 Mechanism **[R] R-35**
 
-1. **Selection:** jobs and queries read `sources.v_effective_usage` (per dataset) or `corpus.v_version_usage` (per text version), so denied material is never selected.
-2. **Execution check:** right before calling an AI port, an indexer or an exporter, `IUsageGate.Ensure(revisionIds, use)` re-checks the verdict and throws *forbidden by rights* with the reason.
-3. **Snapshot:** every derived artefact (search projection batch, embedding, AI result) records the evaluation and authorization IDs it was produced under.
+1. **Synchronous verdicts** (D-093): the commands that record an evaluation, decide an authorization, add an exclusion or change the profile recompute the affected rows of `usage_verdict` in the same transaction. The data is tiny (datasets × nine uses), so no job is needed.
+2. **Selection:** queries and import or derivation steps join `usage_verdict`, so denied material is never selected. A missing row counts as denied.
+3. **Check before use:** right before calling an indexer, an AI port or an exporter, `UsagePolicyService.Ensure(revisionIds, use)` re-checks and throws *forbidden by policy* with the reason.
+4. **Record:** AI results (M11+) record the verdicts they were produced under.
 
 ### 6.3 Conditions travel with outputs
 
-- **Attribution:** the reader's *About this text* shows the required attribution string; AI results that quote or rely on a passage list the attribution of its dataset (CC guidance, LICENSING_ASSESSMENT §1).
+- **Attribution:** *About this text* shows the required attribution; AI results that rely on a passage list its dataset's attribution.
 - **Share-alike:** AI results derived from SA datasets (CNTR, CBETA) carry an SA flag, which matters once outputs are shared publicly.
-- **Keep notice / no substantive change:** the CBETA statement and version information stay attached to any redistributed CBETA text.
-- **Trademark:** the WEB name is used only for the unchanged text. Authentic content is never changed, so the label stays correct; derived projections are never labelled as "World English Bible" text.
+- **Keep notice / no substantive change:** the CBETA statement and version information stay with any redistributed CBETA text.
+- **Trademark:** the WEB name is used only for the unchanged text. Authentic content is never changed, so the label stays correct.
 
 ### 6.4 When rights change
 
-A stricter new evaluation, a refused authorization or a new exclusion triggers a *recompute effective usage* job. Then:
-- derived data for newly denied uses is **purged** (embeddings, search projections) or **withdrawn** (AI results marked *withdrawn: rights*, hidden but kept for audit);
-- a text version whose storage is denied is **withdrawn from reading**. Deleting stored content is a destructive operation that needs the owner's explicit confirmation (CLAUDE.md).
+A stricter evaluation, a refused authorization or a new exclusion updates the verdicts immediately. Then:
+- derived data for newly denied uses is removed (search data, embeddings) or **withdrawn** (AI results hidden but kept for audit);
+- a text version whose storage is denied is **withdrawn from reading**. Deleting stored content is destructive and needs the owner's explicit confirmation (CLAUDE.md).
 
 ## 7. Unknown, restricted and excluded sources
 
 | Situation (example) | Records kept | Text stored? | UI |
 |---|---|---|---|
-| Conflicting terms (PTS on GRETIL, OQ-40) | Repository, dataset, evaluation (RC), `Publication` *catalogued only*, citations, page locators | **No** | Cited as a locator in alignments and citations |
+| Conflicting terms (PTS on GRETIL, OQ-40) | Repository, dataset, evaluation (RC), publication *catalogued only*, citations, page locators | **No** | Cited as locators |
 | Unclear basis (SLTP/BJT, OQ-41) | As above (RC) | No | Catalogue only |
-| Licence permits reading, AI terms silent (VRI, OQ-42) | Full evaluation; reading and indexing authorizable; embeddings and LLM *pending* | Yes, once authorized | Readable; AI sections show "AI processing not permitted for this text version (rights unresolved)" |
-| Acquisition needs contact (NTVMR, OQ-43) | Evaluation (CS); `AccessRule` *open* | Not until the rule is satisfied | — |
-| Excluded by owner decision (SuttaCentral, Bilara, mirrors: D-076) | `SourceExclusion` with patterns and decision reference | **Never** | — |
-| Image archives (D-066) | `ArchiveLink` on witnesses | No | External links only |
+| Reading allowed, AI terms silent (VRI, OQ-42) | Full evaluation; storage, private reading and indexing authorizable; embeddings and LLM *pending* | Yes, once authorized | Readable; AI sections say "AI processing not permitted for this text version (rights unresolved)" |
+| Acquisition needs contact (NTVMR, OQ-43) | Evaluation (CS); access rule *open* | Not until satisfied | — |
+| Excluded by owner decision (SuttaCentral, Bilara, mirrors: D-076) | Exclusion pattern with decision reference | **Never** | — |
+| Image archives (D-066) | Archive links on witnesses | No | External links only |
 
 ## 8. MVP datasets (research assessments, LICENSING_ASSESSMENT §3)
 
-Assessments are taken from M02. **Authorizations are all pending** until the owner approves the corpus (OQ-13) and the permissions in OQ-40–OQ-43.
+Assessments come from M02. **All authorizations are pending**; D-097 fixes the target scope only (OQ-40–OQ-43 still apply).
 
-| Dataset | Store | Disp. | Redist. | Lex. | Emb. | LLM | Train | Com. | Authorization needed besides corpus approval |
-|---|---|---|---|---|---|---|---|---|---|
-| NTVMR transcriptions (C1) | Y | Y | Y | Y | Y | Y | Y | Y | INTF contact (access rule, OQ-43) |
-| CNTR (C3) | Y | Y-SA | Y-SA | Y | Y-SA | Y-SA | Y-SA | Y-SA | — |
-| SBLGNT (C4), RP2018 (C5) | Y | Y | Y | Y | Y | Y | Y | Y | — |
-| WEB, Synodal, Kulish/Puluj (C6–C8) | Y | Y | Y | Y | Y | Y | Y | Y | — (WEB trademark condition) |
-| Coptic SCRIPTORIUM Thomas (C9), Mattison (C10) | Y | Y | Y | Y | Y | Y | Y | Y | — |
-| VRI (B2) | Y-NC | Y-NC | Y-NC | Y-NC | ? | ? | ? | N | Acceptance of NC terms; **AI decision (OQ-42)** |
-| CBETA (B5) | Y-NC | Y-NC | Y-NC-SA | Y-NC | Y-NC (?) | Y-NC-SA (?) | ? | N | Acceptance of NC and SA terms; AI handling recorded (OQ-42) |
-| Bingenheimer catalogue (B6) | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | ? | N | Acceptance of NC terms |
-| Ṭhānissaro (B8) | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | N | Acceptance of NC terms |
-| PTS on GRETIL (B1) | ? | ? | ? | ? | ? | ? | ? | ? | PTS clarification (OQ-40); until then reference only |
+| Dataset | Store | Private read.* | Disp. | Redist. | Lex. | Emb. | LLM | Train | Com. | Needed besides authorization |
+|---|---|---|---|---|---|---|---|---|---|---|
+| NTVMR transcriptions (C1) | Y | Y | Y | Y | Y | Y | Y | Y | Y | INTF contact (OQ-43) |
+| CNTR (C3) | Y | Y | Y-SA | Y-SA | Y | Y-SA | Y-SA | Y-SA | Y-SA | — |
+| SBLGNT (C4), RP2018 (C5) | Y | Y | Y | Y | Y | Y | Y | Y | Y | — |
+| WEB, Synodal, Kulish/Puluj (C6–C8) | Y | Y | Y | Y | Y | Y | Y | Y | Y | WEB trademark condition |
+| Coptic SCRIPTORIUM Thomas (C9), Mattison (C10) | Y | Y | Y | Y | Y | Y | Y | Y | Y | — |
+| VRI (B2) | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | ? | ? | ? | N | NC terms; **AI decision (OQ-42)** |
+| CBETA (B5) | Y-NC | Y-NC | Y-NC | Y-NC-SA | Y-NC | Y-NC (?) | Y-NC-SA (?) | ? | N | NC and SA terms; AI handling (OQ-42) |
+| Bingenheimer catalogue (B6) | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | ? | N | NC terms |
+| Ṭhānissaro (B8) | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | Y-NC | N | NC terms |
+| PTS on GRETIL (B1) | ? | ? | ? | ? | ? | ? | ? | ? | ? | PTS clarification (OQ-40); reference only until then |
 
-A cell "Y-NC (?)" from the research is stored as the conservative assessment plus the uncertainty note, and needs an explicit authorization like any `?`.
+\* *Private reading was not assessed separately in M02. The column repeats the storage assessment as a starting point (R-39); it is reviewed when each dataset's rights record is created.* A research cell "Y-NC (?)" is stored as the conservative assessment with its uncertainty note and needs an explicit authorization like any `?`.
 
 ## 9. Future operation
 
-- **Public deployment:** switch the profile to `Public`; verdicts are recomputed; versions without `PublicDisplay` disappear from public views; attribution and SA conditions become visible obligations (SEC-04, OQ-34).
-- **Commercial use:** switch the profile to `Commercial`; NC datasets are denied. Per LICENSING_ASSESSMENT §6 the Christianity MVP sources allow commercial use; the Buddhism MVP sources do not (OQ-44).
-- **Differently licensed sources** need no model change: a new evaluation with its own eight decisions and conditions.
+- **Public deployment:** switch the profile to `Public`; verdicts are recomputed at once; versions without `PublicDisplay` disappear from public views; attribution and SA conditions become visible obligations (SEC-04, OQ-34).
+- **Commercial use:** a `Commercial` profile denies NC datasets. The Christianity MVP sources allow commercial use; the Buddhism MVP sources do not (LICENSING_ASSESSMENT §6, OQ-44).
+- **Differently licensed sources** need no model change: a new evaluation with its own nine decisions and conditions.

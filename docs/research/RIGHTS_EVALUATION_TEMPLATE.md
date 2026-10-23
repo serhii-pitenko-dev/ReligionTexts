@@ -52,6 +52,7 @@ C. Conditions
 
 D. Uses (Y / Y-NC / Y-SA / Y-NC-SA / Y-V / ? / N, each with a one-line reason)
   Local storage:
+  Private reading (display to the local operator only; separate use since D-094):
   Public display (future multi-user, D-054):
   Redistribution of text or derived datasets:
   Standard text search (full-text, trigram):

@@ -1,225 +1,237 @@
-# Text Storage Strategy — ReligionTexts (M03, Prompt 03A)
+# Text Storage Strategy — ReligionTexts (M03)
 
-**Status:** design proposal for owner review · **Date:** 2026-10-23
+**Status:** revised after the owner decision "Simplify the Monolith" (D-091, D-093) · **Date:** 2026-10-23
 Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) · [PROVENANCE_AND_RIGHTS](PROVENANCE_AND_RIGHTS.md) · [research/SOURCE_FORMAT_ANALYSIS](../research/SOURCE_FORMAT_ANALYSIS.md) · [research/TEXTUAL_VARIANTS_CASE_STUDIES](../research/TEXTUAL_VARIANTS_CASE_STUDIES.md)
 
-**Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx). The content model and segmentation rules are **[R] R-26 and R-27**.
+**Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx).
 
 ## 1. Constraints
 
 | Constraint | Source |
 |---|---|
-| Authentic text is never modified by normalization, indexing, embeddings or AI. Derived data is stored separately and can be regenerated | [A] D-027, INT-08 |
+| Authentic text is never modified by normalization, indexing, embeddings or AI; derived data can be regenerated | [A] D-027, INT-08 |
 | Original files may live outside PostgreSQL, with identity, hash, import metadata, licence and links to records | [A] D-034, IMP-04 |
-| Transcription markup (lacunae, uncertain and supplied text, corrections, physical locators) is structured data, never flattened | [A] D-063, IMP-11, TECHNICAL_CONSTRAINTS §7.6 |
+| Transcription markup (lacunae, uncertain and supplied text, corrections, physical locators) is structured data, never flattened | [A] D-063, IMP-11 |
 | Flexible hierarchies; no universal book–chapter–verse | [A] D-026, LIB-06 |
-| Schema migrations and text import are separate; corpora are not in migrations or in the application image | [A] D-082, D-083 |
-| A hybrid of relational data, limited `jsonb` and original files on disk; no "everything in JSON" | Prompt 03A §8 |
+| **`text` for ordinary segments; `jsonb` only where structured source content requires it**; no whole works loaded as aggregates | [A] D-091 |
+| Schema migrations and text import are separate | [A] D-082 |
+| EF Core batched inserts first; checkpointed, idempotent imports; build only what is needed | [A] D-093 |
 
 ## 2. Three storage layers
 
 | Layer | Where | What | Authority |
 |---|---|---|---|
-| **1. Original source files** | File store on a dedicated volume, outside the PostgreSQL data directory and outside the application image (DOCKER_DEPLOYMENT §4) | Exact bytes acquired: TEI, USFX zip, CSV, MES text, HTML, CBETA API JSON | **Ground truth of acquisition.** SHA-256 recorded in `sources.source_file` |
-| **2. Authentic relational content** | `corpus` schema | Per revision: divisions, segments with their **inline content model**, locators | **Authoritative text** of the platform, produced by a documented, versioned extraction (IMP-08) |
-| **3. Derived data** | `corpus.segment_projection`, revision stats, `history.attestation*`, `search.*`, `analysis.*` | Plain-text projections per reading layer, counts, attestations derived from transcriptions, normalized forms, `tsvector`, trigram indexes, embeddings | Regenerable from layers 1 and 2 plus a method version. Deleting it never touches layer 2 |
+| **1. Original source files** | File store on its own volume or host directory, outside the PostgreSQL data directory and the application image (DOCKER_DEPLOYMENT §4) | The exact bytes acquired | Ground truth of acquisition; SHA-256 in `source_file` |
+| **2. Authentic relational content** | `division`, `segment`, `segment_locator` per revision | Text and, where the source has it, structured markup | **Authoritative text** of the platform, produced by a documented, versioned extraction (IMP-08) |
+| **3. Derived data** | `segment.text` of structured segments, character counts, attestations, search data (M10), embeddings (M11) | Regenerable from layers 1 and 2 plus a method version | Never edited by hand; dropping it never touches layer 2 |
 
-**Why segments and not whole works.** The reader pages through divisions (RDR-02), every deep link and citation targets a segment (LIB-07), alignment and attestation are per locus, and AI evidence cites passage ranges. Whole-work blobs would force loading and parsing a complete work for each page. The only complete copies are the original files in layer 1.
+**Segments, not whole works.** The reader pages through divisions (RDR-02); deep links, citations, alignments and attestations all target segments or loci. The only complete copies of a work are the original files.
 
-**Why not more normalized than this.** Inline markup (a gap inside a word, a correction spanning three words and changing their order, a supplied letter) is a small tree inside one segment. Storing every word or mark as a relational row would turn each reader page into hundreds of joins and gain nothing for Phase 1 queries. Tokens become rows only when token-level alignment and morphology arrive (TRA-03, LIB-16, D-073).
+## 3. Segment storage **[A] D-091 / mechanism [R] R-34**
 
-## 3. Segment content model **[R] R-26**
+### 3.1 Plain and structured segments
 
-Each segment stores its authoritative content as a **schema-versioned inline tree** in `segment.content` (`jsonb`). In C# it is a value object (`SegmentContent`) with a closed set of node types; serialization lives in Infrastructure. Text values are stored **exactly as extracted**.
+| Segment kind | `segment.text` | `segment.markup` | Typical sources |
+|---|---|---|---|
+| **Plain** | **Authoritative** text, exactly as extracted | `null` | Most verses of editions and translations: RP2018 CSV, eBible verses without notes, Mattison sayings, most VRI and CBETA sentences without notes |
+| **Structured** | Derived rendering of the revision's **default reading layer** (supplied text excluded); regenerated from the markup, never edited | **Authoritative** inline content tree, schema-versioned | Witness transcriptions (NTVMR, CNTR, Coptic SCRIPTORIUM), verses with notes or editorial signs (WEB notes, SBLGNT `⟦ ⟧`), CBETA lines with apparatus anchors |
 
-### 3.1 Node types
+- Every segment has `text`, so lists, snippets, counts and search work the same way for both kinds.
+- Only segments that need structure carry `markup`. In the MVP corpus that is the witness transcriptions and a minority of edition and translation verses.
+- The import adapter decides per segment. A plain segment never loses information, because the adapter uses it only when the source has no inline structure for that segment.
+
+### 3.2 Markup node types (structured segments)
 
 | Node `t` | Fields | Produced from (verified formats, SOURCE_FORMAT_ANALYSIS) |
 |---|---|---|
-| `text` | `v` (verbatim string) | All sources |
-| `app` | `readings[]`: `layer`, `hand` (label as in source), `kind` (*original*, *correction*, *editorial correction*), `content[]` | NTVMR `<app><rdg type="orig" hand="firsthand">` / `<rdg type="corr" hand="corrector\|corrector2">`; CNTR `x{…}`; CBETA 【CB】 corrections against 【大】 (editorial layer) |
-| `gap` | `reason` (*lacuna*, *illegible*, as given), `unit`, `extent` (verbatim), `source` attributes | NTVMR `<gap reason="lacuna\|illegible" unit="char" extent="…">`; CNTR `^` (missing character) |
-| `unclear` | `content[]`, `reason` (for example *damaged*) | NTVMR `<unclear>`; CNTR `%` (damaged character) |
-| `supplied` | `content[]`, `resp`, `reason` | NTVMR `<supplied>`; CNTR `~` (supplied word). **Never witness evidence** (RDR-24) |
+| `text` | `v` (verbatim string) | All structured sources |
+| `app` | `readings[]`: `layer`, `hand` (label as in source), `kind` (*original*, *correction*, *editorial correction*), `content[]` | NTVMR `<app><rdg type="orig" hand="firsthand">` / `<rdg type="corr" hand="corrector\|corrector2">`; CNTR `x{…}`; CBETA 【CB】 corrections against 【大】 |
+| `gap` | `reason` (*lacuna*, *illegible*, as given), `unit`, `extent` (verbatim) | NTVMR `<gap>`; CNTR `^` |
+| `unclear` | `content[]`, `reason` | NTVMR `<unclear>`; CNTR `%` |
+| `supplied` | `content[]`, `resp`, `reason` | NTVMR `<supplied>`; CNTR `~`. **Never witness evidence** (RDR-24) |
 | `abbr` | `type` (*nomen sacrum*, …), `content[]` | NTVMR `<abbr type="nomSac">`; CNTR `=` |
-| `milestone` | `kind` (*page*, *column*, *line*), `n` (verbatim), `ed` (edition siglum, if any) | NTVMR `<pb>`, `<cb>`; CNTR `\` `\|` `/`; VRI `<pb ed="M\|V\|T" n="…">`; Coptic SCRIPTORIUM page and line breaks; CBETA line IDs `T01n0026_p0582b08` |
-| `note` | `kind` (*translator*, *editorial*, *apparatus anchor*), `content[]` or `ref`, `resp` | eBible USFX footnotes (WEB translators' notes); CBETA `noteAnchor` → apparatus entry; VRI `<note>`; NTVMR `<note type="editorial">` (019, Mark 16) |
-| `sign` | `v` (`⟦`, `⟧`, `⸀`, `⸂`, `⸃`, `¶`), `meaning`, `resp` | SBLGNT doubtful-passage brackets and apparatus markers; RP2018 paragraph marks |
-| `punct` | `v`, `resp` | CBETA editorial punctuation `<span class="pc">` (`resp` = CBETA, not Taishō) |
-| `heading` | `content[]`, `resp` (*source*, *translator*, *editor*) | VRI `<p rend="subhead">` within a division; Mattison saying titles (`resp` = translator: editorial additions, DOMAIN_IMPLICATIONS §2) |
-| `pe` | `v` (verbatim, for example `…pe…`) | Pali repetition abbreviations. Kept as written; any expansion is derived and separate (SOURCE_FORMAT_ANALYSIS §3) |
+| `milestone` | `kind` (*page*, *column*, *line*), `n` (verbatim), `ed` | NTVMR `<pb>`, `<cb>`; CNTR `\` `\|` `/`; VRI `<pb ed="M\|V\|T">`; Coptic SCRIPTORIUM breaks; CBETA line IDs |
+| `note` | `kind` (*translator*, *editorial*, *apparatus anchor*), `content[]` or `ref`, `resp` | eBible USFX footnotes; CBETA note anchors; VRI `<note>`; NTVMR `<note type="editorial">` |
+| `sign` | `v` (`⟦`, `⟧`, `⸀`, `⸂`, `⸃`, `¶`), `meaning`, `resp` | SBLGNT, RP2018 |
+| `punct` | `v`, `resp` | CBETA editorial punctuation (`resp` = CBETA) |
+| `heading` | `content[]`, `resp` (*source*, *translator*, *editor*) | VRI subheads; Mattison saying titles (`resp` = translator) |
+| `pe` | `v` (verbatim) | Pali repetition abbreviations, kept as written |
 
-Unknown source markup is **never dropped silently**: the adapter either maps it to a node or records a validation finding (IMP-05). The schema version is stored on the revision; a new node type means a new schema version.
+Unknown source markup is never dropped silently: the adapter maps it to a node or records a validation finding (IMP-05). New node types mean a new content schema version on the revision. The C# model of this tree is a Domain value object; JSON serialization lives in Infrastructure.
 
-### 3.2 Examples (structure only; texts as recorded in M02)
+### 3.3 Examples (structure only; texts as recorded in M02)
 
-**A translation verse (single layer):** `[{"t":"text","v":"…"}]`. Most editions and translations have only `text`, `note` and `sign` nodes.
+- **Plain verse** (RP2018 John 7:53): `text` = the verse as in the CSV, `markup` = `null`.
+- **Witness verse with a correction** (P66, John 7:52): `markup` holds an `app` node with the first-hand reading `εκ της γαλιλαιας ο προφητης` and the corrector's `προφητης εκ της γαλιλαιας` (DOMAIN_MODEL §9 scenario B). `text` holds the default-layer rendering.
+- **Empty verse container** (P66, John 7:53): stored with `text` = empty and `is_empty_container = true`, because it is evidence.
+- **"No data" placeholder** (NTVMR `<gap reason=""/>` without a published transcription): **not a segment**. It becomes a `revision_coverage` row of kind *no data*.
+- **Chinese line inside a sentence** (MA 98, "觀身如身" across lines 582b19 and 582b20): `markup` with `text`, a line `milestone`, more `text`, and `punct` nodes for CBETA's punctuation.
 
-**A witness with a correction** (P66, John 7:52): see DOMAIN_MODEL §9 scenario B. The `app` node holds the first-hand reading `εκ της γαλιλαιας ο προφητης` and the corrector's `προφητης εκ της γαλιλαιας` side by side.
+### 3.4 Reading layers
 
-**An empty verse container** (P66, John 7:53): `content = []`, `is_empty_container = true`. Stored, because it is evidence (DOMAIN_MODEL §6.5).
+| Layer | Rule |
+|---|---|
+| `base` | The only layer of a plain segment |
+| `firsthand` | Each `app` resolved to its *original* reading |
+| `final` | Each `app` resolved to its last recorded correction |
+| `hand:<id>` | Resolved up to a named hand |
+| `editorial:<resp>` | Editorial corrections of a digital edition applied (CBETA) |
 
-**A "no data" placeholder** (NTVMR `<gap reason=""/>` for a requested verse with no published transcription): **not a segment**. It becomes a `revision_coverage` row of kind *no data* and an import report entry.
+- Layers other than the default are **computed in code from `markup` when needed** (witness comparison, a layer switch in the reader). They are not stored until a measured need appears (D-093).
+- **Default layer per revision [R]:** `base` for single-layer sources; `firsthand` for witness transcriptions with corrections; the edition's corrected text (`editorial:CBETA`) for CBETA, with the Taishō base reading available from markup. Confirmed per source in M08.
+- In evidence comparisons, supplied text is excluded and gaps never match anything (TECHNICAL_CONSTRAINTS §7.3). Every comparison, count and AI input names its layer.
 
-**A Chinese line milestone inside a sentence segment** (MA 98): the sentence "觀身如身" is split across lines 582b19 and 582b20 in the Taishō (SOURCE_FORMAT_ANALYSIS §4). The segment holds `text`, a `milestone` (`kind` line, `n` `T01n0026_p0582b20`), more `text`, and `punct` nodes for CBETA's punctuation.
+### 3.5 Character counts [A] D-096
 
-### 3.3 Reading layers and projections
-
-Projections are derived plain texts per segment and layer (`corpus.segment_projection`):
-
-| Layer | Rule | Used for |
-|---|---|---|
-| `base` | Concatenate `text` (and `punct`, `pe`) nodes; ignore notes and signs | Single-layer sources |
-| `firsthand` | Resolve each `app` to the reading whose kind is *original* | Witness comparison, first-hand counts |
-| `final` | Resolve each `app` to its last recorded correction | Witness comparison after correction |
-| `hand:<id>` | Resolve up to the named hand | On demand |
-| `editorial:<resp>` | Apply editorial corrections of a digital edition | CBETA corrected text against the Taishō base |
-
-In every **evidence projection**, `supplied` content is excluded and `gap` becomes a gap marker that never matches anything in search or comparison (TECHNICAL_CONSTRAINTS §7.3). `unclear` content is kept and flagged. Every comparison, count, search hit and AI input records the layer and the projection version.
+- Counts belong to a **text version revision and a reading layer**, and are always shown with both.
+- The user-facing count covers the text of that layer **as displayed, including its whitespace and punctuation**.
+- **[R] details (confirmed in M08):** count extended grapheme clusters with .NET's `StringInfo` while importing; exclude notes, reference numbers, markup and editorial additions (supplied text, translator-added headings); store `character_count`, `character_count_layer` and `counting_method` on the revision. Counts for other layers are computed on request. No separate counting infrastructure (D-096).
 
 ## 4. Hierarchy and segmentation **[R] R-27**
 
 ### 4.1 Divisions
 
-`corpus.division` is a tree per revision: level name (from the reference scheme), label, ordinal, materialized path, and the first and last segment sequence numbers it covers. A page of the reader is one division, or a sub-page of a long one (OQ-25).
+`division` is a tree per revision: level name (from the reference scheme), label, ordinal, materialized path, and the first and last segment sequence numbers it covers. A reader page is one division, or a sub-page of a long one (OQ-25).
 
 ### 4.2 Segment granularity per source
 
-| Text | Division levels | Segment (leaf) | Segment key | Basis |
+| Text | Division levels | Segment | Segment key | Basis |
 |---|---|---|---|---|
-| Gospel editions, witnesses, eBible translations | chapter | verse | `John.8.12` | Source verse labels (NTVMR, CNTR, SBLGNT, RP, USFX) normalized to OSIS-style loci |
-| Gospel of Thomas (Coptic SCRIPTORIUM, Mattison) | — | saying (prologue = 0) | `saying.77` | TEI `div1 n`; Mattison "Saying N" |
-| MN 10 (VRI) | section (`subhead`) | sentence within a numbered paragraph | `p105.1`, `p105.2` | VRI paragraph numbers are the anchor; sentence split is **derived**, method recorded (IMP-08) |
-| MA 98 (CBETA) | sūtra sections as needed | sentence | `0582b19.1` (line where the sentence starts + ordinal) | Taishō line IDs are the anchor; sentence split follows **CBETA's editorial punctuation**, recorded as such (SOURCE_FORMAT_ANALYSIS §4) |
-| Ṭhānissaro MN 10 (HTML) | headings as published | paragraph | `para.12` | Derived from HTML structure; aligned manually to VRI |
+| Gospel editions, witnesses, eBible translations | chapter | verse | `John.8.12` | Source verse labels normalized to OSIS-style loci |
+| Gospel of Thomas (Coptic SCRIPTORIUM, Mattison) | — | saying (prologue = 0) | `saying.77` | TEI `div1 n`; "Saying N" |
+| MN 10 (VRI) | section (`subhead`) | sentence within a numbered paragraph | `p105.1` | VRI paragraph numbers are the anchor; the sentence split is **derived**, method recorded (IMP-08) |
+| MA 98 (CBETA) | sūtra sections as needed | sentence | `0582b19.1` | Taishō line IDs are the anchor; the split follows **CBETA's editorial punctuation** |
+| Ṭhānissaro MN 10 (HTML) | headings as published | paragraph | `para.12` | Derived from HTML; aligned manually to VRI |
 
-- **Derived segmentation is versioned.** A method change produces a new revision with a key crosswalk (DOMAIN_MODEL §6.11).
-- **Source locators stay verbatim** next to every derived key.
-- **Range sections** (for example grouped sections or *pe* abbreviations) are stored as the source gives them; nothing is expanded into the authentic layer.
+- Derived segmentation is versioned. A method change creates a new revision; a key crosswalk is built when a re-import first changes keys (D-093).
+- Source locators stay verbatim next to every derived key. *Pe* abbreviations are never expanded in authentic content.
 
 ## 5. Locators and numbering systems
 
-- **Several locators per segment** (`corpus.segment_locator`): the source's own label (`B04K8V12` or `John.8.12` from NTVMR; `43008012` from CNTR; `JHN.8.12` from USFX; `7,52` from RP CSV; `para 105` from VRI; `T01n0026_p0582b08` from CBETA) and the normalized locus in the work's canonical scheme with its sort key. The six John 8:12 notations of SOURCE_FORMAT_ANALYSIS §5 all resolve to `john:nt-verse:John.8.12`.
-- **Physical locators** (page, column, line) are `milestone` nodes inside the content, because a verse can start on one page and end on the next (P66 John 7:52 spans page IDs 470 and 480). A derived table can map segments to the pages they touch when a query needs it.
-- **Printed-edition locators of non-ingested editions** (PTS MN I 55–63; BJT p. 134) are not attached to segments of other editions. They appear in citations and in the verbatim locator fields of alignment links (BUDDHIST_PARALLELS §3.2), because only page numbers are cited (LICENSING_ASSESSMENT §5.1).
-- **Versification mappings** (Library) connect schemes where numbering differs; the Phase 1 Gospel passages checked so far map deterministically (SOURCE_FORMAT_ANALYSIS §5).
+- **Several locators per segment** (`segment_locator`): the source's own label (`B04K8V12` or `John.8.12` from NTVMR; `43008012` from CNTR; `JHN.8.12` from USFX; `7,52` from RP CSV; `para 105` from VRI; `T01n0026_p0582b08` from CBETA) and the normalized locus with its sort key. The six John 8:12 notations of SOURCE_FORMAT_ANALYSIS §5 all resolve to `john:nt-verse:John.8.12`.
+- **Physical locators** (page, column, line) are `milestone` nodes inside markup, because a verse can span pages (P66 John 7:52 spans page IDs 470 and 480).
+- **Locators of non-ingested editions** (PTS MN I 55–63; BJT p. 134) appear only in citations and in the verbatim locator fields of alignment links (LICENSING_ASSESSMENT §5.1).
+- **Versification mappings** connect schemes where numbering differs; the Phase 1 Gospel passages checked so far map deterministically.
 
 ## 6. Alignment storage
 
 | Kind | Storage | Query |
 |---|---|---|
 | **Reference-based** (shared loci or mapped schemes) | Nothing extra: the locator index is the alignment | Join the selected segments' loci to other published versions' locators (§7.3) |
-| **Manual, source-provided, algorithmic** | `corpus.alignment` + `alignment_link` + `alignment_link_range` | Find links whose side-A range overlaps the selected sequence range (GiST) |
+| **Manual, source-provided, algorithmic** | `alignment` + `alignment_link` + `alignment_link_range` | Links whose side-A range overlaps the selected sequence range |
 
-- **Shapes:** 1:1, 1:n, n:m (several ranges per side), partial (*partially corresponds*), and *no counterpart* (one side empty). Example rows for MN 10 ↔ MA 98 are in DOMAIN_MODEL §9 scenario D.
-- **Order is not monotonic.** Links are independent rows; nothing assumes that side-B ranges increase with side-A ranges (breathing comes first in MN 10 and later in MA 98).
-- **Certainty and citations** are stored per link. A draft manual alignment is visibly *draft* (LIB-19).
-- **Alignment targets revisions.** When a new revision appears, links are re-pointed through the key crosswalk; links that cannot be mapped are flagged for review, never dropped silently.
+- Shapes: 1:1, 1:n, n:m, partial and *no counterpart* (one side empty). Example rows for MN 10 ↔ MA 98 are in DOMAIN_MODEL §9 scenario D.
+- Order is not monotonic. Certainty and citations are stored per link. A draft manual alignment is visibly *draft*; algorithmic links are provisional until reviewed (D-095).
+- When a new revision appears, links are re-pointed through the key crosswalk; links that cannot be mapped are flagged, never dropped silently.
 
 ## 7. Efficient read paths
 
-Every read path below touches only the rows it returns plus index pages. **No query loads a whole work or corpus into memory.** Sketches are illustrative SQL, not final code.
+Every read touches only the rows it returns plus index pages. No query loads a whole work. Sketches are illustrative.
 
 ### 7.1 Reader page
 
 ```sql
--- Published revision of one version; one division; keyset paging by sequence
-SELECT s.segment_key, s.seq, s.content, s.is_empty_container
-FROM corpus.v_published_segment AS s
-WHERE s.text_version_id = @versionId
-  AND s.division_id   = @divisionId
+SELECT s.segment_key, s.seq, s.text, s.markup, s.is_empty_container
+FROM segment s
+JOIN text_version v ON v.current_revision_id = s.revision_id
+WHERE v.id = @versionId
+  AND s.division_id = @divisionId
   AND s.seq > @afterSeq
 ORDER BY s.seq
 LIMIT @pageSize;
 ```
 
-Served by `segment (division_id, seq)`. The version label, rights display data and the division header come from small lookups.
+The same query is expressible in LINQ (keyset paging). The reader renders `markup` when present, otherwise `text`.
 
-### 7.2 Passage range (deep link, citation)
+### 7.2 Passage range
 
-Resolve the two segment keys to sequence numbers through `(revision_id, segment_key)`, then read `seq BETWEEN @start AND @end`. Ranges across divisions (`Gen 1:1–2:3`) work the same way.
+Resolve the two segment keys to sequence numbers through `(revision_id, segment_key)`, then read `seq BETWEEN @start AND @end`. Ranges across divisions work the same way.
 
 ### 7.3 Translations and originals of a passage
 
 ```sql
 WITH selected AS (
   SELECT l.scheme_id, l.locus_sort_key
-  FROM corpus.v_published_segment s
-  JOIN corpus.segment_locator l ON l.segment_id = s.segment_id
-  WHERE s.text_version_id = @versionId AND s.seq BETWEEN @startSeq AND @endSeq
+  FROM segment s
+  JOIN segment_locator l ON l.segment_id = s.id
+  WHERE s.revision_id = @revisionId AND s.seq BETWEEN @startSeq AND @endSeq
     AND l.scheme_id = @canonicalSchemeId
 )
-SELECT v.key, v.kind, v.language_tag, o.segment_key, o.content
+SELECT v.key, v.kind, v.language_tag, o.segment_key, o.text, o.markup
 FROM selected sel
-JOIN corpus.segment_locator l2 ON l2.scheme_id = sel.scheme_id AND l2.locus_sort_key = sel.locus_sort_key
-JOIN corpus.v_published_segment o ON o.segment_id = l2.segment_id
-JOIN corpus.v_text_version_summary v ON v.id = o.text_version_id
-JOIN corpus.v_version_usage u ON u.text_version_id = v.id AND u.use = @readingUse AND u.verdict = 'allowed'
-WHERE o.text_version_id <> @versionId
+JOIN segment_locator l2 ON l2.scheme_id = sel.scheme_id AND l2.locus_sort_key = sel.locus_sort_key
+JOIN segment o ON o.id = l2.segment_id
+JOIN text_version v ON v.current_revision_id = o.revision_id
+WHERE v.id <> @versionId
+  AND NOT EXISTS (SELECT 1 FROM revision_source rs
+                  JOIN dataset_version dv ON dv.id = rs.dataset_version_id
+                  LEFT JOIN usage_verdict u ON u.dataset_id = dv.dataset_id
+                       AND u.use = 'PrivateReading' AND u.profile = @profile
+                  WHERE rs.revision_id = o.revision_id AND COALESCE(u.verdict, 'denied') <> 'allowed')
 ORDER BY v.language_tag, v.key, o.seq;
 ```
 
-Served by `segment_locator (scheme_id, locus_sort_key)`. `corpus.v_version_usage` is a Corpus-owned view that joins each version's published revision to `sources.v_effective_usage` (most restrictive verdict over its datasets, PROVENANCE_AND_RIGHTS §6). Versions without shared loci are answered from stored alignment links instead, or reported as *not aligned*. Ordering by preferred language is applied in the query handler (UI_UX_GUIDELINES §20).
+The last condition keeps out any version whose datasets do not all allow reading in the current profile; a missing verdict counts as denied. In the public profile the same check also requires `PublicDisplay` (PROVENANCE_AND_RIGHTS §5). Versions without shared loci are answered from stored alignment links, or shown as *not aligned*. Preferred-language ordering is applied in the handler (UI_UX_GUIDELINES §20).
 
 ### 7.4 Witnesses for a passage
 
 ```sql
-SELECT a.witness_id, a.resolved_status, a.conflict, a.start_key, a.end_key
-FROM history.attestation a
+SELECT a.witness_id, a.resolved_status, a.review_state, a.conflict, a.start_key, a.end_key
+FROM attestation a
 WHERE a.work_id = @workId AND a.scheme_id = @schemeId
   AND a.key_range && int8range(@startKey, @endKey, '[]');
 ```
 
-Served by the GiST index on `(work_id, scheme_id, key_range)`. Witness summaries and displayable dating hypotheses are joined from Library's published views. Readings come from the witnesses' transcription segments at the same loci (§7.3 pattern), using the requested layer's projection.
+Served by the GiST index; runs in an Infrastructure query service (ONION_CQRS_MODULES §5.3). Witness details and displayable dating hypotheses are joined directly. Readings come from the witnesses' transcription segments at the same loci, in the requested layer.
 
 ### 7.5 Parallels of a passage
 
-Relations of the work from `history.relation_endpoint (work_id)`, then the alignment links of the relation's alignment whose side range overlaps the selected sequence range. *No counterpart* links are returned too, so the UI can say "no corresponding section" explicitly.
+Relations of the work from `relation_endpoint (work_id)`, then the links of the relation's alignment whose side range overlaps the selected sequence range. *No counterpart* links are returned too, so the UI can say "no corresponding section".
 
 ### 7.6 Expected volumes (estimate, to be measured)
 
-The MVP corpus (INITIAL_CORPUS) is one Gospel in a few editions, five witnesses (two transcriptions for some), three translations, the Gospel of Thomas in two versions, and one Pali–Chinese pair. That is on the order of tens of thousands of segments. Later Phase 1 growth (more Gospels, Nikāyas, Āgamas) reaches millions of rows, which PostgreSQL serves with the indexes in PERSISTENCE_DESIGN §9. The INF-16 baseline is measured in M08–M10.
+The MVP corpus (INITIAL_CORPUS) is on the order of tens of thousands of segments, well within EF Core batched inserts and indexed queries. Later Phase 1 growth reaches millions of rows. The INF-16 baseline is measured from M08.
 
 ## 8. Manuscript corrections and partial coverage
 
-- **Corrections:** `app` nodes in the content, layers in projections, layer-qualified support in variation readings, hands in the `Witness` record (DOMAIN_MODEL §6.4, scenario B).
-- **Transcription coverage:** `corpus.revision_coverage` (*transcribed* and *no data* ranges per revision).
-- **Extant coverage and original extent:** `history.witness_coverage` and `coverage_range`.
-- **Attestation derivation** reads these three plus the content model, never AI output (DOMAIN_MODEL §6.6).
+- **Corrections:** `app` nodes in markup, layers computed from them, layer-qualified support in variation readings, hands in the `Witness` record (DOMAIN_MODEL §6.4, scenario B).
+- **Transcription coverage:** `revision_coverage` (*transcribed* and *no data* ranges).
+- **Extant coverage and original extent:** `witness_coverage` and `coverage_range`.
+- **Attestation derivation** reads these and the markup, never AI output (DOMAIN_MODEL §6.6). Inferred findings stay provisional until reviewed (D-095).
 
-## 9. Import path (storage view)
+## 9. Import path (storage view) [A] D-093 / mechanism [R] R-37
 
 ```
-acquire (respect access rules, exclusions) ─► store raw file (content-addressed, SHA-256) ─► record dataset version
-   ─► rights gate: local storage allowed? ─(no)─► catalogue only, stop
-   ─► adapter parses (streaming, safe XML: no DTD, no external entities) ─► validate (IMP-05)
-   ─► create revision (importing) ─► COPY divisions, segments, locators in batches ─► validate content invariants
-   ─► publish (one short transaction) ─► enqueue jobs: projections, counts, attestation derivation, search, embeddings (rights-gated)
+acquire (access rules, exclusions) ─► store raw file (SHA-256) ─► record dataset version
+  ─► rights policy: local storage allowed? ─(no)─► catalogue only, stop
+  ─► adapter parses (streaming; safe XML: no DTD, no external entities) ─► validate (IMP-05)
+  ─► create revision (importing) ─► insert divisions, segments, locators in EF Core batches, one checkpoint per batch
+  ─► validate content ─► publish (one short transaction) ─► derive: counts, attestations (M08), later search data and embeddings
 ```
 
-- **Idempotence:** the same dataset version, adapter version and configuration produce the same content digest. A re-import with an identical digest creates nothing new (IMP-06).
-- **New upstream version:** a new revision, a key crosswalk, the old revision *superseded* but kept, because AI results and alignments reference it.
-- **Recovery:** a restart during COPY leaves an *importing* revision that is either resumed from its checkpoint or discarded and retried (IMP-07).
+- **One import job per dataset version**, checkpointed and idempotent. The same dataset version, adapter version and configuration produce the same content digest; an identical re-import creates nothing new (IMP-06).
+- **New upstream version:** a new revision; the old one is *superseded* but kept, because alignments and AI results reference it.
+- **Recovery:** a restart leaves an *importing* revision that is resumed from its checkpoint or discarded and retried (IMP-07).
+- **Bulk performance:** EF Core batching first; `COPY` only if measurements require it.
 
 ## 10. Original source file storage
 
-- **Port:** `IFileStore` (Application) with a local implementation (Infrastructure). An S3-compatible implementation can replace it later (D-034, DATA-07).
-- **Layout:** content-addressed paths (`sha256/ab/cd/<full-hash>`), so identical files are stored once and integrity checks are trivial. The original file name, URL, retrieval time and dataset version live in `sources.source_file`.
-- **Location:** a dedicated volume or host directory, **separate from the PostgreSQL data directory and from the application image** (D-083), never inside the Git working tree unless gitignored (`/data/`, `/corpora/` and `/sources-raw/` already are, D-048). Host location: **[O] OQ-49**.
-- **Rights:** a file is stored only when the dataset's effective *local storage* verdict allows it. Catalogue-only and reference-only sources (PTS, SLTP) have records and citations but no stored text files (D-074).
-- **Backups:** the file store is backed up together with the database (DOCKER_DEPLOYMENT §8).
+- **Port:** `IFileStore` (Application) with a local implementation (Infrastructure); object storage can replace it later (D-034, DATA-07).
+- **Layout:** content-addressed paths (`sha256/ab/cd/<full-hash>`); original name, URL, retrieval time and dataset version live in `source_file`.
+- **Location:** a dedicated volume or host directory, separate from the PostgreSQL data directory and from the application image (D-083, D-092); never inside the Git working tree unless gitignored. Host location: **[O] OQ-49**.
+- **Rights:** a file is stored only when the dataset's local-storage verdict allows it. Catalogue-only and reference-only sources (PTS, SLTP) have records and citations, but no stored text files (D-074).
+- **Backups:** together with the database (DOCKER_DEPLOYMENT §8).
 
 ## 11. Search implications (M10)
 
-- Search reads **projections** (layer + projection version) of **published** revisions whose datasets allow **lexical indexing** (PROVENANCE_AND_RIGHTS §6).
-- Normalized forms are computed by versioned profiles per language and script (PERSISTENCE_DESIGN §11) and stored in `search.*` with `tsvector` (built-in configuration where one exists, `simple` otherwise) and trigram indexes.
-- Gaps never match; supplied text is excluded from witness evidence projections; witness hits show the siglum and kind *transcription* (SRCH-06).
-- Preferred-language ranking is a boost, never a filter (SRCH-07). Excluded versions are reported ("N versions are not searchable because of their rights status"), not hidden silently.
+- Search reads `segment.text` (and, where needed, other layers computed from markup) of **published** revisions whose datasets allow **lexical indexing** (PROVENANCE_AND_RIGHTS §6).
+- Normalized forms are computed by versioned profiles per language (PERSISTENCE_DESIGN §11) and stored as derived data with `tsvector` and trigram indexes, designed in M10.
+- Gaps never match; supplied text is excluded from witness evidence; witness hits show the siglum and kind *transcription* (SRCH-06). Preferred-language ranking is a boost, never a filter (SRCH-07). Versions excluded for rights reasons are reported, not hidden silently.
+- Lexical search does not depend on Analysis (D-093).
 
 ## 12. Vector search implications (M11)
 
-- **Analysis units** are ranges over segments of one revision (a verse, a saying, a VRI paragraph, a window), defined by the embedding configuration's unit strategy (CAI-07). The embedding row stores the revision, the sequence range, the layer and projection version, and the configuration.
-- **Separate from text** (D-027, CAI-04): embeddings live in `analysis.*`; dropping them leaves the corpus untouched.
-- **Rights-gated:** only revisions whose datasets allow **embeddings** are embedded; candidate retrieval only returns units that are still allowed (Scenario E).
-- **One embedding space per configuration;** scores are never compared across configurations. Index type and dimension handling are decided in M11 (TECHNICAL_CONSTRAINTS §6.3).
-- **Reindexing** after a model change creates a new configuration; old vectors are retired, never mixed.
+- **Analysis units** are ranges over segments of one revision (verse, saying, paragraph, window), defined by the embedding configuration (CAI-07). Each embedding row stores the revision, the sequence range, the layer and the configuration.
+- **Separate from text** (D-027, CAI-04): dropping embeddings leaves the corpus untouched.
+- **Rights-gated:** only revisions whose datasets allow **embeddings** are embedded; retrieval returns only units that are still allowed (DOMAIN_MODEL §9 scenario E).
+- One embedding space per configuration; scores are never compared across configurations. Index type and dimensions are decided in M11.

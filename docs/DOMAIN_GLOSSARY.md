@@ -1,6 +1,6 @@
 # Domain Glossary — ReligionTexts
 
-**Status:** v1.3 (M03 terms added, Prompt 03A) · **Last updated:** 2026-10-23
+**Status:** v1.4 (M03 terms added; updated for "Simplify the Monolith") · **Last updated:** 2026-10-23
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [DECISIONS](DECISIONS.md)
 
 ## 1. Purpose and conventions
@@ -387,15 +387,19 @@ Both are expressed in the work's reference scheme. How they map to statuses is p
 
 **Reading Layer** *(Proposed term)*. A view of a segment's content: `base` (single-layer sources), `firsthand` (original scribe), `final` (last recorded correction), a named hand, or an editorial layer of a digital edition. Every comparison and count names its layer.
 
-**Projection** *(Proposed term)*. Derived plain text of a segment in one reading layer, with supplied text excluded where it is used as witness evidence. Never authoritative.
+**Projection** *(Proposed term)*. Derived plain text of a segment in one reading layer, with supplied text excluded where it is used as witness evidence. Never authoritative. For structured segments, `segment.text` holds the projection of the default layer; other layers are computed when needed (D-091, R-34).
 
 **Transcription Coverage** *(Proposed term)*. The loci a digital transcription covers. Distinct from *extant coverage* (what survives in the witness) and *original extent* (what the witness is thought to have contained). A locus outside transcription coverage gives *insufficient evidence*, never *absent*.
 
 **Siglum** *(Proposed term)*. A label used by an apparatus for a manuscript, a printed edition, a group of editions or a corrector. An edition siglum (Taishō 【宋】, BJT *syā*) is not a manuscript witness.
 
-**Usage Decision** *(Proposed term)*. The assessment of one of the eight uses of D-084 for a dataset: local storage, public display, redistribution, lexical indexing, embeddings, RAG/LLM inference, AI model training, commercial use. *Unknown* is a valid value and never means permission.
+**Usage Decision** *(Proposed term)*. The assessment of one of the nine uses of D-084 and D-094 for a dataset: local storage, private reading, public display, redistribution, lexical indexing, embeddings, RAG/LLM inference, AI model training, commercial use. *Unknown* is a valid value and never means permission.
 
 **Usage Authorization** *(Proposed term)*. The owner's decision (*pending*, *approved*, *refused*) for one dataset and one use, with its basis. Kept apart from the licence assessment.
+
+**Provisional (finding)** *(Proposed term)*. An inferred finding, derived by a rule rather than stated by the source (for example *absent where text survives* inferred from empty verse containers and page context), that no reviewer has confirmed yet. Its attestation status is kept and labelled *provisional*; the review state is separate from the status (D-095, R-38).
+
+**Logical Area (module)** *(Proposed term)*. A business area such as Library or Corpus, organized as folders and namespaces inside the five production projects. It is not a separate assembly (D-085, D-086).
 
 **Effective Usage** *(Proposed term)*. The computed verdict for a dataset, a use and the deployment profile. Jobs and queries use it to keep restricted material out of storage, search, embeddings and AI analysis.
 

@@ -1,213 +1,164 @@
-# Modular Monolith, Onion Architecture, CQRS and Mediator — ReligionTexts (M03, Prompt 03A)
+# Solution Structure, Onion Architecture, CQRS and Mediator — ReligionTexts (M03)
 
-**Status:** design proposal for owner review · **Date:** 2026-10-23
+**Status:** revised after the owner decision "Simplify the Monolith" (D-085–D-093) · **Date:** 2026-10-23
 Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) · [PROVENANCE_AND_RIGHTS](PROVENANCE_AND_RIGHTS.md) · [TECHNICAL_CONSTRAINTS §3](../TECHNICAL_CONSTRAINTS.md) · [DECISIONS](../DECISIONS.md)
 
 **Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx).
 
-## 1. Approved constraints this design follows
+**ReligionTexts is a straightforward .NET modular monolith, not a microservice-style system packaged inside a monolith** (D-085). The first M03 design (separate projects per module, contracts via the Mediator only, published SQL views, schema per module) is superseded; §13 lists what changed.
+
+## 1. Approved constraints
 
 | Constraint | Decision |
 |---|---|
-| One logical backend application, a modular monolith, Onion Architecture, CQRS, DI | [A] D-006 |
-| Explicit module responsibilities; no circular module dependencies; no microservices, distributed transactions or database-per-module without demonstrated necessity; prefer few cohesive modules | [A] D-077 |
-| Dependencies point inward. Domain has no dependency on EF Core, PostgreSQL, ASP.NET Core, Blazor, Docker, AI SDKs or external repositories. Application is independent of infrastructure implementations | [A] D-078 |
-| Commands and queries are separate. No separate read/write databases, event sourcing, brokers or microservices. Optimized read models, direct SQL or Dapper are allowed. Complex reads do not load full aggregates | [A] D-079 |
-| Custom Mediator: command and query dispatch, DI handler resolution, cancellation tokens, predictable exception propagation. No MediatR, no third-party mediator, no unnecessary middleware or reflection frameworks | [A] D-007, D-080 |
-| Background work inside the monolith, durable, recoverable | [A] D-031, D-032 |
+| Modular monolith, Onion Architecture, CQRS, DI; no circular module dependencies; no microservices, distributed transactions or databases per module | [A] D-006, D-077 |
+| **Exactly five production projects:** Domain, Application, Infrastructure, Api, Web. A sixth needs explicit owner approval and a demonstrated need | [A] D-085 |
+| Business modules are **logical**: folders and namespaces, encapsulated with C# access modifiers. No mandatory `InternalsVisibleTo`, contracts assemblies or public interface per class; no module-communication framework | [A] D-086 |
+| Onion dependencies between the projects; no EF Core, PostgreSQL, ASP.NET Core or AI SDK in Domain | [A] D-078, D-087 |
+| CQRS with commands, queries, handlers and a lightweight custom Mediator. No MediatR, event sourcing, messaging, service buses or separate read/write databases. No repository or interface per entity; EF Core is the persistence abstraction; optimized SQL and Dapper allowed for complex reads | [A] D-007, D-079, D-080, D-088 |
+| Direct application code between modules; the Mediator is not a message bus; read-only SQL joins across modules are allowed; restrictions are enforced by explicit application policies | [A] D-090 |
+| Search does not depend on Analysis for lexical search; create features, handlers, tables and jobs only when needed | [A] D-093 |
 
-Everything else in this document is **[R] R-20** unless marked otherwise. Solution layout and project names are decided in M04.
+## 2. The five projects (mandatory for the initial implementation)
 
-## 2. Module structure
+### 2.1 Projects and responsibilities [A] D-085
 
-### 2.1 Modules and responsibilities
-
-| Module | Responsibility | Owns (aggregates, see DOMAIN_MODEL §5) | Phase |
-|---|---|---|---|
-| **Sources** | Source provenance and licensing: what was acquired, from where, under which terms, and what the owner approved | `SourceRepository`, `Dataset`, `DatasetVersion`, `RightsEvaluation`, `UsageAuthorization`, `SourceExclusion`, `BibliographicReference`; `UsagePolicy` service; `EffectiveUsage` projection | M07 |
-| **Library** | The catalogue: what exists and what is claimed about it | `Tradition`, `Canon`, `Collection`, `Work`, `Person`, `Witness`, `TextualTradition`, `DatingHypothesis`, `ReferenceScheme`, `VersificationMapping`, `EditorialText` | M07 |
-| **Corpus** | The texts: editions, transcriptions, translations, their revisions, structure, content and alignments | `Publication`, `Translation`, `TextVersion`, `TextVersionRevision` (+ content store), `Alignment` | M07–M08 |
-| **Textual History** | How passages are attested and vary across witnesses, and source-attested relations between texts | `WitnessCoverage`, `Attestation`, `ApparatusSource`, `VariationUnit`, `TextualRelation`, `ScholarlyHypothesis`; timeline and witness read models | M08 |
-| **Ingestion** | Import orchestration: runs, adapters, validation, publication workflow | `ImportRun`; adapter registry | M08 |
-| **Search** | Derived lexical data and search strategies | Search projections (derived only) | M10 |
-| **Analysis** | Embeddings, candidates, AI classifications and explanations, with provenance | `EmbeddingConfiguration`, `AnalysisRun`, `AnalysisRelationship`, explanations | M11–M12 |
-| *Identity* | Accounts, roles, preference sync | — | P2 (M14) |
-| *Research Assistant* | Question answering over the corpus | Extends Analysis, or a module of its own when planned | P3 (M17) |
-
-**Platform building blocks** (technical, not business modules): Mediator, durable job runner, file store port and implementation, clock, shared kernel value objects, persistence host (DbContext, see PERSISTENCE_DESIGN §3).
-
-### 2.2 Why these boundaries, and the merges considered
-
-| Option considered | Verdict | Reason |
+| Project | Contains | Never contains |
 |---|---|---|
-| Separate "Translations and Alignments" module | **Merged into Corpus** | A translation edition is a text version. Splitting it from editions would duplicate the reader, fallback and alignment logic |
-| Separate "Historical Evidence" module | **Split by subject**: dating hypotheses in Library (works, collections, witnesses); bibliographic dates on publications in Corpus; scholarly hypotheses and timelines in Textual History | A separate module would have to reference subjects in three modules and sit downstream of all of them, while the works list (Library) needs the dates. See DOMAIN_MODEL §6.10 |
-| Merge Library and Corpus | **Kept separate** | Different scale (curated catalogue against bulk text), different lifecycle and invariants. The catalogue is useful without text (catalogue-only sources, OQ-40, OQ-41) |
-| Merge Textual History into Corpus | **Kept separate** | Its rules (D-063, D-072, precedence) are a core capability and deserve one visible owner. It depends on Corpus, not the reverse |
-| Put Ingestion inside Sources | **Rejected** | Ingestion writes into Library, Corpus and Textual History, which depend on Sources. That would create a cycle |
-| Put witnesses in Textual History | **Rejected** | Transcriptions (Corpus) must reference their witness, and Textual History depends on Corpus. Witnesses therefore live upstream, in Library |
-| Merge Search into Corpus | **Kept separate** | Search owns only derived, regenerable data. Keeping it outside Corpus makes "derived data never touches authentic text" structural (D-027) |
-| One module per aggregate | **Rejected** | Excessive fragmentation (D-077) |
+| `ReligionTexts.Domain` | Entities, value objects, invariants, domain relationships, domain services where needed (`UsagePolicy`, `AttestationResolver`) | EF Core, Npgsql, ASP.NET Core, Blazor, AI SDKs, HTTP clients, file access |
+| `ReligionTexts.Application` | Use cases: commands, queries and their handlers; the custom Mediator (`Common/Mediator`); application abstractions where they add value (§5.3); application policies and authorization orchestration | Database providers, PostgreSQL-specific SQL, ASP.NET Core, AI SDKs |
+| `ReligionTexts.Infrastructure` | EF Core `AppDbContext`, Fluent API configurations and migrations; PostgreSQL-specific queries; source acquisition and import adapters (TEI, USFX, CSV, MES, HTML, CBETA JSON); file store; background processing; search implementations (M10); AI integrations (M11) | Endpoints, UI |
+| `ReligionTexts.Api` | ASP.NET Core host and composition root: endpoints (controllers or Minimal APIs, decided in M04), DI registration, configuration, health checks, OpenAPI; local-only command-line verbs `migrate` and, from M08, `import` (R-13, D-092) | Business rules |
+| `ReligionTexts.Web` | Blazor pages, MudBlazor components, presentation logic, `.resx` localization | Domain logic, database access (D-021) |
 
-### 2.3 Dependency graph (acyclic)
+Separate projects for modules, contracts, the Mediator, migrations, importers, background workers or shared utilities are **not** created (D-085). Integration-test projects, if a risk justifies one (D-050), are not production projects; their handling is **[O] OQ-52**.
 
-```mermaid
-flowchart BT
-    Sources["Sources<br/>provenance and rights"]
-    Library["Library<br/>catalogue"]
-    Corpus["Corpus<br/>texts and alignments"]
-    History["Textual History<br/>attestation, variants, parallels"]
-    Analysis["Analysis (M11+)<br/>AI results"]
-    Search["Search (M10)<br/>derived lexical data"]
-    Ingestion["Ingestion<br/>import orchestration"]
-    Library --> Sources
-    Corpus --> Library
-    Corpus --> Sources
-    History --> Corpus
-    History --> Library
-    History --> Sources
-    Analysis --> Corpus
-    Analysis --> History
-    Analysis --> Library
-    Analysis --> Sources
-    Search --> Corpus
-    Search --> Analysis
-    Search --> Library
-    Search --> Sources
-    Ingestion --> Sources
-    Ingestion --> Library
-    Ingestion --> Corpus
-    Ingestion --> History
+### 2.2 Project references and packages
+
+| Project | References | Typical packages |
+|---|---|---|
+| Domain | — | None beyond the .NET base library |
+| Application | Domain | `Microsoft.Extensions.DependencyInjection.Abstractions`, `Microsoft.Extensions.Logging.Abstractions`; **`Microsoft.EntityFrameworkCore`** (provider-independent) for `IAppDbContext` **[R] R-32, [O] OQ-53** |
+| Infrastructure | Application, Domain | `Npgsql.EntityFrameworkCore.PostgreSQL`; `Microsoft.Extensions.Hosting.Abstractions` (background worker); `Dapper` only where used; pgvector and AI client packages from M11 |
+| Api | Application, Infrastructure | ASP.NET Core, OpenAPI, health checks; `Microsoft.EntityFrameworkCore.Design` (migration tooling) |
+| Web | No backend project **[R]** (OQ-03) | Blazor, MudBlazor, localization |
+
+The Web-to-API integration (standalone WebAssembly served by the Api or by its own container, DTO sharing) is decided in M04 **without adding projects** (D-087, OQ-02, OQ-03). Recommended: Web keeps its own request and response models for the API, checked against the Api's OpenAPI document, so the browser bundle never contains Domain or EF Core.
+
+### 2.3 Folder layout **[R] R-31** (confirmed in M04)
+
+```
+ReligionTexts.sln
+backend/                        README.md + CLAUDE.md (D-044)
+  ReligionTexts.Domain/
+    Common/                     LanguageTag, HistoricalDate, DateClaim, Citation, LocusRange, …
+    Sources/  Library/  Corpus/  TextualHistory/
+  ReligionTexts.Application/
+    Common/Mediator/            IRequest, IMediator, dispatcher, registration
+    Common/                     IAppDbContext, IFileStore, policy services
+    Sources/  Library/  Corpus/  TextualHistory/  Ingestion/        (Search/ from M10)
+      <Feature>/                command or query + handler + DTOs together (R-03)
+  ReligionTexts.Infrastructure/
+    Persistence/                AppDbContext, Configurations/<Area>/, Migrations/
+    Queries/                    PostgreSQL-specific read services (when needed)
+    Ingestion/Adapters/         one adapter per source family
+    Files/  Background/         (Search/ M10, Ai/ M11)
+  ReligionTexts.Api/
+    Endpoints/<Area>/  Configuration/  Program.cs
+frontend/                       README.md + CLAUDE.md (D-044)
+  ReligionTexts.Web/
+    Pages/  Components/  Services/  Resources/
 ```
 
-Arrows mean "depends on". Sources depends on nothing; Library depends only on Sources. **Nothing depends on Ingestion**, and only Search depends on Analysis. A module may use only the modules it points to. From most upstream to most downstream, the order is: Sources, Library, Corpus, Textual History, Analysis, Search. Ingestion sits at the top beside Analysis and Search.
+Folders are created when a feature needs them. Areas do not need the same folders in every project (D-086).
 
-## 3. Onion Architecture
+## 3. Logical business areas
 
-### 3.1 Layers
+### 3.1 Areas [A] D-086 / list [R] R-31
 
-```mermaid
-flowchart TB
-    subgraph Presentation
-        Api["ASP.NET Core API host<br/>endpoints, composition root"]
-        Cli["Admin CLI (R-13)"]
-        Web["Blazor + MudBlazor frontend<br/>(separate application, D-021)"]
-    end
-    subgraph Infrastructure
-        Ef["EF Core + Npgsql<br/>configurations, repositories, read stores"]
-        Files["File store, adapters,<br/>AI providers, job runner"]
-    end
-    subgraph Application
-        Uc["Commands, queries, handlers<br/>ports, contracts, gates"]
-    end
-    subgraph Domain
-        Dm["Entities, value objects,<br/>aggregates, invariants, domain services"]
-    end
-    Api --> Uc
-    Cli --> Uc
-    Web -.->|HTTP API only| Api
-    Ef --> Uc
-    Files --> Uc
-    Uc --> Dm
-    Ef --> Dm
-```
-
-| Layer | Contains | May reference | Must not reference |
+| Area | Responsibility | Main concepts (DOMAIN_MODEL §5) | First needed |
 |---|---|---|---|
-| **Domain** | Aggregates, entities, value objects, invariants, domain services (`UsagePolicy`, `AttestationResolver`, `AttestationDerivation`) | Shared kernel only | EF Core, Npgsql, ASP.NET Core, Blazor, Docker, AI SDKs, `System.Net.Http`, any source repository client (D-078) |
-| **Application** | Commands, queries, handlers, ports (repositories per aggregate, read stores, file store, job scheduler, AI ports, `IUsageGate`), module contracts, transaction orchestration, permission enforcement | Own Domain, shared kernel, Mediator abstractions, **contracts** of upstream modules | Infrastructure implementations, EF Core, other modules' Domain or internals |
-| **Infrastructure** | EF Core configurations (`IEntityTypeConfiguration<T>`), repositories, read stores (EF projections, SQL, Dapper), import adapters (TEI, USFX, CSV, MES, HTML, CBETA JSON), file store, AI provider adapters, job workers | Own Application and Domain, platform persistence, NuGet infrastructure packages | Presentation |
-| **Presentation** | API endpoints (thin: map HTTP to commands and queries), Problem Details mapping, OpenAPI, health checks; admin CLI; the separate Blazor frontend | Application contracts; composition root references everything for DI only | Domain logic in endpoints or UI components (D-021) |
+| **Sources** | Provenance and rights | `Dataset` (versions, files, rights evaluations, usage authorizations), source repositories, bibliographic references, exclusions | M07–M08 |
+| **Library** | Catalogue: what exists and what is claimed about it | Traditions, collections, canons, works, persons, witnesses, textual traditions, dating hypotheses, reference schemes, editorial texts | M07 |
+| **Corpus** | The texts | Publications, text versions, revisions, divisions, segments, locators, alignments | M07–M08 |
+| **Textual History** | Attestation, variants and parallels | Coverage, attestations, apparatus, variation units, textual relations, scholarly hypotheses | M08 |
+| **Ingestion** | Import workflow | Import runs, validation findings; adapters live in Infrastructure | M08 |
+| **Search** | Lexical search | Derived normalized forms and indexes | M10 |
+| **Analysis** | Embeddings and AI results | Embedding configurations, analysis runs, AI relationship results | M11–M12 |
+| *Identity* | Accounts, roles, preference sync | — | P2 |
+| *Research Assistant* | Question answering | — | P3 |
 
-### 3.2 Proposed solution layout **[R]** (decided in M04, OQ-51)
+### 3.2 Which areas use which (guidance, not machinery)
 
-```
-backend/src/
-  BuildingBlocks/
-    ReligionTexts.SharedKernel/              value objects, strongly typed IDs, no dependencies
-    ReligionTexts.Mediator/                  custom mediator (abstractions + dispatcher)
-    ReligionTexts.Platform/                  ports: clock, job scheduler, file store
-    ReligionTexts.Platform.Infrastructure/   DbContext host, job runner, local file store
-  Modules/
-    Sources/   ReligionTexts.Sources.Domain | .Application | .Infrastructure
-    Library/   ReligionTexts.Library.Domain | .Application | .Infrastructure
-    Corpus/    ReligionTexts.Corpus.Domain  | .Application | .Infrastructure
-    TextualHistory/ …Domain | …Application | …Infrastructure
-    Ingestion/ …Application | …Infrastructure   (little or no domain)
-    Search/ (M10)   Analysis/ (M11)
-  Hosts/
-    ReligionTexts.Api/           ASP.NET Core host and composition root (includes hosted job workers)
-    ReligionTexts.Migrations/    EF Core migrations assembly (PERSISTENCE_DESIGN §6)
-    ReligionTexts.Cli/           local-only admin CLI for imports (R-13)
-```
+| Area | Uses |
+|---|---|
+| Sources | — |
+| Library | Sources (citations, provenance) |
+| Corpus | Library, Sources |
+| Textual History | Corpus, Library, Sources |
+| Ingestion | Sources, Library, Corpus, Textual History |
+| Search | Corpus, Library, Sources. **Not Analysis** (D-093) |
+| Analysis | Corpus, Library, Sources; Textual History only if an explanation needs attestation data |
 
-- Three projects per module make the Onion rules **compiler-enforced**: a Domain project without an EF Core package reference cannot use EF Core.
-- A module's public surface is the `Contracts` namespace of its Application project (request types, DTOs, IDs). Everything else is `internal`. If this proves too loose, a separate `.Contracts` project per module can be added without changing the design.
-- Use-case code is organized as vertical feature folders inside each layer (R-03).
+The table keeps domain types free of cycles (for example, Library entities never reference Corpus entities). It is checked in code review. There is no enforcement framework (D-086). Semantic and hybrid query search (SRCH-13, SRCH-14) are *Future*; when they are planned, the API or the search handler combines lexical and Analysis results explicitly.
 
-### 3.3 Shared kernel
+### 3.3 Encapsulation
 
-Kept deliberately small: `LanguageTag`, `HistoricalDate`, `DateClaim`, `LocalizedText`, `Citation`, `ProvenanceRef`, locus and passage value objects, `ContentDigest`, strongly typed ID types and a domain exception base type. Nothing with behaviour specific to one module.
+- Entities keep their state behind private setters and change it through methods that enforce invariants. EF Core maps private setters and backing fields through Fluent API.
+- Namespaces follow the area folders (`ReligionTexts.Domain.Corpus`). `internal` is used where it helps inside one project; `InternalsVisibleTo` is not required.
+- Interfaces exist only where there are real alternative implementations or an infrastructure boundary (§5.3), not one per class.
 
-## 4. Cross-module communication
+## 4. Communication between areas [A] D-090
 
-### 4.1 Rules **[R]**
-
-1. **Synchronous, in-process, through contracts.** A module calls another module by sending a request type from that module's contracts through the Mediator. It never uses another module's repositories, entities or DbSets.
-2. **Write ownership.** A module writes only its own tables.
-3. **References by ID.** Aggregates reference other modules' aggregates by strongly typed ID. There are no navigation properties across modules.
-4. **Foreign keys follow the dependency direction.** A database foreign key may point from a downstream module's table to an upstream module's aggregate-root key (for example `corpus.text_version.work_id → library.work.id`), never the other way. This keeps referential integrity, which matters for provenance and evidence, and keeps the graph acyclic. Extracting a module later would mean dropping these constraints; that cost is accepted (PERSISTENCE_DESIGN §4).
-5. **No in-process events or publish/subscribe in Phase 1.** Follow-up work is scheduled as **durable jobs** (D-032): after a revision is published, Ingestion enqueues *derive attestations*, *build search projections* and later *generate embeddings*. Jobs are idempotent and retried. The Mediator stays request/response only (TECHNICAL_CONSTRAINTS §3.4).
-6. **No distributed transactions** (D-077). There is one database.
-
-### 4.2 Reads across modules
-
-- **Read models may join across module schemas only along the dependency direction, and only through views that the upstream module publishes** (for example `corpus.v_published_segment`, `sources.v_effective_usage`). Base tables stay private to their module. A published view is a versioned read contract, changed only with a migration that the owning module reviews.
-- **Composition in the API** is used when a page needs data from modules that do not depend on each other: the endpoint sends two queries and combines the DTOs.
+- **Use cases call domain types and application services directly.** A Corpus handler may read a `Work` through the DbContext; a Search query may join `segment`, `text_version` and `work` in one SQL statement.
+- **The Mediator is the entry point for use cases** (from endpoints, command-line verbs and jobs). It is not used for calls between classes, and a handler does not send other requests.
+- **Shared application logic lives in ordinary classes:** for example `UsagePolicyService` (rights verdicts), `DefaultVersionSelector` (D-039 algorithm), `AttestationDerivationService`. They get an interface only when an infrastructure dependency must be hidden.
+- **Read-only SQL joins across areas are allowed.** Writes go through the owning aggregate's methods.
+- **One business operation may update several areas in one transaction** (for example, publishing a revision and recording its import run). There is one database and one DbContext (D-089).
+- **No in-process events or publish/subscribe.** Background work uses the job table when one is needed (§10).
+- **Restrictions come from policies**, not from module boundaries: the rights policy decides what may be stored, read, indexed or sent to AI (PROVENANCE_AND_RIGHTS §5–§6).
 
 ## 5. CQRS
 
-### 5.1 Commands (examples, not an API contract)
+### 5.1 Commands (examples for the first milestones; not an API contract)
 
-| Module | Command | Notes |
-|---|---|---|
-| Sources | `RegisterSourceRepository`, `RegisterDataset`, `RecordDatasetVersion` (acquisition with file hashes) | Acquisition respects `AccessRule`s and `SourceExclusion`s |
-| Sources | `RecordRightsEvaluation`, `SupersedeRightsEvaluation`, `DecideUsageAuthorization` | Owner decisions are explicit commands with a decision reference |
-| Library | `RegisterWork`, `RecordAttribution`, `RegisterWitness`, `RecordDatingHypothesis`, `RegisterCanon`, `SetCanonicalStatus`, `RegisterCollection`, `RegisterReferenceScheme`, `DraftEditorialText`, `ReviewEditorialText` | — |
-| Corpus | `RegisterPublication` (edition or translation edition), `RegisterTranslation`, `RegisterTextVersion` | Translation editions are publications of kind *TranslationEdition* |
-| Corpus | `CreateRevision`, `StoreRevisionContent` (bulk, internal to the import pipeline), `ValidateRevision`, `PublishRevision`, `SupersedeRevision` | Publication passes the rights gate (I-06) |
-| Corpus | `ImportAlignment` (manual or source-provided), `ReviewAlignment` | — |
-| Textual History | `RecordWitnessCoverage`, `DeriveAttestations` (job), `RecordAttestationEvidence`, `ReviewAttestation`, `ImportApparatus`, `RegisterVariationUnit`, `RegisterTextualRelation`, `AddRelationEvidence`, `RecordScholarlyHypothesis` | No AI basis exists for any of them |
-| Ingestion | `StartImport` (*import a textual edition*, *import a manuscript transcription*, *import a translation edition* are adapter choices of one command), `RetryImport`, `CancelImport` | Orchestrates the module commands above |
-| Analysis (M11+) | `CreateEmbeddingConfiguration`, `StartAnalysisRun`, `ReviewAnalysisRelationship`, `SupersedeAnalysisRun` | Rights-gated (PROVENANCE_AND_RIGHTS §6) |
+| Area | Command |
+|---|---|
+| Sources | `RegisterDataset`, `RecordDatasetVersion`, `RecordRightsEvaluation`, `DecideUsageAuthorization` |
+| Library | `RegisterWork`, `RegisterCollection`, `RegisterWitness`, `RecordDatingHypothesis`, `RegisterReferenceScheme` |
+| Corpus | `RegisterPublication`, `RegisterTextVersion`, `PublishRevision`, `ImportAlignment` |
+| Textual History | `RecordWitnessCoverage`, `DeriveAttestations`, `ReviewAttestation`, `RegisterTextualRelation`, `ImportApparatus` |
+| Ingestion | `StartImport`, `RetryImport` |
+
+Curated catalogue and rights data enter as version-controlled data files imported through these commands (IMP-09). No admin UI is needed in Phase 1.
 
 ### 5.2 Queries (examples)
 
-| Module | Query | Read strategy |
-|---|---|---|
-| Library | `GetTraditions`, `GetTradition`, `GetWorksPage` (tradition or collection, sort, page), `GetWorkDetails`, `GetWitnessDetails` | EF Core `AsNoTracking` projections |
-| Corpus | `GetTextVersionsOfWork` (availability), `ResolveDefaultTextVersion` (D-039 algorithm), `GetReaderPage` (version, division, page), `GetPassage` (range), `ResolveReference`, `GetTranslationsOfPassage`, `GetOriginalOfPassage`, `GetProvenance` (*About this text*) | SQL / Dapper over segment tables with keyset paging (TEXT_STORAGE_STRATEGY §7) |
-| Textual History | `GetWitnessesForPassage`, `CompareWitnessReadings` (passage, layer), `GetAttestationTimeline` (future), `GetTraditionTimeline`, `GetParallels`, `GetParallelSections` | SQL over attestation and alignment tables plus published Corpus and Library views |
-| Search (M10) | `SearchTexts` (reference, exact, phrase, lexical; later semantic and hybrid) | Search projections, PostgreSQL FTS and `pg_trgm` |
-| Analysis (M11+) | `GetSimilarPassages`, `GetRelationshipAnalysis`, `GetAnalysisProvenance` | pgvector and result tables |
-
-### 5.3 Where handlers live and how they read
-
-- **Command handlers** (Application) load **one aggregate** through an aggregate-specific repository port, call domain behaviour, and save through a minimal `IUnitOfWork` port with one method, `SaveChangesAsync(CancellationToken)`. The port exists only because Application must not reference EF Core (D-078). The DbContext implements it directly. There is **no generic repository and no Unit-of-Work wrapper** around EF Core.
-- **Query handlers** (Application) apply policy (rights filtering, fallback, language rules) and call **read-store ports** whose implementations (Infrastructure) use EF projections, raw SQL or Dapper (D-079). Query handlers never load aggregates.
-
-## 6. Custom Mediator
-
-### 6.1 Responsibilities
-
-| Required (D-007, D-080) | Excluded unless a concrete need is documented |
+| Area | Query |
 |---|---|
-| Dispatch a command or query to exactly one handler | Notifications, publish/subscribe, streaming requests |
-| Resolve the handler from the DI container (`IServiceProvider`, scoped) | Pre/post processors, behaviour pipelines |
-| Pass the `CancellationToken` through unchanged | Assembly-scanning frameworks, source generators, reflection libraries |
-| Let handler exceptions propagate unchanged | Result-wrapping, exception translation inside the mediator |
+| Library | `GetTraditions`, `GetWorksPage`, `GetWorkDetails`, `GetWitnessDetails`, `GetTraditionTimeline` |
+| Corpus | `GetTextVersionsOfWork`, `ResolveDefaultTextVersion`, `GetReaderPage`, `GetPassage`, `ResolveReference`, `GetTranslationsOfPassage`, `GetProvenance` |
+| Textual History | `GetWitnessesForPassage`, `CompareWitnessReadings`, `GetParallels` |
+| Search (M10) | `SearchTexts` |
+| Analysis (M11+) | `GetSimilarPassages`, `GetRelationshipAnalysis` |
 
-### 6.2 Shape (illustrative; implemented in M06)
+### 5.3 Data access in handlers **[R] R-32**
+
+- **Commands:** the handler loads the aggregate through `IAppDbContext` (an interface over the Infrastructure `AppDbContext` exposing the needed `DbSet<T>`s and `SaveChangesAsync`), calls domain methods, and saves once. **No repositories, no generic repository, no Unit-of-Work wrapper** (D-088).
+- **Ordinary queries:** LINQ projections with `AsNoTracking` through the same interface. Keyset paging of the reader works in LINQ.
+- **PostgreSQL-specific reads** (range overlap, full-text and trigram search, pgvector, large SQL) live in **a few Infrastructure query services** behind task-specific interfaces (for example `IWitnessAttestationQueries`, `ITextSearch` in M10). They may use Dapper or `Database.SqlQuery<T>` (D-088). This keeps PostgreSQL SQL out of Application.
+- **Other interfaces with concrete value:** `IFileStore` (file system now, object storage later, D-034), one `ISourceAdapter` per source family, the AI ports from M11. Time comes from .NET's `TimeProvider`, so no custom clock interface is needed.
+- Whether Application may reference the provider-independent EF Core package is **[O] OQ-53**. The alternative is a few task-specific persistence interfaces instead of `IAppDbContext`.
+
+## 6. Custom Mediator [A] D-007, D-080, D-088
+
+| Does | Does not |
+|---|---|
+| Dispatch one command or query to exactly one handler resolved from DI (scoped) | Notifications, publish/subscribe, streaming |
+| Pass the `CancellationToken` through | Pipelines, behaviours, pre/post processors |
+| Let exceptions propagate unchanged | Wrap results or translate exceptions |
+
+Shape (illustrative; implemented in `ReligionTexts.Application/Common/Mediator` in M06):
 
 ```csharp
 public interface IRequest<TResponse> { }
@@ -225,62 +176,70 @@ public interface IMediator
 }
 ```
 
-- **Dispatch:** the dispatcher keeps a small cache keyed by request type. On first use it builds a typed invoker (`RequestInvoker<TRequest, TResponse>`) once; later calls are a dictionary lookup plus a direct generic call. There is no `MethodInfo.Invoke`, so exceptions surface without `TargetInvocationException`.
-- **Registration:** explicit per module (`services.AddRequestHandler<GetWorkDetails, WorkDetailsDto, GetWorkDetailsHandler>()`), or one small helper that registers the handlers of an assembly. A startup check enumerates the request types of every module's contracts and verifies that exactly one handler is registered for each; `ValidateOnBuild` additionally verifies that the handlers can be constructed. Missing handlers therefore fail at startup, not at the first request.
-- **Exceptions:** domain rule violations, *not found* and *forbidden by rights* are distinct exception types. The API maps them to RFC 9457 Problem Details. The Mediator never catches.
-- **Cross-cutting concerns** (logging, request correlation, timing) live in ASP.NET Core middleware and job-runner code. If one concern later needs to wrap every command (for example transactions), it is added as a single, explicitly registered decorator with a documented reason (TECHNICAL_CONSTRAINTS §3.4).
+- **Dispatch:** a small cache per request type holds a typed invoker built once; later calls are a dictionary lookup and a direct generic call, so exceptions surface without `TargetInvocationException`.
+- **Registration:** one helper registers every handler in the Application assembly. A startup check verifies that each request type has exactly one handler.
+- **Errors:** domain rule violations, *not found* and *forbidden by policy* are distinct exception types, mapped by the Api to RFC 9457 Problem Details.
+- **Cross-cutting concerns** (logging, correlation, timing) stay in ASP.NET Core middleware and the job runner.
 
 ## 7. Transaction boundaries
 
 | Situation | Boundary |
 |---|---|
-| Ordinary command | **One command = one transaction = (normally) one aggregate.** `SaveChangesAsync` once. Optimistic concurrency through PostgreSQL `xmin` (PERSISTENCE_DESIGN §5) |
-| Command that mixes EF Core and raw SQL | One explicit database transaction opened by the command handler through a port; committed once |
-| Bulk revision import | **Staged.** (1) Create the revision (*importing*). (2) Write content in batches, each batch its own transaction, with a checkpoint. (3) Validate. (4) Publish in one short transaction that flips the status, sets the text version's current revision and supersedes the old one. Readers only ever see *published* revisions, so partial imports are invisible. A restart resumes from the checkpoint or discards the partial content and retries (IMP-07) |
-| Cross-module workflow (import, derivation) | A sequence of module commands, each idempotent, driven by Ingestion or a job. If a step fails, the job retries from the last completed step |
-| Exception: atomic visibility across modules | Allowed only for publication steps that must appear together. Several module commands then run inside one explicit transaction on the shared connection (single database, PERSISTENCE_DESIGN §3). Rare and documented per use |
-| Derived data (projections, attestations, search, embeddings) | Rebuilt by idempotent jobs keyed by revision and method version. Never part of the authentic-content transaction |
+| Ordinary command | One command, one `SaveChangesAsync`. Optimistic concurrency through PostgreSQL `xmin` |
+| Business operation across areas | One transaction through the single DbContext (§4) |
+| Import of a revision | **Checkpointed and idempotent** (D-093): the revision is created as *importing*; content is inserted in batches (EF Core batching), each batch committed with a checkpoint; validation; then **one short transaction publishes** it. Readers only see published revisions. A restart resumes from the checkpoint or discards the partial revision and retries (IMP-07) |
+| Derived data (attestations, search data, embeddings) | Recomputed from the published revision by idempotent steps; never part of the authentic-content transaction |
 
-## 8. Read-model strategy
+## 8. Read models
 
-- **No separate read database** (D-079). Read models are queries, views and a few derived tables in the same PostgreSQL database.
-- **Derived tables kept up to date by jobs:** `EffectiveUsage` (Sources), segment projections (Corpus), attestation records (Textual History), search projections (Search), embeddings (Analysis). All are regenerable.
-- **No materialized views or caches** until the INF-16 baseline shows a need.
-- **Keyset pagination** by segment sequence for reading, never `OFFSET` over large tables.
-- **Rights-aware queries:** read models that return text join the effective-usage view, so a restricted version never leaks into a list, a search result or an AI candidate set (PROVENANCE_AND_RIGHTS §6).
-- **Example — reader page:** one query returns the division header and the page of segments (key, sequence, content JSON, locators) for the published revision of one text version, plus the version label and rights display data. No aggregate is loaded (TEXT_STORAGE_STRATEGY §7).
+- No separate read database (D-079, D-088). Read models are LINQ projections or SQL queries over the same tables.
+- **No database views to simulate boundaries** (D-089). A view is used only if it makes a specific query simpler.
+- Keyset paging by segment sequence for the reader.
+- Rights-aware queries join the small usage-verdict table, so restricted versions never appear in lists, search results or AI candidate sets (PROVENANCE_AND_RIGHTS §6).
+- No caches or materialized views until the INF-16 baseline shows a need.
 
-## 9. Permission enforcement (Application layer)
+## 9. Policies and authorization
 
-- **Rights gate:** `IUsageGate.Ensure(revisionIds, use)` is called by every handler or job that stores, displays publicly, indexes, embeds, sends to an LLM or exports text. It reads `EffectiveUsage` and throws a *forbidden by rights* exception with the reason (PROVENANCE_AND_RIGHTS §6).
-- **Administrative exposure before Phase 2:** import and administrative commands are reachable only through the local-only CLI or a configuration-disabled admin surface (R-13, SEC-01). The public API is read-only.
-- **Phase 2 authorization** (SEC-08) is added as an `ICurrentPrincipal` port checked in command handlers. No domain redesign is needed because no domain type assumes a single user (D-054, INF-18).
+- **Rights policy:** an application service (`UsagePolicyService`, using the domain `UsagePolicy`) is called before storing, reading, indexing, embedding, sending to an LLM or exporting text (PROVENANCE_AND_RIGHTS §5–§6). Unknown rights are denied (D-093).
+- **Administrative exposure before Phase 2:** imports and curation run through the Api's local-only command-line verbs or a configuration-disabled admin surface (R-13, SEC-01). The public API is read-only.
+- **Phase 2 authorization** (SEC-08) is added in handlers through a current-user service. No domain type assumes a single user (D-054).
 
-## 10. Background work
+## 10. Background processing
 
-The platform job runner (R-05: PostgreSQL job table, `FOR UPDATE SKIP LOCKED`, leases, hosted workers in the API process) executes module-defined job types. Each job handler is an Application-layer use case:
+- Introduced when the first background use case exists: **M08 imports** (D-093). Until then nothing runs in the background.
+- **[R] R-37:** a PostgreSQL job table (claimed with `FOR UPDATE SKIP LOCKED`, with a lease for crash recovery) and one hosted worker inside the Api process (Infrastructure `Background/`). The first job type is the checkpointed import (acquire → parse → validate → write → publish → derive). Further job types (embeddings in M11) are added when needed. A separate worker host would be a sixth project or a second deployable and needs a decision (D-085).
 
-| Job type | Owning module |
+## 11. Keeping the rules honest (no unit tests, D-019)
+
+- **Project references** enforce the Onion direction between the five projects.
+- **A package check** in the verification script fails if Domain references EF Core, Npgsql, ASP.NET Core or an AI SDK; if Application references Npgsql, Dapper, ASP.NET Core or an AI SDK; or if MediatR appears anywhere (INF-04).
+- **Code review** keeps the area guidance of §3.2.
+- **Integration tests** where a risk justifies them (D-050): imports, attestation derivation, reference resolution, alignment and the rights policy. Each names its risk (OQ-52 for where they live).
+
+## 12. Simplicity review (owner checklist)
+
+| Question | Answer |
 |---|---|
-| Acquire dataset version; run import | Ingestion |
-| Build segment projections; compute character counts | Corpus |
-| Derive attestations | Textual History |
-| Recompute effective usage | Sources |
-| Build search projections | Search |
-| Generate embeddings; run analysis | Analysis |
+| 1. Can this be implemented with the five approved projects? | **Yes.** Areas are folders; migrations, adapters, jobs and the Mediator live in existing projects; the admin verbs live in the Api |
+| 2. Can it run against one PostgreSQL database? | **Yes.** One database, one DbContext, one schema (R-33) |
+| 3. Does it work without distributed infrastructure? | **Yes.** No broker, cache or extra service. An external AI runtime from M11 is a tool, not a business service (D-092) |
+| 4. Are the abstractions justified? | **Yes, with one open point:** `IAppDbContext` (Onion boundary, OQ-53), PostgreSQL query services (keep provider SQL out of Application), `IFileStore` (D-034), source adapters (one per format, IMP-01). Nothing else is planned |
+| 5. Can another experienced .NET developer understand it without studying a module framework? | **Yes.** It is a standard layered solution with feature folders, EF Core and a small Mediator |
+| 6. Can one useful vertical slice be built without infrastructure for future features? | **Yes.** For example: one open-licence Greek edition and one translation of John, imported, stored and readable with the Translations section. That needs only Sources, Library and Corpus, plus one adapter. Textual History, jobs beyond the import, search and AI come later |
 
-## 11. Keeping the boundaries honest (no unit tests, D-019)
+**Unavoidable constraints that remain:** the rights policy must exist before the first import (D-028, D-084, D-093), and witness transcriptions need structured `jsonb` content (D-091). Both are kept small.
 
-- **Project references** enforce layers and the module graph at compile time.
-- An **automated dependency check** (a script run in verification, M06) lists project and package references and fails if a Domain project references EF Core, ASP.NET Core or an AI SDK, if MediatR appears anywhere (INF-04), or if a module references a module that is not upstream of it.
-- **Integration tests where risk justifies them** (D-050): the import pipeline, attestation derivation, reference resolution, alignment and the rights gate. Each names the risk it covers.
+## 13. What changed from the first M03 design
 
-## 12. Trade-offs
-
-| Choice | Benefit | Cost |
+| First design (Claude recommendation) | Now | Basis |
 |---|---|---|
-| Seven business modules (two arrive later) | Clear owners for the core rules (rights, attestation) | More projects; mitigated by three projects per module and a small shared kernel |
-| Foreign keys across schemas in the dependency direction | Referential integrity of evidence and provenance | Module extraction would need these constraints dropped |
-| Published views for cross-module reads | Efficient joins without exposing base tables | Views are contracts that need migrations and review |
-| Durable jobs instead of in-process events | Recovery after restart, retries, no hidden coupling | Follow-up data is eventually consistent; the UI shows *pending* states |
-| Minimal `IUnitOfWork` port | Keeps EF Core out of Application (D-078) | One thin interface |
+| Three projects per module, contracts in each module's Application project | Five projects, areas as folders | D-085, D-086 (R-20 superseded) |
+| Cross-module calls only through the Mediator | Direct code; the Mediator only for use cases | D-088, D-090 |
+| Cross-module reads only through published views | Read-only joins across areas | D-089, D-090 |
+| Foreign keys only from "downstream" to "upstream" modules | Foreign keys used normally | D-089 |
+| One PostgreSQL schema per module; model contributors | One schema; `ApplyConfigurationsFromAssembly` | D-089, R-33 (R-21 superseded) |
+| Repository port per aggregate plus `IUnitOfWork` | `IAppDbContext` and a few query services | D-088, R-32 |
+| Separate Migrations and CLI projects; separate migrator image | Migrations in Infrastructure; `migrate` verb of the Api image | D-085, D-092 (R-29 superseded) |
+| Chained job types; recompute-rights job | One checkpointed import job; rights recomputed synchronously | D-093, R-35, R-37 |
+| Npgsql `COPY` for bulk content | EF Core batched inserts first | D-093 |
+| Search depends on Analysis | Search independent of Analysis | D-093 |

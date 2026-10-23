@@ -1,6 +1,6 @@
 # Initial Corpus — Recommended MVP Corpus (M02 final, Prompt 02E)
 
-**Date:** 2026-10-23 · **Status:** **recommendation for owner approval (OQ-13).** This is not an approved decision, and **no dataset is authorized for ingestion by this document.** Recommendations are marked **[R]**.
+**Date:** 2026-10-23 · **Status:** **approved by the owner as the target MVP scope (D-097, resolving OQ-13).** It is **not** a blanket import authorization: **no dataset is authorized for ingestion by this document.** Each dataset is imported only after its rights evaluation and usage authorizations are recorded, and OQ-40–OQ-44 still block the affected datasets. Recommendations are marked **[R]**.
 Related: [SOURCE_CATALOG](SOURCE_CATALOG.md) · [LICENSING_ASSESSMENT](LICENSING_ASSESSMENT.md) · [LANGUAGE_COVERAGE](LANGUAGE_COVERAGE.md) · [TEXTUAL_VARIANTS_CASE_STUDIES](TEXTUAL_VARIANTS_CASE_STUDIES.md) · [SOURCE_FORMAT_ANALYSIS](SOURCE_FORMAT_ANALYSIS.md) · [DOMAIN_IMPLICATIONS](DOMAIN_IMPLICATIONS.md) · [DECISIONS D-059, D-070, D-074, D-076](../DECISIONS.md)
 
 ## 1. Planning assumptions (from Prompt 02E §1; not approved decisions)
@@ -19,13 +19,13 @@ These assumptions are **not** permission to ingest. **The MVP is not Phase 1 com
 
 | Level | Meaning |
 |---|---|
-| **R1 Ingestion-ready once the owner approves the corpus** | Licence verified; no further permission needed |
+| **R1 Ingestion-ready once the owner authorizes the dataset** | Licence verified; only the owner's per-dataset authorization at import is needed (D-097) |
 | **R2 Research-ready; ingestion needs a permission or an owner decision** | Usable in principle; a named condition is open |
 | **R3 Reference only** | Cited as evidence or locators; text not ingested |
 | **R4 Catalogue only** | Recorded; not ingested |
 | **EX** | Excluded by D-076 |
 
-**No dataset is authorized for actual ingestion until the owner approves this corpus (OQ-13)** and the permissions listed in §6 are in place for R2 items.
+**No dataset is authorized for actual ingestion until its own rights record and usage authorizations are recorded** (D-097: the corpus is approved as a target scope only) and the permissions listed in §6 are in place for R2 items.
 
 ## 3. Christianity
 
@@ -131,7 +131,7 @@ These assumptions are **not** permission to ingest. **The MVP is not Phase 1 com
 | CBETA (IC-B3) | Owner acceptance of the non-commercial and share-alike terms (CBETA confirmation optional) |
 | Bingenheimer (IC-B4), Ṭhānissaro (IC-B6), Barkovskyi (fallback) | Owner acceptance of the non-commercial terms |
 | PTS (IC-B2) | PTS clarification. Until then, locators only |
-| R1 datasets | Only the owner's approval of this corpus |
+| R1 datasets | Only the owner's per-dataset authorization at import (the corpus scope is approved by D-097) |
 
 ## 7. Not complete
 

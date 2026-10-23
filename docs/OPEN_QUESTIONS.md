@@ -1,6 +1,6 @@
 # Open Questions — ReligionTexts
 
-**Status:** v1.6 (M03, Prompt 03A) · **Last updated:** 2026-10-23
+**Status:** v1.7 (M03, owner decision "Simplify the Monolith") · **Last updated:** 2026-10-23
 Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
 
 ## 1. How to use this document
@@ -26,6 +26,10 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
   - OQ-04 is resolved by the owner's architecture requirements (D-081, D-079).
   - Model recommendations are ready for OQ-06–OQ-12, OQ-16, OQ-17, OQ-25, OQ-30, OQ-35 and OQ-36 (R-20–R-30, [docs/architecture/](architecture/DOMAIN_MODEL.md)). They are **not decided** until the owner signs off M03.
   - OQ-45–OQ-51 were added.
+- **Owner decision "Simplify the Monolith" (2026-10-23, D-085–D-097):**
+  - Resolved: OQ-13 (→ D-097, target MVP scope only), OQ-45 (→ D-094), OQ-46 (→ D-095), OQ-47 (→ D-096), OQ-51 (→ D-085); OQ-06 in principle (→ D-089).
+  - Partly resolved: OQ-50 (→ D-092: migrations from the application image, never at API startup).
+  - Added: OQ-52 (integration-test project) and OQ-53 (EF Core in Application).
 - What blocks the next work, and the near-term shortlist, are in §2.1–§2.3.
 
 ## 2. Summary
@@ -34,17 +38,17 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 |---|---|---|
 | OQ-01 | Exact .NET version | M04 |
 | OQ-02 | Blazor hosting model | M04 |
-| OQ-03 | API contract sharing | M04 |
+| OQ-03 | API contract sharing (no shared contracts project without approval, D-085) | M04 |
 | OQ-04 | Data access approach (**resolved → D-081, D-079**) | Done |
-| OQ-05 | Background job mechanism | M04 |
-| OQ-06 | Database schema organization (**M03 recommendation: R-21**) | M03 sign-off; M04 |
+| OQ-05 | Background job mechanism (recommendation: R-37) | M04 |
+| OQ-06 | Database schema organization (**resolved in principle → D-089**; recommendation R-33) | M04 (confirm) |
 | OQ-07 | Work granularity and collections (**M03 recommendation: R-23**) | M03 sign-off |
 | OQ-08 | Canon and community modeling scope (**M03 recommendation: R-23**) | M03 sign-off |
 | OQ-09 | Reference schemes, stable IDs, versification (**M03 recommendation: R-27**) | M03 sign-off |
 | OQ-10 | Historical date representation (**M03 recommendation: R-07, R-30**) | M03 sign-off |
 | OQ-11 | Character count definition (R-08; per projection, see OQ-47) | M03 sign-off |
 | OQ-12 | Text alignment strategy (**M03 model recommendation: R-27**) | M03 sign-off (model), M08 |
-| OQ-13 | Initial corpus selection (**M02 recommendation ready** → research/INITIAL_CORPUS.md) | Owner approval |
+| OQ-13 | Initial corpus selection (**resolved → D-097**: target MVP scope, not a blanket import authorization) | Done; per-dataset authorization at import (M08) |
 | OQ-14 | Licensing policy and deployment mode (**resolved → D-054, D-074**) | Done. Exposure rules are applied before any public deployment. |
 | OQ-15 | Editorial content: authorship and sourcing (**resolved → D-051**) | Done |
 | OQ-16 | Localized bibliographic metadata (model in DOMAIN_MODEL §5.1) | M03 sign-off (model), M07 |
@@ -76,22 +80,24 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-42 | AI processing of non-commercial sources (VRI, CBETA, …) | Before Buddhist AI processing (M11) |
 | OQ-43 | INTF contact for NTVMR retrieval | Before M08 imports |
 | OQ-44 | Commercial outlook | Before any business-model change or public deployment |
-| OQ-45 | Which use governs private local reading | M03 sign-off / M07 |
-| OQ-46 | Display of rule-derived *absent where text survives* before review | M03 sign-off / M08 |
-| OQ-47 | Character count for transcriptions with several reading layers | M03 sign-off / M08 |
+| OQ-45 | Which use governs private local reading (**resolved → D-094**) | Done |
+| OQ-46 | Display of rule-derived *absent where text survives* before review (**resolved → D-095**) | Done |
+| OQ-47 | Character count for transcriptions with several reading layers (**resolved → D-096**) | Done |
 | OQ-48 | Database key types | M04 / M07 |
 | OQ-49 | Host storage locations for source files and backups | M06 |
-| OQ-50 | Migration execution in local development; database roles | M04 / M06 |
-| OQ-51 | Backend solution granularity (projects per module) | M04 |
+| OQ-50 | Migration execution in local development; database roles (**partly resolved → D-092**) | M04 / M06 |
+| OQ-51 | Backend solution granularity (**resolved → D-085**: five production projects) | Done |
+| OQ-52 | Where justified integration tests live (non-production project) | M06 / M08 |
+| OQ-53 | May Application reference the provider-independent EF Core package? | M04 |
 
 ### 2.1 What blocks the next work (updated at the end of M02, 2026-10-23)
 
 | Next work | Blocking questions | What the owner needs to provide |
 |---|---|---|
 | ~~M02: source and licensing research~~ | **Completed** (Prompts 02A–02E) | — |
-| **M03**: domain model | **Design delivered in Prompt 03A** ([docs/architecture/](architecture/DOMAIN_MODEL.md)). Recommendations R-20–R-30 cover OQ-06–OQ-12, OQ-16, OQ-17, OQ-25 (model), OQ-30 (model), **OQ-35**, **OQ-36**; new OQ-45–OQ-47 | **Owner sign-off** of R-20–R-30 and answers to OQ-45–OQ-47 (M03 acceptance criterion 4). **Licensing questions do not block M03** |
-| **M04/M05**: architecture and prototype | OQ-01, OQ-02, OQ-19, OQ-24 (and OQ-21–OQ-23 for M05) | Approval of the M04 proposals |
-| **M08**: imports of the initial corpus | **OQ-13** (corpus approval); for restricted datasets **OQ-40, OQ-41, OQ-42, OQ-43** | Approval of the corpus and the permission decisions. Restricted datasets stay blocked until then |
+| **M03**: domain model | **Design delivered and simplified** (D-085–D-097, [docs/architecture/](architecture/DOMAIN_MODEL.md)). OQ-45–OQ-47 resolved. Remaining recommendations: R-23, R-24, R-25 (with D-095), R-27, R-30, R-31–R-39 | **Final owner sign-off** of those recommendations (M03 acceptance criterion 4). **Licensing questions do not block M03** |
+| **M04/M05**: architecture and prototype | OQ-01, OQ-02, OQ-03, OQ-19, OQ-24, OQ-53 (and OQ-21–OQ-23 for M05) | Approval of the M04 proposals |
+| **M08**: imports of the initial corpus | Corpus scope fixed by **D-097**; per-dataset rights records and authorizations; for restricted datasets **OQ-40, OQ-41, OQ-42, OQ-43** | Authorization of each dataset when it is imported. Restricted datasets stay blocked until their questions are settled |
 
 **M02 is complete as research.** Unresolved permissions are recorded and block only the ingestion of the affected datasets (Prompt 02E §8).
 
@@ -99,8 +105,8 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 
 | Needed by | Questions |
 |---|---|
-| M04 (architecture) | OQ-03, OQ-05, OQ-06 (confirm), OQ-25, OQ-28 (target hardware), OQ-29 (topology), OQ-48, OQ-50, OQ-51 |
-| M06 (bootstrap) | OQ-49, OQ-50 (roles) |
+| M04 (architecture) | OQ-03, OQ-05, OQ-06 (confirm), OQ-25, OQ-28 (target hardware), OQ-29 (topology), OQ-48, OQ-50, OQ-53 |
+| M06 (bootstrap) | OQ-49, OQ-50 (roles), OQ-52 |
 | M05 (prototype) | OQ-18, OQ-21, OQ-22, OQ-23 |
 | M10 (search) | OQ-26, OQ-27 |
 | M11–M12 (AI) | OQ-28 (models), OQ-29 (runtime), OQ-30, OQ-31 (localization mechanism) |
@@ -111,18 +117,16 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 
 ### 2.3 Near-term shortlist (priority order)
 
-1. **OQ-13**: approve the recommended MVP corpus ([research/INITIAL_CORPUS.md](research/INITIAL_CORPUS.md)).
-2. **OQ-42**: AI processing of VRI and CBETA texts (decide, or ask the rights holders).
-3. **OQ-43**: contact the INTF before NTVMR retrieval.
-4. **OQ-40**: PTS clarification (or locators only).
-5. **OQ-38**: Phase 1 completion criteria, based on the M02 availability report.
-6. **OQ-35**: physical modelling of parallel discourses, under D-071 (M03).
-7. **OQ-07**: what counts as a "work" (M03).
-8. **OQ-09**: reference schemes, physical locators and stable identifiers, including derived Pali/Chinese segmentation (M03).
-9. **OQ-36**: exact attestation status rules (M03).
-10. **OQ-10**: historical date model (M03).
+1. **M03 sign-off:** R-23, R-24, R-25, R-27, R-30 and R-31–R-39 (covering OQ-07, OQ-09, OQ-10, OQ-12, OQ-35, OQ-36).
+2. **OQ-53**: EF Core in Application (M04).
+3. **OQ-02, OQ-03**: Web hosting and API contracts within the five projects (M04).
+4. **OQ-42**: AI processing of VRI and CBETA texts (decide, or ask the rights holders).
+5. **OQ-43**: contact the INTF before NTVMR retrieval.
+6. **OQ-40**: PTS clarification (or locators only).
+7. **OQ-38**: Phase 1 completion criteria, based on the M02 availability report.
+8. **OQ-48, OQ-50, OQ-52**: keys, database roles, integration-test project (M04–M06).
 
-Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), OQ-16 (localized metadata), OQ-39 (terminology review).
+Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (localized metadata), OQ-39 (terminology review), OQ-49 (host paths).
 
 ## 3. Questions
 
@@ -143,6 +147,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
 - **Decide by:** M04, before the M05 prototype, so the prototype is not throwaway.
 
 #### OQ-03 · API contract sharing
+- **Constraint (D-085, D-087):** a shared `Contracts` assembly would be a sixth production project and needs owner approval. The remaining options are request and response models inside Web (hand-written, or generated from the Api's OpenAPI document), or Web referencing Application, which would put Domain types and EF Core into the browser bundle. **Recommended:** models inside Web, checked against the OpenAPI document ([ONION_CQRS_MODULES §2.2](architecture/ONION_CQRS_MODULES.md)).
 - **Why it matters:** keeps the frontend and backend contracts in sync without leaking domain logic into the frontend.
 - **Alternatives:**
   - a shared `Contracts` assembly (DTOs only);
@@ -169,6 +174,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
 - **Decide by:** M04. Needed by M08.
 
 #### OQ-06 · Database schema organization
+- **Status: Resolved in principle → D-089.** One database and one initial DbContext; schemas only when useful, never one per module by rule; no views or cross-schema indirection to simulate boundaries. **Recommended (R-33):** a single `public` schema. The earlier recommendations below (schema per module, R-21) are superseded and kept for context.
 - **Why it matters:** module boundaries in a modular monolith and the clarity of migrations.
 - **Alternatives:** one PostgreSQL schema per module; a single schema with table prefixes; a single schema without prefixes.
 - **Recommended default:** **one schema per module** (for example `catalog`, `texts`, `ingestion`, `search`, `analysis`, `jobs`), with snake_case naming and cross-module references by identifier only.
@@ -228,6 +234,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-02 and OQ-19 (M04), O
 ### Sources and content
 
 #### OQ-13 · Initial corpus selection
+- **Status: Resolved → D-097.** The M02 corpus is approved as the **target MVP scope**, not as a blanket authorization to import every dataset. Each dataset is imported only after its rights evaluation and usage authorizations are recorded; OQ-40–OQ-44 still block the affected datasets; D-076 stays in force.
 - **M02 outcome (2026-10-23): recommendation ready, awaiting owner approval.** See [research/INITIAL_CORPUS.md](research/INITIAL_CORPUS.md).
   - Christianity: Gospel of John (P66, P75, 01, 03, 05; SBLGNT; RP2018; WEB, Synodal, Kulish/Puluj) and Gospel of Thomas (Coptic SCRIPTORIUM; Mattison).
   - Buddhism: MN 10 (VRI) ↔ MA 98 (CBETA), with SN 56.11 ↔ SA 379 as the fallback.
@@ -622,6 +629,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 ### Added in M03 (Prompt 03A): domain, persistence and deployment details
 
 #### OQ-45 · Which use governs private local reading
+- **Status: Resolved → D-094.** *PrivateReading* is a usage type separate from *PublicDisplay* and requires the appropriate storage and private-reading rights. D-084 now has nine uses. The scope of "private" is recommended in R-39 (the local operator only). The analysis below is kept for context.
 - **Why it matters:** D-084 lists eight uses but no separate "private reading". In the Phase 1 profile (local, private, D-054), reading a stored text is private research use. If it also required *public display*, datasets whose display terms are unclear could not even be read locally.
 - **Alternatives:**
   - (a) private reading requires *local storage* only; *public display* applies only to a public or multi-user profile;
@@ -630,6 +638,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Decide by:** M03 sign-off; needed by M07.
 
 #### OQ-46 · Display of rule-derived *absent where text survives* before review
+- **Status: Resolved → D-095.** Attestation status and review status are separate; unreviewed inferred findings are labelled **provisional**; *insufficient evidence* stays an evidence outcome. This replaces the earlier recommendation (b) below. The definition of "inferred" against direct observations is recommended in R-38.
 - **Why it matters:** M02 found that an empty verse container means *absent where corresponding text survives* only if the page context supports it, and that "automatic rules can propose it; a reviewer confirms" (TEXTUAL_VARIANTS_CASE_STUDIES §2.4, D-072).
 - **Alternatives:**
   - (a) show the proposed status with a visible *derived, not yet reviewed* marker and its evidence;
@@ -639,6 +648,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Decide by:** M03 sign-off; needed by M08.
 
 #### OQ-47 · Character count for transcriptions with several reading layers
+- **Status: Resolved → D-096.** Counts are specific to a text version and a reading layer; user-facing counts include displayed whitespace and punctuation; no complex counting infrastructure. Mechanism: TEXT_STORAGE_STRATEGY §3.5. The default layer per source is confirmed in M08.
 - **Why it matters:** a witness with corrections has more than one text (first hand, corrected). LIB-14 shows one count per text version.
 - **Alternatives:** the first-hand projection; the final (corrected) projection; both.
 - **Recommended default:** show the **first-hand** count (supplied text excluded), labelled with its layer, and offer the corrected count on request. Single-layer versions show their `base` count.
@@ -655,14 +665,36 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Decide by:** M06.
 
 #### OQ-50 · Migration execution in local development; database roles
-- **Alternatives (execution):** a one-off `migrator` Compose service only; additionally a Development-only opt-in flag that lets the API apply migrations at startup; manual `dotnet ef database update` only.
-- **Recommended default:** the `migrator` service plus manual updates for IDE work; **no** automatic migration in the API, also in Development, so local practice matches deployment (D-083).
+- **Status: Partly resolved → D-092.** A one-off migration process may use the backend image (no separate project or image), and migrations are never applied during normal API startup. **Still open:** whether the local `docker compose up` runs `migrate` automatically before `api` or migrations stay a separate explicit command, and the database roles.
+- **Alternatives (execution):** explicit `docker compose run --rm migrate` before `up`; `migrate` as a dependency of `api` in local Compose (`service_completed_successfully`); manual `dotnet ef database update` for IDE work.
+- **Recommended default:** the explicit command, plus manual updates for IDE work, so local practice matches deployment ([DOCKER_DEPLOYMENT §6](architecture/DOCKER_DEPLOYMENT.md), R-36).
 - **Roles:** an owner role for migrations (DDL) and an application role for the API (DML only).
 - **Decide by:** M04; implemented in M06.
 
 #### OQ-51 · Backend solution granularity
+- **Status: Resolved → D-085.** Exactly five production projects (Domain, Application, Infrastructure, Api, Web); modules are folders (D-086). The analysis below is kept for context.
 - **Alternatives:** Domain, Application and Infrastructure projects per module (compiler-enforced Onion rules); one project per module with folders (fewer projects, rules enforced only by review and scripts); a separate Contracts project per module in addition.
-- **Recommended default:** three projects per module, contracts as the public namespace of Application ([ONION_CQRS_MODULES §3.2](architecture/ONION_CQRS_MODULES.md)).
+- **Recommended default (superseded by D-085):** three projects per module, contracts as the public namespace of Application.
+- **Decide by:** done.
+
+### Added with the owner decision "Simplify the Monolith" (2026-10-23)
+
+#### OQ-52 · Where justified integration tests live
+- **Why it matters:** D-085 allows exactly five **production** projects. D-050 allows integration tests where a functionality or data-integrity risk justifies them (for example imports, attestation derivation, the rights policy). An integration test needs code that runs against a real PostgreSQL. Unit-test projects stay excluded (D-019).
+- **Alternatives:**
+  - (a) one non-production integration-test project, created only when the first justified test is written;
+  - (b) integration checks as scripts against the running stack (`.http` files, PowerShell), with no test project;
+  - (c) test commands inside the Api host (not recommended: test code in production).
+- **Recommended default:** (b) until a risk needs assertions that scripts cannot express well; then (a), with the owner's approval and with every test naming the risk it covers (INF-12).
+- **Decide by:** M06 (approach), M08 (first data-integrity risks).
+
+#### OQ-53 · May Application reference the provider-independent EF Core package?
+- **Why it matters:** D-088 says that EF Core is already an appropriate persistence abstraction and that there should be no repository per entity, and the handlers live in Application (D-085). The simplest way to satisfy both is an `IAppDbContext` interface in Application exposing `DbSet<T>`, which needs the `Microsoft.EntityFrameworkCore` package in Application. D-078 says that Application stays independent of infrastructure **implementations**. The provider (Npgsql), PostgreSQL SQL and Dapper would stay in Infrastructure. INF-03's acceptance criterion says "Domain and Application projects reference no infrastructure or web packages", and its wording would need an update.
+- **Alternatives:**
+  - (a) Application references `Microsoft.EntityFrameworkCore` only; handlers use `IAppDbContext` (R-32);
+  - (b) Application defines a few task-specific persistence interfaces, implemented with EF Core in Infrastructure; no EF Core package in Application;
+  - (c) command and query handlers that touch the database live in Infrastructure (conflicts with D-085's placement of handlers in Application).
+- **Recommended default:** (a), the least code for the first slice. If (a) is chosen, INF-03's acceptance wording is updated to "Domain references no infrastructure, web or AI packages; Application references no database provider, web framework or AI SDK".
 - **Decide by:** M04.
 
 ## 4. Tensions found in the brief and how the documents resolve them
