@@ -1,6 +1,6 @@
 # Decision Register — ReligionTexts
 
-**Last updated:** 2026-10-22
+**Last updated:** 2026-10-23
 Related: [TECHNICAL_CONSTRAINTS](TECHNICAL_CONSTRAINTS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 This register is the **authoritative list of approved decisions**. Approved decisions are binding for all implementation work.
@@ -15,8 +15,8 @@ This register is the **authoritative list of approved decisions**. Approved deci
 - Decisions are never edited silently. To change one, add a new decision that supersedes it, give the rationale, and set the old entry to *Superseded by D-xxx*.
 - Provisional recommendations (section 2) are **not** decisions. They become decisions only when the owner approves them.
 - **Only the owner approves decisions** (brief §15, Rule 22). Claude never adds an approved architectural decision on its own. It proposes one as *Proposed* in this register or as a recommendation (R-xx), then waits for the owner.
-- The "Source" column refers to the owner's initial brief ("Prompt 01", given as §x) or to the owner's follow-up decisions in **Prompt 01A** ("P01A"), **Prompt 02A** ("P02A") and the **final clarifications before M02** ("CLR").
-- D-001–D-020 follow the numbering of the brief's required decisions. D-021–D-047 record further statements from the same brief. In the Prompt 01A review, each of them was re-checked against the brief's wording, and the corrections are listed in §3. D-048–D-057 record owner decisions from Prompt 01A. D-058 onward record owner decisions from Prompt 02A.
+- The "Source" column refers to the owner's initial brief ("Prompt 01", given as §x) or to the owner's follow-up decisions in **Prompt 01A** ("P01A"), **Prompt 02A** ("P02A"), the **final clarifications before M02** ("CLR") and the **owner decision on SuttaCentral sources** of 2026-10-23 ("OD-SC").
+- D-001–D-020 follow the numbering of the brief's required decisions. D-021–D-047 record further statements from the same brief. In the Prompt 01A review, each of them was re-checked against the brief's wording, and the corrections are listed in §3. D-048–D-057 record owner decisions from Prompt 01A. D-058–D-067 record owner decisions from Prompt 02A, and D-068–D-075 the final clarifications before M02. D-076 records the owner decision on SuttaCentral sources.
 - The Rationale column explains a decision. Where the brief gives no reason, it is a neutral summary and adds no requirements.
 
 ## 1. Approved decisions
@@ -98,6 +98,7 @@ This register is the **authoritative list of approved decisions**. Approved deci
 | D-073 | **Word-level analysis (OQ-37):** word-level translation analysis stays in the domain and architectural requirements. The full functionality is built **after** the foundational witness and translation comparison capabilities, unless later planning justifies an earlier, limited implementation. | Product / Planning | Foundations first, without losing the capability | Approved | CLR §6 |
 | D-074 | **Licensing research policy (OQ-14):**<br>• Prioritize **public domain, CC0 and CC BY** sources, under their conditions.<br>• Evaluate **CC BY-SA, CC BY-NC and special licenses individually**.<br>• Sources with **unclear rights may be catalogued but are not ingested** without a sufficient legal basis.<br>• Assess **AI processing, storage, public display and redistribution separately** for each source. | Legal / Data | A clear, conservative basis for M02 | Approved | CLR §7 |
 | D-075 | **Localization terminology:** the proposed Ukrainian and Russian terms for textual criticism remain reviewable. Provisional technical translations are never presented as final, approved terminology (OQ-39). | Localization | Specialist terms need review | Approved | CLR §8 |
+| D-076 | **SuttaCentral and Bilara data sources are excluded** from the ingested corpus.<br>• **Covered:** SuttaCentral/Bilara root texts; translations distributed through SuttaCentral; SuttaCentral-specific parallel mappings and curated datasets, including `sc-data`. Copies or mirrors that simply redistribute these datasets are also avoided.<br>• **Not ingested** for reading, search indexing, embeddings, RAG or AI analysis.<br>• **SuttaCentral is not asked for permission.** Independent alternatives are used instead, for example the Sri Lanka Tripitaka Project, Ancient Buddhist Texts, the Vipassana Research Institute, CBETA, and other suitably licensed academic repositories. Each must have verified provenance, licence, AI-use permissions and machine-readable availability (D-074).<br>• **The MN 10 ↔ MA 98 comparison is kept.** Its texts come from independent sources, and the parallel is supported by independent scholarly references, not by SuttaCentral's parallel metadata. A different verified Pali–Chinese parallel may be used for the initial MVP if necessary.<br>• Earlier SuttaCentral research is kept as historical findings, marked as excluded from acquisition. | Legal / Data | Respects the explicit requests of SuttaCentral and its translators against AI use. ReligionTexts is an AI-assisted platform. | Approved | OD-SC |
 
 ## 2. Provisional recommendations (not approved)
 
@@ -135,3 +136,4 @@ These are proposals from M01. Each links to the open question where the owner de
 | 2026-10-22 | D-048–D-057 added. R-15 adopted. R-09 partly adopted. R-17–R-19 added. | Prompt 01A owner decisions |
 | 2026-10-22 | D-058–D-067 added. **D-023 superseded** by D-059 (Phase 1: Christianity and Buddhism) and D-061 (Phase 2: Judaism-related scope and Hinduism). D-024 and D-034 annotated. R-10 and R-14 revised for the new scope. | Prompt 02A owner decisions |
 | 2026-10-22 | D-068–D-075 added. OQ-14, OQ-35, OQ-36 and OQ-37 resolved (OQ-35 and OQ-36 in principle; details in M02 and M03). The earlier proposal to treat a documented availability gap as meeting a Phase 1 criterion is **rejected** by D-070. | Final clarifications before M02 |
+| 2026-10-23 | D-076 added: SuttaCentral and Bilara datasets are excluded from acquisition. Independent sources are required for the Buddhism corpus and for the MN 10 ↔ MA 98 comparison. | Owner decision on SuttaCentral sources (OD-SC) |

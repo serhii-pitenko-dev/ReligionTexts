@@ -1,7 +1,14 @@
 # Buddhism Chronology — Transmission, Manuscripts, Translations, Editions (M02, Prompt 02C)
 
 **Research date:** 2026-10-23 · **Status:** research findings for owner review. These are **not approved decisions**. Recommendations are marked **[R]**.
-Related: [BUDDHIST_SOURCES.md](BUDDHIST_SOURCES.md) · [BUDDHIST_PARALLELS.md](BUDDHIST_PARALLELS.md) · [DECISIONS D-063, D-065, D-072](../DECISIONS.md) · [REQUIREMENTS LIB-10, TL-03, TL-04, TL-05](../REQUIREMENTS.md)
+Related: [BUDDHIST_SOURCES.md](BUDDHIST_SOURCES.md) · [BUDDHIST_PARALLELS.md](BUDDHIST_PARALLELS.md) · [DECISIONS D-063, D-065, D-072, D-076](../DECISIONS.md) · [REQUIREMENTS LIB-10, TL-03, TL-04, TL-05](../REQUIREMENTS.md)
+
+> **Note after D-076 (2026-10-23).** D-076 excludes SuttaCentral and Bilara **datasets** from acquisition.
+> - Some entries below cite statements found in SuttaCentral metadata: A1–A5 translation notes, W8 and E1–E10 edition data, E13. They are kept as **historical research references**, not as data to import.
+> - **[R]** Before any of these dates is shown in the timeline (TL-xx), confirm it from an independent source. Independent confirmations found so far:
+>   - CBETA translator attributions (A1–A5, T1–T7);
+>   - the PTS edition data in the GRETIL headers (E1a, E1b);
+>   - Anālayo's publications.
 
 ## 1. Principles applied
 
@@ -79,7 +86,9 @@ The Islamabad Gāndhārī collection is described as providing "the earliest Ind
 
 | # | Edition | Date | Status | Source |
 |---|---|---|---|---|
-| E1 | Pali Text Society editions (roman script) | 1881–1992 (series range) | **V** | `sc-data/misc/root_edition.json` |
+| E1 | Pali Text Society editions (roman script) | 1881–1992 (series range) | **V** (SuttaCentral metadata, historical reference) | `sc-data/misc/root_edition.json` |
+| E1a | PTS *Majjhima-Nikāya* vol. I, ed. V. Trenckner (includes MN 10) | 1888 (reprinted 1948, 1964, 1979); digital input by the Dhammakaya Foundation 1989–1996; GRETIL file © 2015 | **V** (independent) | GRETIL `majjn1ou.htm` header (BUDDHIST_SOURCES BS-20) |
+| E1b | PTS *Saṃyutta-Nikāya* vol. V, ed. L. Feer (includes SN 56.11) | 1898 | **V** (independent) | GRETIL `samyu5ou.htm` header |
 | E2 | Chulachomklao Pāḷi Tipiṭaka (Siam) | 1893 (BE 2436) | **V** | same |
 | E3 | Chaṭṭhasaṅgīti Piṭaka (Sixth Council, Myanmar), 1st edition | 1952–1955 (BE 2496–2499) | **V** | same |
 | E4 | Buddhajayanti Tripiṭaka (Sri Lanka) | 1957–1989 | **V** | same |
@@ -104,14 +113,14 @@ The Islamabad Gāndhārī collection is described as providing "the earliest Ind
 **MN 10 (Pali)**
 - **C:** early oral discourse; no date established (C1, C2).
 - **W:** manuscripts not researched (W12).
-- **E:** PTS (E1), Sixth Council (E3), VRI (E9), Mahāsaṅgīti 2005 (E10).
+- **E:** PTS vol. I, 1888 (E1a), Sixth Council (E3), VRI (E9). The Mahāsaṅgīti (E10) is a historical reference only (D-076).
 - **Edition-level variation:** the noble-truths section differs between editions (BUDDHIST_PARALLELS E1).
 
 **MA 98 (Chinese)**
 - **C:** Indic original of unknown date. Its school affiliation is a scholarly attribution.
 - **T:** 397–398 CE (A1). This is a *terminus ante quem* for the Indic version that was translated, not a composition date.
 - **W:** Chinese manuscript witnesses appear only through edition sigla such as 聖 (date RS).
-- **E:** Taishō (E11), CBETA (E12), SuttaCentral Taishō (E13).
+- **E:** Taishō (E11) and CBETA (E12). The SuttaCentral Taishō (E13) is a historical reference only (D-076).
 
 **Relationship:** independently transmitted parallels (BUDDHIST_PARALLELS §1). The timeline must not suggest that MA 98 derives from MN 10, or the reverse.
 

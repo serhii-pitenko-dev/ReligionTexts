@@ -1,6 +1,6 @@
 # Open Questions — ReligionTexts
 
-**Status:** v1.3 (final clarifications before M02) · **Last updated:** 2026-10-22
+**Status:** v1.4 (owner decision on SuttaCentral sources) · **Last updated:** 2026-10-23
 Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
 
 ## 1. How to use this document
@@ -16,6 +16,7 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
   - OQ-37 (→ D-073).
 
   They also added OQ-38 (Phase 1 completion criteria) and OQ-39 (terminology review).
+- **The owner decision of 2026-10-23** (D-076) excludes SuttaCentral and Bilara datasets. OQ-13 now carries this source constraint.
 - What blocks M02 and the early architecture work, and the near-term shortlist, are in §2.1–§2.3.
 
 ## 2. Summary
@@ -209,6 +210,7 @@ Next in line: OQ-16 (localized metadata), OQ-28 (target hardware), OQ-39 (termin
 | Dhammapada (Pali), with the Gāndhārī Dharmapada and other parallel collections where available | Sutta Piṭaka (Khuddaka Nikāya); Gāndhārī witness | Collection → vagga → verse | A verse collection; Gāndhārī in romanized or Kharoṣṭhī form |
 | A short foundational Mahāyāna sūtra in Sanskrit and Chinese (for example the Heart Sutra), after the first slice works | Selected Mahāyāna sūtra (introduced incrementally) | Short text; several ancient versions | Sanskrit and Chinese versions side by side |
 
+- **Source constraint (D-076, 2026-10-23):** SuttaCentral and Bilara datasets are excluded. This covers their root texts, the translations they distribute, their parallel mappings and `sc-data`, and mirrors of these datasets. Pali, Āgama and parallels data for these candidates must come from independent sources with verified provenance, licence and AI-use permissions. Parallels must be supported by independent scholarly references.
 - **Sub-questions for the owner:**
   - Which non-canonical Gospels count as "Gospels" and are "available"? For example: sayings and narrative gospels, infancy gospels, Nag Hammadi texts titled "Gospel", fragmentary unknown gospels. **Recommended:** texts that are traditionally titled or scholarly classified as gospels, with the classification source recorded.
   - Which witnesses come first? **Recommended:** those with machine-readable transcriptions under usable licenses, starting with witnesses relevant to the chosen passages.
