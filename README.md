@@ -19,7 +19,8 @@ It is a **research tool, not a devotional application**, and it is **evidence-fi
 >
 > Milestone **M04 — Technical architecture** is **in progress**. M04A delivered the [implementation blueprint](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice: one demonstration work and edition, stored in PostgreSQL, served by a CQRS query and shown in a basic en/uk/ru reader. The owner approved the blueprint as the implementation baseline, and it is implemented one step at a time:
 > - **Step 1** (solution foundation, Prompt 04B): completed. `ReligionTexts.sln` holds exactly five production projects with the approved references, central package management and the `dotnet-ef` tool manifest. See [backend/README.md](backend/README.md) and [frontend/README.md](frontend/README.md).
-> - **Steps 2–8** (Mediator, domain, persistence, use cases and API, Docker, Web, smoke script): not started.
+> - **Step 2** (custom Mediator, `AddApplication()`, application exception types): completed.
+> - **Steps 3–8** (domain, persistence, use cases and API, Docker, Web, smoke script): not started.
 >
 > The projects are still empty shells: no domain model, use cases, database schema, migrations, Docker infrastructure or imported texts exist yet.
 

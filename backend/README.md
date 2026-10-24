@@ -2,7 +2,7 @@
 
 The backend is four of the five production projects of the ReligionTexts modular monolith (D-085). The fifth, `ReligionTexts.Web`, is in [`../frontend`](../frontend/README.md).
 
-> **Status (2026-10-23):** M04 implementation blueprint **step 1 of 8**: the buildable solution foundation. The projects contain no domain types, use cases, Mediator, `DbContext`, migrations or endpoints yet. The Api is the bare host from the ASP.NET Core template (OpenAPI document in Development only). The plan for the next steps is in [M04_IMPLEMENTATION_BLUEPRINT §12](../docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md#12-implementation-sequence).
+> **Status (2026-10-24):** M04 implementation blueprint **step 2 of 8**. Done: the solution foundation (step 1) and the custom Mediator with `AddApplication()` and the `NotFoundException` / `DomainRuleException` types (step 2). There are no domain types, use cases, `DbContext`, migrations or endpoints yet. The Api is the template host plus `AddApplication()` (OpenAPI document in Development only). The plan for the next steps is in [M04_IMPLEMENTATION_BLUEPRINT §12](../docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md#12-implementation-sequence).
 
 ## Projects
 

@@ -1,6 +1,6 @@
 # M04 Implementation Blueprint — First Vertical Slice (M04A)
 
-**Status:** approved by the owner as the implementation baseline (Prompt 04B) · step 1 of 8 implemented (§12.1) · **Date:** 2026-10-23
+**Status:** approved by the owner as the implementation baseline (Prompt 04B) · steps 1–2 of 8 implemented (§12.1) · **Date:** 2026-10-23
 Related: [ONION_CQRS_MODULES](ONION_CQRS_MODULES.md) · [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE_STRATEGY.md) · [DOCKER_DEPLOYMENT](DOCKER_DEPLOYMENT.md) · [DOMAIN_MODEL §5.8](DOMAIN_MODEL.md) · [DECISIONS D-085–D-097](../DECISIONS.md)
 
 This document turns the approved M03 architecture into the first running application. It adds no new architecture. Where M03 left a choice to M04, the choice is made here (§4).
@@ -221,7 +221,11 @@ builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
 - **`nuget.config`** (not in §2): restore uses nuget.org only. The development machine has additional user-level package sources.
 - **Api → Web reference:** a plain project reference is required. With `ReferenceOutputAssembly="false"`, Web's own files are still served, but its package assets (`_content/MudBlazor/…`) are not.
 
+**Step 2 (2026-10-24): done.** The Mediator, `AddApplication()` and the two exception types are as described in §7. `AddApplication()` registers handlers as scoped and throws at startup if a request type in the Application assembly has no handler or more than one. At dispatch, a missing handler or several registered handlers (for example, one added outside `AddApplication()`) cause a clear `InvalidOperationException`. No production request exists yet. Dispatch, scoping, exception propagation and the registration checks were verified with a throwaway harness outside the repository.
+
 **Carried forward:**
+
+- **Step 3:** Domain must not use the Application exception types. Decide how domain invariant violations reach the Api's 422 mapping, for example by handlers checking rules and throwing `DomainRuleException`, or by a small Domain exception type that the Api also maps.
 
 - **Step 5:** once `Application/Contracts` is linked into Web, the Api will see each contract type in two assemblies, Application and Web. That causes CS0433 if Api code names a contract type. A candidate fix is an `Aliases` attribute on the Api → Web reference; check it when contracts are introduced. `AddDbContextCheck` (§7) also needs the `Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore` package, which §3 does not list.
 - **Step 6:** the template's `UseHttpsRedirection` logs "Failed to determine the https port" under the HTTP profile. Decide on it together with the HTTP-only Compose binding (§9).
