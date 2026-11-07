@@ -1,0 +1,122 @@
+@page "/demo/gospel-parallel"
+@inject GospelParallelDemoProvider Provider
+@inject IStringLocalizer<DemoText> T
+@inject IStringLocalizer<ReaderText> R
+@inject IStringLocalizer<TraditionText> Traditions
+@inject IStringLocalizer<ShellText> Shell
+
+@* One isolated M05 demonstration (INT-03, RDR-25, UI_UX_GUIDELINES §12.8): the research panel's Parallels section,
+   populated with one parallel attested by a cited source, John 6:1-13 and Mark 6:30-44 as A. T. Robertson's Harmony of
+   the Gospels (1922) groups them in section 72 (docs/demo-samples/gospel-parallel/MANIFEST.md). It is reached only from
+   Settings and requests nothing: the record is the demonstration provider's own, never the API's. The reader's Parallels
+   section keeps its no-data state, so this pair never appears as a relationship of the corpus.
+   It shows references and the citation only: no Gospel text, translation or commentary. The relationship is the source's
+   grouping, worded neutrally, with no AI label or score and no Compare. John is in this copy, so its link is the real
+   reader link (at the range's first verse, since one passage is selected at a time); Mark is not, so its state says so
+   and there is no reader link or placeholder control. The citation is English bibliographic metadata, marked lang="en";
+   the source's English Revised Version is named as the source's text, never as a version of this copy or the original. *@
+
+<PageTitle>@T["Gp.PageTitle"] · ReligionTexts</PageTitle>
+
+<nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+    <ol>
+        <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+        <li><a href="settings" class="rt-link">@Shell["Shell.Settings"]</a></li>
+        <li aria-current="page">@T["Gp.Breadcrumb"]</li>
+    </ol>
+</nav>
+
+<header class="rt-demo-header mb-6">
+    <DemonstrationLabel />
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mt-2">@T["Gp.Title"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-3">@T["Gp.Intro"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-2">@T["Gp.Isolation"]</MudText>
+    <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Gp.NothingAdded"]</MudText>
+</header>
+
+<section aria-labelledby="gp-example" class="rt-gp-panel mb-8" data-demo="parallels">
+    <MudText Typo="Typo.h2" id="gp-example" Class="rt-research-title rt-heading mb-3">@T["Gp.Example.Title"]</MudText>
+    <dl class="rt-research-context" data-anchor="context">
+        <dt>@T["Gp.Selected"]</dt>
+        <dd class="rt-research-ref" data-anchor="work">@Work(Anchor.Range.Book)</dd>
+        <dt>@R["Research.ReferenceLabel"]</dt>
+        <dd data-anchor="reference">@Range(Anchor.Range)</dd>
+        <dt>@T["Gp.Episode"]</dt>
+        <dd data-anchor="episode">@T["Gp.Episode.Value"]</dd>
+        <dt>@T["Gp.Tradition"]</dt>
+        <dd data-anchor="tradition">@TraditionName</dd>
+        <dt>@T["Gp.InCopy"]</dt>
+        <dd data-anchor="open">
+            <a href="@Anchor.ReaderHref" class="rt-link rt-demo-link" data-link="anchor">@T["Gp.Anchor.Open", Anchor.Range.Chapter, Anchor.Range.FirstVerse]</a>
+            <div class="rt-meta">@T["Gp.Anchor.FirstVerse"]</div>
+        </dd>
+    </dl>
+
+    <ResearchSection Id="gp-parallels" Title="@R["Research.Parallels.Title"]" Status="@T.Plural("Gp.Parallels.Count", Provider.Parallels.Count)"
+                     Open="_open" OnToggle="() => _open = !_open">
+        <p class="rt-meta">@T["Gp.Parallels.Attested"]</p>
+        <ul class="rt-gp-list" aria-label="@T["Gp.Parallels.ListLabel"]">
+            @foreach (var parallel in Provider.Parallels)
+            {
+                <li data-parallel="@parallel.Range.Book">
+                    <h4 class="rt-gp-work">@Work(parallel.Range.Book)</h4>
+                    <dl class="rt-meta-list rt-gp-fields">
+                        <dt>@R["Research.ReferenceLabel"]</dt>
+                        <dd data-field="reference">@Range(parallel.Range)</dd>
+                        <dt>@T["Gp.Tradition"]</dt>
+                        <dd data-field="tradition">@TraditionName</dd>
+                        <dt>@T["Gp.Language"]</dt>
+                        <dd data-field="language">
+                            <div>@T["Gp.Language.None"]</div>
+                            <div class="rt-meta">@T["Gp.Language.SourceVersion"]</div>
+                        </dd>
+                        <dt>@T["Gp.Relationship"]</dt>
+                        <dd data-field="relationship">@T["Gp.Relationship.Value"]</dd>
+                        <dt>@T["Gp.Source"]</dt>
+                        <dd data-field="source">
+                            <div class="rt-gp-citation" lang="en" translate="no">@GospelParallelDemoProvider.SourceAuthor, <cite>@GospelParallelDemoProvider.SourceTitle</cite> (@GospelParallelDemoProvider.SourcePublisher, @GospelParallelDemoProvider.SourceYear), § @GospelParallelDemoProvider.SourceSection</div>
+                            <a href="@GospelParallelDemoProvider.SourceUrl" class="rt-link rt-demo-link" target="_blank" rel="noopener noreferrer" data-link="source">
+                                <span>@T["Gp.Source.Link", GospelParallelDemoProvider.SourceSection, GospelParallelDemoProvider.SourceHost]</span>
+                                <MudIcon Icon="@Icons.Material.Outlined.OpenInNew" Size="Size.Small" Class="rt-gp-external" aria-hidden="true" />
+                            </a>
+                        </dd>
+                    </dl>
+                    @* Mark is not in this copy: a statement, not a reader link or a disabled "Open parallel". *@
+                    <p class="rt-meta" data-state="not-in-copy">@T["Gp.NotInCopy"]</p>
+                </li>
+            }
+        </ul>
+    </ResearchSection>
+</section>
+
+<section aria-labelledby="gp-about" class="mb-8">
+    <MudText Typo="Typo.h2" id="gp-about" Class="rt-heading mb-2">@T["Gp.About.Title"]</MudText>
+    <dl class="rt-meta-list rt-demo-source">
+        <dt>@T["Gp.About.Scope"]</dt>
+        <dd data-about="scope">@T["Gp.About.ScopeValue"]</dd>
+        <dt>@T["Gp.About.Bounds"]</dt>
+        <dd data-about="bounds">@T["Gp.About.BoundsValue"]</dd>
+        <dt>@T["Gp.About.Edition"]</dt>
+        <dd data-about="edition">
+            <div>@T["Gp.About.EditionValue", GospelParallelDemoProvider.EditionNumber, GospelParallelDemoProvider.RetrievedOn.ToString("d", CultureInfo.CurrentCulture)]</div>
+            <div>@T["Gp.About.Rights"] <q lang="en">@GospelParallelDemoProvider.RightsStatement</q></div>
+            <div class="rt-meta">@T["Gp.About.Copied"]</div>
+        </dd>
+        <dt>@T["Gp.About.NotShown"]</dt>
+        <dd data-about="not-shown">@T["Gp.About.NotShownValue"]</dd>
+    </dl>
+</section>
+
+<p class="mt-6"><a href="settings" class="rt-link rt-demo-link">@T["Demo.Back"]</a></p>
+
+@code {
+    private bool _open = true;
+
+    private ParallelAnchor Anchor => Provider.Anchor;
+
+    private string TraditionName => Traditions[$"Tradition.{Provider.Tradition}.Name"];
+
+    private string Work(string book) => T[$"Gp.Work.{book}"];
+
+    private string Range(GospelRange range) => T["Gp.Range", range.Chapter, range.FirstVerse, range.LastVerse];
+}

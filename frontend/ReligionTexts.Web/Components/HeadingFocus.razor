@@ -1,0 +1,50 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@* Replaces FocusOnNavigate (UI_UX_GUIDELINES §7, §15). It reacts to the same changes: another page or other route values,
+   not a query change such as ?page=. FocusOnNavigate looks for the heading once, right after the render, so the reader,
+   whose heading renders only after its data loads, never got focus. Here the shell script also waits for a heading
+   that is not there yet (rtShell.focusHeading). Font size, theme and other re-renders are not navigations and move
+   nothing. *@
+
+@code {
+    private Type? _pageType;
+    private IReadOnlyDictionary<string, object?>? _routeValues;
+    private bool _focusAfterRender;
+
+    [Parameter, EditorRequired] public RouteData RouteData { get; set; } = default!;
+
+    /// <summary>The element that receives focus after a navigation.</summary>
+    [Parameter] public string Selector { get; set; } = "main h1";
+
+    protected override void OnParametersSet()
+    {
+        if (RouteData.PageType != _pageType || _routeValues is null || !RouteData.RouteValues.SequenceEqual(_routeValues))
+        {
+            _pageType = RouteData.PageType;
+            _routeValues = RouteData.RouteValues;
+            _focusAfterRender = true;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusAfterRender)
+        {
+            _focusAfterRender = false;
+            await JS.InvokeVoidAsync("rtShell.focusHeading", Selector);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("rtShell.cancelHeadingFocus");
+        }
+        catch (JSDisconnectedException)
+        {
+            // The page is going away; nothing is waiting any more.
+        }
+    }
+}

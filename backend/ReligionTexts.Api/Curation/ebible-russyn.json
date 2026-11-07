@@ -1,0 +1,66 @@
+{
+  "key": "ebible-russyn",
+  "title": "eBible.org russyn: Синодальный перевод (USFX package)",
+  "distributor": "eBible.org",
+  "package": {
+    "url": "https://ebible.org/Scriptures/russyn_usfx.zip",
+    "fileName": "russyn_usfx.zip",
+    "mediaType": "application/zip",
+    "termsUrl": "https://ebible.org/russyn/copyright.htm",
+    "termsStatement": "Public Domain"
+  },
+  "rightsEvaluation": {
+    "classification": "VerifiedSuitable",
+    "licence": "Public domain",
+    "termsUrl": "https://ebible.org/russyn/copyright.htm",
+    "termsVerbatim": "Public Domain",
+    "evaluatedOn": "2026-10-26",
+    "evaluator": "Claude Code, Bridge run 20261026-001 (recheck of LICENSING_ASSESSMENT C7, 2026-10-22)",
+    "notes": "Rechecked 2026-10-26T08:53:36Z: the copyright page states \"Public Domain\" (title \"Синодальный перевод\", \"Synodal Translation of the Holy Bible in Russian\", dated 2022-11-25). The eBible catalogue (translations.csv) lists russyn with Redistributable=True, Copyright=\"public domain\" and Certified=False. robots.txt restricts only Baiduspider. Unresolved source metadata: the package metadata gives script \"Latin\" although the text is Cyrillic, and dateCompleted is empty. Evidence files: data/sources/ebible-russyn/evidence (gitignored). The assessments below are the rights evaluation only; every use still needs its own owner authorization.",
+    "decisions": {
+      "LocalStorage": { "assessment": "Allowed", "reason": "Public domain per the eBible copyright page and catalogue." },
+      "PrivateReading": { "assessment": "Allowed", "reason": "Public domain; private reading starts from the storage assessment (R-39)." },
+      "PublicDisplay": { "assessment": "Allowed", "reason": "Public domain per the eBible copyright page and catalogue." },
+      "Redistribution": { "assessment": "Allowed", "reason": "Public domain; catalogue Redistributable=True." },
+      "LexicalIndexing": { "assessment": "Allowed", "reason": "Public domain per the eBible copyright page and catalogue." },
+      "Embeddings": { "assessment": "Allowed", "reason": "Public domain per the eBible copyright page and catalogue." },
+      "LlmInference": { "assessment": "Allowed", "reason": "Public domain per the eBible copyright page and catalogue." },
+      "ModelTraining": { "assessment": "Allowed", "reason": "Public domain per the eBible copyright page and catalogue." },
+      "CommercialUse": { "assessment": "Allowed", "reason": "Public domain per the eBible copyright page and catalogue." }
+    }
+  },
+  "authorizations": [
+    {
+      "use": "LocalStorage",
+      "basis": "OwnerDecision",
+      "decisionReference": "Owner-approved goal of Bridge run 20261026-001: acquire and store the eBible russyn USFX package locally. Time is when the task was claimed.",
+      "decidedAt": "2026-10-26T08:52:20Z"
+    },
+    {
+      "use": "PrivateReading",
+      "basis": "OwnerDecision",
+      "decisionReference": "Owner-approved goal of Bridge run 20261026-001: read the imported Gospel of John privately in the local application. Time is when the task was claimed.",
+      "decidedAt": "2026-10-26T08:52:20Z"
+    }
+  ],
+  "imports": [
+    {
+      "key": "ebible-russyn-john",
+      "adapterId": "ebible-usfx",
+      "bookCode": "JHN",
+      "sourceBookTitle": "Евангелие от Иоанна",
+      "workKey": "john",
+      "workTitles": [
+        { "language": "ru", "value": "Евангелие от Иоанна", "origin": "SourceProvided" },
+        { "language": "en", "value": "Gospel of John", "origin": "Editorial" },
+        { "language": "uk", "value": "Євангеліє від Івана", "origin": "Editorial" }
+      ],
+      "publicationKey": "ebible-russyn",
+      "publicationTitle": "Синодальный перевод",
+      "translationBasisEvidence": "Not stated by the source: the eBible copyright page, catalogue entry and package metadata (rechecked 2026-10-26) name no source text or edition. No basis is inferred.",
+      "textVersionKey": "synodal-john",
+      "language": "ru",
+      "segmentKeyPrefix": "John"
+    }
+  ]
+}

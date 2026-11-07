@@ -1,0 +1,205 @@
+@page "/demo/hebrew"
+@implements IDisposable
+@inject HebrewDemoSampleProvider Provider
+@inject IStringLocalizer<DemoText> T
+@inject IStringLocalizer<ShellText> Shell
+
+@* One isolated M05 demonstration (INT-03, L10N-11, RDR-14): the heading and the eight lines of one pointed Hebrew poem
+   from Project Ben-Yehuda's public-domain dump (release 2026-03) as a specimen of right-to-left text inside the
+   left-to-right UI, read from a byte-identical static copy by the demonstration's own provider, never from the API
+   (docs/demo-samples/hebrew/MANIFEST.md). It is reached only from Settings. No catalogue, tradition, works list, timeline
+   or reader page links to it, and it links to none of their texts. The specimen is lang="he" dir="rtl", aligned to its
+   start (right); the heading and every line are each one plain text node, exactly as stored, and the line numbers are
+   the page's own labels in separate elements. Where the heading or the author's Hebrew name stands inside interface text,
+   it is isolated in <bdi>. Nothing in the document title or an attribute holds Hebrew. It adds no translation, date,
+   relationship or interpretation. *@
+
+<PageTitle>@T["He.PageTitle"] · ReligionTexts</PageTitle>
+
+<nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+    <ol>
+        <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+        <li><a href="settings" class="rt-link">@Shell["Shell.Settings"]</a></li>
+        <li aria-current="page">@T["He.Breadcrumb"]</li>
+    </ol>
+</nav>
+
+<header class="rt-demo-header mb-6">
+    <DemonstrationLabel />
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mt-2">@T["He.Title"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-3">@T["He.Intro"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-2">@T["He.Isolation"]</MudText>
+    <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["He.NothingAdded"]</MudText>
+</header>
+
+@if (_result is null)
+{
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="3" />
+}
+else if (_result.Outcome is DemoSampleOutcome.Unreachable or DemoSampleOutcome.Failed)
+{
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == DemoSampleOutcome.Unreachable)"
+                StatusCode="_result.StatusCode" OnRetry="LoadAsync" />
+}
+else if (_result.Outcome == DemoSampleOutcome.IntegrityMismatch)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+        <MudText Typo="Typo.body1">@T["Demo.Error.Integrity"]</MudText>
+        <div class="rt-mono mt-2 rt-demo-hash">SHA-256 @_result.Sha256</div>
+    </MudAlert>
+}
+else if (_result.Outcome == DemoSampleOutcome.UnsupportedMarkup)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+        <MudText Typo="Typo.body1">@T["He.Error.Unsupported"]</MudText>
+        @* The parser's technical diagnostics, in English, as it reports them; not localized. *@
+        <ul class="rt-mono mt-2" lang="en">
+            @foreach (var item in _result.Specimen?.Unsupported ?? [])
+            {
+                <li>@item</li>
+            }
+        </ul>
+    </MudAlert>
+}
+else if (_result is { Specimen.Poem: { } poem })
+{
+    var number = 0;
+    <section aria-labelledby="he-specimen" class="mb-8">
+        <MudText Typo="Typo.h2" id="he-specimen" Class="rt-heading mb-2">@T["He.Specimen.Title"]</MudText>
+        @* Interface text around Hebrew: the heading is isolated, so the separator and the counts keep their places. *@
+        <MudText Typo="Typo.body2" Class="rt-meta mb-1" data-meta="summary"><bdi lang="@HebrewDemoSampleProvider.LanguageTag" dir="rtl" translate="no">@poem.Heading</bdi> · @T.Plural("He.Specimen.Lines", poem.Stanzas.Sum(s => s.Count)), @T.Plural("He.Specimen.Stanzas", poem.Stanzas.Count)</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mb-4">@T["He.Specimen.Note"]</MudText>
+        @* translate="no": a browser's page translation must not replace the source's text. *@
+        <div class="rt-reading rt-he-specimen" lang="@HebrewDemoSampleProvider.LanguageTag" dir="rtl" translate="no">
+            <p class="rt-he-heading" lang="@HebrewDemoSampleProvider.LanguageTag" dir="rtl">@poem.Heading</p>
+            @for (var s = 0; s < poem.Stanzas.Count; s++)
+            {
+                var stanza = s + 1;
+                <span id="he-stanza-@stanza" hidden lang="@Ui" dir="ltr">@T["He.Stanza", stanza]</span>
+                <ol class="rt-tx-lines rt-he-stanza" aria-labelledby="he-stanza-@stanza" data-stanza="@stanza">
+                    @foreach (var line in poem.Stanzas[s])
+                    {
+                        number++;
+                        <li class="rt-tx-line rt-he-line" data-line="@number" data-file-line="@line.FileLine">
+                            <span class="rt-tx-ln" lang="@Ui"><span class="rt-visually-hidden">@($"{T["Demo.Line", number]} ")</span><span aria-hidden="true">@number</span></span>
+                            <span class="rt-he-text" lang="@HebrewDemoSampleProvider.LanguageTag" dir="rtl">@line.Text</span>
+                        </li>
+                    }
+                </ol>
+            }
+        </div>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-3" data-note="numerals">@T["He.Numerals"]</MudText>
+        @* The font's copyright notice is quoted from its name table, in English, inside the interface sentence. *@
+        @{ var (beforeCopyright, afterCopyright) = T.Around("He.Font", 3, FontName, FontVersion, (FontBytes / 1_000d).ToString("0.0", CultureInfo.CurrentCulture), null); }
+        <MudText Typo="Typo.body2" Class="rt-meta mt-2" data-note="font">@beforeCopyright<span lang="en">@FontCopyright</span>@afterCopyright</MudText>
+        <a href="@FontLicencePath" class="rt-link rt-demo-link" target="_blank" rel="license noopener" type="text/plain" data-note="font-licence">@T["He.Font.Licence"]</a>
+    </section>
+
+    <section aria-labelledby="he-source" class="mb-8">
+        <MudText Typo="Typo.h2" id="he-source" Class="rt-heading mb-2">@T["He.Source.Title"]</MudText>
+        <dl class="rt-meta-list rt-demo-source">
+            <dt>@T["He.Source.Work"]</dt>
+            <dd data-source="work">
+                <div><bdi lang="@HebrewDemoSampleProvider.LanguageTag" dir="rtl" translate="no">@poem.Heading</bdi> · @T["He.Source.WorkValue"]</div>
+                <a href="@HebrewDemoSampleProvider.WorkUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@HebrewDemoSampleProvider.WorkUrl</a>
+            </dd>
+
+            <dt>@T["He.Source.Author"]</dt>
+            <dd data-source="author">
+                <div><span lang="@Ui">@HebrewDemoSampleProvider.AuthorLabel(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)</span> · <bdi lang="@HebrewDemoSampleProvider.LanguageTag" dir="rtl" translate="no">@HebrewDemoSampleProvider.AuthorHebrew</bdi></div>
+                <div>@T["He.Source.AuthorValue"]</div>
+                <a href="@HebrewDemoSampleProvider.AuthorUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@HebrewDemoSampleProvider.AuthorUrl</a>
+            </dd>
+
+            <dt>@T["He.Source.Date"]</dt>
+            <dd data-source="date">@T["He.Source.DateValue"]</dd>
+
+            <dt>@T["He.Source.Publisher"]</dt>
+            <dd data-source="publisher">
+                <div>@T["He.Source.PublisherValue", HebrewDemoSampleProvider.Release, HebrewDemoSampleProvider.Commit, HebrewDemoSampleProvider.RecordPath]</div>
+                <a href="@HebrewDemoSampleProvider.ReleaseUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@HebrewDemoSampleProvider.ReleaseUrl</a>
+            </dd>
+
+            <dt>@T["He.Source.Rights"]</dt>
+            <dd data-source="rights">
+                <div>@T["He.Source.RightsValue"]</div>
+                <blockquote class="rt-demo-notice" lang="en" data-notice="statement">@HebrewDemoSampleProvider.PublisherStatement</blockquote>
+                <div>@T["He.Source.RightsLabel"]</div>
+                <div class="mt-1" data-source="standing">@T["He.Source.RightsStanding"]</div>
+                <a href="@HebrewDemoSampleProvider.LicenceUrl" class="rt-link rt-demo-link" target="_blank" rel="license noopener noreferrer" type="text/plain">@T["He.Source.LicenceLink", HebrewDemoSampleProvider.Release]</a>
+            </dd>
+
+            <dt>@T["He.Source.Credit"]</dt>
+            <dd data-source="credit">
+                <div>@T["He.Source.CreditValue"]</div>
+                <blockquote class="rt-demo-notice" lang="en" data-notice="credit">@HebrewDemoSampleProvider.CreditRequest</blockquote>
+                <div>@T["He.Source.CreditGiven"] <span lang="en">@HebrewDemoSampleProvider.CreditName</span></div>
+                <a href="@HebrewDemoSampleProvider.SiteUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@HebrewDemoSampleProvider.SiteUrl</a>
+            </dd>
+
+            <dt>@T["He.Source.Language"]</dt>
+            <dd data-source="language">@T["He.Source.LanguageValue", HebrewDemoSampleProvider.LanguageTag]</dd>
+
+            <dt>@T["Demo.Source.File"]</dt>
+            <dd>
+                <div>@T["Coptic.Source.RawFile"]</div>
+                <a href="@HebrewDemoSampleProvider.RawUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@HebrewDemoSampleProvider.RawUrl</a>
+                <div class="rt-meta">@T["Demo.Source.Retrieved", HebrewDemoSampleProvider.RetrievedOn.ToString("d", CultureInfo.CurrentCulture)]</div>
+            </dd>
+
+            <dt>@T["Demo.Source.Copy"]</dt>
+            <dd>
+                <a href="@HebrewDemoSampleProvider.AssetPath" class="rt-link rt-demo-link" download>@T["He.Source.CopyLink"]</a>
+                <div class="rt-meta rt-demo-hash">@T["Demo.Source.Checksum", _result.Sha256 ?? ""]</div>
+            </dd>
+
+            <dt>@T["Coptic.Source.Changes"]</dt>
+            <dd data-source="changes">@T["He.Source.ChangesValue"]</dd>
+        </dl>
+    </section>
+}
+
+<p class="mt-6"><a href="settings" class="rt-link rt-demo-link">@T["Demo.Back"]</a></p>
+
+@code {
+    // The self-hosted Hebrew serif font that app.css applies to this specimen's heading and lines, its size, the copyright
+    // notice in its name table and OFL.txt, and its licence file served beside it (docs/fonts/README.md).
+    private const string FontName = "Noto Serif Hebrew";
+    private const string FontVersion = "2.004";
+    private const long FontBytes = 77_536;
+    private const string FontCopyright = "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/hebrew)";
+    private const string FontLicencePath = "fonts/noto-serif-hebrew/OFL.txt";
+
+    private CancellationTokenSource _cancellation = new();
+    private HebrewSampleResult? _result;
+
+    private static string Ui => CultureInfo.CurrentUICulture.Name;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _result = null;
+        try
+        {
+            var result = await Provider.LoadAsync(token);
+            if (!token.IsCancellationRequested)
+            {
+                _result = result;
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

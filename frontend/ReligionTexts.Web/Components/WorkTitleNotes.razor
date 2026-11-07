@@ -1,0 +1,29 @@
+@* Notes under a work title: its origin when the title is editorial, so it is never taken for a title given by the
+   source, and its language when it differs from the interface language (the title fell back). *@
+@inject IStringLocalizer<SharedText> S
+
+@if (IsEditorial || ShowLanguage)
+{
+    <MudText Typo="Typo.caption" Class="rt-meta rt-title-notes">
+        @if (IsEditorial)
+        {
+            <span class="rt-title-origin">@S["TitleOrigin.Editorial"]</span>
+        }
+        @if (IsEditorial && ShowLanguage)
+        {
+            <span aria-hidden="true"> · </span>
+        }
+        @if (ShowLanguage)
+        {
+            <span>@S["TitleLanguage", LanguageBadge.LanguageName(S, Title.Language)]</span>
+        }
+    </MudText>
+}
+
+@code {
+    [Parameter, EditorRequired] public LocalizedValueDto Title { get; set; } = null!;
+
+    private bool IsEditorial => Title.Origin == "Editorial";
+
+    private bool ShowLanguage => Title.Language != Preferences.CurrentCulture;
+}

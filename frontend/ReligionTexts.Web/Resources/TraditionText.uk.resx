@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tradition.buddhism.Name" xml:space="preserve"><value>Буддизм</value></data>
+  <data name="Tradition.christianity.Name" xml:space="preserve"><value>Християнство</value></data>
+  <data name="Tradition.buddhism.Intro" xml:space="preserve"><value>Запланована колекція охоплює палійську Сутта-пітаку, паралельні китайські Агами, санскритських і гандхарських свідків тексту та вибрані сутри махаяни.</value></data>
+  <data name="Tradition.christianity.Intro" xml:space="preserve"><value>Запланована колекція охоплює чотири канонічні Євангелія та доступні неканонічні євангелія разом із рукописними свідками тексту, виданнями й перекладами.</value></data>
+  <data name="Editorial.Draft" xml:space="preserve"><value>Редакційна чернетка, ще не перевірена</value></data>
+  <data name="Editorial.ScopeBasis" xml:space="preserve"><value>Складено на основі затвердженого обсягу колекції проєкту.</value></data>
+  <data name="Tradition.Texts.Title" xml:space="preserve"><value>Тексти цієї колекції</value></data>
+  <data name="Tradition.Texts.Library" xml:space="preserve"><value>Бібліотека містить усі тексти, доступні для читання в цій копії, зокрема тексти, не віднесені до жодної традиції.</value></data>
+  <data name="Tradition.Texts.OpenLibrary" xml:space="preserve"><value>Відкрити бібліотеку</value></data>
+  <data name="Tradition.Texts.Empty" xml:space="preserve"><value>У цій колекції немає текстів, доступних для читання.</value></data>
+  <data name="Tradition.Paths" xml:space="preserve"><value>Інші сторінки</value></data>
+  <data name="Tradition.BackHome" xml:space="preserve"><value>Усі релігійні традиції</value></data>
+  <data name="Tradition.Work.Read" xml:space="preserve"><value>Читати цей твір</value></data>
+  <data name="Tradition.Work.ReadLabel" xml:space="preserve"><value>Читати цей твір: {0}</value></data>
+  <data name="Tradition.Work.ReadHelp" xml:space="preserve"><value>Відкриває версію для вашої бажаної мови текстів, зараз це {0}: цією мовою, якщо така версія є, інакше англійською, інакше іншою доступною мовою. Кожна кнопка «Читати» нижче відкриває одну конкретну версію.</value></data>
+  <data name="Tradition.Work.ChangePreference" xml:space="preserve"><value>Змінити бажану мову текстів у налаштуваннях</value></data>
+  <data name="Tradition.Timeline.Title" xml:space="preserve"><value>Історична хронологія</value></data>
+  <data name="Tradition.Timeline.Unavailable" xml:space="preserve"><value>Хронологію показати неможливо: у цій локальній копії немає даних про датування творів цієї колекції.</value></data>
+  <data name="Tradition.Timeline.NotAClaim" xml:space="preserve"><value>Це стосується лише цієї копії. Це не означає, що твори цієї традиції неможливо датувати або що історичних свідчень про них бракує.</value></data>
+  <data name="Tradition.Timeline.Undated" xml:space="preserve"><value>Тексти, перелічені нижче, не мають даних про датування в цій копії, тому жоден із них не розміщено на хронології.</value></data>
+</root>

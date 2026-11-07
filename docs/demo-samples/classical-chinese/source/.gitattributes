@@ -1,0 +1,2 @@
+# Keep the source record byte-identical (its SHA-256 is recorded in SHA256SUMS): no line-ending conversion.
+* -text

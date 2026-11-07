@@ -1,0 +1,134 @@
+@* "About this text" (RDR-16): work title and its origin, source, terms, rights, translation basis, file and import
+   provenance. Values recorded by the source or the curator are shown as recorded, with their language marked. The
+   source's own terms and the authorizations of this local copy are kept apart (D-103). *@
+@inject IStringLocalizer<ReaderText> T
+@inject IStringLocalizer<SharedText> S
+
+@{
+    var p = Details.Provenance;
+    var title = Details.Summary.WorkTitle;
+    var allowed = p.Uses.Where(u => u.Allowed).ToList();
+    var denied = p.Uses.Where(u => !u.Allowed).ToList();
+}
+
+<dl class="rt-meta-list">
+    <dt>@T["About.WorkTitle"]</dt>
+    <dd>
+        <span lang="@title.Language">@title.Value</span>
+        @switch (title.Origin)
+        {
+            case "Editorial":
+                <div class="rt-meta mt-1 rt-title-origin-about">@T["About.WorkTitle.Editorial"]</div>
+                break;
+            case "SourceProvided":
+                <div class="rt-meta mt-1 rt-title-origin-about">@T["About.WorkTitle.SourceProvided"]</div>
+                break;
+        }
+    </dd>
+
+    <dt>@T["About.Publication"]</dt>
+    <dd><span lang="@Details.Summary.Language">@Details.Summary.PublicationTitle</span></dd>
+
+    <dt>@T["About.Source"]</dt>
+    @* The dataset title as recorded. The catalogue records no language for it, and it can mix languages (for example
+       English and Russian), so it is marked as of unknown language (lang="", UX-11, L10N-11) instead of taking the
+       interface language. That is no per-part annotation: tagging its parts needs language-tagged metadata (L10N-12). *@
+    <dd lang="">@p.DatasetTitle</dd>
+
+    @if (p.Distributor is not null)
+    {
+        <dt>@T["About.Distributor"]</dt>
+        <dd>@p.Distributor</dd>
+    }
+
+    <dt>@T["About.Terms"]</dt>
+    <dd>
+        <span lang="en">@p.TermsVerbatim</span> ·
+        <a class="rt-link" href="@p.TermsUrl" target="_blank" rel="noopener noreferrer">@T["About.TermsPage"]</a>
+    </dd>
+
+    <dt>@T["About.Evaluation"]</dt>
+    @* The evaluator is quoted as the curator recorded it, in English, inside the interface sentence. *@
+    @{ var (beforeEvaluator, afterEvaluator) = T.Around("About.EvaluatedBy", 2, Label("Classification", p.RightsClassification), p.EvaluatedOn.ToString("d", CultureInfo.CurrentCulture), null); }
+    <dd>@beforeEvaluator<span lang="en">@p.Evaluator</span>@afterEvaluator</dd>
+
+    <dt>@T["About.Allowed"]</dt>
+    <dd>
+        @string.Join(", ", allowed.Select(u => Label("Use", u.Use)))
+        @if (denied.Count == 0)
+        {
+            <div class="rt-meta mt-1 rt-rights-note">@T["About.RightsNote"]</div>
+        }
+    </dd>
+
+    @if (denied.Count > 0)
+    {
+        <dt>@T["About.NotAuthorized"]</dt>
+        <dd>
+            @string.Join(", ", denied.Select(u => Label("Use", u.Use)))
+            <div class="rt-meta mt-1 rt-rights-note">@T["About.RightsNote"]</div>
+        </dd>
+    }
+
+    @if (Details.TranslationBasis is { } basis)
+    {
+        <dt>@T["About.Basis"]</dt>
+        <dd>
+            @if (basis.Kind == "Unknown")
+            {
+                @T["About.Basis.Unknown"]
+            }
+            else
+            {
+                @basis.Kind
+            }
+            <div class="rt-meta mt-1"><span>@T["About.Evidence"]:</span> <span lang="en">@basis.Evidence</span></div>
+        </dd>
+    }
+
+    <dt>@T["About.File"]</dt>
+    <dd><span class="rt-mono">@p.OriginalFileName</span></dd>
+
+    <dt>@T["About.FileUrl"]</dt>
+    <dd><span class="rt-mono">@p.SourceUrl</span></dd>
+
+    <dt>@T["About.Size"]</dt>
+    <dd>@T["About.Bytes", p.FileSizeBytes.ToString("N0", CultureInfo.CurrentCulture)]</dd>
+
+    <dt>@T["About.Sha256"]</dt>
+    <dd><span class="rt-mono">@p.FileSha256</span></dd>
+
+    <dt>@T["About.Retrieved"]</dt>
+    <dd>@Timestamp(p.RetrievedAt)</dd>
+
+    <dt>@T["About.TermsChecked"]</dt>
+    <dd>@Timestamp(p.TermsVerifiedAt)</dd>
+
+    <dt>@T["About.VersionAnchor", Label("Anchor", p.VersionAnchorKind)]</dt>
+    <dd><span class="rt-mono">@p.VersionAnchorValue</span></dd>
+
+    <dt>@T["About.Adapter"]</dt>
+    <dd><span class="rt-mono">@p.AdapterId @p.AdapterVersion</span></dd>
+
+    <dt>@T["About.Revision"]</dt>
+    <dd><span class="rt-mono">@p.RevisionId</span></dd>
+
+    <dt>@T["About.Digest"]</dt>
+    <dd><span class="rt-mono">@p.ContentDigest</span></dd>
+
+    <dt>@T["About.Published"]</dt>
+    <dd>@Timestamp(p.PublishedAt)</dd>
+</dl>
+
+@code {
+    [Parameter, EditorRequired] public TextVersionDetailsDto Details { get; set; } = null!;
+
+    private string Label(string group, string value)
+    {
+        var label = S[$"{group}.{value}"];
+        return label.ResourceNotFound ? value : label.Value;
+    }
+
+    private static string Timestamp(DateTimeOffset value) =>
+        $"{value.UtcDateTime.ToString("g", CultureInfo.CurrentCulture)} UTC";
+}

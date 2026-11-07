@@ -1,0 +1,227 @@
+@page "/demo/coptic-script"
+@implements IDisposable
+@inject CopticDemoSampleProvider Provider
+@inject IStringLocalizer<DemoText> T
+@inject IStringLocalizer<ShellText> Shell
+
+@* One isolated M05 demonstration (INT-03, L10N-11, RDR-14): lines 8–10 of the Coptic SCRIPTORIUM record cpr.4.16 as a
+   Coptic typography specimen, read from a byte-identical static copy by the demonstration's own provider, never from
+   the API (docs/demo-samples/coptic/MANIFEST.md). It is reached only from Settings. No catalogue, tradition, works list,
+   timeline or reader page links to it, and it links to none of their texts. Each source line is one plain text node
+   with lang="cop" dir="ltr", so no element, font or style boundary falls inside a combining sequence; line numbers and
+   labels stay outside it. It adds no translation, date, place, author, relationship or interpretation. *@
+
+<PageTitle>@T["Coptic.PageTitle"] · ReligionTexts</PageTitle>
+
+<nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+    <ol>
+        <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+        <li><a href="settings" class="rt-link">@Shell["Shell.Settings"]</a></li>
+        <li aria-current="page">@T["Coptic.Breadcrumb"]</li>
+    </ol>
+</nav>
+
+<header class="rt-demo-header mb-6">
+    <DemonstrationLabel />
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mt-2">@T["Coptic.Title"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-3">@T["Coptic.Intro"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-2">@T["Coptic.Isolation"]</MudText>
+    <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Coptic.NothingAdded"]</MudText>
+</header>
+
+@if (_result is null)
+{
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="3" />
+}
+else if (_result.Outcome is DemoSampleOutcome.Unreachable or DemoSampleOutcome.Failed)
+{
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == DemoSampleOutcome.Unreachable)"
+                StatusCode="_result.StatusCode" OnRetry="LoadAsync" />
+}
+else if (_result.Outcome == DemoSampleOutcome.IntegrityMismatch)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+        <MudText Typo="Typo.body1">@T["Demo.Error.Integrity"]</MudText>
+        <div class="rt-mono mt-2 rt-demo-hash">SHA-256 @_result.Sha256</div>
+    </MudAlert>
+}
+else if (_result.Outcome == DemoSampleOutcome.UnsupportedMarkup)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+        <MudText Typo="Typo.body1">@T["Demo.Error.Unsupported"]</MudText>
+        @* The parser's technical diagnostics, in English, as it reports them; not localized. *@
+        <ul class="rt-mono mt-2" lang="en">
+            @foreach (var item in _result.Specimen?.Unsupported ?? [])
+            {
+                <li>@item</li>
+            }
+        </ul>
+    </MudAlert>
+}
+else if (_result is { Specimen: { Record: { } record } specimen })
+{
+    <section aria-labelledby="coptic-specimen" class="mb-8">
+        <MudText Typo="Typo.h2" id="coptic-specimen" Class="rt-heading mb-2">@T["Coptic.Specimen.Title", specimen.Lines[0].Number, specimen.Lines[^1].Number]</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mb-4">@T["Coptic.Specimen.Note"]</MudText>
+        <div class="rt-reading rt-cop-specimen">
+            <ol class="rt-tx-lines">
+                @foreach (var line in specimen.Lines)
+                {
+                    <li class="rt-tx-line rt-cop-line" data-line="@line.Number">
+                        <span class="rt-tx-ln" lang="@Ui"><span class="rt-visually-hidden">@($"{T["Demo.Line", line.Number]} ")</span><span aria-hidden="true">@line.Number</span></span>
+                        <span class="rt-cop-text" lang="@record.LanguageIdent" dir="ltr">@line.Text</span>
+                    </li>
+                }
+            </ol>
+        </div>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-3">@T["Coptic.Fonts", FontName, FontVersion]</MudText>
+        <a href="@FontLicencePath" class="rt-link rt-demo-link" target="_blank" rel="license noopener" type="text/plain">@T["Coptic.Fonts.Licence"]</a>
+    </section>
+
+    <section aria-labelledby="coptic-marks" class="mb-8">
+        <MudText Typo="Typo.h2" id="coptic-marks" Class="rt-heading mb-2">@T["Coptic.Marks.Title"]</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mb-3">@T["Coptic.Marks.Intro"]</MudText>
+        <ul class="rt-cop-marks">
+            @foreach (var mark in specimen.Marks)
+            {
+                <li class="rt-cop-mark" data-mark="@mark.Kind">
+                    <p class="rt-cop-mark-heading">@T[$"Coptic.Marks.{mark.Kind}"]</p>
+                    <dl class="rt-meta-list">
+                        <dt>@T["Coptic.Marks.CodePoints"]</dt>
+                        <dd class="rt-mono" lang="en">@string.Join(" + ", mark.CodePoints.Select(c => $"U+{c:X4} {MarkNames[c]}"))</dd>
+                        <dt>@T["Coptic.Marks.Where", mark.Examples.Count]</dt>
+                        <dd class="rt-cop-examples">
+                            @for (var i = 0; i < mark.Examples.Count; i++)
+                            {
+                                @if (i > 0)
+                                {
+                                    <span aria-hidden="true"> · </span>
+                                }
+                                <span class="rt-cop-text rt-cop-example" lang="@record.LanguageIdent" dir="ltr">@mark.Examples[i]</span>
+                            }
+                        </dd>
+                    </dl>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section aria-labelledby="coptic-source" class="mb-8">
+        <MudText Typo="Typo.h2" id="coptic-source" Class="rt-heading mb-2">@T["Demo.Source.Title"]</MudText>
+        <dl class="rt-meta-list rt-demo-source">
+            <dt>@T["Coptic.Source.Edition"]</dt>
+            <dd data-source="edition">@record.Authority: <q lang="en">@record.Title</q> (@record.Edition)</dd>
+
+            <dt>@T["Coptic.Source.Document"]</dt>
+            <dd>
+                <span class="rt-mono">@CopticDemoSampleProvider.Corpus · @CopticDemoSampleProvider.Document</span>
+                @if (record.Urn is not null)
+                {
+                    <div class="rt-mono rt-demo-url">@record.Urn</div>
+                }
+            </dd>
+
+            <dt>@T["Coptic.Source.Version"]</dt>
+            <dd>@(record.VersionDate is { } date ? T["Coptic.Source.VersionValue", record.Version, date.ToString("d", CultureInfo.CurrentCulture)] : record.Version)</dd>
+
+            <dt>@T["Coptic.Source.Annotation"]</dt>
+            <dd>@record.Annotation</dd>
+
+            <dt>@T["Coptic.Source.Language"]</dt>
+            <dd><q lang="en">@record.LanguageName</q> (<span class="rt-mono">@record.LanguageIdent</span>)</dd>
+
+            <dt>@T["Coptic.Source.Licence"]</dt>
+            <dd>
+                <div>@T["Demo.Source.LicenceNotice"]</div>
+                <blockquote class="rt-demo-notice" lang="en" data-notice="file">@record.LicenceNotice</blockquote>
+                <a href="@record.LicenceUri" class="rt-link rt-demo-link" target="_blank" rel="license noopener noreferrer">@T["Coptic.Source.LicenceLink"]</a>
+            </dd>
+
+            <dt>@T["Coptic.Source.Underlying"]</dt>
+            <dd>
+                <div>@T["Coptic.Source.UnderlyingValue"]</div>
+                <a href="@record.SourceUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@record.SourceUrl</a>
+                <div class="mt-2">@T["Coptic.Source.UnderlyingNotice"]</div>
+                <blockquote class="rt-demo-notice" lang="en" data-notice="ddbdp">@CopticDemoSampleProvider.UnderlyingNotice</blockquote>
+                <a href="@CopticDemoSampleProvider.UnderlyingLicenceUrl" class="rt-link rt-demo-link" target="_blank" rel="license noopener noreferrer">@T["Coptic.Source.UnderlyingLicenceLink"]</a>
+            </dd>
+
+            <dt>@T["Coptic.Source.Attribution"]</dt>
+            <dd data-source="attribution">@T["Coptic.Source.AttributionValue", record.Authority, record.Annotation, CopticDemoSampleProvider.UnderlyingName]</dd>
+
+            <dt>@T["Demo.Source.File"]</dt>
+            <dd>
+                <div class="rt-meta">@T["Coptic.Source.Commit", CopticDemoSampleProvider.ReleaseTag, CopticDemoSampleProvider.Commit]</div>
+                <div class="mt-1">@T["Coptic.Source.RecordPage"]</div>
+                <a href="@CopticDemoSampleProvider.RecordPageUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@CopticDemoSampleProvider.RecordPageUrl</a>
+                <div class="mt-1">@T["Coptic.Source.RawFile"]</div>
+                <a href="@CopticDemoSampleProvider.PinnedFileUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@CopticDemoSampleProvider.PinnedFileUrl</a>
+                <div class="rt-meta">@T["Demo.Source.Retrieved", CopticDemoSampleProvider.RetrievedOn.ToString("d", CultureInfo.CurrentCulture)]</div>
+            </dd>
+
+            <dt>@T["Demo.Source.Copy"]</dt>
+            <dd>
+                <a href="@CopticDemoSampleProvider.AssetPath" class="rt-link rt-demo-link" target="_blank" rel="noopener" type="application/xml">@T["Demo.Source.CopyLink"]</a>
+                <div class="rt-meta rt-demo-hash">@T["Demo.Source.Checksum", _result.Sha256 ?? ""]</div>
+            </dd>
+
+            <dt>@T["Coptic.Source.Changes"]</dt>
+            <dd data-source="changes">@T["Coptic.Source.ChangesValue"]</dd>
+
+            <dt>@T["Coptic.Source.Differences"]</dt>
+            <dd data-source="differences">@T["Coptic.Source.DifferencesValue"]</dd>
+        </dl>
+    </section>
+}
+
+<p class="mt-6"><a href="settings" class="rt-link rt-demo-link">@T["Demo.Back"]</a></p>
+
+@code {
+    // Unicode 16.0.0 names of the only marks the parser accepts (it refuses any other).
+    private static readonly Dictionary<int, string> MarkNames = new()
+    {
+        [0x0304] = "COMBINING MACRON",
+        [0xFE24] = "COMBINING MACRON LEFT HALF",
+        [0xFE25] = "COMBINING MACRON RIGHT HALF",
+        [0x0323] = "COMBINING DOT BELOW",
+    };
+
+    // The self-hosted Coptic font that app.css applies to lang="cop", and its licence file served beside it
+    // (docs/fonts/README.md).
+    private const string FontName = "Noto Sans Coptic";
+    private const string FontVersion = "2.004";
+    private const string FontLicencePath = "fonts/noto-sans-coptic/OFL.txt";
+
+    private CancellationTokenSource _cancellation = new();
+    private CopticSampleResult? _result;
+
+    private static string Ui => CultureInfo.CurrentUICulture.Name;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _result = null;
+        try
+        {
+            var result = await Provider.LoadAsync(token);
+            if (!token.IsCancellationRequested)
+            {
+                _result = result;
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

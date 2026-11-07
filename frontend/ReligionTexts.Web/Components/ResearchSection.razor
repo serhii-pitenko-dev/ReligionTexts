@@ -1,0 +1,43 @@
+@* One collapsible section of the research panel (UI_UX_GUIDELINES §11): an H3 holding a disclosure button that names the
+   section and its state, so a closed section still says what it holds, and the content it controls. The reader holds
+   the open state, so the side panel and the sheet agree. *@
+@inject IStringLocalizer<ReaderText> T
+
+<div class="rt-research-section">
+    <h3 class="rt-research-section-heading">
+        <button type="button" class="rt-research-section-toggle" aria-expanded="@(Open ? "true" : "false")" aria-controls="@Id"
+                aria-label="@T["Research.SectionButton", Title, Status]" @onclick="OnToggle" @ref="_toggle">
+            <span class="rt-research-section-label">
+                <span class="rt-research-section-name">@Title</span>
+                <span class="rt-research-section-status">@Status</span>
+            </span>
+            <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Class="rt-research-section-icon" aria-hidden="true" />
+        </button>
+    </h3>
+    <div id="@Id" class="rt-research-section-body" hidden="@(!Open)" aria-busy="@(Busy ? "true" : null)">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    private ElementReference _toggle;
+
+    /// <summary>The id of the content, unique per copy of the panel.</summary>
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+
+    /// <summary>The short state shown next to the title, such as "Not available in this copy".</summary>
+    [Parameter, EditorRequired] public string Status { get; set; } = "";
+
+    [Parameter] public bool Open { get; set; }
+
+    /// <summary>The content is still loading (<c>aria-busy</c>).</summary>
+    [Parameter] public bool Busy { get; set; }
+
+    [Parameter] public EventCallback OnToggle { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    public ValueTask FocusAsync() => _toggle.FocusAsync();
+}

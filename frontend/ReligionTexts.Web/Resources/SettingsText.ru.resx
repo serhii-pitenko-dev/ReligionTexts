@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Settings.Title" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Settings.Intro" xml:space="preserve"><value>Настройки сохраняются в этом браузере на этом устройстве.</value></data>
+  <data name="Settings.StorageUnavailable" xml:space="preserve"><value>Этот браузер не позволяет сайту сохранять настройки. Ваш выбор будет действовать только до перезагрузки или закрытия страницы, а язык интерфейса изменить нельзя.</value></data>
+  <data name="Settings.Languages" xml:space="preserve"><value>Языки</value></data>
+  <data name="Settings.InterfaceLanguage.Help" xml:space="preserve"><value>Язык меню, кнопок и сообщений.</value></data>
+  <data name="Settings.InterfaceLanguage.Reload" xml:space="preserve"><value>После выбора языка страница перезагрузится на этом языке. Вы останетесь на той же странице.</value></data>
+  <data name="Settings.InterfaceLanguage.NotSaved" xml:space="preserve"><value>Не удалось сохранить язык в этом браузере, поэтому он не изменён.</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>Светлая тема</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>Тёмная тема</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>Использовать настройку системы</value></data>
+  <data name="Settings.Theme.System.Help" xml:space="preserve"><value>С настройкой системы тема следует светлому или тёмному режиму этого устройства или браузера.</value></data>
+  <data name="Settings.Theme.System.NowDark" xml:space="preserve"><value>Сейчас этот режим тёмный.</value></data>
+  <data name="Settings.Theme.System.NowLight" xml:space="preserve"><value>Сейчас этот режим светлый.</value></data>
+  <data name="Settings.Theme.ToggleNote" xml:space="preserve"><value>Кнопка темы на верхней панели переключает светлую и тёмную темы и перестаёт следовать настройке системы.</value></data>
+  <data name="Settings.ContentLanguage" xml:space="preserve"><value>Предпочитаемый язык текстов</value></data>
+  <data name="Settings.ContentLanguage.Follow" xml:space="preserve"><value>Как язык интерфейса ({0})</value></data>
+  <data name="Settings.ContentLanguage.Help" xml:space="preserve"><value>Определяет, какая версия открывается, когда вы открываете произведение.</value></data>
+  <data name="Settings.ContentLanguage.Effect" xml:space="preserve"><value>Версия, которую вы открываете сами, не меняется. «Как язык интерфейса» меняется вместе с языком интерфейса; любой другой выбор действует, пока вы не измените его здесь.</value></data>
+  <data name="Settings.ContentLanguage.Loading" xml:space="preserve"><value>Загрузка языков доступных текстов…</value></data>
+  <data name="Settings.ContentLanguage.LoadFailed" xml:space="preserve"><value>Не удалось загрузить языки доступных текстов, поэтому показаны только языки интерфейса.</value></data>
+  <data name="Settings.ContentLanguage.NoTexts" xml:space="preserve"><value>Сейчас нет ни одного текста на языке: {0}. Тогда произведение откроется на английском, если есть версия на английском, иначе на другом доступном языке.</value></data>
+  <data name="Settings.ContentLanguage.NoTexts.English" xml:space="preserve"><value>Сейчас нет ни одного текста на языке: {0}. Тогда произведение откроется на другом доступном языке.</value></data>
+  <data name="Settings.Reading" xml:space="preserve"><value>Чтение</value></data>
+  <data name="Settings.ReadingSize" xml:space="preserve"><value>Размер текста для чтения</value></data>
+  <data name="Settings.ReadingSize.Default" xml:space="preserve"><value>{0} (по умолчанию)</value></data>
+  <data name="Settings.ReadingSize.Help" xml:space="preserve"><value>Меняет размер текста, который вы читаете, а не меню и кнопок. Та же настройка есть на странице чтения. Размеры указаны для стандартного размера текста браузера; больший размер текста или масштаб в браузере увеличивает и их.</value></data>
+  <data name="Settings.ReadingSize.Sample" xml:space="preserve"><value>Так выглядит текст для чтения в этом размере.</value></data>
+  <data name="Settings.Demonstrations" xml:space="preserve"><value>Демонстрации</value></data>
+  <data name="Settings.Demonstrations.Intro" xml:space="preserve"><value>Отдельные примеры того, как интерфейс показывает материал, которого нет в этой копии. Каждый использует подлинный материал с указанным источником, помечен как демонстрационные данные и не входит в коллекцию.</value></data>
+  <data name="Settings.Demonstrations.Fragmentary" xml:space="preserve"><value>Фрагментарная транскрипция: греческое письмо на папирусе</value></data>
+  <data name="Settings.Demonstrations.Coptic" xml:space="preserve"><value>Коптское письмо: документальный папирус</value></data>
+  <data name="Settings.Demonstrations.ClassicalChinese" xml:space="preserve"><value>Классический китайский традиционными иероглифами: страница транскрипции из Викитеки</value></data>
+  <data name="Settings.Demonstrations.Hebrew" xml:space="preserve"><value>Иврит с огласовкой, справа налево: короткое стихотворение из Проекта Бен-Иегуда</value></data>
+  <data name="Settings.Demonstrations.GospelParallel" xml:space="preserve"><value>Параллели: два евангельских рассказа об одном эпизоде, объединённые изданной гармонией</value></data>
+  <data name="Settings.Demonstrations.Witnesses" xml:space="preserve"><value>Свидетели текста: что засвидетельствует один греческий папирус, строка за строкой, рядом с его транскрипцией</value></data>
+  <data name="Settings.Demonstrations.Timeline" xml:space="preserve"><value>Хронология: один папирус по датировке, которую фиксирует папирологический каталог</value></data>
+</root>

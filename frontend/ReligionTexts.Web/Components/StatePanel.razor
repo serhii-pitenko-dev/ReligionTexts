@@ -1,0 +1,87 @@
+@* The shared loading, empty, error and not-found states (UI_UX_GUIDELINES §16). *@
+@inject IStringLocalizer<StateText> T
+
+@switch (Kind)
+{
+    case StateKind.Loading:
+        <div aria-busy="true" role="status">
+            <span class="mud-sr-only">@T["State.Loading"]</span>
+            @for (var i = 0; i < Lines; i++)
+            {
+                <MudSkeleton SkeletonType="SkeletonType.Text" Width="@(i % 3 == 2 ? "60%" : "100%")" Height="1.75rem" />
+            }
+        </div>
+        break;
+
+    case StateKind.Error:
+        <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+            <MudText Typo="Typo.body1">@(Unreachable ? T["State.Error.Unreachable"] : T["State.Error.Title"])</MudText>
+            @if (OnRetry.HasDelegate)
+            {
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" Class="mt-3" OnClick="OnRetry">@T["State.Error.Retry"]</MudButton>
+            }
+            @if (StatusCode is not null || TraceId is not null)
+            {
+                <details class="mt-3">
+                    <summary>@T["State.Error.Details"]</summary>
+                    @if (StatusCode is not null)
+                    {
+                        <div class="rt-mono">@T["State.Error.Status", StatusCode]</div>
+                    }
+                    @if (TraceId is not null)
+                    {
+                        <div class="rt-mono">@T["State.Error.TraceId", TraceId]</div>
+                    }
+                </details>
+            }
+        </MudAlert>
+        break;
+
+    default:
+        <MudPaper Outlined="true" Class="pa-6 my-4 rt-card" role="status">
+            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
+                <MudIcon Icon="@(Kind == StateKind.Empty ? Icons.Material.Outlined.Inbox : Icons.Material.Outlined.SearchOff)" aria-hidden="true" />
+                <MudText Typo="Typo.body1">@Message</MudText>
+            </MudStack>
+            @if (Detail is not null)
+            {
+                <MudText Typo="Typo.body2" Class="rt-meta rt-state-detail">@Detail</MudText>
+            }
+            @if (ActionText is not null && ActionHref is not null)
+            {
+                <MudLink Href="@ActionHref" Class="rt-link rt-state-action mt-4">@ActionText</MudLink>
+            }
+        </MudPaper>
+        break;
+}
+
+@code {
+    public enum StateKind
+    {
+        Loading,
+        Empty,
+        NotFound,
+        Error,
+    }
+
+    [Parameter, EditorRequired] public StateKind Kind { get; set; }
+
+    [Parameter] public int Lines { get; set; } = 6;
+
+    [Parameter] public string? Message { get; set; }
+
+    /// <summary>An optional second sentence under the message of an empty or not-found state, such as what it does not mean.</summary>
+    [Parameter] public string? Detail { get; set; }
+
+    [Parameter] public string? ActionText { get; set; }
+
+    [Parameter] public string? ActionHref { get; set; }
+
+    [Parameter] public bool Unreachable { get; set; }
+
+    [Parameter] public int? StatusCode { get; set; }
+
+    [Parameter] public string? TraceId { get; set; }
+
+    [Parameter] public EventCallback OnRetry { get; set; }
+}

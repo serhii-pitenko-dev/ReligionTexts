@@ -1,0 +1,207 @@
+@page "/demo/fragmentary-transcription"
+@implements IDisposable
+@inject FragmentaryDemoSampleProvider Provider
+@inject IStringLocalizer<DemoText> T
+@inject IStringLocalizer<ShellText> Shell
+@inject IJSRuntime JS
+
+@* One isolated M05 demonstration (INT-03, RDR-24, UI_UX_GUIDELINES §12.9): the six lines of the DDbDP record
+   P.Cair. Zen. 3 59450 with their source markings, read from a byte-identical static copy by the demonstration's own
+   provider, never from the API (docs/demo-samples/fragmentary-greek/MANIFEST.md). It is reached only from Settings. No
+   catalogue, tradition, works list, timeline or reader page links to it, and it links to none of their texts. It adds no
+   translation, date, place, corrector or reading. *@
+
+<PageTitle>@T["Demo.PageTitle"] · ReligionTexts</PageTitle>
+
+<nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+    <ol>
+        <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+        <li><a href="settings" class="rt-link">@Shell["Shell.Settings"]</a></li>
+        <li aria-current="page">@T["Demo.Breadcrumb"]</li>
+    </ol>
+</nav>
+
+<header class="rt-demo-header mb-6">
+    <DemonstrationLabel />
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mt-2">@T["Demo.Title"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-3">@T["Demo.Intro"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-2">@T["Demo.Isolation"]</MudText>
+    <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Demo.NothingAdded"]</MudText>
+</header>
+
+@if (_result is null)
+{
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="6" />
+}
+else if (_result.Outcome is DemoSampleOutcome.Unreachable or DemoSampleOutcome.Failed)
+{
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == DemoSampleOutcome.Unreachable)"
+                StatusCode="_result.StatusCode" OnRetry="LoadAsync" />
+}
+else if (_result.Outcome == DemoSampleOutcome.IntegrityMismatch)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+        <MudText Typo="Typo.body1">@T["Demo.Error.Integrity"]</MudText>
+        <div class="rt-mono mt-2 rt-demo-hash">SHA-256 @_result.Sha256</div>
+    </MudAlert>
+}
+else if (_result.Outcome == DemoSampleOutcome.UnsupportedMarkup)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+        <MudText Typo="Typo.body1">@T["Demo.Error.Unsupported"]</MudText>
+        @* The parser's technical diagnostics, in English, as it reports them; not localized. *@
+        <ul class="rt-mono mt-2" lang="en">
+            @foreach (var item in _result.Transcription?.Unsupported ?? [])
+            {
+                <li>@item</li>
+            }
+        </ul>
+    </MudAlert>
+}
+else if (_result is { Transcription: { Record: { } sample } transcription })
+{
+    <section aria-labelledby="demo-transcription" class="mb-8">
+        <MudText Typo="Typo.h2" id="demo-transcription" Class="rt-heading mb-2">@T["Demo.Transcription.Title"]</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mb-4">@T["Demo.Transcription.Note"]</MudText>
+        <div class="rt-reading rt-tx" lang="@sample.EditionLanguage" dir="ltr">
+            <ol class="rt-tx-lines">
+                @for (var i = 0; i < transcription.Lines.Count; i++)
+                {
+                    var line = transcription.Lines[i];
+                    var nextContinues = i + 1 < transcription.Lines.Count && transcription.Lines[i + 1].ContinuesWord;
+                    <li class="rt-tx-line" data-line="@line.Number">
+                        <span class="rt-tx-ln" lang="@Ui"><span class="rt-visually-hidden">@($"{T["Demo.Line", line.Number]} ")</span><span aria-hidden="true">@line.Number</span></span>
+                        <span class="rt-tx-text"><TranscriptionView Nodes="line.Content" NoteNumbers="_index.NoteNumbers" OnNoteSelected="GoToNoteAsync" CaptureMarker="RememberMarker" />@if (nextContinues){<span class="rt-tx-sign rt-tx-hyphen" data-mark="continues" aria-hidden="true">-</span><span class="rt-visually-hidden" lang="@Ui">@($" {T["Demo.Mark.Continues"]} ")</span>}</span>
+                    </li>
+                }
+            </ol>
+        </div>
+    </section>
+
+    <TranscriptionNotes @ref="_notesView" Notes="_index.Notes" Language="@sample.EditionLanguage" OnBack="BackToMarkerAsync" />
+
+    <TranscriptionLegend Index="_index" Language="@sample.EditionLanguage" FirstLine="@transcription.Lines[0].Number" />
+
+    <section aria-labelledby="demo-source" class="mb-8">
+        <MudText Typo="Typo.h2" id="demo-source" Class="rt-heading mb-2">@T["Demo.Source.Title"]</MudText>
+        <dl class="rt-meta-list rt-demo-source">
+            <dt>@T["Demo.Source.Record"]</dt>
+            <dd class="rt-mono">@sample.Id</dd>
+
+            <dt>@T["Demo.Source.Identifiers"]</dt>
+            <dd>@string.Join(" · ", sample.Identifiers.Select(i => $"{i.Key} {i.Value}"))</dd>
+
+            @if (sample.EditionTitle is not null && sample.EditionYear is not null)
+            {
+                <dt>@T["Demo.Source.Edition"]</dt>
+                <dd>@T["Demo.Source.EditionValue", sample.EditionTitle, sample.EditionYear]</dd>
+            }
+
+            <dt>@T["Demo.Source.Transcription"]</dt>
+            <dd><a href="@FragmentaryDemoSampleProvider.RecordPageUrl" class="rt-link rt-demo-link" target="_blank" rel="noopener noreferrer">@T["Demo.Source.TranscriptionValue"]</a></dd>
+
+            <dt>@T["Demo.Source.Description"]</dt>
+            <dd><a href="@FragmentaryDemoSampleProvider.HgvRecordUrl" class="rt-link rt-demo-link" target="_blank" rel="noopener noreferrer"><q lang="en">@FragmentaryDemoSampleProvider.HgvDescription</q></a></dd>
+
+            <dt>@T["Demo.Source.Licence"]</dt>
+            <dd>
+                <div>@T["Demo.Source.LicenceNotice"]</div>
+                <blockquote class="rt-demo-notice" lang="en" data-notice="file">@sample.LicenceNotice</blockquote>
+                <a href="@FragmentaryDemoSampleProvider.LicenceUrl" class="rt-link rt-demo-link" target="_blank" rel="license noopener noreferrer">@T["Demo.Source.LicenceLink"]</a>
+            </dd>
+
+            <dt>@T["Demo.Source.File"]</dt>
+            <dd>
+                <a href="@FragmentaryDemoSampleProvider.PinnedFileUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@FragmentaryDemoSampleProvider.PinnedFileUrl</a>
+                <div class="rt-meta">@T["Demo.Source.Retrieved", FragmentaryDemoSampleProvider.RetrievedOn.ToString("d", CultureInfo.CurrentCulture)]</div>
+            </dd>
+
+            <dt>@T["Demo.Source.Copy"]</dt>
+            <dd>
+                <a href="@FragmentaryDemoSampleProvider.AssetPath" class="rt-link rt-demo-link" target="_blank" rel="noopener" type="application/xml">@T["Demo.Source.CopyLink"]</a>
+                <div class="rt-meta rt-demo-hash">@T["Demo.Source.Checksum", _result.Sha256 ?? ""]</div>
+            </dd>
+
+            <dt>@T["Demo.Source.Rendering"]</dt>
+            <dd>@T["Demo.Source.RenderingValue"]</dd>
+        </dl>
+
+        @* A native disclosure, as in the reader's "About this text": the whole file as text, never as markup. The block
+           scrolls, so it is a region named by the summary and in the tab order, for keyboard scrolling in every browser
+           (WCAG 2.1.1). While the disclosure is closed it is not rendered, so it takes no focus. *@
+        <details class="rt-disclosure mt-6">
+            <summary>
+                <span id="demo-raw-title">@T["Demo.Raw.Title"]</span>
+                <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Class="rt-disclosure-icon" aria-hidden="true" />
+            </summary>
+            <div class="rt-disclosure-content">
+                <pre class="rt-mono rt-tx-raw" translate="no" data-raw="xml" tabindex="0" role="region" aria-labelledby="demo-raw-title">@_result.RawXml</pre>
+            </div>
+        </details>
+    </section>
+}
+
+<p class="mt-6"><a href="settings" class="rt-link rt-demo-link">@T["Demo.Back"]</a></p>
+
+@code {
+    private CancellationTokenSource _cancellation = new();
+    private DemoSampleResult? _result;
+    private TranscriptionIndex _index = default!;
+    private TranscriptionNotes? _notesView;
+    private readonly Dictionary<int, ElementReference> _markers = [];
+
+    private static string Ui => CultureInfo.CurrentUICulture.Name;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _result = null;
+        try
+        {
+            var result = await Provider.LoadAsync(token);
+            if (token.IsCancellationRequested)
+            {
+                return;
+            }
+
+            if (result is { Outcome: DemoSampleOutcome.Ok, Transcription: { } transcription })
+            {
+                _index = TranscriptionIndex.Build(transcription);
+            }
+
+            _result = result;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+    }
+
+    private void RememberMarker(int note, ElementReference marker) => _markers[note] = marker;
+
+    private async Task GoToNoteAsync(int note)
+    {
+        if (_notesView is not null)
+        {
+            await _notesView.FocusAsync(note);
+        }
+    }
+
+    private async Task BackToMarkerAsync(int note)
+    {
+        if (_markers.TryGetValue(note, out var marker))
+        {
+            await JS.InvokeVoidAsync("rtShell.focusAt", marker, "center");
+        }
+    }
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

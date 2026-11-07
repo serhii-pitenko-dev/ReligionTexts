@@ -1,0 +1,197 @@
+# Terminology — ReligionTexts (en / uk / ru)
+
+**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (Bridge run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](DOMAIN_GLOSSARY.md) · [M05 terminology review](M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
+
+This is the working register of the interface's terms in English, Ukrainian and Russian. For each term it gives the English label, the proposed Ukrainian and Russian forms, the form the UI applies, and the open questions.
+
+- **Nothing here is approved.**
+  - No owner, native-speaker or specialist review has taken place, and the [review record](#6-review-record) has no entry.
+  - The review is due before M09 sign-off ([OQ-39](OPEN_QUESTIONS.md#oq-39--review-of-provisional-ukru-textual-criticism-terminology)); OQ-39 recommends the owner plus a specialist. UI_UX §17 says the owner reviews the term table, §1 below, before M09 ([L10N-15](REQUIREMENTS.md#l10n-15--terminology-consistency)).
+  - Proposed Ukrainian and Russian textual-criticism terms stay reviewable and are never presented as final (D-075).
+- **Where the neighbouring information lives:**
+  - **What a concept means:** the [domain glossary](DOMAIN_GLOSSARY.md). It defines the English concepts only and has no uk or ru forms.
+  - **Localization mechanics and the historical-date patterns:** [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization). They are not repeated here.
+  - **The dated audit:** [M05_TERMINOLOGY_REVIEW](M05_TERMINOLOGY_REVIEW.md) (run 20261027-001, task 049, updated in task 050, 2026-11-01). Its per-term consistency counts and its evidence references are a snapshot of that build and stay there.
+- **Scope:** UI terms only. Bibliographic metadata, source text and religious-text translations are separate (L10N-08) and are not listed. The scope therefore excludes:
+  - work and version titles from the API;
+  - HGV's German phrases;
+  - licence names;
+  - the names of people and projects.
+- **Local IDs.** T1–T10 are the terminology questions of the M05 review, §5, with their numbers kept. Cited outside this file, they are written "M05 terminology T3". That keeps them apart from the tensions T-01–T-27 in [OPEN_QUESTIONS §4](OPEN_QUESTIONS.md#4-tensions-found-in-the-brief-and-how-the-documents-resolve-them) and from findings T1 and T2 of [M05_PROGRESS §2.41](M05_PROGRESS.md#241-short-passages-and-note-markers-run-20261027-001-task-045).
+
+> **Migration note (2026-11-06).** Step 1 of the migration copied these strings without changing either source. Step 2 replaced the term table in UI_UX §17 with a link to this file and added a navigation banner to the M05 review. The term table is now kept only in §1 here; the review keeps its dated snapshot of the terms.
+
+## How to read the tables
+
+- **Proposed:** a form in the [R] term table that UI_UX §17 held until 2026-11-06 and that is now §1 below, or a provisional addition recorded by an M05 task (§2). A proposal, not an approval.
+- **In the UI:** the form in the resources (`frontend/ReligionTexts.Web/Resources/*.resx`) as the M05 review recorded it: compiled in task 049 and updated for the changes applied in task 050 (2026-11-01). "same" means the UI uses the proposed forms. This register did not re-read the resources.
+- **Applied consistency choice:** T1 and T2. The review of task 049 delegated them, and task 050 applied them. They are implementer choices, not an owner, native-speaker or specialist approval, and the review may still change them.
+- **Open:** T3–T10. Applying a choice for any of them is a later, small resource change.
+- **Section references in copied text:** "§17" is UI_UX_GUIDELINES §17, and "§10.1" in T2 is UI_UX_GUIDELINES §10.1.
+
+## 1. Core terms (UI_UX_GUIDELINES §17 [R])
+
+Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026-11-06; the "In the UI" column is from the M05 review §1.
+
+| English | Українська (proposed) | Русский (proposed) | In the UI | Notes |
+|---|---|---|---|---|
+| Religious tradition | Релігійна традиція | Религиозная традиция | same |  |
+| Work | Твір | Произведение | same |  |
+| Text version | Версія тексту | Версия текста | Версія / Версия, Версія тексту |  |
+| Edition / Critical edition | Видання / Критичне видання | Издание / Критическое издание | Видання / Издание | *Critical edition* is not used yet |
+| Manuscript | Рукопис | Рукопись | same |  |
+| Translation | Переклад | Перевод | same |  |
+| Original text / Original language | Оригінальний текст / Мова оригіналу | Оригинальный текст / Язык оригинала | **Текст оригіналу / Текст оригинала** (section title); текст мовою оригіналу / текст на языке оригинала | Three forms in use; see [T3](#t3) |
+| Passage | Уривок | Отрывок | same |  |
+| Reference (citation) | Посилання | Ссылка | **Місце в тексті / Место в тексте** for the passage's locus | Two senses; see [T4](#t4) |
+| Canon / Canonical / Apocryphal | Канон / Канонічний / Апокрифічний | Канон / Канонический / Апокрифический | not used |  |
+| Traditional / Scholarly attribution | Традиційна / Наукова атрибуція | Традиционная / Научная атрибуция | not used as a UI term | The one en value is the editorial-title note |
+| Composition date | Дата створення | Дата создания | not used | The timeline demonstration states that its date is **not** a composition date |
+| Timeline | Хронологія | Хронология | same; the one **часова шкала / временная шкала** became *хронологія / хронология* in task 050 | Applied consistency choice [T2](#t2) (task 050) |
+| Disputed | Дискусійне | Дискуссионное | not used |  |
+| Similar passages | Подібні уривки | Похожие отрывки | not used | M11 |
+| AI analysis / AI-generated | ШІ-аналіз / Згенеровано ШІ | ИИ-анализ / Сгенерировано ИИ | ШІ-аналіз / ИИ-анализ, only as the name of a rights use | No AI output exists |
+| Not yet analyzed | Ще не проаналізовано | Ещё не проанализировано | not used | M11/M12 |
+| Interface language | Мова інтерфейсу | Язык интерфейса | same |  |
+| Preferred language of texts | Бажана мова текстів | Предпочитаемый язык текстов | same |  |
+| Same as interface language | Як мова інтерфейсу | Как язык интерфейса | same, with the language in brackets |  |
+| About this text | Про цей текст | Об этом тексте | same |  |
+| Search / Settings | Пошук / Налаштування | Поиск / Настройки | Налаштування / Настройки | No search UI (M10) |
+| Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема | same; *Use system setting*: Використовувати налаштування системи / Использовать настройку системы |  |
+| Textual history | Історія тексту | История текста | not used |  |
+| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses* |
+| Transcription | Транскрипція | Транскрипция | same |  |
+| Textual variant | Різночитання | Разночтение | not used |  |
+| Lacuna | Лакуна | Лакуна | same |  |
+| Parallels | Паралелі | Параллели | same |  |
+| Editorial | Редакційний текст | Редакционный текст | Редакційна чернетка / Редакционный черновик; Редакційна назва / Редакционное название |  |
+| Present in surviving text | Наявне у збереженому тексті | Присутствует в сохранившемся тексте | same |  |
+| Absent where corresponding text survives | Відсутнє (відповідний текст зберігся) | Отсутствует (соответствующий текст сохранился) | named only in the list of statuses not shown |  |
+| Physically missing or damaged | Фізично втрачено або пошкоджено | Физически утрачено или повреждено | same |  |
+| Outside manuscript coverage | Не охоплено рукописом | Не охвачено рукописью | named only as not shown |  |
+| Insufficient evidence | Недостатньо даних | Недостаточно данных | same; the identical wording is also the rights classification *Insufficient evidence* | See [T9](#t9) |
+
+## 2. Provisional terms added by M05 tasks
+
+Recorded per task in [M05_PROGRESS §6.1](M05_PROGRESS.md#61-requirements), row "Outputs: terminology review list", and consolidated in the M05 review §2.
+
+| English | Українська | Русский | Task | Notes |
+|---|---|---|---|---|
+| aligned / not aligned | зіставлений / не зіставлено | сопоставленный / не сопоставлено | 007 | Not the text-alignment sense (*aligned to the right*) |
+| original-language text | текст мовою оригіналу | текст на языке оригинала | 007 | See [T3](#t3) |
+| local copy / this copy | локальна копія; ця копія | локальная копия; эта копия | 007 |  |
+| historical timeline | історична хронологія | историческая хронология | 009 | After §17 *Хронологія / Хронология* |
+| dating data | дані про датування | данные о датировке | 009 |  |
+| witness | свідок тексту | свидетель текста | 008 | As §17 |
+| attested | засвідчений | засвидетельствованный | 008 | A witness attests text. A cited source attests a parallel, rendered підтверджена / подтверждённая; see [T5](#t5) |
+| parallel attested by a cited source | паралель, підтверджена вказаним джерелом | параллель, подтверждённая указанным источником | 008 | See [T5](#t5) |
+| lacuna | лакуна | лакуна | 011 | As §17 |
+| supplied by the editor | доповнено редактором (доповнений текст) | восполнено издателем (восполненный текст) | 011 | Case forms also in use: доповнене / доповнений редактором, восполненное / восполненный издателем; редактор vs издатель: see [T7](#t7) |
+| uncertain reading | непевне прочитання | неуверенное прочтение | 011 |  |
+| illegible character | нерозбірливий знак | неразборчивый знак | 011 |  |
+| added above the line / addition above the line | додано над рядком / додавання над рядком | добавлено над строкой / добавление над строкой | 011 | It describes a scribal addition visible in the papyrus, as the source encodes it, not a claim about the text's history (D-063) |
+| erased / erasure | стерто / стерте | стёрто / стёртое | 011 |  |
+| spelling as written | написання як є | написание как есть | 011 |  |
+| regularized form; legend *Irregular spelling* | нормалізована форма; нестандартне написання | нормализованная форма; нестандартное написание | 011 |  |
+| corrected text / correction | виправлений текст / виправлення | исправленный текст / исправление | 011 |  |
+| markers *corr.*, *reg.* | випр., норм. | испр., норм. | 011 |  |
+| word divided across lines | перенесення слова | перенос слова | 011 |  |
+| account of the same episode | розповідь про той самий епізод | рассказ о том же эпизоде | 025 |  |
+| harmony of the Gospels | гармонія Євангелій | гармония Евангелий | 025 |  |
+| episode | епізод | эпизод | 025 |  |
+| the feeding of the five thousand | нагодування п’яти тисяч | насыщение пяти тысяч | 025 | The episode's name in each language's tradition; for the specialist |
+| edition line | рядок видання | строка издания | 027 |  |
+| designation | позначення | обозначение | 027 |  |
+| not recorded in this source | не зазначено в цьому джерелі | не указано в этом источнике | 027 |  |
+| scribal hands | почерки писарів | почерки писцов | 027 |  |
+| attestation status | статус засвідчення | статус засвидетельствования | 027 |  |
+| witness details | відомості про свідка тексту | сведения о свидетеле текста | 027 |  |
+| bounds recorded by HGV | межі, зафіксовані HGV | границы, зафиксированные HGV | 029 |  |
+| approximate bounds | приблизні межі | приблизительные границы | 029 |  |
+| catalogue dating | каталожне датування | каталожная датировка | 029 |  |
+| kind of dating | вид датування | вид датировки | 029 |  |
+| date of a surviving witness | датування збереженого свідка тексту | датировка сохранившегося свидетеля текста | 029 |  |
+| solid band | суцільна смуга | сплошная полоса | 029 |  |
+| tick | поділка | деление | 029 |  |
+
+## 3. Terms in the UI that no earlier list held
+
+Read from the resources by the M05 review (task 049, §3).
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| Demonstration data | Демонстраційні дані | Демонстрационные данные | The label on every isolated demonstration |
+| Editorial draft, not yet reviewed | Редакційна чернетка, ще не перевірена | Редакционный черновик, ещё не проверен | D-051 |
+| Editorial title | Редакційна назва | Редакционное название | A work title added for the catalogue |
+| Research panel | **Панель дослідження** (inflected: *панелі дослідження*) | **Панель исследования** (inflected: *панели исследования*) | Applied consistency choice [T1](#t1) (task 050). Before it, two introductions said *дослідницька панель / исследовательская панель* |
+| Library | Бібліотека | Библиотека |  |
+| Chapter / Verse | Розділ / Вірш | Глава / Стих | The reader's division labels |
+| Passage key | Ключ уривка | Ключ отрывка |  |
+| Not available in this copy | Недоступно в цій копії | Недоступно в этой копии | The research sections' state |
+| Translation / Edition (kind of version) | Переклад / Видання | Перевод / Издание |  |
+| Version as published | Версія, як її опубліковано | Версия, как она опубликована | *About this text* |
+| Source / Distributor / Source file | Джерело / Розповсюджувач / Файл джерела | Источник / Распространитель / Файл источника |  |
+| Rights evaluation; evaluated by | Оцінка прав; оцінив: | Оценка прав; оценил: | See [T6](#t6) |
+| Authorized / Not authorized in this copy | Дозволено / Не дозволено в цій копії | Разрешено / Не разрешено в этой копии |  |
+| Translation basis | Основа перекладу | Основа перевода |  |
+| Version anchor; commit, release, package date | Прив’язка версії; коміт, реліз, дата пакета | Привязка версии; коммит, релиз, дата пакета | *Last-Modified* stays the HTTP header's name |
+| Content digest (SHA-256) | Дайджест вмісту | Дайджест содержимого |  |
+| Rights uses (nine decisions, D-094) | Локальне зберігання, Приватне читання, Публічний показ, Поширення, Індексування для пошуку, Векторні представлення, ШІ-аналіз, Навчання моделей, Комерційне використання | Локальное хранение, Частное чтение, Публичный показ, Распространение, Индексирование для поиска, Векторные представления, ИИ-анализ, Обучение моделей, Коммерческое использование | Names of rights decisions, not features |
+| Rights classifications | Перевірено: придатне; Придатне за умов; Потребує з’ясування; Виключено; Непридатне; Недостатньо даних | Проверено: пригодно; Пригодно при условиях; Требует уточнения; Исключено; Непригодно; Недостаточно данных | See [T9](#t9) |
+
+## 4. Dates and era labels in the UI
+
+The historical-date patterns are defined in [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) (L10N-10) and are not repeated here. Only BCE cases occur, in the timeline and witness demonstrations. Their renderings, as the M05 review §4 recorded them:
+
+| Use | en | uk | ru | Notes |
+|---|---|---|---|---|
+| Year range | between 275 and 226 BCE | між 275 і 226 рр. до н. е. | между 275 и 226 гг. до н. э. | As §17; no-break spaces (task 032) |
+| Century | middle of the 3rd century BCE | середина III ст. до н. е. | середина III в. до н. э. | As §17. The timeline's `Tl.Date.Gloss` and, since task 050, the Witnesses demonstration's `Wd.Date.Gloss` bind the era to its century with no-break spaces (M05 finding F2, [M05_PROGRESS §2.46](M05_PROGRESS.md#246-localization-cleanup-and-its-recovery-run-20261027-001-tasks-050-and-051)) |
+| Band end labels | Start of / End of 275 BCE | Початок / Кінець 275 р. до н. е. | Начало / Конец 275 г. до н. э. |  |
+| Axis tick | 275 BCE | 275 до н. е. | 275 до н. э. | No *р.* / *г.* on ticks; see [T8](#t8) |
+
+## 5. Questions and inconsistencies for the reviewer
+
+None of these is a review decision. The texts are copied from the M05 review §5.
+
+### 5.1 Applied consistency choices: T1 and T2
+
+- <a id="t1"></a>**T1, research panel.** The panel's own label, its landmark and its Close button say *Панель дослідження / Панель исследования* (3 values). Two demonstration introductions say *дослідницька панель / исследовательская панель*. Recommendation [R]: one form everywhere, preferably the panel's own label. **Applied in task 050** as a delegated consistency choice: *панелі дослідження / панели исследования* in the two introductions. Not a native-speaker approval.
+- <a id="t2"></a>**T2, timeline.** §17 and 13 values use *хронологія / хронология*. The witness demonstration's list of what it does not show says *часова шкала / временная шкала*. Recommendation [R]: *хронологія / хронология*, unless the review wants a separate term for the attestation timeline of §10.1 (TL-10). **Applied in task 050** as a delegated consistency choice: *хронологія / хронология*. Not a native-speaker approval.
+
+### 5.2 Open questions: T3–T10
+
+- <a id="t3"></a>**T3, original text.** There are three forms:
+  - §17's *Оригінальний текст / Оригинальный текст*;
+  - the research section's title, *Текст оригіналу / Текст оригинала*;
+  - task 007's *текст мовою оригіналу / текст на языке оригинала*.
+
+  The section title and §17 should agree.
+- <a id="t4"></a>**T4, reference.** §17's *Посилання / Ссылка* means a citation or link. The research panel's label for a passage's locus ("Chapter 6, verse 40") is *Місце в тексті / Место в тексте*. Recommendation [R]: split the §17 entry into *reference (citation)* and *reference (locus)*.
+- <a id="t5"></a>**T5, attested, in two senses on purpose.** A witness attests text: *засвідчений / засвидетельствованный*. A cited source attests a parallel: *підтверджений / подтверждённый*. Confirm the split.
+- <a id="t6"></a>**T6, "evaluated by".** *оцінив: / оценил:* is a masculine past tense, while the evaluator can be a person or a tool. A neutral form (for example *оцінювач: / оценщик:*, or *оцінка: …*) avoids assuming a gender.
+- <a id="t7"></a>**T7, supplied by the editor.** uk *доповнено редактором* and ru *восполнено издателем*. In Russian papyrology *издатель* is usual for an edition's editor. For the specialist: are both standard?
+- <a id="t8"></a>**T8, axis ticks.** Ticks read *275 до н. е.* without *р.*, while the band labels read *275 р. до н. е.*. Is the short form acceptable on an axis?
+- <a id="t9"></a>**T9, "Insufficient evidence".** The same words, *Недостатньо даних / Недостаточно данных*, name both an attestation status (D-063, D-095) and a rights classification ([LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md)), shown in different places. Keep them, or distinguish them?
+- <a id="t10"></a>**T10, plural forms.** uk and ru use *One/Few/Many*, en *One/Other* (CLDR, `Localization/PluralForms.cs`). The native review should confirm each *Few/Many* form, for example *1 свідок тексту / 2 свідки тексту / 5 свідків тексту*.
+
+## 6. Review record
+
+Copied from the M05 review §6. A review outcome is recorded here and in [OQ-39](OPEN_QUESTIONS.md#oq-39--review-of-provisional-ukru-textual-criticism-terminology).
+
+| Date | Reviewer | Scope | Outcome |
+|---|---|---|---|
+| — | — | — | Not reviewed. The owner arranges the review (OQ-39 recommends the owner plus a specialist) |
+
+**Applied changes, not reviews:**
+
+| Date | Task | Change | Basis |
+|---|---|---|---|
+| 2026-11-01 | 050 | T1: *панелі дослідження / панели исследования* in `Gp.Intro` and `Wd.Intro` | Consistency choice delegated by the review of task 049 |
+| 2026-11-01 | 050 | T2: *хронологія / хронология* in `Wd.About.NotShownValue` | Same |
+
+## 7. Keeping this register current
+
+- When a task changes a term in the resources, it updates the "In the UI" column and the notes here in the same task.
+- Only a review recorded in §6 changes a term's status. This file approves nothing by itself.
+- The M05 review stays as the dated audit of 2026-11-01 and is not updated for later changes.

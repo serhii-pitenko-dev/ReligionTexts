@@ -1,6 +1,8 @@
+> **M05 final status (2026-11-05): accepted complete in approved prototype scope.** Task053 reviewed; no open mandatory M05 blockers. Recorded in the [final review](M05_FINAL_REVIEW.md); its limits and owner exclusions remain explicit ([STATUS](STATUS.md#3-m05-limits-that-stay-in-force)).
+
 # Roadmap — ReligionTexts
 
-**Status:** v1.8 (M03 complete; M04A implementation blueprint delivered; the first vertical slice is next) · **Last updated:** 2026-10-23
+**Status:** v1.20. This roadmap is the plan: the milestones, their order, scope and acceptance criteria. Where each milestone stands now, with the open follow-ups, the limits in force and the known discrepancies, is kept in [STATUS](STATUS.md); M05's outcome is recorded in [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md). Phases and order are unchanged. · **Last updated:** 2026-11-07
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
@@ -19,17 +21,19 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_Q
 
 ## 2. Status overview
 
+This table summarizes the plan's milestones. Their current state, with its basis, is kept in [STATUS §1](STATUS.md#1-milestones). The dated status entries in the milestone sections below (M02–M04) are history as of their dates.
+
 | ID | Milestone | Phase | Status |
 |---|---|---|---|
 | M01 | Product documentation | Foundation | **Complete** (reconciled in Prompt 01A; scope updated in Prompt 02A) |
-| M02 | Source repository and licensing research | P1 | **Complete (research, 2026-10-23).** 02A–02E completed. Permission decisions OQ-13 and OQ-40–OQ-44 are open and block ingestion of the affected datasets only |
-| M03 | Domain and data model design | P1 | **Complete (2026-10-23).** Simplified five-project foundation approved by the owner (M04A brief) |
-| M04 | Technical architecture | P1 | **In progress.** M04A: [implementation blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice delivered 2026-10-23 |
-| M05 | UI prototype (Modern Academic, en/uk/ru) | P1 | Not started |
-| M06 | Project bootstrap | P1 | Not started. **Next task:** the first vertical slice of the M04A blueprint |
-| M07 | Database foundation | P1 | Not started |
-| M08 | Text import pipeline and initial corpus | P1 | Not started |
-| M09 | Initial multilingual library UI (first UI release on real data) | P1 | Not started |
+| M02 | Source repository and licensing research | P1 | **Complete (research, 2026-10-23).** 02A–02E completed. OQ-13 is resolved by D-097: the corpus is the target MVP scope, not an import authorization. Permission decisions OQ-40–OQ-44 are open and block ingestion of the affected datasets only. When M02 was completed, no dataset was authorized for ingestion. Since 2026-10-26 one is, within limits: eBible `russyn`, for local storage and private reading only (D-103) |
+| M03 | Domain and data model design | P1 | **Complete (2026-10-23).** Simplified five-project foundation approved by the owner (M04A brief). Whether that approval also signs off the M03 recommendations is for the owner to confirm ([STATUS §5](STATUS.md#5-known-discrepancies-between-documents), item 1) |
+| M04 | Technical architecture | P1 | **In progress.** M04A: [implementation blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice delivered 2026-10-23 and approved by the owner as the implementation baseline. M04B: **blueprint steps 1–8 implemented** (steps 1–3 on 2026-10-23 to 2026-10-25; steps 4–8 on 2026-10-26, Bridge run 20261026-001), on a real text by owner decision OD-RT (D-102, D-103): the Russian Synodal Gospel of John from eBible, running at `http://127.0.0.1:8080`. The remaining M04 topics are open |
+| M05 | UI prototype (Modern Academic, en/uk/ru) | P1 | **Accepted as complete within the approved prototype scope** by the final independent review of 2026-11-05 ([M05_FINAL_REVIEW](M05_FINAL_REVIEW.md)). The limits that stay in force and the follow-ups: [STATUS](STATUS.md#3-m05-limits-that-stay-in-force). Stages and tasks: [M05_PROGRESS §1](M05_PROGRESS.md#1-staged-plan-bridge-run-20261026-002) and [§1.1](M05_PROGRESS.md#11-run-20261027-001-completing-m05-in-small-reviewed-steps) |
+| M06 | Project bootstrap | P1 | **Not complete.** Its bootstrap scope is delivered through the first vertical slice of the M04A blueprint (§3 order change): the five-project solution, the Mediator with real requests, OpenAPI, health checks, the `migrate` verb, Docker Compose under `backend/` and `.env.example` exist and were verified on 2026-10-26. Configuration validation beyond required settings, and structured logging, are not done; the owner has not accepted M06 |
+| M07 | Database foundation | P1 | **Started, not complete.** Only the slice's tables exist (`InitialSlice`: sources, rights, import runs, works, publications, text versions, revisions, divisions, segments). References, dating, traditions, editorial seeds and the related read APIs do not |
+| M08 | Text import pipeline and initial corpus | P1 | **Started, not complete.** One owner-authorized dataset (eBible `russyn`, D-103), one adapter (`ebible-usfx`) and one imported book (John) through the local CLI. No job table or worker, no other adapters, no superseding of revisions; the initial corpus is not imported |
+| M09 | Initial multilingual library UI (first UI release on real data) | P1 | **Started, not complete.** A basic Library and chapter/verse Reader on the real text in en/uk/ru. The M09 scope beyond the slice is not built |
 | M10 | Search | P1 | Not started |
 | M11 | Local embeddings and similar passages | P1 | Not started |
 | M12 | Semantic analysis (classification and explanations) | P1 | Not started |
@@ -52,6 +56,14 @@ Phase 3:  M16 (needs M12) ─► M17 (needs M12, builds on M16)
 ```
 
 **Order change (owner, M04A brief, 2026-10-23):** after M04A, the first implementation task is the **first vertical slice** of the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md). It covers the M06 bootstrap scope plus a thin part of M07 (the first tables) and M09 (a basic reader in en/uk/ru) on demonstration data. M05's full prototype then continues on the same `ReligionTexts.Web` project. The phase order is unchanged (D-024).
+
+**Scope change (owner, OD-RT, 2026-10-26, D-102, D-103):** the slice uses a real text instead of demonstration data: the Russian Synodal Gospel of John from eBible, with the minimum acquisition, import, provenance, translation modelling and rights enforcement it needs. It therefore also touches a thin part of M08 (one dataset, one adapter, one book). M05, M07, M08 and M09 are not complete, and the phase order is unchanged.
+
+**Database and deployment direction (owner, 2026-10-25, D-098–D-101):** no milestone is added, moved or renumbered, and the blueprint order (step 3, then step 4, then step 6) is unchanged.
+- The application uses one dedicated PostgreSQL database, configured under `backend/` (D-098).
+- A future public deployment on a low-cost European VM needs no AI runtime, GPU, embeddings, vector indexes or pgvector (D-099).
+- M11 and M12 stay in Phase 1. Their computation runs as local AI processing on the owner's computer, and prepared results are published to the public database (D-100, D-101).
+- No milestone is set for the public deployment.
 
 Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per milestone as "Resolves".
 
@@ -97,7 +109,7 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
 
   Phase 1 is local-first and private (D-054). Record each source's terms for later multi-user exposure.
 - **Dependencies:** M01.
-- **Outputs:** `docs/SOURCES.md` (inventory with URLs and verification dates), licensing matrix, initial corpus proposal, rights evaluation template, proposed updates to DECISIONS and OPEN_QUESTIONS.
+- **Outputs:** `docs/SOURCES.md` (inventory with URLs and verification dates; delivered as `research/SOURCE_CATALOG.md`, see the table below), licensing matrix, initial corpus proposal, rights evaluation template, proposed updates to DECISIONS and OPEN_QUESTIONS.
 - **Acceptance:**
   1. Every recommended source has a recorded verification date and URL, plus a located license text. Anything not verified is labeled *unverified*.
   2. The proposed corpus covers both Phase 1 traditions and at least three structural patterns. Each D-059 category has a candidate, or its availability gap is documented.
@@ -126,7 +138,7 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   |---|---|
   | `docs/SOURCES.md` | `research/SOURCE_CATALOG.md` |
   | Licensing matrix | `research/LICENSING_ASSESSMENT.md` |
-  | Initial corpus proposal | `research/INITIAL_CORPUS.md` (OQ-13, awaiting approval) |
+  | Initial corpus proposal | `research/INITIAL_CORPUS.md` (OQ-13; later approved as the target MVP scope by D-097, not as an import authorization) |
   | Rights evaluation template | `research/RIGHTS_EVALUATION_TEMPLATE.md` |
   | Proposed updates to DECISIONS and OPEN_QUESTIONS | D-076 (owner) recorded; OQ-40–OQ-44 added; OQ-13, OQ-20, OQ-36 and OQ-38 annotated; LIB-21 added (owner requirement) |
 
@@ -143,7 +155,7 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   **Not complete:**
   - the Phase 1 corpus (D-070);
   - Gāndhārī, Sanskrit-Āgama and Mahāyāna coverage beyond the inventory;
-  - owner decisions OQ-13 and OQ-40–OQ-44.
+  - owner decisions OQ-40–OQ-44 (OQ-13 was resolved afterwards by D-097, as the target MVP scope only; each dataset still needs its rights record and authorizations before import).
 
 ### M03 — Domain and data model design · P1
 - **Scope:** the conceptual and logical domain model:
@@ -159,7 +171,7 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - embedding configurations, jobs;
   - module ownership.
 - **Dependencies:** M01, M02 (samples and structures of the proposed corpus).
-- **Outputs:** `docs/DOMAIN_MODEL.md` (aggregates, entities, value objects, invariants, identifier formats, conceptual ER diagram) and worked sample records for each initial work.
+- **Outputs:** `docs/DOMAIN_MODEL.md` (aggregates, entities, value objects, invariants, identifier formats, conceptual ER diagram; delivered as `architecture/DOMAIN_MODEL.md` with five companion designs, see the M03 status below) and worked sample records for each initial work.
 - **Acceptance:**
   1. Every structural pattern in the corpus can be expressed.
   2. The Phase 3 foundations (RA-10) are present.
@@ -175,6 +187,8 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - **Recommendations awaiting sign-off:** R-23, R-24, R-25 (with D-095), R-27, R-30, R-31–R-39. **Open:** OQ-48–OQ-50, OQ-52, OQ-53.
   - **Acceptance check:** (1) the Gospel verse, saying, Pali paragraph and Taishō line structures are expressible (DOMAIN_MODEL §9–§10); (2) RA-10 foundations are present (citations, epistemic categories, provenance, language metadata); (3) every glossary concept is mapped or deliberately excluded (DOMAIN_MODEL §12); (4) **owner approval: pending**.
   - **Verification run:** the journey walkthrough (DOMAIN_MODEL §11) and the six M02 scenarios (§9). No code, migrations, databases, importers or containers were created.
+  - **Reconciliation note (2026-10-25):** the status overview (§2) and the README mark M03 complete, because the owner approved the simplified foundation in the M04A brief. The recommendations listed above are still unapproved in [DECISIONS §2](DECISIONS.md#2-provisional-recommendations-not-approved), and acceptance criterion 4 above still reads *pending*. Whether that approval also signs off those recommendations is for the owner to confirm.
+  - **Navigation note (2026-11-06):** the M03 sign-off question above is listed as discrepancy 1 in [STATUS §5](STATUS.md#5-known-discrepancies-between-documents). The root README no longer restates milestone status. This note approves nothing: acceptance criterion 4 and the recommendations listed above stay as recorded, and the recommendations remain unapproved in [DECISIONS §2.1](DECISIONS.md#21-provisional-recommendations-not-approved).
 
 ### M04 — Technical architecture · P1
 - **Scope:**
@@ -190,8 +204,28 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
 - **M04B (blueprint implementation, one step at a time; the owner approved the blueprint as the implementation baseline):**
   - **Step 1 (2026-10-23, Prompt 04B): delivered.** `ReligionTexts.sln` with exactly five production projects and the §3 references, `Directory.Build.props`, central package management with pinned versions, the `dotnet-ef` tool manifest, `.gitattributes`, `nuget.config`, and backend and frontend `README.md` + `CLAUDE.md`. Verified: restore, build (0 warnings), package and vulnerability checks, Api startup, WebAssembly boot.
   - **Step 2 (2026-10-24): delivered.** Custom Mediator in `Application/Common/Mediator` (scoped, one handler per request, cached typed invokers), `AddApplication()` with the startup handler check, `NotFoundException` and `DomainRuleException`; registered in the Api. Verified: build (0 warnings), Api startup, and a throwaway dispatch harness outside the repository.
-  - **Steps 3–8:** not started.
-- **Outputs:** `docs/ARCHITECTURE.md` and decision entries that approve or reject R-01–R-03, R-05, R-12, R-13, R-16 and R-31–R-37; answers to OQ-02, OQ-03, OQ-48, OQ-50, OQ-52 (approach) and OQ-53. *The M04A blueprint covers the first slice; the remaining M04 topics (background jobs, file store, search and AI ports, security baseline) are completed when the milestones that need them begin (D-093).* Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
+  - **Step 3 (2026-10-25): delivered.** The domain subset of blueprint §10 in `ReligionTexts.Domain` (`Common`, `Sources`, `Library`, `Corpus`), with factories, private setters, UUIDv7 keys for aggregate roots and `bigint` keys assigned on save for divisions and segments, the revision lifecycle (*importing* → *validated* → *published*) and `DomainInvariantException`. Verified: Domain and solution builds (0 warnings), no project or package references in Domain, package and vulnerability checks, and a static review of the invariants. No unit tests (D-019); runtime behaviour is first exercised in steps 5 and 8. Guarantees that need the database or the publication workflow, and the step 4–5 follow-ups, are listed in [blueprint §12.1](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#121-implementation-notes).
+  - **Steps 4–8 (2026-10-26, Bridge run 20261026-001, real-text scope of OD-RT): delivered.**
+    - `AppDbContext` and the reviewed migration `InitialSlice`: 15 tables, with database triggers and keys for publication and immutability.
+    - Sources, rights (R-35) and import-run records.
+    - The `acquire`, `import`, `rights revoke` and `migrate` CLI verbs.
+    - A read-only API with Problem Details, health and readiness.
+    - Docker Compose under `backend/` (`postgres:18` pinned, loopback only).
+    - The Blazor/MudBlazor Library and Reader in en/uk/ru.
+    - `scripts/smoke.ps1`.
+
+    Verified:
+    - build;
+    - migration on a fresh disposable database;
+    - import, repeat import, failure, lock and tamper handling;
+    - database constraint and rights-denial checks;
+    - restart persistence;
+    - character-for-character fidelity of all 879 verses against the acquired file;
+    - 44 real-browser checks.
+
+    Details and limits are in [blueprint §12.1 and §14](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#14-real-text-slice-od-rt-d-102-d-103). This does not complete M04 or start another milestone.
+  - **Database and deployment decisions (2026-10-25): recorded, documentation only.** D-098–D-101 are in [DECISIONS](DECISIONS.md). The step-6 follow-ups (files under `backend/`, PostgreSQL image, OQ-54) are listed in [blueprint §12.1](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#121-implementation-notes). No database, container or file was created.
+- **Outputs:** `docs/ARCHITECTURE.md` (not created under that name: the architecture records and designs are in `docs/architecture/`; see the [documentation map](README.md#23-architecture-designs-8-files)) and decision entries that approve or reject R-01–R-03, R-05, R-12, R-13, R-16 and R-31–R-37; answers to OQ-02, OQ-03, OQ-48, OQ-50, OQ-52 (approach) and OQ-53. *The M04A blueprint covers the first slice; the remaining M04 topics (background jobs, file store, search and AI ports, security baseline) are completed when the milestones that need them begin (D-093).* Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
 - **Acceptance:** every decision M05–M08 needs is recorded and approved.
 - **Verification:** owner review; spike results recorded, if any were run.
 - **Resolves:** OQ-01–OQ-06, OQ-19, OQ-25, OQ-28 (target hardware), OQ-29 (topology). Also defines how multi-user readiness is achieved (INF-18, D-054).
@@ -211,14 +245,15 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
 - **Verification:** build and run; journeys J-01, J-03 (layout), J-11, J-15, J-18; automated accessibility scan.
 - **Resolves:** OQ-21–OQ-24.
 - **Requirements:** UX-01–UX-16, L10N-01–L10N-07, L10N-10, L10N-11.
+- **Status:** accepted as complete within the approved prototype scope on 2026-11-05 ([M05_FINAL_REVIEW](M05_FINAL_REVIEW.md)); the limits and follow-ups that remain are in [STATUS](STATUS.md#3-m05-limits-that-stay-in-force). The record of each stage and task is [M05_PROGRESS](M05_PROGRESS.md#11-run-20261027-001-completing-m05-in-small-reviewed-steps).
 
 ### M06 — Project bootstrap · P1
 - **Scope:**
   - **Backend:** the **five-project solution** (D-085): `ReligionTexts.Domain`, `.Application`, `.Infrastructure` and `.Api`, next to `ReligionTexts.Web` from M05. Area folders only where the first slice needs them (D-086, D-093); the custom Mediator in Application; DI, API host, OpenAPI, health checks, configuration validation, logging; the Api's local-only `migrate` verb. Backend `README.md` and `CLAUDE.md`.
-  - **Environment:** Docker Compose (`postgres` with pgvector, the backend image as `api` and as the one-off `migrate`, web as decided in M04), `.env.example`, frontend↔API wiring (D-092).
+  - **Environment:** Docker Compose (`postgres` holding the dedicated ReligionTexts database, D-098, with its image chosen in OQ-54; the backend image as `api` and as the one-off `migrate`; web as decided in M04), `.env.example`, frontend↔API wiring (D-092). The Compose configuration lives under `backend/` (D-098).
   - **Repository:** work in the official repository (D-048, already set up in Prompt 01A). Extend `.gitignore` as needed. **[Recommended]** Add `.gitattributes` to normalize line endings, since container scripts need LF.
 - **Dependencies:** M04, M05.
-- **Outputs:** a running stack; backend docs; updated status line in the root README.
+- **Outputs:** a running stack; backend docs; the current state updated in [STATUS](STATUS.md), which the root README links to.
 - **Acceptance:**
   1. After the explicit migration step (D-092, OQ-50), `docker compose up` brings all services up healthy, and readiness includes the database and pending migrations.
   2. A sample query is dispatched end to end through the custom Mediator.
@@ -228,11 +263,11 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
 - **Requirements:** INF-01–INF-12, INF-14, INF-15, INF-17, INF-18, SEC-02.
 
 ### M07 — Database foundation · P1
-- **Scope:** migrations for the tables the first vertical slice needs (DOMAIN_MODEL §5.8, D-093): catalogue, text versions and segments, references, provenance and rights, dating, localized metadata. The job table arrives with the M08 imports. Extensions are enabled by the migration that first uses them (`pg_trgm` in M10, `vector` in M11); their availability in the image is checked in M06. Seed the traditions with owner-approved editorial descriptions, labeled *editorial*; read APIs for traditions and works.
+- **Scope:** migrations for the tables the first vertical slice needs (DOMAIN_MODEL §5.8, D-093): catalogue, text versions and segments, references, provenance and rights, dating, localized metadata. The job table arrives with the M08 imports. Extensions are enabled by the migration that first uses them (`pg_trgm` in M10); their availability in the image is checked in M06. The application database does not need `vector` (D-099); embeddings belong to local AI processing (D-100, OQ-55). Seed the traditions with owner-approved editorial descriptions, labeled *editorial*; read APIs for traditions and works.
 - **Dependencies:** M03, M06.
 - **Acceptance:**
   1. Migrations apply to an empty database and on top of the previous version.
-  2. `vector`, `pg_trgm` and `btree_gist` are confirmed available in the database image. Each is enabled by the migration that first uses it, so DATA-02 and DATA-03 are completed in M11 and M10 (D-093).
+  2. `pg_trgm` and `btree_gist` are confirmed available in the database image. Each is enabled by the migration that first uses it, so DATA-03 is completed in M10 (D-093). *Revised 2026-10-25:* `vector` was dropped from this check because the application database does not need it (D-099). DATA-02 belongs to the storage of local AI processing (OQ-55, M11).
   3. The M03 sample records of the first vertical slice can be stored.
   4. The seed data carries provenance or *editorial* markers.
 - **Verification:** apply migrations, inspect the schema, API smoke checks.
@@ -283,19 +318,20 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - embedding configurations and versioning, analysis-unit strategy, embedding jobs, pgvector indexes;
   - scoped candidate retrieval;
   - the *Similar passages* section, labeled as similarity only, with *not yet analyzed* states.
+- **Deployment direction (D-099–D-101, 2026-10-25):** M11 stays in Phase 1. The runtime, embeddings, vector indexes and candidate retrieval run as **local AI processing** on the owner's computer. Its storage is designed here (OQ-55; pgvector preferred, D-004). The public deployment shows prepared results published from it (OQ-56) and needs no AI runtime, GPU or pgvector.
 - **Dependencies:** M08, M09.
 - **Acceptance:**
   1. CAI-01–CAI-07, CAI-10, CAI-11, CAI-15 and RDR-10 pass.
   2. Embeddings are stored apart from text, and reindexing works.
   3. Library features keep working when the AI runtime is down (INF-07).
 - **Verification:** job runs, vector query checks, journey J-08 (similarity part).
-- **Resolves:** OQ-28 (embedding model), OQ-29.
+- **Resolves:** OQ-28 (embedding model), OQ-29, OQ-55; OQ-56 for similar passages.
 
 ### M12 — Semantic analysis · P1
 - **Scope:**
   - candidate classification with local models;
   - explanations of **relationships between passages** (D-056), with evidence and provenance;
-  - **structured, language-independent results with explanation localization** (D-049, CAI-18; recommended mechanism: on demand with persistent caching, R-18);
+  - **structured, language-independent results with explanation localization** (D-049, CAI-18; recommended mechanism: on demand with persistent caching, R-18). *That mechanism must be reconciled with a public server without an AI runtime (D-101, OQ-31). Local pre-generation is a candidate, not a decision;*
   - reanalysis and superseding;
   - the *AI analysis* section and *How was this generated?*;
   - quality evaluation (CAI-17) and the final relationship taxonomy.
@@ -305,7 +341,8 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   2. No unlabeled AI output exists.
   3. The owner has reviewed sample outputs.
 - **Verification:** analysis job runs, output spot checks, journey J-08 in full.
-- **Resolves:** OQ-28 (generation model), OQ-30. **The MVP is complete after M12**, on a minimal authentic corpus. Phase 1 completion is a separate gate, with criteria defined after M02 (D-070, OQ-38).
+- **Deployment direction (D-099–D-101):** M12 stays in Phase 1. Classification and explanation run as local AI processing; the results are published to the public database (OQ-56).
+- **Resolves:** OQ-28 (generation model), OQ-30, OQ-31 (mechanism), OQ-56 for analysis results. **The MVP is complete after M12**, on a minimal authentic corpus. Phase 1 completion is a separate gate, with criteria defined after M02 (D-070, OQ-38).
 
 ### M13 — Phase 2 corpus expansion · P2
 - **Scope** (D-061):
@@ -341,14 +378,16 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   - candidate future features as scoped by the owner: parallel reading, the variant apparatus (TXH-06), word-level alignment and alternative word meanings (TRA-03, TRA-04). Their full implementation comes after the foundational witness and translation comparison capabilities. An earlier, limited version happens only if later planning justifies it (D-073), the attestation timeline (TL-10), lexical and morphological views, relationship graphs.
 - **Dependencies:** M12.
 - **Acceptance:** defined when the milestone is planned. Requirements: SRCH-13, SRCH-14, SRCH-16, CAI-14, CAI-16, RDR-12, RDR-19–RDR-21, TXH-06, TRA-03, TRA-04, TL-10, UX-17 (selected).
+- **Open:** semantic and hybrid query search need inference at query time. How a public deployment offers them is OQ-57.
 
 ### M17 — AI Research Assistant · P3
 - **Scope:** question answering over the corpus with retrieval, evidence citations, epistemic categories, citation verification and language handling.
 - **Dependencies:** M12 (builds on M16).
 - **Acceptance:** RA-01–RA-11 pass. The example research questions in the brief are answered with verifiable citations, or with an explicit statement that the evidence is insufficient. No answer declares which religion is true or tells users what to believe (INT-09, D-058).
+- **Phase unchanged (D-101):** the conversational assistant stays in Phase 3. How a public deployment offers query-time AI is OQ-57.
 
 ## 5. Cross-cutting, at any time with owner approval
 
 - ~~Initialize Git~~ **Done** in Prompt 01A: the repository is connected to the official GitHub repository (D-048). Commit and push as each task requires; never force-push.
-- Keep the documentation current: README status, decisions, open questions.
+- Keep the documentation current: the current state in [STATUS](STATUS.md), decisions, open questions.
 - Expand the corpus incrementally after M08, once the pipeline and domain model are validated.

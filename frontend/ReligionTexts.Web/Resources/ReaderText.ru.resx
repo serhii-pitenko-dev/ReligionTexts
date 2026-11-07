@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Reader.Chapter" xml:space="preserve"><value>Глава {0}</value></data>
+  <data name="Reader.ChapterSelect" xml:space="preserve"><value>Глава</value></data>
+  <data name="Reader.ChapterOf" xml:space="preserve"><value>Глава {0} из {1}</value></data>
+  <data name="Reader.PreviousChapter" xml:space="preserve"><value>Предыдущая глава</value></data>
+  <data name="Reader.NextChapter" xml:space="preserve"><value>Следующая глава</value></data>
+  <data name="Reader.ChapterNavigation" xml:space="preserve"><value>Навигация по главам</value></data>
+  <data name="Reader.ChapterNavigationAfter" xml:space="preserve"><value>Навигация по главам после текста</value></data>
+  <data name="Reader.Pages" xml:space="preserve"><value>Страницы этой главы</value></data>
+  <data name="Reader.PageOf" xml:space="preserve"><value>Страница {0} из {1}</value></data>
+  <data name="Reader.VerseRange" xml:space="preserve"><value>Стихи {0}–{1}</value></data>
+  <data name="Reader.Verse" xml:space="preserve"><value>Стих {0}</value></data>
+  <data name="Reader.TextLanguage" xml:space="preserve"><value>Язык текста: {0}</value></data>
+  <data name="Reader.PrivateNotice" xml:space="preserve"><value>Эта локальная копия настроена для частного чтения.</value></data>
+  <data name="About.Title" xml:space="preserve"><value>Об этом тексте</value></data>
+  <data name="About.WorkTitle" xml:space="preserve"><value>Название произведения</value></data>
+  <data name="About.WorkTitle.Editorial" xml:space="preserve"><value>Редакционное название: добавлено для каталога этого приложения, не взято из источника.</value></data>
+  <data name="About.WorkTitle.SourceProvided" xml:space="preserve"><value>Как в источнике.</value></data>
+  <data name="About.Source" xml:space="preserve"><value>Источник</value></data>
+  <data name="About.Distributor" xml:space="preserve"><value>Распространитель</value></data>
+  <data name="About.Publication" xml:space="preserve"><value>Версия, как она опубликована</value></data>
+  <data name="About.Terms" xml:space="preserve"><value>Условия источника, как они опубликованы</value></data>
+  <data name="About.TermsPage" xml:space="preserve"><value>Страница условий</value></data>
+  <data name="About.Licence" xml:space="preserve"><value>Лицензия по оценке</value></data>
+  <data name="About.Evaluation" xml:space="preserve"><value>Оценка прав</value></data>
+  <data name="About.EvaluatedBy" xml:space="preserve"><value>{0}, {1}; оценил: {2}</value></data>
+  <data name="About.Allowed" xml:space="preserve"><value>Разрешено в этой копии</value></data>
+  <data name="About.NotAuthorized" xml:space="preserve"><value>Не разрешено в этой копии</value></data>
+  <data name="About.RightsNote" xml:space="preserve"><value>Эти разрешения заданы для этой локальной копии отдельно от условий источника, приведённых выше. «Не разрешено» означает, что этот вид использования здесь не включён, а не что источник его запрещает.</value></data>
+  <data name="About.Basis" xml:space="preserve"><value>Основа перевода</value></data>
+  <data name="About.Basis.Unknown" xml:space="preserve"><value>Неизвестна: источник не указывает, с какого текста сделан перевод.</value></data>
+  <data name="About.Evidence" xml:space="preserve"><value>Примечание куратора</value></data>
+  <data name="About.File" xml:space="preserve"><value>Файл источника</value></data>
+  <data name="About.FileUrl" xml:space="preserve"><value>Загружено с</value></data>
+  <data name="About.Retrieved" xml:space="preserve"><value>Получено</value></data>
+  <data name="About.TermsChecked" xml:space="preserve"><value>Условия перепроверены</value></data>
+  <data name="About.VersionAnchor" xml:space="preserve"><value>Привязка версии ({0})</value></data>
+  <data name="About.Size" xml:space="preserve"><value>Размер</value></data>
+  <data name="About.Bytes" xml:space="preserve"><value>{0} байт</value></data>
+  <data name="About.Sha256" xml:space="preserve"><value>SHA-256</value></data>
+  <data name="About.Import" xml:space="preserve"><value>Импорт</value></data>
+  <data name="About.Adapter" xml:space="preserve"><value>Адаптер</value></data>
+  <data name="About.Revision" xml:space="preserve"><value>Ревизия</value></data>
+  <data name="About.Digest" xml:space="preserve"><value>Дайджест содержимого (SHA-256)</value></data>
+  <data name="About.Published" xml:space="preserve"><value>Опубликовано</value></data>
+  <data name="Reader.OpenWork.Title" xml:space="preserve"><value>Открытие произведения</value></data>
+  <data name="Reader.OpenWork.NotFound" xml:space="preserve"><value>Ни одна версия этого произведения не доступна для чтения.</value></data>
+  <data name="Reader.Fallback.English" xml:space="preserve"><value>Открыто автоматически для вашего предпочитаемого языка текстов: {0}. Версии этого произведения на этом языке нет, поэтому показана версия на английском.</value></data>
+  <data name="Reader.Fallback.Other" xml:space="preserve"><value>Открыто автоматически для вашего предпочитаемого языка текстов: {0}. Версии этого произведения на этом языке или на английском нет, поэтому показана версия на другом языке: {1}.</value></data>
+  <data name="Reader.Fallback.OtherVersions" xml:space="preserve"><value>Выбрать другую версию в библиотеке</value></data>
+  <data name="Reader.Fallback.Another" xml:space="preserve"><value>Открыто автоматически для вашего предпочитаемого языка текстов: {0}. Версии этого произведения на этом языке нет, поэтому показана версия на другом языке: {1}.</value></data>
+  <data name="Reader.TextSize" xml:space="preserve"><value>Размер текста</value></data>
+  <data name="Reader.TextSize.Smaller" xml:space="preserve"><value>Уменьшить размер текста</value></data>
+  <data name="Reader.TextSize.Larger" xml:space="preserve"><value>Увеличить размер текста</value></data>
+  <data name="Reader.Passage.NotFound" xml:space="preserve"><value>Отрывка «{0}», на который ведёт ссылка, нет в главе {1} этого текста.</value></data>
+  <data name="Research.Title" xml:space="preserve"><value>Исследование</value></data>
+  <data name="Research.PanelLabel" xml:space="preserve"><value>Панель исследования</value></data>
+  <data name="Research.PanelFor" xml:space="preserve"><value>Панель исследования: {0}</value></data>
+  <data name="Research.Reference" xml:space="preserve"><value>Глава {0}, стих {1}</value></data>
+  <data name="Research.ReferenceLabel" xml:space="preserve"><value>Место в тексте</value></data>
+  <data name="Research.VersionLabel" xml:space="preserve"><value>Версия</value></data>
+  <data name="Research.KeyLabel" xml:space="preserve"><value>Ключ отрывка</value></data>
+  <data name="Research.SelectedText" xml:space="preserve"><value>Выбранный текст</value></data>
+  <data name="Research.Scope" xml:space="preserve"><value>Разделы ниже показывают, что ещё есть в этой локальной копии для этого отрывка.</value></data>
+  <data name="Research.Loading" xml:space="preserve"><value>Загрузка отрывка…</value></data>
+  <data name="Research.Error" xml:space="preserve"><value>Текст не удалось загрузить, поэтому отрывок не выбран.</value></data>
+  <data name="Research.None" xml:space="preserve"><value>Отрывок не выбран.</value></data>
+  <data name="Research.NoneShort" xml:space="preserve"><value>Отрывок не выбран</value></data>
+  <data name="Research.Close" xml:space="preserve"><value>Закрыть панель исследования</value></data>
+  <data name="Research.SectionButton" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Research.Status.Unavailable" xml:space="preserve"><value>Недоступно в этой копии</value></data>
+  <data name="Research.Status.Checking" xml:space="preserve"><value>Проверка…</value></data>
+  <data name="Research.Status.CheckFailed" xml:space="preserve"><value>Не удалось проверить</value></data>
+  <data name="Research.Status.NotAligned" xml:space="preserve"><value>Не сопоставлено</value></data>
+  <data name="Research.Original.Title" xml:space="preserve"><value>Текст оригинала</value></data>
+  <data name="Research.Original.Unavailable" xml:space="preserve"><value>В этой локальной копии нет текста на языке оригинала, сопоставленного с этим отрывком.</value></data>
+  <data name="Research.Original.Reason" xml:space="preserve"><value>В этой локальной копии отрывки разных версий не сопоставлены между собой. Это касается только того, что есть в этой копии, и не означает, что текста на языке оригинала не существует или что он не сохранился.</value></data>
+  <data name="Research.Original.ShownIsTranslation" xml:space="preserve"><value>Показанная версия — перевод, а не текст на языке оригинала. Язык перевода: {0}.</value></data>
+  <data name="Research.Translations.Title" xml:space="preserve"><value>Переводы</value></data>
+  <data name="Research.Translations.Checking" xml:space="preserve"><value>Проверка, какие ещё версии этого произведения есть в этой локальной копии…</value></data>
+  <data name="Research.Translations.Failed" xml:space="preserve"><value>Не удалось проверить другие версии этого произведения: сервер вернул ошибку.</value></data>
+  <data name="Research.Translations.Unreachable" xml:space="preserve"><value>Не удалось проверить другие версии этого произведения: сервер недоступен.</value></data>
+  <data name="Research.Translations.Retry" xml:space="preserve"><value>Проверить ещё раз</value></data>
+  <data name="Research.Translations.None" xml:space="preserve"><value>В этой локальной копии нет другой версии этого произведения, поэтому этот отрывок нельзя показать в другом переводе.</value></data>
+  <data name="Research.Translations.NotAClaim" xml:space="preserve"><value>Это касается только того, что есть в этой копии, а не того, существуют ли другие переводы.</value></data>
+  <data name="Research.Translations.NotAligned.One" xml:space="preserve"><value>В этой локальной копии есть ещё {0} версия этого произведения, но отрывки разных версий здесь не сопоставлены, поэтому этот отрывок нельзя показать в ней.</value></data>
+  <data name="Research.Translations.NotAligned.Few" xml:space="preserve"><value>В этой локальной копии есть ещё {0} версии этого произведения, но отрывки разных версий здесь не сопоставлены, поэтому этот отрывок нельзя показать в них.</value></data>
+  <data name="Research.Translations.NotAligned.Many" xml:space="preserve"><value>В этой локальной копии есть ещё {0} версий этого произведения, но отрывки разных версий здесь не сопоставлены, поэтому этот отрывок нельзя показать в них.</value></data>
+  <data name="Research.Translations.ListLabel" xml:space="preserve"><value>Другие версии этого произведения в этой локальной копии</value></data>
+  <data name="Research.Translations.ReadFromStart" xml:space="preserve"><value>Читать с начала</value></data>
+  <data name="Research.Translations.ReadFromStartNamed" xml:space="preserve"><value>Читать с начала: {0}</value></data>
+  <data name="Research.Witnesses.Title" xml:space="preserve"><value>Свидетели текста</value></data>
+  <data name="Research.Witnesses.Unavailable" xml:space="preserve"><value>В этой локальной копии нет данных о рукописных свидетелях текста и о засвидетельствовании отрывков, поэтому для этого отрывка нельзя показать ни одного свидетеля.</value></data>
+  <data name="Research.Witnesses.NotAClaim" xml:space="preserve"><value>Это касается только этой копии. Это не означает, что этот отрывок не засвидетельствован ни в одной рукописи, и ничего не говорит о том, присутствует ли он, отсутствует, повреждён или находится вне объёма рукописи.</value></data>
+  <data name="Research.Parallels.Title" xml:space="preserve"><value>Параллели</value></data>
+  <data name="Research.Parallels.Unavailable" xml:space="preserve"><value>В этой локальной копии нет данных о параллелях, подтверждённых указанным источником, поэтому для этого отрывка нельзя показать ни одной параллели.</value></data>
+  <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>Это касается только этой копии. Это не означает, что у этого отрывка нет параллелей.</value></data>
+</root>

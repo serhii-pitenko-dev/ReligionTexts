@@ -4,12 +4,12 @@ Standing instructions for Claude Code. Claude is the primary implementation agen
 
 ## Before any task
 
-1. Read [README.md](README.md). Then read the documents that apply to the task:
+1. Read [README.md](README.md), then [docs/README.md](docs/README.md), the documentation map, and [docs/STATUS.md](docs/STATUS.md), the current state. Then read the documents that apply to the task:
    - Scope and acceptance: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md), [docs/ROADMAP.md](docs/ROADMAP.md)
-   - Approved decisions: [docs/DECISIONS.md](docs/DECISIONS.md) (authoritative), [docs/TECHNICAL_CONSTRAINTS.md](docs/TECHNICAL_CONSTRAINTS.md)
+   - Approved decisions: [docs/DECISIONS.md](docs/DECISIONS.md) (authoritative; the index of all D-IDs), [docs/architecture/ARCHITECTURE_DECISIONS.md](docs/architecture/ARCHITECTURE_DECISIONS.md) (the full records of the architectural decisions), [docs/TECHNICAL_CONSTRAINTS.md](docs/TECHNICAL_CONSTRAINTS.md)
    - Domain terms: [docs/DOMAIN_GLOSSARY.md](docs/DOMAIN_GLOSSARY.md)
    - Domain model and architecture (M03): [docs/architecture/](docs/architecture/DOMAIN_MODEL.md) — domain model, modules/Onion/CQRS/Mediator, persistence, text storage, provenance and rights, Docker deployment
-   - Any UI work: [docs/UI_UX_GUIDELINES.md](docs/UI_UX_GUIDELINES.md)
+   - Any UI work: [docs/UI_UX_GUIDELINES.md](docs/UI_UX_GUIDELINES.md); for any visible text, [docs/TERMINOLOGY.md](docs/TERMINOLOGY.md) (the en/uk/ru UI terms, all provisional)
    - Unresolved items: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)
 2. In `backend/` or `frontend/`, also read that project's own `README.md` and `CLAUDE.md` first.
 3. Inspect the existing code before planning. Do not assume structure.
@@ -17,7 +17,8 @@ Standing instructions for Claude Code. Claude is the primary implementation agen
 ## Non-negotiable rules
 
 - **Approved decisions are binding.** Never silently change an approved technology, architecture, scope or phase. If a change seems necessary, explain why and propose a new entry in `docs/DECISIONS.md` (status: Proposed). Wait for owner approval. **Never add a new approved decision yourself** (Rule 22, D-057). Your own ideas are recommendations or open questions.
-- **Stack:** .NET / ASP.NET Core backend as a **straightforward modular monolith** (Onion Architecture, CQRS, DI). Blazor + MudBlazor frontend as a separate application. PostgreSQL with pgvector, Full-Text Search and `pg_trgm`, accessed through **EF Core Code First with the official Npgsql provider** (D-081); SQL or Dapper are allowed for complex reads. Schema migrations never contain religious corpora (D-082). Docker Compose, with one backend image and a separate PostgreSQL/pgvector image (D-083, D-092).
+- **Stack:** .NET / ASP.NET Core backend as a **straightforward modular monolith** (Onion Architecture, CQRS, DI). Blazor + MudBlazor frontend as a separate application. PostgreSQL with Full-Text Search and `pg_trgm`, accessed through **EF Core Code First with the official Npgsql provider** (D-081); SQL or Dapper are allowed for complex reads. Schema migrations never contain religious corpora (D-082). Docker Compose, with one backend image and a separate PostgreSQL image and container (D-083, D-092).
+- **Database and deployment (D-098–D-101):** one PostgreSQL database **dedicated to ReligionTexts**, never shared with AI Collaboration Bridge; `public` schema; one application DbContext. Its deployment configuration lives **under `backend/`**, and persistence code and migrations stay in `ReligionTexts.Infrastructure`. PostgreSQL never runs inside the API process or the application container. The initial public deployment (a low-cost European VM) needs **no AI runtime, GPU, embeddings, vector indexes or pgvector**. AI work runs later as local processing on the owner's computer and publishes prepared results. Do not create a local AI database or vector storage at the current stage (D-100). Whether that future local storage uses pgvector (D-004) is open (OQ-55).
 - **Five production projects** (D-085): `ReligionTexts.Domain`, `.Application`, `.Infrastructure`, `.Api`, `.Web`. **Never add a sixth production project without explicit owner approval.** Business modules are folders and namespaces, not projects (D-086). No contracts assemblies, no mandatory `InternalsVisibleTo`, no module-communication framework. One database and one initial DbContext; no schema, view or DbContext per module (D-089). Read-only joins across modules are allowed; restrictions are enforced by application policies (D-090).
 - **Keep it simple** (D-088, D-091, D-093): no repository or interface for every entity (EF Core is the persistence abstraction); `text` for ordinary segments, `jsonb` only for structured source content; create features, handlers, tables and jobs only when a feature needs them.
 - **Mediator:** use the project's own lightweight custom Mediator (request/response dispatch, handler resolution through DI) for CQRS use cases; it is not a message bus between classes (D-088). **Never add MediatR** or any other third-party mediator library. Do not rebuild MediatR's full feature set.
@@ -28,7 +29,7 @@ Standing instructions for Claude Code. Claude is the primary implementation agen
 - **No fabrication:** never invent religious texts, quotations, translations, manuscript references, academic sources, dates, authorship claims or textual relationships. This applies to code, seed data, documentation and demo data. Demonstration data must be clearly labeled. Use only authentic excerpts with recorded provenance, or neutral placeholders.
 - **AI output is always labeled** as AI-generated and is traceable: source passages, text versions, model ID and version, configuration, prompt or method version, and date. A similarity score is never presented as equivalence, contradiction or historical influence. **AI-generated translations are never presented as authentic published translations** (Rule 21).
 - **Local AI first:** core features must work with local inference. Paid cloud AI must never be mandatory.
-- **Phase 1 AI scope:** explanations of relationships between passages (D-056). The conversational Research Assistant is Phase 3. Keep structured results language-independent and localize explanation text separately. Generating every language up front is not required (D-049).
+- **Phase 1 AI scope:** explanations of relationships between passages (D-056). The conversational Research Assistant is Phase 3. Keep structured results language-independent and localize explanation text separately. Generating every language up front is not required (D-049). On-demand localization is unresolved, because the public server has no AI runtime (OQ-31, D-101).
 - **Evidence first** (D-058): never write code, prompts or text that declares which religion is true, tells users what to believe, or states an unsupported conclusion as a fact.
 - **Textual history** (D-063): absence is not removal, older is not original, and transmission is not linear. Use the five attestation statuses and preserve lacuna and coverage markup.
 - **No translation accuracy scores** (D-064). **No manuscript image viewer** in Phases 1–3 (D-066).
@@ -61,9 +62,9 @@ Do as much of this as the task allows, and report what was actually run:
 
 - One milestone or task at a time. **Do not proceed to the next milestone automatically.**
 - Prefer small, explicit, maintainable code over speculative abstraction.
-- Update documentation when behavior, decisions or status change: requirements, decisions, open questions, the README status line and roadmap status.
+- Update documentation when behavior, decisions or status change: requirements, decisions, open questions, and the current state in [docs/STATUS.md](docs/STATUS.md), which the README and the roadmap link to.
 - When a new backend or frontend project is created, give it its own `README.md` and `CLAUDE.md`. That `CLAUDE.md` must tell Claude to read the matching `README.md` before implementation.
-- Ask before destructive or sensitive operations, such as deleting data or volumes, force operations, or anything outside `D:\ReligionTexts`.
+- Ask before destructive or sensitive operations, such as deleting data or volumes, force operations, or anything outside `D:\Development\ReligionTexts`.
 - Finish each task with a concise report: what changed, what was verified (with results), open issues, and the suggested next step.
 
 ## Git (D-048)
@@ -75,5 +76,4 @@ Do as much of this as the task allows, and report what was actually run:
 
 ## Environment notes
 
-- Host: Windows 11. Shells: PowerShell and Git Bash. Project root: `D:\ReligionTexts`.
-- Observed on 2026-10-22: .NET SDK 10.0.302, Docker 29.2.1, Docker Compose v5.1.0, NVIDIA RTX 5070 Laptop GPU (8 GB VRAM), about 32 GB RAM, Git 2.53 with Git Credential Manager. `gh` (GitHub CLI) is not installed.
+The host, the shells, the project root and the dated tool observations (.NET SDK, Docker, GPU) are kept in [backend/README.md](backend/README.md#development-environment-dated-observations), the one home of the development environment.

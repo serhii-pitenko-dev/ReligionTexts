@@ -1,0 +1,66 @@
+using System.Net;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
+using ReligionTexts.Application.Common.Files;
+using ReligionTexts.Application.Common.Locking;
+using ReligionTexts.Application.Common.Persistence;
+using ReligionTexts.Application.Ingestion;
+using ReligionTexts.Application.Sources.Acquisition;
+using ReligionTexts.Application.Sources.Curation;
+using ReligionTexts.Infrastructure.Files;
+using ReligionTexts.Infrastructure.Ingestion;
+using ReligionTexts.Infrastructure.Persistence;
+using ReligionTexts.Infrastructure.Sources;
+
+namespace ReligionTexts.Infrastructure;
+
+/// <param name="ConnectionString">The connection string of the dedicated ReligionTexts database (D-098).</param>
+/// <param name="SourceFilesRoot">The original-file store; in Docker a bind mount of <c>data/source-files</c>.</param>
+/// <param name="CuratedSourcesDirectory">The version-controlled curated source records (<c>*.json</c>).</param>
+public sealed record InfrastructureOptions(string ConnectionString, string SourceFilesRoot, string CuratedSourcesDirectory);
+
+public static class DependencyInjection
+{
+    /// <summary>
+    /// Registers the AppDbContext (Npgsql, snake_case) as <see cref="IAppDbContext"/> and the Infrastructure services
+    /// behind the Application's interfaces.
+    /// </summary>
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, InfrastructureOptions options)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(options.ConnectionString);
+
+        var dataSource = new NpgsqlDataSourceBuilder(options.ConnectionString).Build();
+        services.AddSingleton(dataSource);
+        // Single queries: the only multi-collection load is the small Dataset aggregate (Application/Sources/DatasetLoading).
+        services.AddDbContext<AppDbContext>(db => db
+            .UseNpgsql(dataSource, npgsql => npgsql.UseQuerySplittingBehavior(QuerySplittingBehavior.SingleQuery))
+            .UseSnakeCaseNamingConvention());
+        services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
+
+        services.AddSingleton<IExclusiveLock, PostgresAdvisoryLock>();
+        services.AddSingleton<IFileStore>(_ => new LocalFileStore(options.SourceFilesRoot));
+        services.AddSingleton<ICuratedSourceCatalog>(_ => new JsonCuratedSourceCatalog(options.CuratedSourcesDirectory));
+        services.AddSingleton<IUsfxSourceAdapter, EbibleUsfxAdapter>();
+        services.AddSingleton<ISourceDownloader>(provider => new HttpSourceDownloader(
+            CreateHttpClient(), provider.GetRequiredService<IFileStore>(), provider.GetRequiredService<TimeProvider>()));
+
+        return services;
+    }
+
+    private static HttpClient CreateHttpClient()
+    {
+        var client = new HttpClient(new SocketsHttpHandler
+        {
+            AutomaticDecompression = DecompressionMethods.None,
+            AllowAutoRedirect = true,
+            MaxAutomaticRedirections = 3,
+            PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+        })
+        {
+            Timeout = TimeSpan.FromMinutes(5),
+        };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("ReligionTexts/0.1 (local research reader; single owner-authorized download)");
+        return client;
+    }
+}

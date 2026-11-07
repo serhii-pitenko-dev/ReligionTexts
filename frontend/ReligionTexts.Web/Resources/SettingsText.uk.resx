@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Settings.Title" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Settings.Intro" xml:space="preserve"><value>Налаштування зберігаються в цьому браузері на цьому пристрої.</value></data>
+  <data name="Settings.StorageUnavailable" xml:space="preserve"><value>Цей браузер не дозволяє сайту зберігати налаштування. Ваш вибір діятиме лише до перезавантаження або закриття сторінки, а мову інтерфейсу змінити не можна.</value></data>
+  <data name="Settings.Languages" xml:space="preserve"><value>Мови</value></data>
+  <data name="Settings.InterfaceLanguage.Help" xml:space="preserve"><value>Мова меню, кнопок і повідомлень.</value></data>
+  <data name="Settings.InterfaceLanguage.Reload" xml:space="preserve"><value>Після вибору мови сторінка перезавантажиться цією мовою. Ви залишитеся на тій самій сторінці.</value></data>
+  <data name="Settings.InterfaceLanguage.NotSaved" xml:space="preserve"><value>Не вдалося зберегти мову в цьому браузері, тому її не змінено.</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>Світла тема</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>Темна тема</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>Використовувати налаштування системи</value></data>
+  <data name="Settings.Theme.System.Help" xml:space="preserve"><value>З налаштуванням системи тема відповідає світлому чи темному режиму цього пристрою або браузера.</value></data>
+  <data name="Settings.Theme.System.NowDark" xml:space="preserve"><value>Зараз цей режим темний.</value></data>
+  <data name="Settings.Theme.System.NowLight" xml:space="preserve"><value>Зараз цей режим світлий.</value></data>
+  <data name="Settings.Theme.ToggleNote" xml:space="preserve"><value>Кнопка теми у верхній панелі перемикає світлу й темну теми та припиняє слідувати налаштуванню системи.</value></data>
+  <data name="Settings.ContentLanguage" xml:space="preserve"><value>Бажана мова текстів</value></data>
+  <data name="Settings.ContentLanguage.Follow" xml:space="preserve"><value>Як мова інтерфейсу ({0})</value></data>
+  <data name="Settings.ContentLanguage.Help" xml:space="preserve"><value>Визначає, яка версія відкривається, коли ви відкриваєте твір.</value></data>
+  <data name="Settings.ContentLanguage.Effect" xml:space="preserve"><value>Версія, яку ви відкриваєте самі, не змінюється. «Як мова інтерфейсу» змінюється разом із мовою інтерфейсу; будь-який інший вибір діє, доки ви не зміните його тут.</value></data>
+  <data name="Settings.ContentLanguage.Loading" xml:space="preserve"><value>Завантаження мов доступних текстів…</value></data>
+  <data name="Settings.ContentLanguage.LoadFailed" xml:space="preserve"><value>Не вдалося завантажити мови доступних текстів, тому показано лише мови інтерфейсу.</value></data>
+  <data name="Settings.ContentLanguage.NoTexts" xml:space="preserve"><value>Наразі немає жодного тексту мовою: {0}. Тоді твір відкриється англійською, якщо є версія англійською, інакше іншою доступною мовою.</value></data>
+  <data name="Settings.ContentLanguage.NoTexts.English" xml:space="preserve"><value>Наразі немає жодного тексту мовою: {0}. Тоді твір відкриється іншою доступною мовою.</value></data>
+  <data name="Settings.Reading" xml:space="preserve"><value>Читання</value></data>
+  <data name="Settings.ReadingSize" xml:space="preserve"><value>Розмір тексту для читання</value></data>
+  <data name="Settings.ReadingSize.Default" xml:space="preserve"><value>{0} (за замовчуванням)</value></data>
+  <data name="Settings.ReadingSize.Help" xml:space="preserve"><value>Змінює розмір тексту, який ви читаєте, а не меню й кнопок. Той самий параметр є на сторінці читання. Розміри вказано для стандартного розміру тексту браузера; більший розмір тексту або масштаб у браузері збільшує і їх.</value></data>
+  <data name="Settings.ReadingSize.Sample" xml:space="preserve"><value>Так виглядає текст для читання в цьому розмірі.</value></data>
+  <data name="Settings.Demonstrations" xml:space="preserve"><value>Демонстрації</value></data>
+  <data name="Settings.Demonstrations.Intro" xml:space="preserve"><value>Окремі приклади того, як інтерфейс показує матеріал, якого немає в цій копії. Кожен використовує автентичний матеріал із зазначеним джерелом, позначений як демонстраційні дані й не є частиною колекції.</value></data>
+  <data name="Settings.Demonstrations.Fragmentary" xml:space="preserve"><value>Фрагментарна транскрипція: грецький лист на папірусі</value></data>
+  <data name="Settings.Demonstrations.Coptic" xml:space="preserve"><value>Коптське письмо: документальний папірус</value></data>
+  <data name="Settings.Demonstrations.ClassicalChinese" xml:space="preserve"><value>Класична китайська традиційними ієрогліфами: сторінка транскрипції з Вікіджерел</value></data>
+  <data name="Settings.Demonstrations.Hebrew" xml:space="preserve"><value>Іврит з огласовкою, справа наліво: короткий вірш із Проєкту Бен-Єгуда</value></data>
+  <data name="Settings.Demonstrations.GospelParallel" xml:space="preserve"><value>Паралелі: дві євангельські розповіді про той самий епізод, об’єднані виданою гармонією</value></data>
+  <data name="Settings.Demonstrations.Witnesses" xml:space="preserve"><value>Свідки тексту: що засвідчує один грецький папірус, рядок за рядком, поруч із його транскрипцією</value></data>
+  <data name="Settings.Demonstrations.Timeline" xml:space="preserve"><value>Хронологія: один папірус за датуванням, яке фіксує папірологічний каталог</value></data>
+</root>

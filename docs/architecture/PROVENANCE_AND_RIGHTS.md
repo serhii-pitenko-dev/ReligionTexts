@@ -1,22 +1,24 @@
 # Provenance and Rights — ReligionTexts (M03)
 
-**Status:** revised after the owner decisions D-090, D-093, D-094 and D-097 · **Date:** 2026-10-23
+**Status:** revised after the owner decisions D-090, D-093, D-094 and D-097 · first authorized dataset and implementation notes in §10 (D-102, D-103, 2026-10-26) · **Date:** 2026-10-23
 Related: [DOMAIN_MODEL §5.2](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN §7.1](PERSISTENCE_DESIGN.md) · [research/LICENSING_ASSESSMENT](../research/LICENSING_ASSESSMENT.md) · [research/RIGHTS_EVALUATION_TEMPLATE](../research/RIGHTS_EVALUATION_TEMPLATE.md) · [research/INITIAL_CORPUS §6](../research/INITIAL_CORPUS.md) · [DECISIONS D-028, D-074, D-076, D-084, D-094, D-097](../DECISIONS.md)
 
 **Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx). The enforcement mechanism is **[R] R-35**. **This design records research assessments and owner decisions; it makes no legal determination.**
 
 ## 1. Approved constraints
 
+A summary only: each row is a short reminder, and the linked record is canonical, with its full wording, qualifications and rationale ([ARCHITECTURE_DECISIONS](ARCHITECTURE_DECISIONS.md) for architectural decisions, [DECISIONS](../DECISIONS.md) for the others). The sections below explain how this design applies them.
+
 | Constraint | Decision |
 |---|---|
-| Provenance and licensing recorded for every imported source; rights evaluated **before** ingestion | [A] D-028, IMP-03 |
-| Public domain, CC0, CC BY first; other terms individually; unclear rights catalogued, not ingested | [A] D-074 |
-| SuttaCentral and Bilara datasets, their parallel mappings and mirrors are excluded from acquisition and every use | [A] D-076 |
-| Rights per dataset version and edition, never only per work. **Unknown permission never means permission granted.** Licence conditions, maintainer requests, technical access restrictions and owner-approved decisions are kept apart | [A] D-084 |
-| **PrivateReading is a usage type separate from PublicDisplay**; it requires the appropriate storage and private-reading rights | [A] D-094 |
-| Restrictions are enforced through **explicit application policies**, not module boundaries | [A] D-090 |
-| Permissions are recomputed synchronously when practical; unknown rights stay denied by default | [A] D-093 |
-| The M02 corpus is the **target MVP scope**, not a blanket authorization to import every dataset | [A] D-097 |
+| Provenance and licensing recorded for every imported source; rights evaluated **before** ingestion | [A] [D-028](../DECISIONS.md#d-028), IMP-03 |
+| Public domain, CC0, CC BY first; other terms individually; unclear rights catalogued, not ingested | [A] [D-074](../DECISIONS.md#d-074) |
+| SuttaCentral and Bilara datasets, their parallel mappings and mirrors are excluded from acquisition and every use | [A] [D-076](../DECISIONS.md#d-076) |
+| Rights per dataset version and edition, never only per work. **Unknown permission never means permission granted.** The kinds of rights-related facts are kept apart (§4.3) | [A] [D-084](../DECISIONS.md#d-084) |
+| **PrivateReading is a usage type separate from PublicDisplay**; it requires the appropriate storage and private-reading rights | [A] [D-094](../DECISIONS.md#d-094) |
+| Restrictions are enforced through **explicit application policies**, not module boundaries | [A] [D-090](ARCHITECTURE_DECISIONS.md#d-090) |
+| Permissions are recomputed synchronously when practical; unknown rights stay denied by default | [A] [D-093](ARCHITECTURE_DECISIONS.md#d-093) |
+| The M02 corpus is the **target MVP scope**, not a blanket authorization to import every dataset | [A] [D-097](../DECISIONS.md#d-097) |
 | Each translation edition, textual edition and transcription carries its own rights and provenance | [A] LIB-21 |
 
 ## 2. Provenance chain
@@ -111,6 +113,7 @@ Verdict(dataset, use, profile):
 
 - **Unknown never means granted** (D-084, D-093).
 - **Every use needs an owner authorization.** D-097 approves the corpus as a target scope only: authorizations are recorded dataset by dataset when each one is imported (M08). For fully open datasets one owner step can approve all their permitted uses at once. **No dataset is authorized today.**
+  - *Navigation note (2026-11-06):* "today" in the sentence above is the time this section was written, before D-103. On 2026-10-26 the owner authorized one dataset, eBible `russyn`, for local storage and private reading only: see [§10](#10-first-authorized-dataset-2026-10-26) and [D-103](../DECISIONS.md#d-103). This note authorizes nothing further.
 - **Reading depends on the deployment profile:**
 
   | Profile | Reading requires |
@@ -190,3 +193,26 @@ Assessments come from M02. **All authorizations are pending**; D-097 fixes the t
 - **Public deployment:** switch the profile to `Public`; verdicts are recomputed at once; versions without `PublicDisplay` disappear from public views; attribution and SA conditions become visible obligations (SEC-04, OQ-34).
 - **Commercial use:** a `Commercial` profile denies NC datasets. The Christianity MVP sources allow commercial use; the Buddhism MVP sources do not (LICENSING_ASSESSMENT §6, OQ-44).
 - **Differently licensed sources** need no model change: a new evaluation with its own nine decisions and conditions.
+
+## 10. First authorized dataset (2026-10-26)
+
+The owner authorized one dataset in Bridge run 20261026-001 (OD-RT, D-102, D-103): the eBible.org Russian Synodal package `russyn` (C7 in §8), from which only the Gospel of John is imported. The rights model of §4–§6 is implemented for it as follows; the details are in [M04_IMPLEMENTATION_BLUEPRINT §14.2](M04_IMPLEMENTATION_BLUEPRINT.md#142-rights-and-provenance).
+
+- **Rights evaluation** (by Claude Code, a recheck of LICENSING_ASSESSMENT C7, 2026-10-26; it is not an owner decision):
+  - classification *verified suitable*;
+  - terms quoted exactly as "Public Domain" from `https://ebible.org/russyn/copyright.htm`, rechecked at 08:53:36 UTC and again by the `acquire` command;
+  - all nine usage assessments *allowed*;
+  - the notes record the catalogue's `Certified=False` and two unresolved package-metadata fields (script "Latin" for a Cyrillic text; an empty completion date).
+- **Owner authorizations:** only *local storage* and *private reading* (D-103). Verdicts: those two are *allowed*; the other seven are *denied* with "No owner authorization is recorded".
+- **Provenance per text:** the dataset version records the `Last-Modified` anchor; the source file records its URL, name, size, SHA-256, retrieval time and storage key; the revision records the import run, adapter (`ebible-usfx` 1), configuration and content digest. The original package is kept unchanged in the content-addressed store.
+- **Enforcement observed:**
+  - Acquisition requires *local storage*.
+  - Publication re-checks it, in the handler and with a deferred database trigger.
+  - Reads require *private reading*.
+  - Revoking *private reading* removed the text from the API and the UI; a missing verdict row also denied access.
+  - A second revocation of the same use was refused.
+- **In the UI** (task 002):
+  - the reader shows a one-sentence local-profile notice ("This local copy is set up for private reading."), not a prohibition;
+  - "About this text" shows the source's terms as published separately from the uses authorized and not authorized in this copy, and says that "not authorized" means not enabled here, not forbidden by the source.
+  - Enforcement is unchanged.
+- **Evidence:** `data/sources/ebible-russyn/evidence/` (gitignored): the copyright page and headers, retrieval times, robots.txt, the eBible catalogue, and the package hash.

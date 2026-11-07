@@ -1,6 +1,6 @@
 # UI/UX Guidelines — ReligionTexts
 
-**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
+**Status:** v1.2 (scope updated in Prompt 02A; §12.5 localization note for D-101, 2026-10-25) · **Last updated:** 2026-10-25
 Related: [REQUIREMENTS](REQUIREMENTS.md) (UX, RDR, TL, TXH, TRA, L10N, CLP) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 This is the practical design specification for the Blazor + MudBlazor frontend. It defines principles, tokens, layouts and behavior. It contains **no component code**.
@@ -523,7 +523,7 @@ The most important screen (RDR-01–RDR-25). Desktop layout:
 - Confidence appears as text (*Low / Medium / High — AI estimate*), never as a probability of truth.
 - Limitations are always listed, for example a translation-based comparison or ancient-language model limits.
 - **Phase 1 scope:** explanations concern **relationships between passages** only (D-056). There is no free-form question box. The conversational assistant is Phase 3.
-- **Localization:** the classification (type, confidence, evidence) is language-independent and shown with localized UI labels. The explanation text appears in the UI language when available. Otherwise **[R]** it is shown in its available language with a marker, and a localized version is produced on demand and cached (R-18). Pre-generated languages are an optional optimization (D-049).
+- **Localization:** the classification (type, confidence, evidence) is language-independent and shown with localized UI labels. The explanation text appears in the UI language when available. Otherwise **[R]** it is shown in its available language with a marker, and a localized version is produced on demand and cached (R-18). Pre-generated languages are an optional optimization (D-049). *On-demand production needs reconciliation: the initial public deployment has no AI runtime (D-099, D-101, OQ-31). The marker fallback works either way.*
 
 ### 12.6 Provenance displays
 - **About this text** (side sheet): source repository, upstream version or revision, import date, license and link, required attribution, editor or translator, translation basis, rights evaluation, character count.
@@ -646,47 +646,9 @@ Mandatory from the **first functional UI implementation**, which is the interact
 | Terminus ante quem | before 70 CE | до 70 р. н. е. | до 70 г. н. э. |
 | Terminus post quem | after 200 BCE | після 200 р. до н. е. | после 200 г. до н. э. |
 
-**Terminology [R]** (L10N-15). The owner reviews this table before M09:
+**Terminology [R]** (L10N-15). The owner reviews the term table before M09. Since 2026-11-06 the table is kept in [TERMINOLOGY.md](TERMINOLOGY.md), §1, with its rows unchanged. That file is the working register of UI terms in English, Ukrainian and Russian: it also holds the terms added in M05, the forms the UI applies, the open questions and the review record. The table is not repeated here.
 
-| English | Українська | Русский |
-|---|---|---|
-| Religious tradition | Релігійна традиція | Религиозная традиция |
-| Work | Твір | Произведение |
-| Text version | Версія тексту | Версия текста |
-| Edition / Critical edition | Видання / Критичне видання | Издание / Критическое издание |
-| Manuscript | Рукопис | Рукопись |
-| Translation | Переклад | Перевод |
-| Original text / Original language | Оригінальний текст / Мова оригіналу | Оригинальный текст / Язык оригинала |
-| Passage | Уривок | Отрывок |
-| Reference (citation) | Посилання | Ссылка |
-| Canon / Canonical / Apocryphal | Канон / Канонічний / Апокрифічний | Канон / Канонический / Апокрифический |
-| Traditional / Scholarly attribution | Традиційна / Наукова атрибуція | Традиционная / Научная атрибуция |
-| Composition date | Дата створення | Дата создания |
-| Timeline | Хронологія | Хронология |
-| Disputed | Дискусійне | Дискуссионное |
-| Similar passages | Подібні уривки | Похожие отрывки |
-| AI analysis / AI-generated | ШІ-аналіз / Згенеровано ШІ | ИИ-анализ / Сгенерировано ИИ |
-| Not yet analyzed | Ще не проаналізовано | Ещё не проанализировано |
-| Interface language | Мова інтерфейсу | Язык интерфейса |
-| Preferred language of texts | Бажана мова текстів | Предпочитаемый язык текстов |
-| Same as interface language | Як мова інтерфейсу | Как язык интерфейса |
-| About this text | Про цей текст | Об этом тексте |
-| Search / Settings | Пошук / Налаштування | Поиск / Настройки |
-| Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема |
-| Textual history | Історія тексту | История текста |
-| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста |
-| Transcription | Транскрипція | Транскрипция |
-| Textual variant | Різночитання | Разночтение |
-| Lacuna | Лакуна | Лакуна |
-| Parallels | Паралелі | Параллели |
-| Editorial | Редакційний текст | Редакционный текст |
-| Present in surviving text | Наявне у збереженому тексті | Присутствует в сохранившемся тексте |
-| Absent where corresponding text survives | Відсутнє (відповідний текст зберігся) | Отсутствует (соответствующий текст сохранился) |
-| Physically missing or damaged | Фізично втрачено або пошкоджено | Физически утрачено или повреждено |
-| Outside manuscript coverage | Не охоплено рукописом | Не охвачено рукописью |
-| Insufficient evidence | Недостатньо даних | Недостаточно данных |
-
-Localized UI resources, localized bibliographic metadata and religious text translations stay separate (L10N-08). This table covers **UI terms only**.
+Localized UI resources, localized bibliographic metadata and religious text translations stay separate (L10N-08). The term table covers **UI terms only**.
 
 ## 18. Language selector behavior
 

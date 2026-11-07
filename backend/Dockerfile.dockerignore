@@ -1,0 +1,15 @@
+# Build context allowlist for backend/Dockerfile (context: the repository root). Raw corpora (data/), secrets
+# (.env, secrets/), Git metadata and local build output never enter the image.
+*
+!nuget.config
+!Directory.Build.props
+!Directory.Packages.props
+!backend/
+!frontend/
+
+**/bin/
+**/obj/
+**/*.user
+**/.env
+**/.env.*
+**/secrets/

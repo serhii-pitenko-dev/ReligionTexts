@@ -1,0 +1,24 @@
+@* A tradition symbol in one monochrome line style: the same box, stroke width and colour (currentColor) for every
+   tradition (INT-01, OQ-23 recommended default: a generic cross and an eight-spoked Dharma wheel). Decorative: the
+   tradition name next to it carries the meaning. Local SVG, no icon font or image. *@
+
+<svg class="rt-tradition-symbol" width="@Size" height="@Size" viewBox="0 0 48 48" aria-hidden="true" focusable="false"
+     fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    @switch (Kind)
+    {
+        case TraditionSymbolKind.Cross:
+            <path d="M24 6V42M13 17H35" />
+            break;
+        case TraditionSymbolKind.DharmaWheel:
+            <circle cx="24" cy="24" r="17" />
+            <circle cx="24" cy="24" r="4" />
+            <path d="M28 24H41M20 24H7M24 28V41M24 20V7M26.83 26.83L36.02 36.02M21.17 26.83L11.98 36.02M21.17 21.17L11.98 11.98M26.83 21.17L36.02 11.98" />
+            break;
+    }
+</svg>
+
+@code {
+    [Parameter, EditorRequired] public TraditionSymbolKind Kind { get; set; }
+
+    [Parameter] public int Size { get; set; } = 48;
+}

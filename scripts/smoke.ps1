@@ -1,0 +1,217 @@
+<#
+.SYNOPSIS
+    Smoke, coverage and source-fidelity check of a running ReligionTexts stack (M04 blueprint section 12.1, step 8).
+
+.DESCRIPTION
+    Talks to the running API anonymously, as the Reader does, and checks health, the catalogue, provenance, rights
+    exposure and error responses. It then reads every published verse of John through the paged reader endpoint and
+    compares it, character for character, with an independent extraction from the stored source package: an XML DOM
+    walk over the package's USFX file that shares no code with the import adapter.
+
+    With -Import it also runs the import command once more through Docker Compose and expects "Unchanged" with the
+    same revision (repeat imports create nothing). Everything else is read-only.
+
+    Windows PowerShell 5.1 or PowerShell 7. Exit code 0 when every check passes, 1 otherwise.
+
+.EXAMPLE
+    ./scripts/smoke.ps1
+    ./scripts/smoke.ps1 -Import
+    ./scripts/smoke.ps1 -BaseUrl http://127.0.0.1:18080 -ComposeProject religiontexts-verify -SourceFilesRoot D:\scratch\files -Import
+#>
+param(
+    [string]$BaseUrl = 'http://127.0.0.1:8080',
+    [string]$SourceFilesRoot = (Join-Path $PSScriptRoot '..\data\source-files'),
+    [string]$ComposeProject = 'religiontexts',
+    [string]$TextVersion = 'synodal-john',
+    [string]$BookCode = 'JHN',
+    [string]$ImportProfile = 'ebible-russyn-john',
+    [switch]$Import
+)
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 3
+Add-Type -AssemblyName System.Net.Http, System.IO.Compression, System.IO.Compression.FileSystem
+
+$results = New-Object System.Collections.Generic.List[object]
+function Check([string]$Name, [bool]$Ok, [string]$Detail = '') {
+    $results.Add([pscustomobject]@{ Ok = $Ok; Name = $Name; Detail = $Detail })
+    $mark = if ($Ok) { 'PASS' } else { 'FAIL' }
+    if ($Detail) { Write-Host "$mark  $Name  [$Detail]" } else { Write-Host "$mark  $Name" }
+}
+
+$http = New-Object System.Net.Http.HttpClient
+$http.Timeout = [TimeSpan]::FromSeconds(30)
+function Get-Api([string]$Path) {
+    $response = $http.GetAsync("$($BaseUrl.TrimEnd('/'))$Path").GetAwaiter().GetResult()
+    $bytes = $response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+    $body = [Text.Encoding]::UTF8.GetString($bytes)
+    $json = $null
+    if ($response.Content.Headers.ContentType -and $response.Content.Headers.ContentType.MediaType -like '*json') {
+        $json = $body | ConvertFrom-Json
+    }
+    [pscustomobject]@{ Status = [int]$response.StatusCode; Json = $json; Body = $body }
+}
+
+# ---------------------------------------------------------------- health and catalogue
+$live = Get-Api '/health/live'
+Check 'health: /health/live answers 200' ($live.Status -eq 200) $live.Status
+$ready = Get-Api '/health/ready'
+Check 'health: /health/ready answers 200 Healthy (database reachable, no pending migrations)' ($ready.Status -eq 200 -and $ready.Json.status -eq 'Healthy') "$($ready.Status) $($ready.Body)"
+
+# The Api serves the Blazor app: its shell, the boot script and the shell again for a deep link (client-side route).
+$shell = Get-Api '/'
+Check 'web: / serves the app shell' ($shell.Status -eq 200 -and $shell.Body -like '*_framework/blazor.webassembly.js*') $shell.Status
+$boot = $http.GetAsync("$($BaseUrl.TrimEnd('/'))/_framework/blazor.webassembly.js").GetAwaiter().GetResult()
+Check 'web: _framework/blazor.webassembly.js is served' ([int]$boot.StatusCode -eq 200 -and "$($boot.Content.Headers.ContentType)" -like '*javascript*') "$([int]$boot.StatusCode) $($boot.Content.Headers.ContentType)"
+$deepLink = Get-Api "/read/$TextVersion/3?page=2"
+Check 'web: a deep link serves the app shell' ($deepLink.Status -eq 200 -and $deepLink.Body -like '*_framework/blazor.webassembly.js*') $deepLink.Status
+
+$catalogue = Get-Api '/api/text-versions?lang=en'
+$summary = @($catalogue.Json | Where-Object { $_.key -eq $TextVersion })
+Check "catalogue: lists $TextVersion" ($catalogue.Status -eq 200 -and $summary.Count -eq 1) "$($catalogue.Status), $(@($catalogue.Json).Count) text version(s)"
+
+$details = Get-Api "/api/text-versions/${TextVersion}?lang=en"
+Check 'details: answers 200' ($details.Status -eq 200) $details.Status
+$d = $details.Json
+$p = $d.provenance
+$allowed = @($p.uses | Where-Object { $_.allowed } | ForEach-Object { $_.use }) -join ','
+Check 'rights: only LocalStorage and PrivateReading are allowed' ($allowed -eq 'LocalStorage,PrivateReading') $allowed
+Check 'details: translation of a ru text with basis Unknown' ($d.summary.kind -eq 'Translation' -and $d.summary.language -eq 'ru' -and $d.translationBasis.kind -eq 'Unknown') "$($d.summary.kind) $($d.summary.language) $($d.translationBasis.kind)"
+
+# ---------------------------------------------------------------- error responses
+foreach ($case in @(
+        @('/api/text-versions/no-such-text', 404),
+        @("/api/text-versions/$TextVersion/reader?division=22", 404),
+        @('/api/no-such-endpoint', 404),
+        @("/api/text-versions/$TextVersion/reader?division=1&size=0", 400),
+        @("/api/text-versions/$TextVersion/reader?division=1&size=101", 400),
+        @("/api/text-versions/$TextVersion/reader?division=abc", 400),
+        @('/api/text-versions?lang=de', 400))) {
+    $r = Get-Api $case[0]
+    Check "errors: $($case[0]) answers $($case[1]) problem details" ($r.Status -eq $case[1] -and $r.Body -like '*"status":*') $r.Status
+}
+
+# ---------------------------------------------------------------- stored package
+$sha = $p.fileSha256
+$package = Join-Path $SourceFilesRoot ("sha256\{0}\{1}.zip" -f $sha.Substring(0, 2), $sha)
+Check 'package: stored file exists' (Test-Path -LiteralPath $package) $package
+$stream = [IO.File]::OpenRead($package)
+try { $actual = -join ([Security.Cryptography.SHA256]::Create().ComputeHash($stream) | ForEach-Object { $_.ToString('x2') }) } finally { $stream.Dispose() }
+Check 'package: SHA-256 of the stored file matches the provenance record' ($actual -eq $sha) $actual
+Check 'package: size matches the provenance record' ((Get-Item -LiteralPath $package).Length -eq [long]$p.fileSizeBytes) (Get-Item -LiteralPath $package).Length
+
+# Independent extraction: XML DOM (DTDs prohibited, no resolver), document-order walk of the book's descendants.
+# A verse is the character data between <v id="n"/> and the next <ve/>; any element inside a verse is reported.
+$zip = [IO.Compression.ZipFile]::OpenRead($package)
+try {
+    $entries = @($zip.Entries | Where-Object { $_.FullName -like '*_usfx.xml' })
+    Check 'package: exactly one USFX file' ($entries.Count -eq 1) (($entries | ForEach-Object { $_.FullName }) -join ', ')
+    $settings = New-Object Xml.XmlReaderSettings
+    $settings.DtdProcessing = [Xml.DtdProcessing]::Prohibit
+    $settings.XmlResolver = $null
+    $doc = New-Object Xml.XmlDocument
+    $doc.PreserveWhitespace = $true
+    $doc.XmlResolver = $null
+    $xmlStream = $entries[0].Open()
+    try { $reader = [Xml.XmlReader]::Create($xmlStream, $settings); $doc.Load($reader); $reader.Dispose() } finally { $xmlStream.Dispose() }
+} finally { $zip.Dispose() }
+
+$books = @($doc.SelectNodes("//*[local-name()='book' and @id='$BookCode']"))
+Check "source: book $BookCode occurs once" ($books.Count -eq 1) $books.Count
+$source = New-Object System.Collections.Generic.List[object]
+$anomalies = New-Object System.Collections.Generic.List[string]
+$chapter = $null
+$current = $null
+foreach ($node in $books[0].SelectNodes('descendant::node()')) {
+    if ($node.NodeType -eq [Xml.XmlNodeType]::Element) {
+        switch ($node.LocalName) {
+            'c' { $chapter = $node.GetAttribute('id') }
+            'v' {
+                if ($current) { $anomalies.Add("verse $($current.Chapter):$($current.Label) has no <ve/>") }
+                $current = [pscustomobject]@{ Chapter = $chapter; Label = $node.GetAttribute('id'); Text = New-Object Text.StringBuilder }
+            }
+            've' {
+                if ($current) { $source.Add($current); $current = $null } else { $anomalies.Add("<ve/> without <v/> in chapter $chapter") }
+            }
+            default { if ($current) { $anomalies.Add("<$($node.LocalName)> inside verse $($current.Chapter):$($current.Label)") } }
+        }
+    }
+    elseif ($current -and $node.NodeType -in @([Xml.XmlNodeType]::Text, [Xml.XmlNodeType]::Whitespace, [Xml.XmlNodeType]::SignificantWhitespace, [Xml.XmlNodeType]::CDATA)) {
+        # Text nodes are children of the enclosing paragraph, so they belong to the open verse.
+        [void]$current.Text.Append($node.Value)
+    }
+}
+Check 'source: no anomalies inside verses' ($anomalies.Count -eq 0) (($anomalies | Select-Object -First 3) -join '; ')
+$sourceChapters = @($source | Group-Object Chapter | Sort-Object { [int]$_.Name })
+
+# ---------------------------------------------------------------- coverage
+$divisions = @($d.divisions)
+Check 'coverage: chapter count equals the source' ($divisions.Count -eq $sourceChapters.Count -and $d.summary.divisionCount -eq $sourceChapters.Count) "api $($divisions.Count), source $($sourceChapters.Count)"
+Check 'coverage: verse count equals the source' ($d.summary.segmentCount -eq $source.Count) "api $($d.summary.segmentCount), source $($source.Count)"
+$chapterMismatches = @()
+for ($i = 0; $i -lt [Math]::Min($divisions.Count, $sourceChapters.Count); $i++) {
+    $div = $divisions[$i]
+    $src = $sourceChapters[$i]
+    if ($div.ordinal -ne $i + 1 -or $div.label -ne $src.Name -or $div.segmentCount -ne $src.Count) {
+        $chapterMismatches += "chapter $($i + 1): api label $($div.label) count $($div.segmentCount), source $($src.Name) count $($src.Count)"
+    }
+}
+Check 'coverage: chapter labels and per-chapter verse counts equal the source' ($chapterMismatches.Count -eq 0) (($chapterMismatches | Select-Object -First 3) -join '; ')
+
+# ---------------------------------------------------------------- fidelity: every verse through the paged reader
+$published = New-Object System.Collections.Generic.List[object]
+$pagingProblems = @()
+foreach ($div in $divisions) {
+    $after = $div.firstSequence - 1
+    do {
+        $page = Get-Api ("/api/text-versions/$TextVersion/reader?division={0}&after={1}&size=100&lang=en" -f $div.ordinal, $after)
+        if ($page.Status -ne 200) { $pagingProblems += "chapter $($div.ordinal) after $after -> $($page.Status)"; break }
+        foreach ($s in $page.Json.segments) { $published.Add([pscustomobject]@{ Chapter = $div.label; Sequence = $s.sequence; Key = $s.key; Label = $s.label; Text = $s.text }) }
+        $after = $page.Json.nextAfter
+    } while ($page.Json.hasMore)
+}
+Check 'reader: every chapter pages to its end' ($pagingProblems.Count -eq 0) (($pagingProblems | Select-Object -First 3) -join '; ')
+
+$sequenceGaps = 0
+for ($i = 0; $i -lt $published.Count; $i++) { if ($published[$i].Sequence -ne $i + 1) { $sequenceGaps++ } }
+Check 'reader: sequence numbers run 1..N without gaps or repeats' ($sequenceGaps -eq 0 -and $published.Count -eq $source.Count) "$($published.Count) verses, $sequenceGaps out of place"
+
+$textMismatches = @()
+$keyMismatches = @()
+for ($i = 0; $i -lt [Math]::Min($published.Count, $source.Count); $i++) {
+    $api = $published[$i]
+    $src = $source[$i]
+    $expectedText = $src.Text.ToString()
+    if ($api.Chapter -ne $src.Chapter -or $api.Label -ne $src.Label -or $api.Key -ne ('{0}.{1}.{2}' -f 'John', $src.Chapter, $src.Label)) {
+        $keyMismatches += "#$($i + 1): api $($api.Key) label $($api.Label), source $($src.Chapter):$($src.Label)"
+    }
+    if (-not [string]::Equals($api.Text, $expectedText, [StringComparison]::Ordinal)) {
+        $textMismatches += "$($src.Chapter):$($src.Label)"
+    }
+}
+Check 'fidelity: chapter, verse label and key of every verse equal the source' ($keyMismatches.Count -eq 0) (($keyMismatches | Select-Object -First 3) -join '; ')
+Check 'fidelity: text of every verse equals the source character for character' ($textMismatches.Count -eq 0 -and $published.Count -eq $source.Count) $(if ($textMismatches.Count) { "differs: $(($textMismatches | Select-Object -First 10) -join ', ')" } else { "$($published.Count) verses identical" })
+
+# ---------------------------------------------------------------- optional: repeat import
+if ($Import) {
+    $compose = Join-Path $PSScriptRoot '..\backend\docker-compose.yml'
+    # Compose writes progress to stderr and the command's JSON to stdout. Windows PowerShell 5.1 turns redirected
+    # stderr lines into error records, so they are separated here instead of stopping the script.
+    $ErrorActionPreference = 'Continue'
+    $output = & docker compose -p $ComposeProject -f $compose --profile tools run --rm --no-TTY cli import $ImportProfile 2>&1
+    $exit = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    $text = ($output | Where-Object { $_ -isnot [Management.Automation.ErrorRecord] } | Out-String)
+    $start = $text.IndexOf('{')
+    $result = if ($start -ge 0) { $text.Substring($start) | ConvertFrom-Json } else { $null }
+    Check 'import: repeat import exits 0 with outcome Unchanged' ($exit -eq 0 -and $result -and $result.outcome -eq 'Unchanged') "exit $exit, outcome $(if ($result) { $result.outcome })"
+    Check 'import: repeat import keeps the published revision' ($result -and $result.revisionId -eq $p.revisionId) "$(if ($result) { $result.revisionId }) vs $($p.revisionId)"
+    $after = Get-Api "/api/text-versions/${TextVersion}?lang=en"
+    Check 'import: verse count unchanged after repeat import' ($after.Json.summary.segmentCount -eq $d.summary.segmentCount) $after.Json.summary.segmentCount
+}
+
+$failed = @($results | Where-Object { -not $_.Ok }).Count
+Write-Host ''
+Write-Host "$($results.Count - $failed)/$($results.Count) checks passed"
+$http.Dispose()
+exit $(if ($failed -eq 0) { 0 } else { 1 })

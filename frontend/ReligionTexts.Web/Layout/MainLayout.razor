@@ -1,3 +1,349 @@
 ﻿@inherits LayoutComponentBase
+@implements IDisposable
+@inject IStringLocalizer<ShellText> T
+@inject IStringLocalizer<TraditionText> Traditions
+@inject Preferences Prefs
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
 
-@Body
+<MudThemeProvider Theme="_theme" IsDarkMode="Prefs.IsDark" />
+<MudPopoverProvider />
+
+@* Blazor handles the in-page link without moving focus, so the click moves it to the main content itself. *@
+<a class="rt-skip-link" href="@SkipHref" @onclick="SkipToContent" @onclick:preventDefault>@T["Shell.SkipToContent"]</a>
+
+<MudLayout Class="@LayoutClass">
+    <MudAppBar Elevation="0" Dense="false" Class="rt-appbar" Style="border-bottom: 1px solid var(--mud-palette-divider);">
+        @* Below 1280 px the navigation is a temporary drawer that this button opens and closes (UI_UX_GUIDELINES §7,
+           §14); from 1280 px it is docked and the button is hidden (CSS). *@
+        <div class="rt-nav-trigger mr-1" @ref="_triggerBox" @onkeydown="OnTriggerKeyDown">
+            <MudIconButton @ref="_trigger" Icon="@Icons.Material.Outlined.Menu" Color="Color.Inherit" Edge="Edge.Start"
+                           OnClick="ToggleDrawerAsync" aria-label="@T["Shell.NavigationMenu"]" title="@T["Shell.NavigationMenu"]"
+                           aria-expanded="@(_drawerOpen ? "true" : "false")" aria-controls="rt-navigation" />
+        </div>
+        <a href="" class="rt-wordmark">@T["App.Name"]</a>
+        <MudSpacer />
+
+        @* The trigger shows the current language's native name; on phones a language icon and the short code (§18), which
+           also starts that button's name, so the name contains the visible label (WCAG 2.5.3). They are two instances of
+           the built-in menu button, which takes a text label only, so the focusable button itself carries the menu
+           semantics and receives focus back on close. Only one of them is displayed. While the menu is open a press outside
+           only closes it (Modal), so it does not also act on the page, for example select a passage. *@
+        @{
+            var languageName = T[$"Shell.Language.{Preferences.CurrentCulture}"].Value;
+            var languageCode = Preferences.CurrentCulture.ToUpperInvariant();
+        }
+        <div id="rt-language-wide" class="d-none d-sm-flex" @onkeydown="@CloseOnEscape(() => _languageMenu)">
+            <MudMenu @ref="_languageMenu" Label="@languageName" StartIcon="@Icons.Material.Outlined.Language" Variant="Variant.Text"
+                     Color="Color.Inherit" AriaLabel="@($"{T["Shell.Language.Label"]}: {languageName}")" title="@T["Shell.Language.Label"]"
+                     AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Modal="true">
+                @LanguageItems
+            </MudMenu>
+        </div>
+        <div id="rt-language-compact" class="d-flex d-sm-none" @onkeydown="@CloseOnEscape(() => _compactLanguageMenu)">
+            <MudMenu @ref="_compactLanguageMenu" Label="@languageCode" StartIcon="@Icons.Material.Outlined.Language" Variant="Variant.Text"
+                     Color="Color.Inherit" AriaLabel="@(T["Shell.Language.CompactLabel", languageCode, languageName].Value)"
+                     title="@T["Shell.Language.Label"]" AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Modal="true">
+                @LanguageItems
+            </MudMenu>
+        </div>
+
+        @* Switches between light and dark and stores that choice, which ends "Use system setting" (§3). Settings explains
+           this next to the theme options. *@
+        <MudIconButton Icon="@(Prefs.IsDark ? Icons.Material.Outlined.LightMode : Icons.Material.Outlined.DarkMode)" Color="Color.Inherit"
+                       OnClick="ToggleThemeAsync" aria-label="@(Prefs.IsDark ? T["Shell.Theme.ToLight"] : T["Shell.Theme.ToDark"])"
+                       title="@(Prefs.IsDark ? T["Shell.Theme.ToLight"] : T["Shell.Theme.ToDark"])" />
+
+        @* Settings, last in the app bar (§7). On phones it is in the navigation drawer instead, which keeps the app bar
+           within 360 px. When current, the icon is filled and a Primary bar sits under it, not colour alone. *@
+        @{
+            var settingsCurrent = SettingsCurrent;
+        }
+        <div class="@(settingsCurrent is null ? "d-none d-sm-flex rt-appbar-item" : "d-none d-sm-flex rt-appbar-item rt-appbar-item-active")">
+            <MudIconButton Href="settings" Color="Color.Inherit" aria-current="@settingsCurrent"
+                           Icon="@(settingsCurrent is null ? Icons.Material.Outlined.Settings : Icons.Material.Filled.Settings)"
+                           aria-label="@T["Shell.Settings"]" title="@T["Shell.Settings"]" />
+        </div>
+    </MudAppBar>
+
+    @* One navigation for every width (§7, §14). From 1280 px it is docked: 272 px wide, or a rail in the reader by
+       default. Below 1280 px it is a temporary drawer under the app bar; closed, it is hidden, so it is not in the tab
+       order. Only implemented destinations are listed (D-038). *@
+    <nav id="rt-navigation" class="@NavClass" aria-label="@T["Shell.Navigation"]" @ref="_nav" @onkeydown="OnNavKeyDown">
+        @if (IsReader)
+        {
+            @* From 1280 px only (CSS): the reader keeps the text wide with a rail; this widens it to the full panel. *@
+            <div class="rt-nav-rail-toggle">
+                <MudIconButton Icon="@(_readerNavExpanded ? Icons.Material.Outlined.MenuOpen : Icons.Material.Outlined.Menu)"
+                               Color="Color.Inherit" OnClick="ToggleRail" aria-label="@RailToggleLabel" title="@RailToggleLabel"
+                               aria-expanded="@(_readerNavExpanded ? "true" : "false")" aria-controls="rt-navigation" />
+            </div>
+        }
+        <ul class="rt-nav-list">
+            <li>@NavLink("", T["Shell.Home"], HomeCurrent, Icons.Material.Outlined.Home)</li>
+            <li class="rt-nav-group">
+                <span class="rt-nav-group-label" id="rt-nav-traditions">@T["Shell.Traditions"]</span>
+                <ul class="rt-nav-list" aria-labelledby="rt-nav-traditions">
+                    @foreach (var tradition in TraditionCatalog.InDisplayOrder(TraditionName))
+                    {
+                        <li>@NavLink($"traditions/{tradition.Key}", TraditionName(tradition), TraditionCurrent(tradition), null, tradition.Symbol)</li>
+                    }
+                </ul>
+            </li>
+            <li>@NavLink("library", T["Shell.Library"], LibraryCurrent, Icons.Material.Outlined.LocalLibrary)</li>
+            <li class="rt-nav-phone-only">@NavLink("settings", T["Shell.Settings"], SettingsCurrent, Icons.Material.Outlined.Settings)</li>
+        </ul>
+    </nav>
+    @* Below 1280 px, while the drawer is open. A click closes it; it is not a control, so it is not focusable. *@
+    <div class="@(_drawerOpen ? "rt-nav-backdrop rt-nav-backdrop-open" : "rt-nav-backdrop")" aria-hidden="true" @onclick="CloseFromBackdropAsync"></div>
+
+    <MudMainContent>
+        <main id="main-content" tabindex="-1" @ref="_main">
+            <MudContainer MaxWidth="MaxWidth.Large" Class="rt-page">
+                @if (_languageNotSaved)
+                {
+                    <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Class="mb-4" role="alert">@T["Shell.Language.NotSaved"]</MudAlert>
+                }
+                @Body
+            </MudContainer>
+        </main>
+        @* The page footer: outside main and every sectioning element, so it is the one contentinfo landmark. *@
+        <footer>
+            <MudContainer MaxWidth="MaxWidth.Large" Class="pb-6">
+                <MudDivider Class="mb-3" />
+                <MudText Typo="Typo.caption" Class="rt-meta">@T["Shell.Footer.Private"]</MudText>
+            </MudContainer>
+        </footer>
+    </MudMainContent>
+</MudLayout>
+
+<div id="blazor-error-ui" role="alert">
+    @T["Shell.Error.Message"]
+    <span class="rt-error-actions">
+        <a href="" class="reload rt-link">@T["Shell.Error.Reload"]</a>
+        <a href="javascript:void(0)" class="dismiss rt-link">@T["Shell.Error.Dismiss"]</a>
+    </span>
+</div>
+
+@code {
+    // Focus returns to whichever language button is displayed after the reload (§18).
+    private const string LanguageFocusTarget = "rt-language-wide rt-language-compact";
+
+    private readonly MudTheme _theme = Theme.AppTheme.Create();
+    private bool _languageNotSaved;
+    private bool _drawerOpen;
+    private bool _focusDrawer;
+    // The reader's docked navigation is a rail until widened; the choice lasts for this visit, it is not stored.
+    private bool _readerNavExpanded;
+    private ElementReference _main;
+    private ElementReference _nav;
+    private ElementReference _triggerBox;
+    private MudIconButton? _trigger;
+    private MudMenu? _languageMenu;
+    private MudMenu? _compactLanguageMenu;
+    private DotNetObjectReference<MainLayout>? _dotNet;
+
+    private RenderFragment LanguageItems => __builder =>
+    {
+        foreach (var culture in Preferences.Cultures)
+        {
+            var current = culture == Preferences.CurrentCulture;
+            <MudMenuItem OnClick="() => ChangeCultureAsync(culture)" Icon="@(current ? Icons.Material.Filled.Check : null)"
+                         role="menuitemradio" aria-checked="@(current ? "true" : "false")">
+                <span lang="@culture">@T[$"Shell.Language.{culture}"]</span>
+            </MudMenuItem>
+        }
+    };
+
+    /// <summary>
+    /// A destination: icon and label side by side, or stacked in the rail. The current one is marked by aria-current,
+    /// a Primary bar, a heavier weight and the Primary colour, not colour alone (§7).
+    /// </summary>
+    private RenderFragment NavLink(string href, string label, string? current, string? icon, TraditionSymbolKind? symbol = null) => __builder =>
+    {
+        <a href="@href" class="@(current is null ? "rt-nav-item" : "rt-nav-item rt-nav-item-active")" aria-current="@current"
+           @onclick="() => OnNavLinkClickAsync(current)">
+            <span class="rt-nav-icon" aria-hidden="true">
+                @if (symbol is { } kind)
+                {
+                    <TraditionSymbol Kind="kind" Size="24" />
+                }
+                else
+                {
+                    <MudIcon Icon="@icon" />
+                }
+            </span>
+            <span class="rt-nav-label">@label</span>
+        </a>
+    };
+
+    private string SkipHref => $"{Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0]}#main-content";
+
+    private string CurrentPath => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
+
+    // The reader and the step that opens a work in it.
+    private bool IsReader => CurrentPath.StartsWith("read/", StringComparison.Ordinal) || CurrentPath.StartsWith("works/", StringComparison.Ordinal);
+
+    private bool IsRail => IsReader && !_readerNavExpanded;
+
+    private string LayoutClass => IsRail ? "rt-layout rt-layout-rail" : "rt-layout";
+
+    private string NavClass => (IsRail ? "rt-sidenav rt-sidenav-rail" : "rt-sidenav") + (_drawerOpen ? " rt-sidenav-open" : "");
+
+    private string RailToggleLabel => _readerNavExpanded ? T["Shell.Navigation.Collapse"] : T["Shell.Navigation.Expand"];
+
+    // "page" on the destination itself, "true" on a page inside it (the reader inside the library), otherwise null so
+    // the attribute is left out.
+    private string? HomeCurrent => CurrentPath.Length == 0 ? "page" : null;
+
+    private string? TraditionCurrent(TraditionPresentation tradition) =>
+        string.Equals(CurrentPath, $"traditions/{tradition.Key}", StringComparison.OrdinalIgnoreCase) ? "page" : null;
+
+    private string? LibraryCurrent => CurrentPath == "library" ? "page" : IsReader ? "true" : null;
+
+    private string? SettingsCurrent => CurrentPath == "settings" ? "page" : null;
+
+    private string TraditionName(TraditionPresentation tradition) => Traditions[$"Tradition.{tradition.Key}.Name"];
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+        Prefs.Changed += OnPreferencesChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Prefs.RestoreFocusAsync();
+        }
+
+        if (_focusDrawer)
+        {
+            _focusDrawer = false;
+            await JS.InvokeVoidAsync("rtShell.focusFirstLink", _nav);
+        }
+    }
+
+    private async Task ToggleDrawerAsync()
+    {
+        if (_drawerOpen)
+        {
+            await CloseDrawerCoreAsync();
+            return;
+        }
+
+        _drawerOpen = true;
+        _focusDrawer = true;
+        _dotNet ??= DotNetObjectReference.Create(this);
+        await JS.InvokeVoidAsync("rtShell.watchDrawer", _nav, _triggerBox, _dotNet);
+    }
+
+    /// <summary>Called by the shell script when focus leaves the open drawer or the window widens to the docked layout.</summary>
+    [JSInvokable]
+    public async Task CloseDrawer()
+    {
+        if (_drawerOpen)
+        {
+            await CloseDrawerCoreAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async Task CloseDrawerCoreAsync()
+    {
+        _drawerOpen = false;
+        await JS.InvokeVoidAsync("rtShell.unwatchDrawer");
+    }
+
+    private async Task CloseAndFocusTriggerAsync()
+    {
+        await CloseDrawerCoreAsync();
+        StateHasChanged();
+        if (_trigger is not null)
+        {
+            await _trigger.FocusAsync();
+        }
+    }
+
+    private Task CloseFromBackdropAsync() => _drawerOpen ? CloseAndFocusTriggerAsync() : Task.CompletedTask;
+
+    // Escape in the open drawer closes it and returns focus to the button that opened it (§7, §15).
+    private Func<KeyboardEventArgs, Task> OnNavKeyDown =>
+        this.AsNonRenderingEventHandler<KeyboardEventArgs>(e => e.Key == "Escape" && _drawerOpen ? CloseAndFocusTriggerAsync() : Task.CompletedTask);
+
+    // Escape on the button itself, when the drawer was opened with the mouse and focus is still on the button.
+    private Func<KeyboardEventArgs, Task> OnTriggerKeyDown =>
+        this.AsNonRenderingEventHandler<KeyboardEventArgs>(async e =>
+        {
+            if (e.Key == "Escape" && _drawerOpen)
+            {
+                await CloseDrawerCoreAsync();
+                StateHasChanged();
+            }
+        });
+
+    // A destination chosen in the open drawer closes it; the new page's heading then gets focus (HeadingFocus). The
+    // current page's own link changes no route, so its heading is focused here instead of the hidden link.
+    private async Task OnNavLinkClickAsync(string? current)
+    {
+        if (!_drawerOpen)
+        {
+            return;
+        }
+
+        await CloseDrawerCoreAsync();
+        if (current == "page")
+        {
+            await JS.InvokeVoidAsync("rtShell.focusHeading", "main h1");
+        }
+    }
+
+    private void ToggleRail() => _readerNavExpanded = !_readerNavExpanded;
+
+    /// <summary>
+    /// A menu opened with the mouse leaves focus on its trigger, where MudBlazor 9.11 does not handle Escape: the first
+    /// Escape only moved focus into the menu. Escape on the trigger now closes the menu and keeps focus on the trigger.
+    /// Escape inside the menu is handled by the menu itself (its popover is rendered elsewhere, so it does not reach this
+    /// handler). Nothing here changes the layout's state, so the layout is not re-rendered.
+    /// </summary>
+    private Func<KeyboardEventArgs, Task> CloseOnEscape(Func<MudMenu?> menu) =>
+        this.AsNonRenderingEventHandler<KeyboardEventArgs>(async e =>
+        {
+            if (e.Key == "Escape" && menu() is { } target)
+            {
+                await target.CloseAllMenusAsync();
+            }
+        });
+
+    private Func<Task> SkipToContent => this.AsNonRenderingEventHandler(async () => await _main.FocusAsync());
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        _languageNotSaved = false;
+        if (_drawerOpen)
+        {
+            _drawerOpen = false;
+            _ = JS.InvokeVoidAsync("rtShell.unwatchDrawer");
+        }
+
+        StateHasChanged();
+    }
+
+    // The settings page or the system setting changed the theme.
+    private void OnPreferencesChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+        Prefs.Changed -= OnPreferencesChanged;
+        _dotNet?.Dispose();
+    }
+
+    private Task ToggleThemeAsync() => Prefs.SetThemeAsync(Prefs.IsDark ? ThemePreference.Light : ThemePreference.Dark);
+
+    // Reloads on the same URL in the new language. When the browser cannot store the choice, nothing reloads and a notice
+    // says why.
+    private async Task ChangeCultureAsync(string culture) =>
+        _languageNotSaved = !await Prefs.ChangeCultureAsync(culture, LanguageFocusTarget);
+}

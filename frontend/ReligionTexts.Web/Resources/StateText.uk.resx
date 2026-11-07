@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="State.Loading" xml:space="preserve"><value>Завантаження…</value></data>
+  <data name="State.Error.Title" xml:space="preserve"><value>Під час завантаження сторінки сталася помилка.</value></data>
+  <data name="State.Error.Unreachable" xml:space="preserve"><value>Не вдається зв’язатися із сервером ReligionTexts.</value></data>
+  <data name="State.Error.Retry" xml:space="preserve"><value>Повторити</value></data>
+  <data name="State.Error.Details" xml:space="preserve"><value>Технічні подробиці</value></data>
+  <data name="State.Error.Status" xml:space="preserve"><value>HTTP-статус {0}</value></data>
+  <data name="State.Error.TraceId" xml:space="preserve"><value>Ідентифікатор запиту: {0}</value></data>
+  <data name="State.NotFound.Title" xml:space="preserve"><value>Сторінку не знайдено</value></data>
+  <data name="State.NotFound.Text" xml:space="preserve"><value>Сторінки, яку ви шукаєте, не існує.</value></data>
+  <data name="State.TextNotFound" xml:space="preserve"><value>Цей текст не існує або недоступний для читання.</value></data>
+  <data name="State.ChapterNotFound" xml:space="preserve"><value>Розділу {0} у цьому тексті немає.</value></data>
+  <data name="State.PageNotFound" xml:space="preserve"><value>Сторінки {0} у цьому розділі немає.</value></data>
+  <data name="State.EmptyChapter" xml:space="preserve"><value>У цьому розділі немає віршів.</value></data>
+  <data name="State.GoLibrary" xml:space="preserve"><value>Перейти до бібліотеки</value></data>
+  <data name="State.GoFirstChapter" xml:space="preserve"><value>Перейти до розділу 1</value></data>
+  <data name="State.GoFirstPage" xml:space="preserve"><value>Перейти на першу сторінку</value></data>
+  <data name="State.TraditionNotFound" xml:space="preserve"><value>За цією адресою немає сторінки традиції.</value></data>
+  <data name="State.GoHome" xml:space="preserve"><value>Перейти на головну сторінку</value></data>
+</root>

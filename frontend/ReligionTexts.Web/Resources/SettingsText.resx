@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Settings.Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings.Intro" xml:space="preserve"><value>Settings are saved in this browser on this device.</value></data>
+  <data name="Settings.StorageUnavailable" xml:space="preserve"><value>This browser is not letting the site save settings. Your choices apply only until the page is reloaded or closed, and the interface language cannot be changed.</value></data>
+  <data name="Settings.Languages" xml:space="preserve"><value>Languages</value></data>
+  <data name="Settings.InterfaceLanguage.Help" xml:space="preserve"><value>Language of menus, buttons and messages.</value></data>
+  <data name="Settings.InterfaceLanguage.Reload" xml:space="preserve"><value>Choosing a language reloads the page in that language. You stay on the same page.</value></data>
+  <data name="Settings.InterfaceLanguage.NotSaved" xml:space="preserve"><value>The language could not be saved in this browser, so it was not changed.</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>Light theme</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>Dark theme</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>Use system setting</value></data>
+  <data name="Settings.Theme.System.Help" xml:space="preserve"><value>With the system setting, the theme follows the light or dark mode of this device or browser.</value></data>
+  <data name="Settings.Theme.System.NowDark" xml:space="preserve"><value>That mode is dark now.</value></data>
+  <data name="Settings.Theme.System.NowLight" xml:space="preserve"><value>That mode is light now.</value></data>
+  <data name="Settings.Theme.ToggleNote" xml:space="preserve"><value>The theme button in the top bar switches between the light and dark themes and stops following the system setting.</value></data>
+  <data name="Settings.ContentLanguage" xml:space="preserve"><value>Preferred language of texts</value></data>
+  <data name="Settings.ContentLanguage.Follow" xml:space="preserve"><value>Same as interface language ({0})</value></data>
+  <data name="Settings.ContentLanguage.Help" xml:space="preserve"><value>Chooses the version that opens when you open a work.</value></data>
+  <data name="Settings.ContentLanguage.Effect" xml:space="preserve"><value>A version you open yourself stays as it is. “Same as interface language” changes with the interface language; any other choice stays until you change it here.</value></data>
+  <data name="Settings.ContentLanguage.Loading" xml:space="preserve"><value>Loading the languages of the available texts…</value></data>
+  <data name="Settings.ContentLanguage.LoadFailed" xml:space="preserve"><value>The languages of the available texts could not be loaded, so only the interface languages are listed.</value></data>
+  <data name="Settings.ContentLanguage.NoTexts" xml:space="preserve"><value>No text in {0} is available at the moment. A work then opens in English if there is a version in English, otherwise in another available language.</value></data>
+  <data name="Settings.ContentLanguage.NoTexts.English" xml:space="preserve"><value>No text in {0} is available at the moment. A work then opens in another available language.</value></data>
+  <data name="Settings.Reading" xml:space="preserve"><value>Reading</value></data>
+  <data name="Settings.ReadingSize" xml:space="preserve"><value>Reading text size</value></data>
+  <data name="Settings.ReadingSize.Default" xml:space="preserve"><value>{0} (default)</value></data>
+  <data name="Settings.ReadingSize.Help" xml:space="preserve"><value>Changes the size of the text you read, not of menus and buttons. The same setting is on the reading page. The sizes are for the browser’s standard text size; a larger browser text size or zoom makes them larger too.</value></data>
+  <data name="Settings.ReadingSize.Sample" xml:space="preserve"><value>This is how the text you read looks at this size.</value></data>
+  <data name="Settings.Demonstrations" xml:space="preserve"><value>Demonstrations</value></data>
+  <data name="Settings.Demonstrations.Intro" xml:space="preserve"><value>Isolated examples of how the interface displays material that this copy does not hold. Each uses authentic material with its recorded source, is labelled as demonstration data and is not part of the collection.</value></data>
+  <data name="Settings.Demonstrations.Fragmentary" xml:space="preserve"><value>Fragmentary transcription: a Greek papyrus letter</value></data>
+  <data name="Settings.Demonstrations.Coptic" xml:space="preserve"><value>Coptic script: a documentary papyrus</value></data>
+  <data name="Settings.Demonstrations.ClassicalChinese" xml:space="preserve"><value>Classical Chinese in Traditional characters: a page of a Wikisource transcription</value></data>
+  <data name="Settings.Demonstrations.Hebrew" xml:space="preserve"><value>Pointed Hebrew, right to left: a short poem from Project Ben-Yehuda</value></data>
+  <data name="Settings.Demonstrations.GospelParallel" xml:space="preserve"><value>Parallels: two Gospel accounts of the same episode, grouped by a published harmony</value></data>
+  <data name="Settings.Demonstrations.Witnesses" xml:space="preserve"><value>Witnesses: what one Greek papyrus attests, line by line, beside its transcription</value></data>
+  <data name="Settings.Demonstrations.Timeline" xml:space="preserve"><value>Timeline: one papyrus, placed by the dating a papyrological catalogue records</value></data>
+</root>

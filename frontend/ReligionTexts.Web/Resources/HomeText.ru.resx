@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Home.Title" xml:space="preserve"><value>Религиозные традиции</value></data>
+  <data name="Home.Intro" xml:space="preserve"><value>Исследовательская библиотека религиозных текстов. Выберите традицию, чтобы продолжить.</value></data>
+  <data name="Home.OpenTradition" xml:space="preserve"><value>Открыть традицию</value></data>
+  <data name="Home.About.Title" xml:space="preserve"><value>О ReligionTexts</value></data>
+  <data name="Home.About.Purpose" xml:space="preserve"><value>ReligionTexts предназначен для внимательного изучения религиозных текстов на основе источников. Здесь показаны источники и данные, а выводы читатели делают сами.</value></data>
+  <data name="Home.About.Neutrality" xml:space="preserve"><value>Здесь не продвигают ни одну религию или интерпретацию. Каждая традиция представлена одинаково.</value></data>
+  <data name="Home.About.Provenance" xml:space="preserve"><value>Для каждого текста указаны источник, версия и условия, на которых он показан.</value></data>
+</root>

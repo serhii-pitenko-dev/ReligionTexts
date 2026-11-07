@@ -1,0 +1,207 @@
+@* The research panel's content (UI_UX_GUIDELINES §11, §12; RDR-01, RDR-03, RDR-04): the selected passage's reference,
+   its version and language, and its exact text, then the Original text, Translations, Witnesses and Parallels sections
+   (§12.1, §12.2, §12.7, §12.8). The reader shows it beside the text from 1280 px and in a sheet below that, always from
+   Reader.SelectedPassage. The text is the segment the reader already shows on this private page: nothing more is
+   requested, stored or offered for export (PrivateReading only).
+   The sections say only what this local copy holds. The API has no alignment of passages between versions, so no
+   aligned original or translation is ever shown or inferred, not from verse numbers either; the catalogue says which
+   other versions of the work exist here, and each is named with its own language and kind. This copy holds no witness,
+   attestation or source-attested parallel data, and no API serves any, so those two sections state that and request
+   nothing. *@
+@inject IStringLocalizer<ReaderText> T
+@inject IStringLocalizer<SharedText> S
+
+@switch (State)
+{
+    case PanelState.Passage when Passage is not null:
+        <dl class="rt-research-context">
+            <dt>@T["Research.ReferenceLabel"]</dt>
+            <dd class="rt-research-ref">@Reference</dd>
+            <dt>@T["Research.VersionLabel"]</dt>
+            <dd class="rt-research-version">
+                <span lang="@VersionLanguage">@VersionTitle</span>
+                <LanguageBadge Tag="@VersionLanguage" />
+                <span class="rt-meta">@KindText</span>
+            </dd>
+            <dt>@T["Research.KeyLabel"]</dt>
+            <dd><code class="rt-research-key" translate="no">@Passage.Key</code></dd>
+        </dl>
+        <MudText Typo="Typo.h3" Class="rt-research-subtitle" id="@($"{IdPrefix}-text")">@T["Research.SelectedText"]</MudText>
+        @* Exactly as stored and as the reader shows it: no trimming, whitespace kept, in its own language and direction. *@
+        <blockquote class="rt-research-excerpt" lang="@TextLanguage" dir="@TextDirection" aria-labelledby="@($"{IdPrefix}-text")">@Passage.Text</blockquote>
+        <MudText Typo="Typo.body2" Class="rt-meta">@T["Research.Scope"]</MudText>
+
+        @* §12.1. Nothing can be aligned here, so this is the "not available" state for every passage. It never presents
+           the shown version as the original. *@
+        <ResearchSection Id="@($"{IdPrefix}-original")" Title="@T["Research.Original.Title"]" Status="@T["Research.Status.Unavailable"]"
+                         Open="IsOpen(Section.Original)" OnToggle="() => OnToggle.InvokeAsync(Section.Original)">
+            <p>@T["Research.Original.Unavailable"]</p>
+            <p class="rt-meta">@T["Research.Original.Reason"]</p>
+            @if (VersionKind == "Translation")
+            {
+                <p class="rt-meta">@T["Research.Original.ShownIsTranslation", LanguageBadge.LanguageLabel(S, VersionLanguage)]</p>
+            }
+        </ResearchSection>
+
+        @* §12.2, with the §16 states: the other versions of this work in the catalogue, none of them aligned. *@
+        <ResearchSection @ref="_translations" Id="@($"{IdPrefix}-translations")" Title="@T["Research.Translations.Title"]" Status="@TranslationsStatus"
+                         Open="IsOpen(Section.Translations)" Busy="CatalogueOutcome is null" OnToggle="() => OnToggle.InvokeAsync(Section.Translations)">
+            @switch (CatalogueOutcome)
+            {
+                case null:
+                    <p class="rt-meta">@T["Research.Translations.Checking"]</p>
+                    <MudSkeleton SkeletonType="SkeletonType.Text" Width="70%" />
+                    break;
+                case ApiOutcome.Ok when OtherVersions.Count == 0:
+                    <p>@T["Research.Translations.None"]</p>
+                    <p class="rt-meta">@T["Research.Translations.NotAClaim"]</p>
+                    break;
+                case ApiOutcome.Ok:
+                    <p>@T.Plural("Research.Translations.NotAligned", OtherVersions.Count)</p>
+                    <ul class="rt-research-versions" aria-label="@T["Research.Translations.ListLabel"]">
+                        @foreach (var version in OtherVersions)
+                        {
+                            <li @key="version.Key">
+                                <span class="rt-research-version">
+                                    <span lang="@version.Language">@version.PublicationTitle</span>
+                                    <LanguageBadge Tag="@version.Language" />
+                                    <span class="rt-meta">@KindLabel(version.Kind)</span>
+                                </span>
+                                @* The other version from its beginning: without an alignment, no passage of it can be named. *@
+                                <a class="rt-link" href="@VersionSelection.ReaderHref(version.Key, 1, 1, null)"
+                                   aria-label="@T["Research.Translations.ReadFromStartNamed", version.PublicationTitle]">@T["Research.Translations.ReadFromStart"]</a>
+                            </li>
+                        }
+                    </ul>
+                    break;
+                default:
+                    <p role="status">@T[CatalogueOutcome == ApiOutcome.Unreachable ? "Research.Translations.Unreachable" : "Research.Translations.Failed"]</p>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small" OnClick="RetryAsync"
+                               StartIcon="@Icons.Material.Outlined.Refresh" Class="rt-research-retry">@T["Research.Translations.Retry"]</MudButton>
+                    break;
+            }
+        </ResearchSection>
+
+        @* §12.7 (RDR-23 acceptance 2). This copy holds no witness or attestation data at all, so the state is the same for
+           every passage. It infers nothing from that absence: no attestation status (TXH-02, TXH-03), no lacuna, damage
+           or coverage, and no witness, siglum, date or link. *@
+        <ResearchSection Id="@($"{IdPrefix}-witnesses")" Title="@T["Research.Witnesses.Title"]" Status="@T["Research.Status.Unavailable"]"
+                         Open="IsOpen(Section.Witnesses)" OnToggle="() => OnToggle.InvokeAsync(Section.Witnesses)">
+            <p>@T["Research.Witnesses.Unavailable"]</p>
+            <p class="rt-meta">@T["Research.Witnesses.NotAClaim"]</p>
+        </ResearchSection>
+
+        @* §12.8 (RDR-25, LIB-17). Only parallels attested by a cited source belong here, and this copy holds none. No
+           parallel, source or relationship is inferred, and there is no AI similarity in this section. *@
+        <ResearchSection Id="@($"{IdPrefix}-parallels")" Title="@T["Research.Parallels.Title"]" Status="@T["Research.Status.Unavailable"]"
+                         Open="IsOpen(Section.Parallels)" OnToggle="() => OnToggle.InvokeAsync(Section.Parallels)">
+            <p>@T["Research.Parallels.Unavailable"]</p>
+            <p class="rt-meta">@T["Research.Parallels.NotAClaim"]</p>
+        </ResearchSection>
+        break;
+    case PanelState.Loading:
+        <MudText Typo="Typo.body2" Class="rt-meta">@T["Research.Loading"]</MudText>
+        <MudSkeleton SkeletonType="SkeletonType.Text" Width="60%" />
+        <MudSkeleton SkeletonType="SkeletonType.Text" />
+        <MudSkeleton SkeletonType="SkeletonType.Text" Width="80%" />
+        break;
+    case PanelState.Error:
+        <MudText Typo="Typo.body2">@T["Research.Error"]</MudText>
+        break;
+    default:
+        <MudText Typo="Typo.body2">@T["Research.None"]</MudText>
+        break;
+}
+
+@code {
+    /// <summary>What the reader can say about the selection right now.</summary>
+    public enum PanelState
+    {
+        /// <summary>A passage of the shown page is selected.</summary>
+        Passage,
+
+        /// <summary>The page is loading; no passage is selected yet, and the previous one is not kept.</summary>
+        Loading,
+
+        /// <summary>The page could not be loaded, so nothing is selected.</summary>
+        Error,
+
+        /// <summary>No page is shown (an empty chapter, or a chapter or page that does not exist).</summary>
+        None,
+    }
+
+    /// <summary>The panel's collapsible sections (§11), in their order.</summary>
+    public enum Section
+    {
+        Original,
+        Translations,
+        Witnesses,
+        Parallels,
+    }
+
+    [Parameter, EditorRequired] public PanelState State { get; set; }
+
+    [Parameter] public SegmentDto? Passage { get; set; }
+
+    /// <summary>The localized reference, such as "Chapter 6, verse 40".</summary>
+    [Parameter] public string Reference { get; set; } = "";
+
+    [Parameter] public string VersionTitle { get; set; } = "";
+
+    [Parameter] public string VersionLanguage { get; set; } = "";
+
+    /// <summary>The shown version's kind from the API: <c>Edition</c> or <c>Translation</c>.</summary>
+    [Parameter] public string VersionKind { get; set; } = "";
+
+    [Parameter] public string KindText { get; set; } = "";
+
+    [Parameter] public string TextLanguage { get; set; } = "";
+
+    [Parameter] public string TextDirection { get; set; } = "ltr";
+
+    /// <summary>The outcome of the catalogue request for the other versions, or null while it runs.</summary>
+    [Parameter] public ApiOutcome? CatalogueOutcome { get; set; }
+
+    /// <summary>The other versions of this work in the catalogue, in the §12.2 order. Meaningful when the request succeeded.</summary>
+    [Parameter] public IReadOnlyList<TextVersionSummaryDto> OtherVersions { get; set; } = [];
+
+    [Parameter] public EventCallback OnRetryCatalogue { get; set; }
+
+    /// <summary>The sections the reader has closed; all others are open.</summary>
+    [Parameter] public IReadOnlySet<Section> ClosedSections { get; set; } = new HashSet<Section>();
+
+    /// <summary>A section's heading button was pressed. The reader holds the state, so the panel and the sheet agree.</summary>
+    [Parameter] public EventCallback<Section> OnToggle { get; set; }
+
+    /// <summary>Keeps element ids unique: the panel and the sheet each render one copy.</summary>
+    [Parameter, EditorRequired] public string IdPrefix { get; set; } = "";
+
+    private ResearchSection? _translations;
+
+    private string TranslationsStatus => CatalogueOutcome switch
+    {
+        null => T["Research.Status.Checking"],
+        ApiOutcome.Ok when OtherVersions.Count == 0 => T["Research.Status.Unavailable"],
+        ApiOutcome.Ok => T["Research.Status.NotAligned"],
+        _ => T["Research.Status.CheckFailed"],
+    };
+
+    private bool IsOpen(Section section) => !ClosedSections.Contains(section);
+
+    // The button goes away while the catalogue loads again, so focus moves to the section's heading button first.
+    private async Task RetryAsync()
+    {
+        if (_translations is not null)
+        {
+            await _translations.FocusAsync();
+        }
+
+        await OnRetryCatalogue.InvokeAsync();
+    }
+
+    private string KindLabel(string kind)
+    {
+        var label = S[$"Kind.{kind}"];
+        return label.ResourceNotFound ? kind : label.Value;
+    }
+}

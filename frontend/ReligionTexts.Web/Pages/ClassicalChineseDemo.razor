@@ -1,0 +1,192 @@
+@page "/demo/classical-chinese"
+@implements IDisposable
+@inject ClassicalChineseDemoSampleProvider Provider
+@inject IStringLocalizer<DemoText> T
+@inject IStringLocalizer<ShellText> Shell
+
+@* One isolated M05 demonstration (INT-03, L10N-11, RDR-14): the heading and the text of one validated Chinese Wikisource
+   page (revision 2125439) as a specimen of Classical Chinese in Traditional characters, read from a byte-identical static
+   copy by the demonstration's own provider, never from the API (docs/demo-samples/classical-chinese/MANIFEST.md). It is
+   reached only from Settings. No catalogue, tradition, works list, timeline or reader page links to it, and it links to
+   none of their texts. The heading and the text are each one plain text node with lang="lzh-Hant" dir="ltr", set
+   horizontally; lines break where the width requires, never at the printed columns. It adds no punctuation, spaces,
+   translation, date, place, author, relationship or interpretation. *@
+
+<PageTitle>@T["Lzh.PageTitle"] · ReligionTexts</PageTitle>
+
+<nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+    <ol>
+        <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+        <li><a href="settings" class="rt-link">@Shell["Shell.Settings"]</a></li>
+        <li aria-current="page">@T["Lzh.Breadcrumb"]</li>
+    </ol>
+</nav>
+
+<header class="rt-demo-header mb-6">
+    <DemonstrationLabel />
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mt-2">@T["Lzh.Title"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-3">@T["Lzh.Intro"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-2">@T["Lzh.Isolation"]</MudText>
+    <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Lzh.NothingAdded"]</MudText>
+</header>
+
+@if (_result is null)
+{
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="3" />
+}
+else if (_result.Outcome is DemoSampleOutcome.Unreachable or DemoSampleOutcome.Failed)
+{
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == DemoSampleOutcome.Unreachable)"
+                StatusCode="_result.StatusCode" OnRetry="LoadAsync" />
+}
+else if (_result.Outcome == DemoSampleOutcome.IntegrityMismatch)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+        <MudText Typo="Typo.body1">@T["Demo.Error.Integrity"]</MudText>
+        <div class="rt-mono mt-2 rt-demo-hash">SHA-256 @_result.Sha256</div>
+    </MudAlert>
+}
+else if (_result.Outcome == DemoSampleOutcome.UnsupportedMarkup)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="my-4" role="alert">
+        <MudText Typo="Typo.body1">@T["Lzh.Error.Unsupported"]</MudText>
+        @* The parser's technical diagnostics, in English, as it reports them; not localized. *@
+        <ul class="rt-mono mt-2" lang="en">
+            @foreach (var item in _result.Specimen?.Unsupported ?? [])
+            {
+                <li>@item</li>
+            }
+        </ul>
+    </MudAlert>
+}
+else if (_result is { Specimen.Page: { } lzh })
+{
+    <section aria-labelledby="lzh-specimen" class="mb-8">
+        <MudText Typo="Typo.h2" id="lzh-specimen" Class="rt-heading mb-2">@T["Lzh.Specimen.Title"]</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mb-4">@T["Lzh.Specimen.Note", lzh.Text.Length]</MudText>
+        @* translate="no": a browser's page translation must not replace the source's characters. *@
+        <div class="rt-reading rt-lzh-specimen">
+            <p class="rt-lzh-heading" lang="@ClassicalChineseDemoSampleProvider.LanguageTag" dir="ltr" translate="no">@lzh.Heading</p>
+            <p class="rt-lzh-text" lang="@ClassicalChineseDemoSampleProvider.LanguageTag" dir="ltr" translate="no">@lzh.Text</p>
+        </div>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-3" data-note="continues">@T["Lzh.Specimen.Continues"]</MudText>
+    </section>
+
+    <section aria-labelledby="lzh-forms" class="mb-8">
+        <MudText Typo="Typo.h2" id="lzh-forms" Class="rt-heading mb-2">@T["Lzh.Forms.Title"]</MudText>
+        <MudText Typo="Typo.body1" Class="mb-2">@T["Lzh.Forms.Intro"]</MudText>
+        <dl class="rt-meta-list rt-lzh-forms" data-note="forms">
+            <dt>@T["Lzh.Forms.Printed"]</dt>
+            <dd><span class="rt-lzh-char" lang="@ClassicalChineseDemoSampleProvider.LanguageTag" dir="ltr" translate="no">爲</span> <span class="rt-mono" lang="en">U+7232</span></dd>
+            <dt>@T["Lzh.Forms.Transcribed"]</dt>
+            <dd><span class="rt-lzh-char" lang="@ClassicalChineseDemoSampleProvider.LanguageTag" dir="ltr" translate="no">為</span> <span class="rt-mono" lang="en">U+70BA</span></dd>
+        </dl>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Lzh.Forms.Basis"]</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-3" data-note="fonts">@T["Lzh.Fonts", FontName, FontVersion, (FontBytes / 1_000_000d).ToString("0.0", CultureInfo.CurrentCulture), FontCopyright]</MudText>
+        <a href="@FontLicencePath" class="rt-link rt-demo-link" target="_blank" rel="license noopener" type="text/plain" data-note="font-licence">@T["Lzh.Fonts.Licence"]</a>
+    </section>
+
+    <section aria-labelledby="lzh-source" class="mb-8">
+        <MudText Typo="Typo.h2" id="lzh-source" Class="rt-heading mb-2">@T["Demo.Source.Title"]</MudText>
+        <dl class="rt-meta-list rt-demo-source">
+            <dt>@T["Lzh.Source.Page"]</dt>
+            <dd data-source="page">
+                <div>@T["Lzh.Source.PageValue"]</div>
+                <div class="rt-mono rt-demo-url" lang="zh-Hant">@ClassicalChineseDemoSampleProvider.PageTitle</div>
+                <div>@T["Lzh.Source.Book"] <span lang="zh-Hant">@ClassicalChineseDemoSampleProvider.BookTitle</span></div>
+            </dd>
+
+            <dt>@T["Lzh.Source.Revision"]</dt>
+            <dd data-source="revision">
+                @T["Lzh.Source.RevisionValue", ClassicalChineseDemoSampleProvider.RevisionId, ClassicalChineseDemoSampleProvider.ValidatedOn.ToString("d", CultureInfo.CurrentCulture), lzh.Quality]
+            </dd>
+
+            <dt>@T["Lzh.Source.Contributors"]</dt>
+            <dd data-source="contributors">
+                <div>@T["Lzh.Source.ContributorsValue", ClassicalChineseDemoSampleProvider.ProofreadBy, ClassicalChineseDemoSampleProvider.ProofreadOn.ToString("d", CultureInfo.CurrentCulture), ClassicalChineseDemoSampleProvider.ValidatedBy, ClassicalChineseDemoSampleProvider.ValidatedOn.ToString("d", CultureInfo.CurrentCulture)]</div>
+                <a href="@ClassicalChineseDemoSampleProvider.HistoryUrl" class="rt-link rt-demo-link" target="_blank" rel="noopener noreferrer">@T["Lzh.Source.History"]</a>
+            </dd>
+
+            <dt>@T["Lzh.Source.Licence"]</dt>
+            <dd data-source="licence">
+                <div>@T["Lzh.Source.LicenceValue"]</div>
+                <a href="@ClassicalChineseDemoSampleProvider.LicenceUrl" class="rt-link rt-demo-link" target="_blank" rel="license noopener noreferrer">@T["Lzh.Source.LicenceLink"]</a>
+                <div class="mt-2" data-source="later-licence">@T["Lzh.Source.LaterLicence"]</div>
+            </dd>
+
+            <dt>@T["Coptic.Source.Attribution"]</dt>
+            <dd data-source="attribution">@T["Lzh.Source.AttributionValue", ClassicalChineseDemoSampleProvider.PageTitle, ClassicalChineseDemoSampleProvider.RevisionId, ClassicalChineseDemoSampleProvider.ProofreadBy, ClassicalChineseDemoSampleProvider.ValidatedBy]</dd>
+
+            <dt>@T["Lzh.Source.Scan"]</dt>
+            <dd data-source="scan">
+                <div>@T["Lzh.Source.ScanValue"]</div>
+                <a href="@ClassicalChineseDemoSampleProvider.ScanUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer" lang="zh-Hant">@ClassicalChineseDemoSampleProvider.ScanFile</a>
+            </dd>
+
+            <dt>@T["Lzh.Source.Language"]</dt>
+            <dd data-source="language">@T["Lzh.Source.LanguageValue", ClassicalChineseDemoSampleProvider.LanguageTag, ClassicalChineseDemoSampleProvider.SourceLanguage]</dd>
+
+            <dt>@T["Demo.Source.File"]</dt>
+            <dd>
+                <div>@T["Lzh.Source.RevisionPage"]</div>
+                <a href="@ClassicalChineseDemoSampleProvider.RevisionUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@ClassicalChineseDemoSampleProvider.RevisionUrl</a>
+                <div class="mt-1">@T["Coptic.Source.RawFile"]</div>
+                <a href="@ClassicalChineseDemoSampleProvider.RawUrl" class="rt-link rt-demo-link rt-demo-url" target="_blank" rel="noopener noreferrer">@ClassicalChineseDemoSampleProvider.RawUrl</a>
+                <div class="rt-meta">@T["Demo.Source.Retrieved", ClassicalChineseDemoSampleProvider.RetrievedOn.ToString("d", CultureInfo.CurrentCulture)]</div>
+            </dd>
+
+            <dt>@T["Demo.Source.Copy"]</dt>
+            <dd>
+                @* The app serves this file type as application/octet-stream, so the browser saves it rather than showing it. *@
+                <a href="@ClassicalChineseDemoSampleProvider.AssetPath" class="rt-link rt-demo-link" download>@T["Lzh.Source.CopyLink"]</a>
+                <div class="rt-meta rt-demo-hash">@T["Demo.Source.Checksum", _result.Sha256 ?? ""]</div>
+            </dd>
+
+            <dt>@T["Coptic.Source.Changes"]</dt>
+            <dd data-source="changes">@T["Lzh.Source.ChangesValue"]</dd>
+        </dl>
+    </section>
+}
+
+<p class="mt-6"><a href="settings" class="rt-link rt-demo-link">@T["Demo.Back"]</a></p>
+
+@code {
+    // The self-hosted Traditional Chinese serif font that app.css applies to lang="lzh", its size, the copyright notice
+    // in its name table, and its licence file served beside it (docs/fonts/README.md).
+    private const string FontName = "Noto Serif CJK TC";
+    private const string FontVersion = "2.003";
+    private const long FontBytes = 24_541_904;
+    private const string FontCopyright = "© 2017-2024 Adobe (http://www.adobe.com/).";
+    private const string FontLicencePath = "fonts/noto-serif-cjk-tc/LICENSE.txt";
+
+    private CancellationTokenSource _cancellation = new();
+    private ClassicalChineseSampleResult? _result;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _result = null;
+        try
+        {
+            var result = await Provider.LoadAsync(token);
+            if (!token.IsCancellationRequested)
+            {
+                _result = result;
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

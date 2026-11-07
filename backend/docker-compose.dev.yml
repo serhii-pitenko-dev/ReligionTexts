@@ -1,0 +1,7 @@
+# Optional development override: publishes PostgreSQL on the loopback interface only, for `dotnet run` or a SQL
+# client on this machine. Port 55432, because 5432 is used by another project here.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d postgres
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_DEV_PORT:-55432}:5432"

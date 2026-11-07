@@ -1,0 +1,156 @@
+using Microsoft.EntityFrameworkCore;
+using ReligionTexts.Application.Common.Exceptions;
+using ReligionTexts.Application.Common.Persistence;
+using ReligionTexts.Application.Contracts.Corpus;
+using ReligionTexts.Domain.Corpus;
+using ReligionTexts.Domain.Library;
+using ReligionTexts.Domain.Sources;
+
+namespace ReligionTexts.Application.Corpus.Queries;
+
+/// <summary>A text version together with its published revision and the dataset version that revision came from.</summary>
+internal sealed class ReadableTextVersion
+{
+    public required TextVersion TextVersion { get; init; }
+
+    public required TextVersionRevision Revision { get; init; }
+
+    public required DatasetVersion DatasetVersion { get; init; }
+}
+
+/// <summary>
+/// The rights-aware selection shared by the reader queries (PROVENANCE_AND_RIGHTS §6.1–§6.2). A text version is
+/// readable only when its current revision is published and the stored verdict of its dataset allows reading in the
+/// deployment profile. A missing verdict counts as denied, and a denied version is reported exactly like an unknown one.
+/// </summary>
+internal static class ReadableTextVersions
+{
+    /// <summary>
+    /// The use that reading requires. ReligionTexts runs only in the private, local profile (D-054): display to the
+    /// local operator is <see cref="UsageType.PrivateReading"/> (D-094, R-39). A public profile, which would require
+    /// <see cref="UsageType.PublicDisplay"/>, is not implemented and nothing here authorizes it.
+    /// </summary>
+    public const UsageType ReadingUse = UsageType.PrivateReading;
+
+    public const int MaxPageSize = 100;
+
+    /// <summary>UI languages for localized metadata (D-012). The text's own language never depends on them.</summary>
+    private static readonly string[] UiLanguages = ["en", "uk", "ru"];
+
+    public static IQueryable<ReadableTextVersion> Query(IAppDbContext db) =>
+        from textVersion in db.TextVersions.AsNoTracking()
+        from revision in db.Revisions.AsNoTracking()
+            .Where(r => r.Id == textVersion.CurrentRevisionId && r.Status == TextVersionRevisionStatus.Published)
+        from datasetVersion in db.DatasetVersions.AsNoTracking().Where(v => v.Id == revision.DatasetVersionId)
+        where db.UsageVerdicts.Any(u =>
+            u.DatasetId == datasetVersion.DatasetId && u.Use == ReadingUse && u.Outcome == UsageVerdictOutcome.Allowed)
+        select new ReadableTextVersion { TextVersion = textVersion, Revision = revision, DatasetVersion = datasetVersion };
+
+    public static async Task<ReadableTextVersion> GetAsync(IAppDbContext db, string key, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(key) || key.Length > 200)
+        {
+            throw RequestValidationException.For("key", "A text version key is required and has at most 200 characters.");
+        }
+
+        return await Query(db).SingleOrDefaultAsync(r => r.TextVersion.Key == key, cancellationToken)
+            ?? throw new NotFoundException($"Text version '{key}' does not exist or is not available for reading.");
+    }
+
+    /// <summary>Returns the language as given when it is a supported UI language, or null when none is given.</summary>
+    public static string? ValidateLanguage(string? lang) =>
+        lang is null || UiLanguages.Contains(lang, StringComparer.Ordinal)
+            ? lang
+            : throw RequestValidationException.For("lang", $"Supported UI languages are {string.Join(", ", UiLanguages)}.");
+
+    public static async Task<IReadOnlyList<TextVersionSummaryDto>> SummariesAsync(
+        IAppDbContext db, IReadOnlyList<ReadableTextVersion> rows, string? lang, CancellationToken cancellationToken)
+    {
+        if (rows.Count == 0)
+        {
+            return [];
+        }
+
+        var revisionIds = rows.Select(r => r.Revision.Id).ToList();
+        var workIds = rows.Select(r => r.TextVersion.WorkId).Distinct().ToList();
+        var publicationIds = rows.Select(r => r.TextVersion.PublicationId).Distinct().ToList();
+        var datasetIds = rows.Select(r => r.DatasetVersion.DatasetId).Distinct().ToList();
+
+        var segmentCounts = await db.Segments
+            .Where(s => revisionIds.Contains(s.RevisionId))
+            .GroupBy(s => s.RevisionId)
+            .Select(g => new { RevisionId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.RevisionId, x => x.Count, cancellationToken);
+        var divisionCounts = await db.Divisions
+            .Where(d => revisionIds.Contains(d.RevisionId))
+            .GroupBy(d => d.RevisionId)
+            .Select(g => new { RevisionId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.RevisionId, x => x.Count, cancellationToken);
+        var works = await db.Works.AsNoTracking().Where(w => workIds.Contains(w.Id)).ToDictionaryAsync(w => w.Id, cancellationToken);
+        var publications = await db.Publications.AsNoTracking()
+            .Where(p => publicationIds.Contains(p.Id)).ToDictionaryAsync(p => p.Id, cancellationToken);
+        var datasets = await db.Datasets.AsNoTracking()
+            .Where(d => datasetIds.Contains(d.Id))
+            .Select(d => new { d.Id, d.Key, d.Title, d.Kind, d.Distributor })
+            .ToDictionaryAsync(d => d.Id, cancellationToken);
+        var evaluations = await db.RightsEvaluations.AsNoTracking()
+            .Where(e => datasetIds.Contains(e.DatasetId) && e.SupersededAt == null)
+            .ToDictionaryAsync(e => e.DatasetId, cancellationToken);
+
+        return rows.Select(row =>
+        {
+            var dataset = datasets[row.DatasetVersion.DatasetId];
+            var evaluation = evaluations[dataset.Id];
+            var publication = publications[row.TextVersion.PublicationId];
+
+            return new TextVersionSummaryDto(
+                row.TextVersion.Key,
+                row.TextVersion.Kind.ToString(),
+                row.TextVersion.Language.Value,
+                works[row.TextVersion.WorkId].Key,
+                ChooseTitle(works[row.TextVersion.WorkId], lang),
+                publication.TitleAsPublished,
+                publication.Kind.ToString(),
+                divisionCounts.GetValueOrDefault(row.Revision.Id),
+                segmentCounts.GetValueOrDefault(row.Revision.Id),
+                dataset.Kind == DatasetKind.Demonstration,
+                new SourceSummaryDto(
+                    dataset.Key, dataset.Title, dataset.Distributor, evaluation.Licence, evaluation.TermsVerbatim, evaluation.TermsUrl));
+        }).ToList();
+    }
+
+    /// <summary>
+    /// The title in the requested UI language, otherwise English, otherwise the first by language tag (L10N-09). The
+    /// returned language is always the title's actual language, so the UI can mark a fallback.
+    /// </summary>
+    public static LocalizedValueDto ChooseTitle(Work work, string? lang)
+    {
+        var title = work.Titles.FirstOrDefault(t => lang is not null && t.Language.Value == lang)
+            ?? work.Titles.FirstOrDefault(t => t.Language.Value == "en")
+            ?? work.Titles.OrderBy(t => t.Language.Value, StringComparer.Ordinal).First();
+
+        return new LocalizedValueDto(title.Value, title.Language.Value, title.Origin.ToString());
+    }
+
+    public static async Task<IReadOnlyList<DivisionDto>> DivisionsAsync(
+        IAppDbContext db, Guid revisionId, int? ordinal, CancellationToken cancellationToken)
+    {
+        var divisions = await db.Divisions.AsNoTracking()
+            .Where(d => d.RevisionId == revisionId && (ordinal == null || d.Ordinal == ordinal))
+            .OrderBy(d => d.Ordinal)
+            .Select(d => new { d.Id, d.Ordinal, d.Label })
+            .ToListAsync(cancellationToken);
+        var divisionIds = divisions.Select(d => d.Id).ToList();
+        var ranges = await db.Segments
+            .Where(s => divisionIds.Contains(s.DivisionId))
+            .GroupBy(s => s.DivisionId)
+            .Select(g => new { DivisionId = g.Key, Count = g.Count(), First = g.Min(s => s.Sequence), Last = g.Max(s => s.Sequence) })
+            .ToDictionaryAsync(x => x.DivisionId, cancellationToken);
+
+        return divisions
+            .Select(d => ranges.TryGetValue(d.Id, out var r)
+                ? new DivisionDto(d.Ordinal, d.Label, r.Count, r.First, r.Last)
+                : new DivisionDto(d.Ordinal, d.Label, 0, 0, 0))
+            .ToList();
+    }
+}

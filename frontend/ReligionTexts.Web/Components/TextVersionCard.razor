@@ -1,0 +1,63 @@
+@* One readable text version from the catalogue: its title, language, kind, size, source, published terms and a link to
+   the reader. The library shows the work title on each card; a tradition page groups versions under a work heading and
+   shows the publication title instead (ShowWorkTitle = false). *@
+@inject IStringLocalizer<LibraryText> T
+@inject IStringLocalizer<SharedText> S
+
+<MudCard Outlined="true" Elevation="0" Class="rt-card" Style="height: 100%;">
+    <MudCardContent>
+        @if (ShowWorkTitle)
+        {
+            <MudText Typo="Typo.h2" Class="rt-heading mb-1" lang="@Version.WorkTitle.Language">@Version.WorkTitle.Value</MudText>
+            <WorkTitleNotes Title="Version.WorkTitle" />
+            <MudText Typo="Typo.body1" Class="mt-2" lang="@Version.Language">@Version.PublicationTitle</MudText>
+        }
+        else
+        {
+            <MudText Typo="Typo.h4" lang="@Version.Language">@Version.PublicationTitle</MudText>
+        }
+        <MudStack Row="true" Wrap="Wrap.Wrap" AlignItems="AlignItems.Center" Spacing="2" Class="mt-3">
+            <LanguageBadge Tag="@Version.Language" />
+            <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Class="ma-0">@KindLabel(Version.Kind)</MudChip>
+            <MudText Typo="Typo.body2" Class="rt-meta">
+                @S.Plural("Chapters", Version.DivisionCount) · @S.Plural("Verses", Version.SegmentCount)
+            </MudText>
+        </MudStack>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-3">
+            @if (Version.Source.Distributor is not null)
+            {
+                @T["Library.Source", Version.Source.Distributor]
+            }
+            else
+            {
+                @* The dataset title has no recorded language and can mix languages: marked unknown (lang=""), as in
+                   AboutText, not as the interface language. Per-part tags need language-tagged metadata (L10N-12). *@
+                var (beforeTitle, afterTitle) = T.Around("Library.Source", 0, (object?)null);
+                <text>@beforeTitle<span lang="">@Version.Source.DatasetTitle</span>@afterTitle</text>
+            }
+        </MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta">
+            @T["Library.Terms"] <span lang="en">@Version.Source.TermsVerbatim</span>
+        </MudText>
+    </MudCardContent>
+    <MudCardActions Class="px-4 pb-4">
+        <MudButton Href="@($"read/{Uri.EscapeDataString(Version.Key)}/1")" Variant="Variant.Filled" Color="Color.Primary"
+                   EndIcon="@Icons.Material.Outlined.MenuBook" aria-label="@ReadLabel">@T["Library.Read"]</MudButton>
+    </MudCardActions>
+</MudCard>
+
+@code {
+    [Parameter, EditorRequired] public TextVersionSummaryDto Version { get; set; } = null!;
+
+    [Parameter] public bool ShowWorkTitle { get; set; } = true;
+
+    private string ReadLabel => ShowWorkTitle
+        ? T["Library.ReadTitle", Version.WorkTitle.Value]
+        : T["Library.ReadVersion", Version.WorkTitle.Value, Version.PublicationTitle];
+
+    private string KindLabel(string kind)
+    {
+        var label = S[$"Kind.{kind}"];
+        return label.ResourceNotFound ? kind : label.Value;
+    }
+}

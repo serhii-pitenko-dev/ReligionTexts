@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Reader.Chapter" xml:space="preserve"><value>Chapter {0}</value></data>
+  <data name="Reader.ChapterSelect" xml:space="preserve"><value>Chapter</value></data>
+  <data name="Reader.ChapterOf" xml:space="preserve"><value>Chapter {0} of {1}</value></data>
+  <data name="Reader.PreviousChapter" xml:space="preserve"><value>Previous chapter</value></data>
+  <data name="Reader.NextChapter" xml:space="preserve"><value>Next chapter</value></data>
+  <data name="Reader.ChapterNavigation" xml:space="preserve"><value>Chapter navigation</value></data>
+  <data name="Reader.ChapterNavigationAfter" xml:space="preserve"><value>Chapter navigation after the text</value></data>
+  <data name="Reader.Pages" xml:space="preserve"><value>Pages of this chapter</value></data>
+  <data name="Reader.PageOf" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="Reader.VerseRange" xml:space="preserve"><value>Verses {0}–{1}</value></data>
+  <data name="Reader.Verse" xml:space="preserve"><value>Verse {0}</value></data>
+  <data name="Reader.TextLanguage" xml:space="preserve"><value>Text language: {0}</value></data>
+  <data name="Reader.PrivateNotice" xml:space="preserve"><value>This local copy is set up for private reading.</value></data>
+  <data name="About.Title" xml:space="preserve"><value>About this text</value></data>
+  <data name="About.WorkTitle" xml:space="preserve"><value>Work title</value></data>
+  <data name="About.WorkTitle.Editorial" xml:space="preserve"><value>Editorial title: added for this application’s catalogue, not taken from the source.</value></data>
+  <data name="About.WorkTitle.SourceProvided" xml:space="preserve"><value>As given in the source.</value></data>
+  <data name="About.Source" xml:space="preserve"><value>Source</value></data>
+  <data name="About.Distributor" xml:space="preserve"><value>Distributor</value></data>
+  <data name="About.Publication" xml:space="preserve"><value>Version as published</value></data>
+  <data name="About.Terms" xml:space="preserve"><value>Source terms, as published</value></data>
+  <data name="About.TermsPage" xml:space="preserve"><value>Terms page</value></data>
+  <data name="About.Licence" xml:space="preserve"><value>Licence as evaluated</value></data>
+  <data name="About.Evaluation" xml:space="preserve"><value>Rights evaluation</value></data>
+  <data name="About.EvaluatedBy" xml:space="preserve"><value>{0}, {1}; evaluated by {2}</value></data>
+  <data name="About.Allowed" xml:space="preserve"><value>Authorized in this copy</value></data>
+  <data name="About.NotAuthorized" xml:space="preserve"><value>Not authorized in this copy</value></data>
+  <data name="About.RightsNote" xml:space="preserve"><value>These authorizations are set for this local copy, separately from the source’s terms above. “Not authorized” means a use is not enabled here, not that the source forbids it.</value></data>
+  <data name="About.Basis" xml:space="preserve"><value>Translation basis</value></data>
+  <data name="About.Basis.Unknown" xml:space="preserve"><value>Unknown: the source does not state which text was translated.</value></data>
+  <data name="About.Evidence" xml:space="preserve"><value>Curator’s note</value></data>
+  <data name="About.File" xml:space="preserve"><value>Source file</value></data>
+  <data name="About.FileUrl" xml:space="preserve"><value>Downloaded from</value></data>
+  <data name="About.Retrieved" xml:space="preserve"><value>Retrieved</value></data>
+  <data name="About.TermsChecked" xml:space="preserve"><value>Terms rechecked</value></data>
+  <data name="About.VersionAnchor" xml:space="preserve"><value>Version anchor ({0})</value></data>
+  <data name="About.Size" xml:space="preserve"><value>Size</value></data>
+  <data name="About.Bytes" xml:space="preserve"><value>{0} bytes</value></data>
+  <data name="About.Sha256" xml:space="preserve"><value>SHA-256</value></data>
+  <data name="About.Import" xml:space="preserve"><value>Import</value></data>
+  <data name="About.Adapter" xml:space="preserve"><value>Adapter</value></data>
+  <data name="About.Revision" xml:space="preserve"><value>Revision</value></data>
+  <data name="About.Digest" xml:space="preserve"><value>Content digest (SHA-256)</value></data>
+  <data name="About.Published" xml:space="preserve"><value>Published</value></data>
+  <data name="Reader.OpenWork.Title" xml:space="preserve"><value>Opening the work</value></data>
+  <data name="Reader.OpenWork.NotFound" xml:space="preserve"><value>No version of this work is available for reading.</value></data>
+  <data name="Reader.Fallback.English" xml:space="preserve"><value>Opened automatically for your preferred language of texts: {0}. No version of this work in that language is available, so an English version is shown.</value></data>
+  <data name="Reader.Fallback.Other" xml:space="preserve"><value>Opened automatically for your preferred language of texts: {0}. No version of this work in that language or in English is available, so a version in another language is shown: {1}.</value></data>
+  <data name="Reader.Fallback.OtherVersions" xml:space="preserve"><value>Choose another version in the library</value></data>
+  <data name="Reader.Fallback.Another" xml:space="preserve"><value>Opened automatically for your preferred language of texts: {0}. No version of this work in that language is available, so a version in another language is shown: {1}.</value></data>
+  <data name="Reader.TextSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="Reader.TextSize.Smaller" xml:space="preserve"><value>Decrease text size</value></data>
+  <data name="Reader.TextSize.Larger" xml:space="preserve"><value>Increase text size</value></data>
+  <data name="Reader.Passage.NotFound" xml:space="preserve"><value>The linked passage “{0}” is not in chapter {1} of this text.</value></data>
+  <data name="Research.Title" xml:space="preserve"><value>Research</value></data>
+  <data name="Research.PanelLabel" xml:space="preserve"><value>Research panel</value></data>
+  <data name="Research.PanelFor" xml:space="preserve"><value>Research panel: {0}</value></data>
+  <data name="Research.Reference" xml:space="preserve"><value>Chapter {0}, verse {1}</value></data>
+  <data name="Research.ReferenceLabel" xml:space="preserve"><value>Reference</value></data>
+  <data name="Research.VersionLabel" xml:space="preserve"><value>Version</value></data>
+  <data name="Research.KeyLabel" xml:space="preserve"><value>Passage key</value></data>
+  <data name="Research.SelectedText" xml:space="preserve"><value>Selected text</value></data>
+  <data name="Research.Scope" xml:space="preserve"><value>The sections below say what else this local copy holds for this passage.</value></data>
+  <data name="Research.Loading" xml:space="preserve"><value>Loading the passage…</value></data>
+  <data name="Research.Error" xml:space="preserve"><value>The text could not be loaded, so no passage is selected.</value></data>
+  <data name="Research.None" xml:space="preserve"><value>No passage is selected.</value></data>
+  <data name="Research.NoneShort" xml:space="preserve"><value>No passage selected</value></data>
+  <data name="Research.Close" xml:space="preserve"><value>Close research panel</value></data>
+  <data name="Research.SectionButton" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Research.Status.Unavailable" xml:space="preserve"><value>Not available in this copy</value></data>
+  <data name="Research.Status.Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Research.Status.CheckFailed" xml:space="preserve"><value>Could not be checked</value></data>
+  <data name="Research.Status.NotAligned" xml:space="preserve"><value>Not aligned</value></data>
+  <data name="Research.Original.Title" xml:space="preserve"><value>Original text</value></data>
+  <data name="Research.Original.Unavailable" xml:space="preserve"><value>No original-language text aligned with this passage is available in this local copy.</value></data>
+  <data name="Research.Original.Reason" xml:space="preserve"><value>This local copy has no alignment of passages between versions. This describes only what this copy holds: it does not mean that no original-language text exists or that none has survived.</value></data>
+  <data name="Research.Original.ShownIsTranslation" xml:space="preserve"><value>The version shown is a translation, not an original-language text. Language of the translation: {0}.</value></data>
+  <data name="Research.Translations.Title" xml:space="preserve"><value>Translations</value></data>
+  <data name="Research.Translations.Checking" xml:space="preserve"><value>Checking which other versions of this work are in this local copy…</value></data>
+  <data name="Research.Translations.Failed" xml:space="preserve"><value>The other versions of this work could not be checked: the server returned an error.</value></data>
+  <data name="Research.Translations.Unreachable" xml:space="preserve"><value>The other versions of this work could not be checked: the server could not be reached.</value></data>
+  <data name="Research.Translations.Retry" xml:space="preserve"><value>Check again</value></data>
+  <data name="Research.Translations.None" xml:space="preserve"><value>This local copy has no other version of this work, so this passage cannot be shown in another translation.</value></data>
+  <data name="Research.Translations.NotAClaim" xml:space="preserve"><value>This describes only what this copy holds, not whether other translations exist.</value></data>
+  <data name="Research.Translations.NotAligned.One" xml:space="preserve"><value>This local copy has {0} other version of this work, but passages are not aligned between versions here, so this passage cannot be shown in it.</value></data>
+  <data name="Research.Translations.NotAligned.Other" xml:space="preserve"><value>This local copy has {0} other versions of this work, but passages are not aligned between versions here, so this passage cannot be shown in them.</value></data>
+  <data name="Research.Translations.ListLabel" xml:space="preserve"><value>Other versions of this work in this local copy</value></data>
+  <data name="Research.Translations.ReadFromStart" xml:space="preserve"><value>Read from the beginning</value></data>
+  <data name="Research.Translations.ReadFromStartNamed" xml:space="preserve"><value>Read from the beginning: {0}</value></data>
+  <data name="Research.Witnesses.Title" xml:space="preserve"><value>Witnesses</value></data>
+  <data name="Research.Witnesses.Unavailable" xml:space="preserve"><value>This local copy holds no data on manuscript witnesses or on how passages are attested in them, so no witness can be shown for this passage.</value></data>
+  <data name="Research.Witnesses.NotAClaim" xml:space="preserve"><value>This describes only this copy. It does not mean that no manuscript attests this passage, and it says nothing about whether the passage is present, absent, damaged or outside a manuscript’s coverage.</value></data>
+  <data name="Research.Parallels.Title" xml:space="preserve"><value>Parallels</value></data>
+  <data name="Research.Parallels.Unavailable" xml:space="preserve"><value>This local copy holds no data on parallels attested by a cited source, so no parallel can be shown for this passage.</value></data>
+  <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>This describes only this copy. It does not mean that this passage has no parallels.</value></data>
+</root>

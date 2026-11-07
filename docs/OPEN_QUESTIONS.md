@@ -1,12 +1,13 @@
 # Open Questions — ReligionTexts
 
-**Status:** v1.7 (M03, owner decision "Simplify the Monolith") · **Last updated:** 2026-10-23
+**Status:** v1.10 (M03, owner decision "Simplify the Monolith"; M04A blueprint baseline reconciled; database and deployment decisions D-098–D-101; OQ-48 noted for blueprint step 3) · **Last updated:** 2026-11-07, navigation only (documentation reorganization: register pointers of 2026-11-06 and dated notes of 2026-11-07; no question added, resolved or answered). The v1.10 summary is of 2026-10-25; two later entry notes are dated 2026-10-26 (OQ-54) and 2026-10-30 (OQ-22)
 Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
 
 ## 1. How to use this document
 
 - Each question lists a **description**, **why it matters**, **alternatives**, a **recommended default** and **when** a decision is needed.
 - Recommended defaults are **not decisions**. When the owner decides, record the outcome in [DECISIONS.md](DECISIONS.md) and mark the question *Resolved → D-xxx*.
+- *Dated note (2026-11-07):* a **recommended default** in a question is a proposal. A **delegated default** is a working choice that the owner delegated for a stated scope, such as the M05 defaults for OQ-21–OQ-24; it is in force within that scope until the owner confirms or changes it, and it is listed in [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions). Neither is an owner decision, and neither resolves a question. The bullets below, from Prompt 01A to the decisions of 2026-10-25, are this register's change history, each as of its date.
 - **Prompt 01A resolved** OQ-15 (→ D-051), OQ-31 in principle (→ D-049), OQ-32 (→ D-050), OQ-33 (→ D-048), and the deployment part of OQ-14 (→ D-054).
 - **Prompt 02A changed the scope** (D-058–D-067). It added OQ-35–OQ-37, revised OQ-08, OQ-13, OQ-20, OQ-21 and OQ-23, and added tensions T-21–T-26.
 - **The final clarifications before M02** (D-068–D-075) resolved:
@@ -30,15 +31,20 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
   - Resolved: OQ-13 (→ D-097, target MVP scope only), OQ-45 (→ D-094), OQ-46 (→ D-095), OQ-47 (→ D-096), OQ-51 (→ D-085); OQ-06 in principle (→ D-089).
   - Partly resolved: OQ-50 (→ D-092: migrations from the application image, never at API startup).
   - Added: OQ-52 (integration-test project) and OQ-53 (EF Core in Application).
+- **Documentation reconciliation (2026-10-25):** the owner approved the [M04A blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B), and blueprint steps 1–2 are implemented on it. OQ-01, OQ-02, OQ-03 and OQ-48 were to become final with that acceptance, so their blueprint choices are now the implementation baseline. **No decision entry records them yet.** Recording them in DECISIONS.md is the owner's step; until then they are not marked *Resolved → D-xxx*.
+- **Owner decision on the database and deployment (2026-10-25, D-098–D-101):**
+  - Annotated: OQ-05, OQ-06, OQ-14, OQ-29 and OQ-31. OQ-28 is partly answered: AI processing runs on the owner's local computer (D-100). OQ-31 needs its localization mechanism reconciled with a public server that has no AI runtime (D-101).
+  - Added: OQ-54 (PostgreSQL image and deployment files, step 6), OQ-55 (storage of local AI processing), OQ-56 (publication of prepared results), OQ-57 (query-time AI in a public deployment).
+  - No question is marked resolved by these decisions.
 - What blocks the next work, and the near-term shortlist, are in §2.1–§2.3.
 
 ## 2. Summary
 
 | ID | Topic | Decide by |
 |---|---|---|
-| OQ-01 | Exact .NET version (M04A blueprint: .NET 10) | M04 (with blueprint acceptance) |
-| OQ-02 | Blazor hosting model (M04A blueprint: WebAssembly served by the Api) | M04 (with blueprint acceptance) |
-| OQ-03 | API contract sharing (M04A blueprint: linked contract source files, no extra project) | M04 (with blueprint acceptance) |
+| OQ-01 | Exact .NET version (M04A blueprint baseline: .NET 10) | Blueprint accepted as baseline (Prompt 04B); decision entry pending (owner) |
+| OQ-02 | Blazor hosting model (M04A blueprint baseline: WebAssembly served by the Api) | Blueprint accepted as baseline (Prompt 04B); decision entry pending (owner) |
+| OQ-03 | API contract sharing (M04A blueprint baseline: linked contract source files, no extra project) | Blueprint accepted as baseline (Prompt 04B); decision entry pending (owner) |
 | OQ-04 | Data access approach (**resolved → D-081, D-079**) | Done |
 | OQ-05 | Background job mechanism (recommendation: R-37) | M04 |
 | OQ-06 | Database schema organization (**resolved in principle → D-089**; recommendation R-33) | M04 (confirm) |
@@ -63,10 +69,10 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-25 | Reader pagination unit and URL scheme (model in TEXT_STORAGE_STRATEGY §4, §7) | M03 sign-off (model), M04 |
 | OQ-26 | Search implementation details | M10 |
 | OQ-27 | Multilingual search behavior | M10/M11 |
-| OQ-28 | Hardware profile and AI model selection | M04 (hardware), M11/M12 (models) |
-| OQ-29 | Local inference runtime | M04 (topology), M11 |
+| OQ-28 | Hardware profile and AI model selection (AI host: the owner's local computer, D-100) | M04 (hardware), M11/M12 (models) |
+| OQ-29 | Local inference runtime (local AI processing only, never the public deployment: D-099, D-100) | M04 (topology), M11 |
 | OQ-30 | Relationship taxonomy and review workflow (model in DOMAIN_MODEL §5.6) | M03 sign-off (model), M12 |
-| OQ-31 | AI output and response language (**resolved in principle → D-049**; mechanism still open) | M12 (mechanism), M17 (assistant) |
+| OQ-31 | AI output and response language (**resolved in principle → D-049**; mechanism still open and must be reconciled with a public server without an AI runtime, D-101) | M12 (mechanism), M17 (assistant) |
 | OQ-32 | Verification without unit tests (**resolved → D-050**) | Done |
 | OQ-33 | Version control and repository hygiene (**resolved → D-048**) | Done |
 | OQ-34 | Project code license and public availability | Before any public release |
@@ -83,20 +89,26 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-45 | Which use governs private local reading (**resolved → D-094**) | Done |
 | OQ-46 | Display of rule-derived *absent where text survives* before review (**resolved → D-095**) | Done |
 | OQ-47 | Character count for transcriptions with several reading layers (**resolved → D-096**) | Done |
-| OQ-48 | Database key types (M04A blueprint applies the recommended default) | M04 (with blueprint acceptance) |
+| OQ-48 | Database key types (M04A blueprint baseline: the recommended default) | Blueprint accepted as baseline (Prompt 04B); decision entry pending (owner) |
 | OQ-49 | Host storage locations for source files and backups | M06 |
 | OQ-50 | Migration execution in local development; database roles (**partly resolved → D-092**) | M04 / M06 |
 | OQ-51 | Backend solution granularity (**resolved → D-085**: five production projects) | Done |
 | OQ-52 | Where justified integration tests live (**answered by the owner, M04A**: one optional test project, outside the five) | Done |
 | OQ-53 | May Application reference the provider-independent EF Core package? (**answered by the owner, M04A**: yes, through `IAppDbContext`) | Done |
+| OQ-54 | PostgreSQL image and deployment files of the application database under `backend/` (D-098, D-099). *2026-10-26 note:* the deployment files exist under `backend/`. As the OD-RT task prompt specified, blueprint step 6 uses the official `postgres:18` image pinned by digest (PostgreSQL 18.6; `pg_trgm` 1.6 and `btree_gist` 1.8 available, `vector` absent). No decision entry records the image yet, so the owner's confirmation keeps this question open ([DOCKER_DEPLOYMENT §12](architecture/DOCKER_DEPLOYMENT.md)) | Blueprint step 6 |
+| OQ-55 | Storage and hosting of future local AI processing (D-100) | M11 |
+| OQ-56 | Publication of prepared analysis results to the public database (D-099, D-100) | M11 (similar passages), M12 (analysis) |
+| OQ-57 | Query-time AI features in a public deployment (semantic search, AI Research Assistant) | When M16 and M17 are planned |
 
 ### 2.1 What blocks the next work (updated at the end of M02, 2026-10-23)
+
+> *Dated note (2026-11-07):* §2.1–§2.3 are planning lists as of the end of M02 (2026-10-23), with later reconciliation edits (2026-10-25), kept as written. They are not the current state: since then, M05 was accepted within its approved prototype scope on 2026-11-05 ([M05_FINAL_REVIEW](M05_FINAL_REVIEW.md)). The current state, the open follow-ups and the known discrepancies are in [STATUS](STATUS.md); a question's standing is its entry in §3 and its row in §2. This note resolves, answers or approves nothing. The M03 sign-off named in §2.1 and §2.3 is still unconfirmed ([STATUS §5](STATUS.md#5-known-discrepancies-between-documents), item 1); OQ-21–OQ-24 have M05 delegated defaults, which are not owner decisions ([DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions)); and the blueprint-baseline choices without a decision record, OQ-01–OQ-03 and OQ-48 among them, are listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record).
 
 | Next work | Blocking questions | What the owner needs to provide |
 |---|---|---|
 | ~~M02: source and licensing research~~ | **Completed** (Prompts 02A–02E) | — |
 | **M03**: domain model | **Design delivered and simplified** (D-085–D-097, [docs/architecture/](architecture/DOMAIN_MODEL.md)). OQ-45–OQ-47 resolved. Remaining recommendations: R-23, R-24, R-25 (with D-095), R-27, R-30, R-31–R-39 | **Final owner sign-off** of those recommendations (M03 acceptance criterion 4). **Licensing questions do not block M03** |
-| **M04/M05**: architecture and prototype | OQ-01, OQ-02, OQ-03, OQ-19, OQ-24, OQ-53 (and OQ-21–OQ-23 for M05) | Approval of the M04 proposals |
+| **M04/M05**: architecture and prototype | OQ-19, OQ-24 (and OQ-21–OQ-23 for M05). OQ-01–OQ-03 follow the accepted blueprint baseline; OQ-53 is answered (reconciled 2026-10-25) | Approval of the remaining M04 proposals; decision entries for the blueprint baseline (OQ-01–OQ-03, OQ-48) |
 | **M08**: imports of the initial corpus | Corpus scope fixed by **D-097**; per-dataset rights records and authorizations; for restricted datasets **OQ-40, OQ-41, OQ-42, OQ-43** | Authorization of each dataset when it is imported. Restricted datasets stay blocked until their questions are settled |
 
 **M02 is complete as research.** Unresolved permissions are recorded and block only the ingestion of the affected datasets (Prompt 02E §8).
@@ -106,10 +118,11 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | Needed by | Questions |
 |---|---|
 | M04 (architecture) | OQ-03, OQ-05, OQ-06 (confirm), OQ-25, OQ-28 (target hardware), OQ-29 (topology), OQ-48, OQ-50, OQ-53 |
-| M06 (bootstrap) | OQ-49, OQ-50 (roles), OQ-52 |
+| M06 (bootstrap; blueprint step 6) | OQ-49, OQ-50 (roles), OQ-52, OQ-54 |
 | M05 (prototype) | OQ-18, OQ-21, OQ-22, OQ-23 |
 | M10 (search) | OQ-26, OQ-27 |
-| M11–M12 (AI) | OQ-28 (models), OQ-29 (runtime), OQ-30, OQ-31 (localization mechanism) |
+| M11–M12 (AI) | OQ-28 (models), OQ-29 (runtime), OQ-30, OQ-31 (localization mechanism), OQ-55, OQ-56 |
+| M16–M17 (Phase 3) | OQ-57 |
 | After M02 (data availability now known) | OQ-38 (Phase 1 completion criteria), OQ-44 (commercial outlook) |
 | Before M09 sign-off | OQ-39 (terminology review) |
 | M17 (assistant) | OQ-31 (answer language) |
@@ -118,8 +131,8 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 ### 2.3 Near-term shortlist (priority order)
 
 1. **M03 sign-off:** R-23, R-24, R-25, R-27, R-30 and R-31–R-39 (covering OQ-07, OQ-09, OQ-10, OQ-12, OQ-35, OQ-36).
-2. **OQ-53**: EF Core in Application (M04).
-3. **OQ-02, OQ-03**: Web hosting and API contracts within the five projects (M04).
+2. ~~**OQ-53**: EF Core in Application (M04).~~ Answered by the owner in M04A.
+3. **OQ-02, OQ-03**: Web hosting and API contracts within the five projects (M04). The blueprint baseline is accepted; only the decision entries are pending.
 4. **OQ-42**: AI processing of VRI and CBETA texts (decide, or ask the rights holders).
 5. **OQ-43**: contact the INTF before NTVMR retrieval.
 6. **OQ-40**: PTS clarification (or locators only).
@@ -133,31 +146,34 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 ### Platform and architecture
 
 #### OQ-01 · Exact .NET version
-- **M04A blueprint (2026-10-23):** .NET 10 (R-01), SDK 10.0.302. Final when the owner accepts the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md).
+- **M04A blueprint (2026-10-23):** .NET 10 (R-01), SDK 10.0.302. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B), and the solution targets `net10.0`. No decision entry records this yet.
 - **Why it matters:** sets the support lifetime, the available Blazor and ASP.NET Core features, and package compatibility (MudBlazor, Npgsql).
 - **Alternatives:**
   - .NET 10 (LTS, released November 2025, three-year support);
   - .NET 11 (expected in November 2026; standard-term support).
 - **Recommended default:** **.NET 10 LTS** (R-01). SDK 10.0.302 is already installed. Re-evaluate at the next LTS.
 - **Decide by:** M04.
+- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-02 · Blazor hosting model
-- **M04A blueprint (2026-10-23):** standalone Blazor WebAssembly served by the Api from the same origin (one backend image, D-092); fallback: a small static-file container. Final when the owner accepts the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) §5.
+- **M04A blueprint (2026-10-23):** standalone Blazor WebAssembly served by the Api from the same origin (one backend image, D-092); fallback: a small static-file container. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B); the hosting calls are confirmed in blueprint step 7. No decision entry records this yet.
 - **Why it matters:** affects how strictly the API boundary holds, first-load time, how culture switching and local-storage preferences work, theme flicker, and hosting in Compose.
 - **Alternatives:** standalone Blazor WebAssembly; Blazor Web App with Interactive Server; Blazor Web App with WebAssembly or Auto plus prerendering (see TECHNICAL_CONSTRAINTS §4).
 - **Recommended default:** **standalone WebAssembly** (R-02). A culture change reloads the app and the URL keeps the reading context.
 - **Decide by:** M04, before the M05 prototype, so the prototype is not throwaway.
+- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-03 · API contract sharing
-- **M04A blueprint (2026-10-23):** contract records in `ReligionTexts.Application/Contracts`, compiled into Web as linked source files (BCL types only, enforced by the Web build). This replaces the earlier "models inside Web" recommendation. Final when the owner accepts the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) §6.
-- **Constraint (D-085, D-087):** a shared `Contracts` assembly would be a sixth production project and needs owner approval. The remaining options are request and response models inside Web (hand-written, or generated from the Api's OpenAPI document), or Web referencing Application, which would put Domain types and EF Core into the browser bundle. **Recommended:** models inside Web, checked against the OpenAPI document ([ONION_CQRS_MODULES §2.2](architecture/ONION_CQRS_MODULES.md)).
+- **Current choice: M04A blueprint baseline (2026-10-23).** Contract records live in `ReligionTexts.Application/Contracts` and are compiled into Web as linked source files (BCL types only, enforced by the Web build). This replaces the earlier "models inside Web" recommendation. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B), and contracts are introduced in blueprint step 5. No decision entry records this yet. The two recommendations below predate this baseline and are kept for context only.
+- **Constraint (D-085, D-087):** a shared `Contracts` assembly would be a sixth production project and needs owner approval. Before M04A, the remaining options were request and response models inside Web (hand-written, or generated from the Api's OpenAPI document), or Web referencing Application, which would put Domain types and EF Core into the browser bundle. **Pre-blueprint recommendation (M03), superseded by the M04A baseline above:** models inside Web, checked against the OpenAPI document ([ONION_CQRS_MODULES §2.2](architecture/ONION_CQRS_MODULES.md)).
 - **Why it matters:** keeps the frontend and backend contracts in sync without leaking domain logic into the frontend.
-- **Alternatives:**
+- **Alternatives (as compared before M04A):**
   - a shared `Contracts` assembly (DTOs only);
   - a client generated from OpenAPI (for example NSwag or Kiota);
   - hand-written client models.
-- **Recommended default:** a shared DTO-only contracts assembly, plus an OpenAPI document as the published contract (R-16).
-- **Decide by:** M04.
+- **Original recommended default (M01), superseded:** a shared DTO-only contracts assembly, plus an OpenAPI document as the published contract (R-16). The M04A baseline above replaces the contracts assembly, which D-085 would also require the owner to approve as a sixth project. The OpenAPI document (R-16) remains part of the blueprint (§4).
+- **Decide by:** M04. The blueprint baseline is accepted; only the decision entry is pending (owner).
+- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-04 · Data access approach
 - **Status: Resolved → D-081** (EF Core Code First with the official Npgsql provider, migrations in Git) **and D-079** (optimized read models, direct SQL or Dapper for reads). Owner requirements in Prompt 03A. The analysis below is kept for context.
@@ -174,10 +190,11 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - Quartz.NET with a persistent store;
   - a separate worker host from the same codebase.
 - **Recommended default:** a **project-owned job table** claimed with `FOR UPDATE SKIP LOCKED`, leases or heartbeats for crash recovery, and hosted workers in the API process (R-05). Consider a separate worker host only if load demands it, with a decision record.
+- **Note (D-100, 2026-10-25):** embedding and analysis work runs later as local AI processing on the owner's computer. Its job state may live in that processing's own storage (OQ-55). This question still covers the application's own background work, starting with the M08 imports.
 - **Decide by:** M04. Needed by M08.
 
 #### OQ-06 · Database schema organization
-- **Status: Resolved in principle → D-089.** One database and one initial DbContext; schemas only when useful, never one per module by rule; no views or cross-schema indirection to simulate boundaries. **Recommended (R-33):** a single `public` schema. The earlier recommendations below (schema per module, R-21) are superseded and kept for context.
+- **Status: Resolved in principle → D-089.** One database and one initial DbContext; schemas only when useful, never one per module by rule; no views or cross-schema indirection to simulate boundaries. **Recommended (R-33):** a single `public` schema. The earlier recommendations below (schema per module, R-21) are superseded and kept for context. **D-098 (2026-10-25)** keeps the `public` schema baseline for the dedicated ReligionTexts database and rules out `religiontexts` and `aibridge` schemas for a shared database.
 - **Why it matters:** module boundaries in a modular monolith and the clarity of migrations.
 - **Alternatives:** one PostgreSQL schema per module; a single schema with table prefixes; a single schema without prefixes.
 - **Recommended default:** **one schema per module** (for example `catalog`, `texts`, `ingestion`, `search`, `analysis`, `jobs`), with snake_case naming and cross-module references by identifier only.
@@ -273,6 +290,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
     - CC BY-SA, CC BY-NC and special licenses are evaluated individually;
     - sources with unclear rights may be catalogued but are not ingested without a sufficient legal basis;
     - AI processing, storage, public display and redistribution are assessed separately.
+  - Future public deployment direction → **D-099** (2026-10-25): a low-cost European VM without an AI runtime. The exposure rules still apply before it.
 
   The analysis below is kept for context.
 - **Why it matters:** non-commercial status does not grant redistribution rights (D-028). Whether the site is public determines what may be displayed.
@@ -367,6 +385,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 - **Why it matters:** the Phase 1 scripts need specific handling: Greek, Coptic, Han, Devanagari and possibly Kharoṣṭhī (RTL). So do lacuna and uncertainty markings in transcriptions, combining marks, passage number placement, optional diacritic display toggles and transliteration display. Hebrew RTL follows in Phase 2.
 - **Recommended default:** show text exactly as stored. Mark transcriptions as in UI_UX_GUIDELINES §12.9, and handle RTL as in §21. Diacritic toggles and transliteration are postponed (Future); when built, they are computed for display only.
 - **Decide by:** M05.
+- **Register (2026-11-06):** the default delegated for M05 is listed in [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions), with its records. It is not an owner decision, and this question is not marked resolved.
 
 #### OQ-22 · Fonts and font licensing
 - **Why it matters:** readability, script coverage and legal redistribution (D-037).
@@ -375,7 +394,9 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - system font stacks only;
   - a hosted font CDN.
 - **Recommended default:** **self-hosted OFL fonts** from that candidate list, with the license files committed. Choose by testing real passages in M05 (R-10).
+- **M05 status (2026-10-30, run 20261027-001 task 015, accepted; cross-browser and cross-platform verification still open):** two candidates are applied, each for one script only, as delegated UI choices (UX-04). For Coptic: Noto Sans Coptic 2.004, self-hosted with its `OFL.txt`. It was tested on the Coptic demonstration in Chrome on Windows 11 ([font register](fonts/README.md)). This is not an owner decision, and the files are not committed. The question stays open for the UI and reading fonts and the other scripts. For Classical Chinese (task 019, accepted with explicit size and platform limits): Noto Serif CJK TC 2.003 Regular, the official full-coverage Taiwan build of the guideline's Noto Serif TC, self-hosted with its licence file ([font register](fonts/README.md#noto-serif-cjk-tc-2003-regular)). The Noto Serif TC subset build lacks a character the specimen shows (爲). The file is 24.5 MB and loads only for `lang="lzh…"` text. It was tested on the Classical Chinese demonstration in Chrome on Windows 11 only. For pointed Hebrew (task 023, accepted with the stated platform and coverage limits): Noto Serif Hebrew 2.004 Regular, one of the guideline's two candidates, self-hosted with its licence file ([font register](fonts/README.md#noto-serif-hebrew-2004-regular)). It is 77.5 KB, applies only to the Hebrew demonstration's specimen, and was tested in Chrome on Windows 11 only.
 - **Decide by:** M05.
+- **Register (2026-11-06):** the default delegated for M05 is listed in [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions), with its records. It is not an owner decision, and this question is not marked resolved.
 
 #### OQ-23 · Tradition symbols and presentation order
 - **Why it matters:** cards need "an appropriate symbol or icon" (UX-06), but the platform must stay neutral and avoid heavy religious iconography (INT-01). Order can also suggest a ranking.
@@ -384,6 +405,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - order: alphabetical by localized name, which gives Buddhism, Christianity in en, uk and ru; or the order of the owner's scope decision (Christianity, Buddhism).
 - **Recommended default:** **simple, generic, widely recognized symbols** in one monochrome style with identical size and weight. Avoid denomination-specific variants (for example a particular cross form) unless the owner chooses one deliberately. Order alphabetically by localized name.
 - **Decide by:** M05.
+- **Register (2026-11-06):** the default delegated for M05 is listed in [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions), with its records. It is not an owner decision, and this question is not marked resolved.
 
 #### OQ-24 · UI prototype scope and demonstration data
 - **Constraints from Prompt 01A:**
@@ -397,6 +419,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - A visible *Demonstration data* banner.
   - No invented dates, attributions or quotations.
 - **Decide by:** before M05.
+- **Register (2026-11-06):** the default delegated for M05 is listed in [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions), with its records. It is not an owner decision, and this question is not marked resolved.
 
 #### OQ-25 · Reader pagination unit and URL scheme
 - **Why it matters:** server-side pagination (RDR-02), deep links (RDR-05), default selection and reload-safe culture switching all depend on it.
@@ -447,6 +470,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - Choose by a **documented evaluation** on corpus samples: retrieval quality, including originals; faithfulness of explanations; uk/ru output quality.
   - Record the results in docs (CAI-17).
   - Confirm whether production use will run on this machine.
+- **Partly answered (D-099, D-100, 2026-10-25):** AI preparation and analysis run on the owner's local computer as background or batch work. The public deployment needs no GPU. The model evaluation stays in M11 and M12.
 - **Decide by:** M04 (hardware assumptions), M11 (embeddings), M12 (generation).
 
 #### OQ-29 · Local inference runtime
@@ -458,6 +482,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - ONNX Runtime in-process (embeddings);
   - vLLM (heavier, Linux and GPU oriented).
 - **Recommended default:** one containerized runtime serving embeddings and generation over HTTP, if the quality of both is acceptable. Ollama or the llama.cpp server are the simplest candidates. Keep in-process ONNX as the fallback for embeddings. Adapters may use `Microsoft.Extensions.AI` abstractions; application ports remain project-owned.
+- **Topology (D-099, D-100, 2026-10-25):** the runtime belongs to local AI processing on the owner's computer. It is never part of the initial public deployment. How local processing is hosted is OQ-55.
 - **Decide by:** M04 (topology), M11 (selection).
 
 #### OQ-30 · Relationship taxonomy and review workflow
@@ -480,6 +505,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 - **Recommended default:**
   - **(a)** while the corpus is small. Each stored explanation carries its language tag, and missing languages fall back with a marker. Check uk/ru quality during the evaluation (OQ-28).
   - For the assistant: the UI language by default, plus a one-click *answer in ⟨question language⟩* option when the question's language differs.
+- **Reconciliation needed (D-099, D-101, 2026-10-25):** the initial public deployment has no AI runtime, so it cannot localize explanations on demand. Alternative (c) and R-18 assume a runtime next to the serving application. **Candidate, not an approved decision:** pre-generate the explanations during local processing (alternative (a)) and publish them with the prepared results (OQ-56); a missing language falls back with a marker. The answer language of the assistant (M17) also depends on OQ-57.
 - **Decide by:** M12 (explanations), M17 (assistant).
 
 ### Process and repository
@@ -590,6 +616,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - (c) adopt terms from established Ukrainian and Russian scholarly literature, with references.
 - **Recommended default:** (b), using (c) where references exist. Record the chosen term and its basis, and keep the provisional marker until the review is recorded (L10N-15).
 - **Decide by:** before M09 sign-off. The M05 prototype may show the terms as provisional.
+- **Register (2026-11-06):** the terms are kept in [TERMINOLOGY.md](TERMINOLOGY.md), which took over UI_UX §17's term table. A review outcome is recorded there and here.
 
 ### Added at the end of M02 (Prompt 02E): licensing and acquisition decisions
 
@@ -658,14 +685,15 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Decide by:** M03 sign-off; needed by M08.
 
 #### OQ-48 · Database key types
-- **M04A blueprint (2026-10-23):** applies the recommended default (UUIDv7 for aggregate roots, `bigint` for segments and divisions). Final when the owner accepts the blueprint.
+- **M04A blueprint (2026-10-23):** applies the recommended default (UUIDv7 for aggregate roots, `bigint` for segments and divisions). The owner accepted the blueprint as the implementation baseline (Prompt 04B). Since blueprint step 3 (2026-10-25) the domain types use it: UUIDv7 assigned in the domain factories for aggregate roots (and for `DatasetVersion`), `long` keys for divisions and segments, assigned by the database from step 4. No decision entry records this yet.
 - **Alternatives:** UUIDv7 everywhere; `bigint` identity everywhere; UUIDv7 for aggregates plus `bigint` for high-volume rows inside a revision.
 - **Recommended default:** the mixed option ([PERSISTENCE_DESIGN §5](architecture/PERSISTENCE_DESIGN.md)). Public identifiers are stable keys in every case (LIB-07).
 - **Decide by:** M04; needed by M07.
+- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-49 · Host storage locations for source files and backups
 - **Why it matters:** D-083 requires source archives to stay apart from the PostgreSQL data directory and out of the application image. On Windows, a named volume is fast but less visible from the host; a host directory is easy to inspect and back up but slower through Docker's file sharing.
-- **Recommended default:** a host directory outside the repository (for example under `D:\ReligionTexts-data\`) for source files and backups, mounted into the API container; a named volume for PostgreSQL data ([DOCKER_DEPLOYMENT §4](architecture/DOCKER_DEPLOYMENT.md)). Paths outside `D:\ReligionTexts` need the owner's approval.
+- **Recommended default:** a host directory outside the repository (for example under `D:\ReligionTexts-data\`) for source files and backups, mounted into the API container; a named volume for PostgreSQL data ([DOCKER_DEPLOYMENT §4](architecture/DOCKER_DEPLOYMENT.md)). Paths outside `D:\Development\ReligionTexts` (the repository; earlier `D:\ReligionTexts`) need the owner's approval.
 - **Decide by:** M06.
 
 #### OQ-50 · Migration execution in local development; database roles
@@ -692,6 +720,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
   - (c) test commands inside the Api host (not recommended: test code in production).
 - **Recommended default:** (b) until a risk needs assertions that scripts cannot express well; then (a), with the owner's approval and with every test naming the risk it covers (INF-12).
 - **Decide by:** M06 (approach), M08 (first data-integrity risks).
+- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-53 · May Application reference the provider-independent EF Core package?
 - **Status: Answered by the owner in the M04A brief (2026-10-23).** Yes: provider-independent EF Core types may be used in Application through `IAppDbContext` where this avoids unnecessary abstraction; Domain stays persistence-independent. INF-03 acceptance updated accordingly.
@@ -702,6 +731,49 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
   - (c) command and query handlers that touch the database live in Infrastructure (conflicts with D-085's placement of handlers in Application).
 - **Recommended default:** (a), the least code for the first slice. If (a) is chosen, INF-03's acceptance wording is updated to "Domain references no infrastructure, web or AI packages; Application references no database provider, web framework or AI SDK".
 - **Decide by:** M04.
+- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
+
+### Added with the owner decision on the database and deployment (2026-10-25)
+
+#### OQ-54 · PostgreSQL image and deployment files of the application database
+- **Context (D-098, D-099):** the application database is a dedicated PostgreSQL database in its own container, with its deployment configuration under `backend/`, and the initial public deployment does not need pgvector. The blueprint baseline ([§2, §4, §9](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#4-key-technical-choices)) uses PostgreSQL 18 from a `pgvector/pgvector` image, checks `vector`, `pg_trgm` and `btree_gist`, and places `docker-compose.yml`, `docker-compose.dev.yml` and `.env.example` at the repository root.
+- **Open:**
+  - the image: keep a pgvector-bundled image or use a PostgreSQL image without pgvector; the tag and digest. The extension check no longer has to include `vector`; `pg_trgm` (M10) and `btree_gist` (from M08) are still needed;
+  - the exact file names and paths under `backend/`, and the path changes listed in [blueprint §12.1](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#121-implementation-notes) for step 6;
+  - the database name, role, ports and credentials handling: the blueprint values (`religiontexts`, `127.0.0.1` bindings, password from `.env`) are the implementation baseline, not decisions. D-098 does not approve them. Database roles stay OQ-50.
+- **Why it matters:** step 6 creates these files. The image determines which extensions are available to the application database.
+- **Recommended default:** none yet. It is chosen in step 6 after the extension check. PostgreSQL 18 stays the baseline major version (blueprint §4).
+- **Decide by:** blueprint step 6.
+- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
+
+#### OQ-55 · Storage and hosting of future local AI processing
+- **Context (D-100):** AI preparation and analysis run on the owner's local computer as background or batch work, and may eventually use their own storage for embeddings, intermediate results, job state and model metadata. Nothing of it is created at the current stage.
+- **Open:**
+  - the storage technology and structure. PostgreSQL with pgvector stays the preferred vector solution (D-004). Any other store needs its own decision record (D-035, D-081);
+  - how local processing is hosted and started, and how many DbContexts it needs. D-085 still forbids a sixth production project without owner approval;
+  - where the inference runtime (OQ-29) and its model cache live;
+  - how local processing reads the texts it analyses. Only datasets whose usage verdicts allow embeddings or RAG/LLM inference may be processed (D-084, D-094).
+- **Constraints already in force:** derived data stays separate from authentic text (D-027, CAI-04); every vector records its configuration (CAI-04); results are labelled and traceable (INT-06).
+- **Recommended default:** none yet. Designed in M11.
+- **Decide by:** M11.
+
+#### OQ-56 · Publication of prepared analysis results to the public database
+- **Context (D-099, D-100):** prepared results are eventually published from local processing to the public ReligionTexts database. The protocol, synchronization and format are not designed. The public deployment has no embeddings or vector indexes and needs no connection to the owner's computer.
+- **Open:**
+  - what is published: for example similar-passage results per scope (CAI-06, RDR-10), classifications and explanations with their localized versions (CAI-08, CAI-18, RDR-11), and their provenance (model, configuration, input revisions, INT-06);
+  - how it is transferred, and how published results refer to text-version revisions that exist in both places;
+  - superseding and withdrawal of published results (CAI-12);
+  - the rights check under the *Public* deployment profile before publication ([PROVENANCE_AND_RIGHTS §9](architecture/PROVENANCE_AND_RIGHTS.md#9-future-operation)).
+- **Related, also not decided by D-098–D-101:** how imported texts and their metadata reach the public database.
+- **Why it matters:** in the public deployment, the *Similar passages* and *AI analysis* sections can only show published results.
+- **Recommended default:** none yet.
+- **Decide by:** M11 (similar passages) and M12 (analysis results), before a public deployment shows them.
+
+#### OQ-57 · Query-time AI features in a public deployment
+- **Context:** D-099 constrains the **initial** public deployment. Some later features need inference when a user asks: semantic and hybrid query search (SRCH-13, SRCH-14, *Future*, M16) and the AI Research Assistant (RA-01–RA-11, Phase 3, M17). Prepared results cannot answer new free-text questions.
+- **Open:** how these features are offered once they are planned. Phases stay unchanged (D-101).
+- **Recommended default:** none yet.
+- **Decide by:** when M16 and M17 are planned.
 
 ## 4. Tensions found in the brief and how the documents resolve them
 
@@ -711,7 +783,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 | T-02 | "All available translations" vs. copyright limits | Long-term goal, subject to rights evaluation before ingestion (D-028, IMP-03). |
 | T-03 | "No unit tests" vs. mandatory verification and Phase 2 UI tests | **Resolved → D-050.** Unit tests are excluded. Integration tests are allowed when risks justify them, smoke checks are automated, and UI end-to-end tests come in Phase 2. |
 | T-04 | Preferred content language "follows UI language", but useful content languages include non-UI languages | The preference can be any corpus language, defaulting to *follow UI* (A-04, OQ-18). |
-| T-05 | Phase 1 AI explanations must be persisted, but users read in three languages | **Resolved → D-049.** Structured results stay language-independent. Explanations are localized on demand with persistent caching (to be considered, R-18), or pre-generated as an optional optimization. |
+| T-05 | Phase 1 AI explanations must be persisted, but users read in three languages | **Resolved → D-049.** Structured results stay language-independent. Explanations are localized on demand with persistent caching (to be considered, R-18), or pre-generated as an optional optimization. *Reopened in part by D-099 and D-101: a public server without an AI runtime cannot localize on demand (OQ-31).* |
 | T-06 | Right panel "reserved for future content" vs. "no misleading controls" | Static, non-interactive panel in P1; quotations only from authentic, sourced passages later (UI_UX_GUIDELINES §8, OQ-15). |
 | T-07 | Tradition introductions and descriptions are needed, but nothing may be fabricated | **Resolved → D-051.** Claude drafts from verifiable sources. The text is marked as editorial and reviewed before it becomes authoritative (LIB-19). |
 | T-08 | Each tradition "should have a symbol" vs. neutrality and "avoid excessive iconography" | Generic, monochrome, equal-weight symbols (OQ-23, INT-01). |
@@ -733,3 +805,4 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 | T-24 | Translation comparison is central, but numerical accuracy rankings are forbidden | **Resolved → D-064.** Differences are described with evidence (TRA-01, TRA-02). AI never rules which translation is correct. |
 | T-25 | RTL support is a mandatory Phase 1 capability (L10N-11), but Hebrew content moves to Phase 2 | **Confirmed by the owner (D-069).** RTL stays mandatory in Phase 1. It is verified with authentic RTL samples, for example Syriac or Kharoṣṭhī witnesses if included, or labeled prototype samples. Full verification with Hebrew content comes in M13. |
 | T-26 | The Phase 1 scope gained textual depth (witnesses, Āgamas, Sanskrit, Gāndhārī, Mahāyāna sūtras), which risks a larger MVP | **Resolved → D-070.** The MVP runs on a minimal authentic corpus. Phase 1 completion has separate criteria, set after M02 (OQ-38), and documented gaps never count as implemented. Categories are introduced incrementally (A-09, D-059). The first slice is small (OQ-13). The variant apparatus, the attestation timeline and word-level analysis stay Future (TXH-06, TL-10, OQ-37). |
+| T-27 | Phase 1 includes local embeddings, similar passages and AI explanations (M11, M12), but the initial public deployment has no AI runtime, GPU, embeddings, vector indexes or pgvector (D-099) | **Direction set → D-100, D-101.** Computation runs as local AI processing on the owner's computer, and prepared results are published to the public database. The phases are unchanged. Open details: OQ-55 (local storage), OQ-56 (publication), OQ-31 (explanation localization), OQ-57 (query-time AI in later phases). |

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tradition.buddhism.Name" xml:space="preserve"><value>Buddhism</value></data>
+  <data name="Tradition.christianity.Name" xml:space="preserve"><value>Christianity</value></data>
+  <data name="Tradition.buddhism.Intro" xml:space="preserve"><value>The planned collection covers the Pali Sutta Piṭaka, the parallel Chinese Āgamas, Sanskrit and Gāndhārī witnesses and selected Mahāyāna sūtras.</value></data>
+  <data name="Tradition.christianity.Intro" xml:space="preserve"><value>The planned collection covers the four canonical Gospels and available non-canonical Gospels, with their manuscript witnesses, editions and translations.</value></data>
+  <data name="Editorial.Draft" xml:space="preserve"><value>Editorial draft, not yet reviewed</value></data>
+  <data name="Editorial.ScopeBasis" xml:space="preserve"><value>Based on the collection scope approved for this project.</value></data>
+  <data name="Tradition.Texts.Title" xml:space="preserve"><value>Texts in this collection</value></data>
+  <data name="Tradition.Texts.Library" xml:space="preserve"><value>The library lists every text available for reading in this copy, including texts not assigned to any tradition.</value></data>
+  <data name="Tradition.Texts.OpenLibrary" xml:space="preserve"><value>Open the library</value></data>
+  <data name="Tradition.Texts.Empty" xml:space="preserve"><value>No texts are available for reading in this collection.</value></data>
+  <data name="Tradition.Paths" xml:space="preserve"><value>Other pages</value></data>
+  <data name="Tradition.BackHome" xml:space="preserve"><value>All religious traditions</value></data>
+  <data name="Tradition.Work.Read" xml:space="preserve"><value>Read this work</value></data>
+  <data name="Tradition.Work.ReadLabel" xml:space="preserve"><value>Read this work: {0}</value></data>
+  <data name="Tradition.Work.ReadHelp" xml:space="preserve"><value>Opens a version for your preferred language of texts, currently {0}: in that language if there is one, otherwise in English, otherwise in another available language. Each Read button below opens one specific version.</value></data>
+  <data name="Tradition.Work.ChangePreference" xml:space="preserve"><value>Change the preferred language of texts in Settings</value></data>
+  <data name="Tradition.Timeline.Title" xml:space="preserve"><value>Historical timeline</value></data>
+  <data name="Tradition.Timeline.Unavailable" xml:space="preserve"><value>No timeline can be shown: this local copy holds no dating data for the works of this collection.</value></data>
+  <data name="Tradition.Timeline.NotAClaim" xml:space="preserve"><value>This describes only this copy. It does not mean that the works of this tradition cannot be dated, or that historical evidence about them is lacking.</value></data>
+  <data name="Tradition.Timeline.Undated" xml:space="preserve"><value>The texts listed below have no dating data in this copy, so none of them is placed on a timeline.</value></data>
+</root>

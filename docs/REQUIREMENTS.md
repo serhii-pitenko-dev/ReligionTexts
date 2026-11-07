@@ -1,7 +1,9 @@
 # Requirements — ReligionTexts
 
-**Status:** v1.6 (M03: LIB-13 and IMP-03 aligned with D-084 and D-094; LIB-14 with D-096; TXH-02 with D-095) · **Last updated:** 2026-10-23
+**Status:** v1.7 (M03: LIB-13 and IMP-03 aligned with D-084 and D-094; LIB-14 with D-096; TXH-02 with D-095; DATA-01, DATA-02, INF-05, CAI-06 and CAI-18 annotated for D-098–D-101) · **Last updated:** 2026-11-07, navigation only: the dated notes below and in §21, and the TERMINOLOGY link in L10N-15. No requirement was changed then; the v1.7 summary above is of 2026-10-25
 Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md)
+
+> **Reading this document** *(dated note, 2026-11-07)*. §3–§19 are the current requirements, with the conventions in §1 and the assumptions in §2; §20 counts them. §21–§27 are dated review notes: the change history of this document, each recorded at its review and kept as written. They say what changed then and why, and they add no requirement. Where a review note and a requirement now read differently, the requirement in §3–§19 is the current text. The decisions they cite are in [DECISIONS](DECISIONS.md), and the project's current state is in [STATUS](STATUS.md).
 
 ## 1. Conventions
 
@@ -713,6 +715,7 @@ Embeddings are stored apart from text, together with their configuration (model 
 `F` · Must · P1 · Approved
 Candidates are retrieved within the same work, across works, across traditions and across languages.
 **Acceptance:** For a selected passage, candidates can be retrieved in each scope (where data exists) using scope filters. Scores are only ever compared within one configuration.
+*Deployment note (D-099, D-100, 2026-10-25):* retrieval runs in local AI processing. The initial public deployment has no embeddings or vector indexes, so it shows prepared results published from local processing (RDR-10). What is published is open (OQ-56).
 
 #### CAI-07 · Contextual analysis units
 `F` · Must · P1 · Approved
@@ -780,6 +783,8 @@ Explanations do **not** have to be generated in every UI language during analysi
 2. Each explanation text records its language, provenance and AI label. A localized version also records the explanation it was derived from.
 3. If no explanation exists in the UI language, the UI shows one in another language with a language marker, or produces a localization if that is implemented. It never shows a mix of languages silently.
 4. AI-localized explanations are labeled as AI-generated, and AI translations are never presented as published translations (INT-04).
+
+*Reconciliation needed (D-101, 2026-10-25):* the initial public deployment has no AI runtime (D-099), so it cannot localize on demand. The mechanism (R-18) must be reconciled in OQ-31. Pre-generating explanations during local processing is a candidate, not a decision. The acceptance criteria above are unchanged.
 
 ## 12. AI Research Assistant — `RA`
 
@@ -855,6 +860,7 @@ The Phase 1 data model already supports the citations, epistemic categories, pro
 #### INF-05 · Docker Compose environment
 `NF` · Must · P1 · Approved
 **Acceptance:** With the documented prerequisites, `docker compose up` starts the database, API and frontend (and the AI runtime once introduced) on a clean machine.
+*Note (D-098–D-100, 2026-10-25):* the Compose configuration lives under `backend/` (D-098). The AI runtime belongs to local AI processing on the owner's computer (D-100) and is not part of the initial public deployment (D-099).
 
 #### INF-06 · Durable background processing
 `NF` · Must · P1 · Approved
@@ -928,10 +934,12 @@ Phase 1 is local-first and private, but nothing in the architecture may prevent 
 #### DATA-01 · PostgreSQL as primary database
 `NF` · Must · P1 · Approved
 **Acceptance:** All structured data lives in a single PostgreSQL database (D-003).
+*Scope (D-098, D-100, 2026-10-25):* this is the one PostgreSQL database dedicated to ReligionTexts, not shared with AI Collaboration Bridge. Future local AI processing may keep its embeddings, intermediate results, job state and model metadata in its own storage (OQ-55). The prepared results it publishes live in this database.
 
 #### DATA-02 · pgvector for embeddings
 `NF` · Must · P1 · Approved
 **Acceptance:** The `vector` extension is enabled, and similarity queries are served by pgvector (D-004).
+*Scope (D-099, D-100, 2026-10-25):* this applies where embeddings are stored and queried, which is future local AI processing. The initial public database does not need the `vector` extension (D-099). Whether the local storage uses PostgreSQL with pgvector is open (OQ-55); another technology would need its own decision record (D-035, D-081).
 
 #### DATA-03 · Full-text search and `pg_trgm`
 `NF` · Must · P1 · Approved
@@ -1140,7 +1148,7 @@ These criteria are mandatory, not optional enhancements.
 
 #### L10N-15 · Terminology consistency
 `NF` · Should · P1 · Recommended (provisional status of terms: Approved, D-075)
-**Acceptance:** A terminology table is maintained (UI_UX_GUIDELINES §17), and domain terms are translated consistently. The owner reviews the `uk` and `ru` wording before M09 sign-off. Proposed Ukrainian and Russian **textual-criticism terms stay provisional and reviewable** (D-075, OQ-39). Documentation never presents them as final, approved terminology until the review is recorded.
+**Acceptance:** A terminology table is maintained ([TERMINOLOGY](TERMINOLOGY.md), which took over the term table of UI_UX_GUIDELINES §17), and domain terms are translated consistently. The owner reviews the `uk` and `ru` wording before M09 sign-off. Proposed Ukrainian and Russian **textual-criticism terms stay provisional and reviewable** (D-075, OQ-39). Documentation never presents them as final, approved terminology until the review is recorded.
 
 ## 17. Content Language Preferences — `CLP`
 
@@ -1281,6 +1289,8 @@ Covers font size, panel layout and theme.
 
 ## 21. Review notes (Prompt 01A)
 
+> *Dated note (2026-11-07):* §21–§27 are history: the review notes of each revision of this document, kept as written. The current requirements are §3–§19.
+
 - **Added** (4): LIB-19 (D-051), CAI-18 (D-049, D-056), INF-17 (D-048), INF-18 (D-054). No valid requirement was removed.
 - **Changed by owner decisions:** INF-12 (D-050), UX-16, L10N-01 and L10N-14 (D-055), INT-04 (Rule 21), IMP-04 and DATA-05 (aligned with the brief's wording, D-034), CLP-11 (D-042), and assumptions A-01, A-02, A-03, A-08.
 - **Prescriptive details downgraded to [Recommended]:**
@@ -1359,3 +1369,19 @@ Covers font size, panel layout and theme.
 - **Not changed, flagged:** INF-03 acceptance says "Domain and Application projects reference no infrastructure or web packages". If the owner confirms that Application may reference the provider-independent EF Core package (OQ-53, R-32), this wording is updated as proposed in OQ-53.
 - The five-project structure (D-085) is consistent with INF-02 (separate frontend project), INF-03 (modular monolith, Onion, CQRS) and INF-14 (backend and frontend documentation).
 - **Update (M04A, 2026-10-23):** the owner answered OQ-53, so the INF-03 acceptance wording is updated: Domain references no infrastructure, web or AI packages; Application references no database provider, web framework or AI SDK and may use the provider-independent EF Core package through `IAppDbContext`.
+
+## 27. Review notes (owner decision on the database and deployment, 2026-10-25)
+
+- **No IDs added or removed** (still 221). No priority, phase or acceptance criterion changed.
+- **Annotated with scope notes:**
+  - DATA-01: the single database is the one dedicated to ReligionTexts (D-098). Future local AI processing may have its own storage (D-100).
+  - DATA-02: pgvector applies where embeddings are stored, in local AI processing. It is not required in the initial public database (D-099, OQ-55).
+  - INF-05: the Compose configuration lives under `backend/`. The AI runtime belongs to local processing (D-098–D-100).
+  - CAI-06: the public deployment shows published, prepared results (OQ-56).
+  - CAI-18: on-demand localization must be reconciled with a public server that has no AI runtime (D-101, OQ-31).
+- **Checked and consistent without change:**
+  - CAI-01 and CAI-02 (local inference, provider independence);
+  - CAI-10, CAI-11 and RDR-10 (stored results, asynchronous analysis);
+  - INF-07 and INF-10 (degraded mode and separate AI health in local use);
+  - INF-18 and A-01 (multi-user readiness; checks before a public deployment).
+- **Phases unchanged (D-101).** M11 and M12 stay in Phase 1, Phase 2 keeps accounts and corpus expansion, and the RA group stays Phase 3. SRCH-13 and SRCH-14 (*Future*) and the RA group need query-time inference; how a public deployment serves them is OQ-57.

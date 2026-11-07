@@ -4,8 +4,10 @@
     <ProjectReference Include="..\ReligionTexts.Application\ReligionTexts.Application.csproj" />
     <ProjectReference Include="..\ReligionTexts.Infrastructure\ReligionTexts.Infrastructure.csproj" />
     <!-- Hosting only: the Api serves Web's compiled static files (M04 blueprint §3, §5). Api code never uses Web types.
-         A plain reference is required: with ReferenceOutputAssembly="false", Web's package assets (_content/MudBlazor) are not served. -->
-    <ProjectReference Include="..\..\frontend\ReligionTexts.Web\ReligionTexts.Web.csproj" />
+         A plain reference is required: with ReferenceOutputAssembly="false", Web's package assets (_content/MudBlazor) are not served.
+         Web compiles Application/Contracts as linked files, so the same contract types exist in both assemblies; the alias
+         keeps Web's copies out of the Api's global namespace (no CS0433, blueprint §12.1). -->
+    <ProjectReference Include="..\..\frontend\ReligionTexts.Web\ReligionTexts.Web.csproj" Aliases="web" />
   </ItemGroup>
 
   <ItemGroup>
@@ -15,6 +17,11 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <!-- Curated source records (rights evaluations, owner authorizations, import profiles): data in Git, never migrations (D-082). -->
+  <ItemGroup>
+    <None Include="Curation\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

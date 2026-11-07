@@ -1,1 +1,47 @@
 @page "/"
+@inject IStringLocalizer<HomeText> T
+@inject IStringLocalizer<TraditionText> Traditions
+
+<PageTitle>@T["Home.Title"] · ReligionTexts</PageTitle>
+
+@* UX-05, UI_UX_GUIDELINES §8, §14: the navigation on the left (the shell), the traditions in the wide centre, and a
+   right panel about as wide as the navigation. From 1280 px the panel is a column; narrower, it follows the cards.
+   Only the centre is functional: the panel holds a short static note, no controls (D-038) and no quotations. *@
+<div class="rt-home">
+    <div class="rt-home-main">
+        <MudText Typo="Typo.h1" tabindex="-1" Class="mb-2">@T["Home.Title"]</MudText>
+        <MudText Typo="Typo.body1" Class="rt-meta mb-6">@T["Home.Intro"]</MudText>
+
+        @* Phase 1 shows Christianity and Buddhism as cards of equal weight (D-067, UX-06, INT-01): the same size,
+           structure, symbol style and colours. Each card is one link, named by the tradition, that covers the whole card. *@
+        <ul class="rt-tradition-grid">
+            @foreach (var tradition in TraditionCatalog.InDisplayOrder(Name))
+            {
+                <li class="rt-tradition-card">
+                    <TraditionSymbol Kind="tradition.Symbol" />
+                    <MudText Typo="Typo.h2" Class="rt-heading">
+                        <a class="rt-card-link" href="@($"traditions/{tradition.Key}")">@Name(tradition)</a>
+                    </MudText>
+                    <MudText Typo="Typo.body1" Class="rt-tradition-intro">@Traditions[$"Tradition.{tradition.Key}.Intro"]</MudText>
+                    <EditorialDraftLabel />
+                    <span class="rt-card-affordance" aria-hidden="true">
+                        @T["Home.OpenTradition"]
+                        <MudIcon Icon="@Icons.Material.Outlined.ArrowForward" Size="Size.Small" />
+                    </span>
+                </li>
+            }
+        </ul>
+    </div>
+
+    @* The product's own principles (PRODUCT_VISION §1, INT-01, INT-02), not facts about any tradition or text. *@
+    <aside class="rt-home-about" aria-labelledby="home-about">
+        <MudText Typo="Typo.h2" id="home-about" Class="rt-heading rt-home-about-title mb-2">@T["Home.About.Title"]</MudText>
+        <MudText Typo="Typo.body2" Class="mb-2">@T["Home.About.Purpose"]</MudText>
+        <MudText Typo="Typo.body2" Class="mb-2">@T["Home.About.Neutrality"]</MudText>
+        <MudText Typo="Typo.body2">@T["Home.About.Provenance"]</MudText>
+    </aside>
+</div>
+
+@code {
+    private string Name(TraditionPresentation tradition) => Traditions[$"Tradition.{tradition.Key}.Name"];
+}

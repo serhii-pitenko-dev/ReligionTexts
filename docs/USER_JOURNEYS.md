@@ -1,6 +1,6 @@
 # User Journeys — ReligionTexts
 
-**Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
+**Status:** v1.2 (scope updated in Prompt 02A; J-08 localization note for D-101, 2026-10-25) · **Last updated:** 2026-10-25
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md) · [ROADMAP](ROADMAP.md)
 
 ## 1. Purpose
@@ -190,7 +190,7 @@ These journeys describe how representative users move through ReligionTexts. The
 - *Not yet analyzed*.
 - AI runtime unavailable: stored results still display, but new analysis cannot be requested.
 - *Possible historical influence* is always phrased as a possibility.
-- Explanation not available in the UI language: it is shown in its available language with a marker, or localized on demand and cached. AI-localized text is labeled as such (D-049, CAI-18).
+- Explanation not available in the UI language: it is shown in its available language with a marker, or localized on demand and cached. AI-localized text is labeled as such (D-049, CAI-18). On-demand localization is not available on a public server without an AI runtime; the mechanism is reconciled in OQ-31 (D-101).
 
 ### J-09 · Researching differences between traditions
 **Persona:** R, S · **Phase:** P3; partly possible in P1-late · **Related:** CAI-06, CAI-08, SRCH-16, RA-01–05

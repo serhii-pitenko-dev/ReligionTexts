@@ -1,0 +1,182 @@
+@page "/traditions/{Key}"
+@implements IDisposable
+@inject ReaderApi Api
+@inject IStringLocalizer<TraditionText> T
+@inject IStringLocalizer<ShellText> Shell
+@inject IStringLocalizer<SharedText> S
+@inject IStringLocalizer<StateText> States
+@inject Preferences Prefs
+
+@* A tradition page (M05 stages 1–2): name, the editorial introduction, the timeline area and the works of this
+   collection that the rights-filtered catalogue API returns, grouped by work. Which works belong to the page comes from
+   the explicit presentation mapping in TraditionCatalog. Tradition search (UI_UX_GUIDELINES §9) does not exist yet; no
+   placeholder for it is shown. *@
+@if (_tradition is not { } tradition)
+{
+    <PageTitle>@States["State.NotFound.Title"] · ReligionTexts</PageTitle>
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mb-4">@States["State.NotFound.Title"]</MudText>
+    <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@States["State.TraditionNotFound"]"
+                ActionText="@States["State.GoHome"]" ActionHref="" />
+}
+else
+{
+    var name = T[$"Tradition.{tradition.Key}.Name"];
+    <PageTitle>@name · ReligionTexts</PageTitle>
+
+    <nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+        <ol>
+            <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+            <li aria-current="page">@name</li>
+        </ol>
+    </nav>
+
+    <header class="mb-8">
+        <div class="rt-tradition-title">
+            <TraditionSymbol Kind="tradition.Symbol" Size="40" />
+            <MudText Typo="Typo.h1" tabindex="-1">@name</MudText>
+        </div>
+        <MudText Typo="Typo.body1" Class="rt-tradition-intro mt-3">@T[$"Tradition.{tradition.Key}.Intro"]</MudText>
+        <div class="rt-work-entry mt-2">
+            <EditorialDraftLabel />
+            <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.ScopeBasis"]</MudText>
+        </div>
+    </header>
+
+    @* UI_UX_GUIDELINES §9, §10 (UX-07, TL-01). Neither the catalogue nor any other API holds dating data for any work,
+       so there is no axis, event, date, range or control: only the no-data state, worded for this copy. Undated works
+       are never placed on a timeline; the list below shows them. *@
+    <section aria-labelledby="tradition-timeline" class="mb-8">
+        <MudText Typo="Typo.h2" id="tradition-timeline" Class="rt-heading mb-2">@T["Tradition.Timeline.Title"]</MudText>
+        <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Tradition.Timeline.Unavailable"]" Detail="@T["Tradition.Timeline.NotAClaim"]" />
+        @if (_catalogue?.Outcome == ApiOutcome.Ok && _works.Count > 0)
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta">@T["Tradition.Timeline.Undated"]</MudText>
+        }
+    </section>
+
+    <section aria-labelledby="tradition-texts" class="mb-8">
+        <MudText Typo="Typo.h2" id="tradition-texts" Class="rt-heading mb-2">@T["Tradition.Texts.Title"]</MudText>
+        @if (_catalogue is null)
+        {
+            <StatePanel Kind="StatePanel.StateKind.Loading" Lines="4" />
+        }
+        else if (_catalogue.Outcome != ApiOutcome.Ok)
+        {
+            @* A failed request is never shown as an empty collection. *@
+            <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_catalogue.Outcome == ApiOutcome.Unreachable)"
+                        StatusCode="_catalogue.StatusCode" TraceId="@_catalogue.TraceId" OnRetry="LoadAsync" />
+        }
+        else if (_works.Count == 0)
+        {
+            <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Tradition.Texts.Empty"]" />
+        }
+        else
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta mb-4">
+                @S.Plural("Works", _works.Count) · @S.Plural("TextVersions", _works.Sum(w => w.Versions.Count))
+            </MudText>
+            @foreach (var work in _works)
+            {
+                <section class="mb-6" aria-labelledby="@($"work-{work.WorkKey}")">
+                    <MudText Typo="Typo.h3" id="@($"work-{work.WorkKey}")" Class="rt-heading" lang="@work.Title.Language">@work.Title.Value</MudText>
+                    <WorkTitleNotes Title="work.Title" />
+                    @* The work-level entry chooses a version by the preferred language of texts (D-039); each card below
+                       opens one specific version and is never re-chosen. *@
+                    <div class="mt-2">
+                        <MudButton Href="@VersionSelection.WorkHref(work.WorkKey)" Variant="Variant.Outlined" Color="Color.Primary"
+                                   EndIcon="@Icons.Material.Outlined.MenuBook" aria-label="@T["Tradition.Work.ReadLabel", work.Title.Value]"
+                                   aria-describedby="@($"work-{work.WorkKey}-entry")">
+                            @T["Tradition.Work.Read"]
+                        </MudButton>
+                        <MudText Typo="Typo.body2" Class="rt-meta mt-1" id="@($"work-{work.WorkKey}-entry")">@T["Tradition.Work.ReadHelp", PreferredLabel]</MudText>
+                        <a href="settings" class="rt-link">@T["Tradition.Work.ChangePreference"]</a>
+                    </div>
+                    <MudGrid Spacing="4" Class="mt-1">
+                        @foreach (var version in work.Versions)
+                        {
+                            <MudItem xs="12" md="6">
+                                <TextVersionCard Version="version" ShowWorkTitle="false" />
+                            </MudItem>
+                        }
+                    </MudGrid>
+                </section>
+            }
+        }
+    </section>
+
+    <nav aria-label="@T["Tradition.Paths"]">
+        <MudText Typo="Typo.body1" Class="mb-3">@T["Tradition.Texts.Library"]</MudText>
+        <div class="rt-page-links">
+            <MudButton Href="library" Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.LocalLibrary">
+                @T["Tradition.Texts.OpenLibrary"]
+            </MudButton>
+            <MudButton Href="./" Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.ArrowBack">
+                @T["Tradition.BackHome"]
+            </MudButton>
+        </div>
+    </nav>
+}
+
+@code {
+    private CancellationTokenSource _cancellation = new();
+    private string? _shownKey;
+    private TraditionPresentation? _tradition;
+    private ApiResult<IReadOnlyList<TextVersionSummaryDto>>? _catalogue;
+    private IReadOnlyList<TraditionWork> _works = [];
+
+    [Parameter] public string Key { get; set; } = "";
+
+    private string PreferredLabel => LanguageBadge.LanguageLabel(S, Prefs.PreferredContentLanguage);
+
+    // The same component instance serves every /traditions/{key} route, so a change of key cancels the previous request
+    // and clears its results: data of one tradition never appears under another or under an unknown key.
+    protected override Task OnParametersSetAsync()
+    {
+        if (_shownKey == Key)
+        {
+            return Task.CompletedTask;
+        }
+
+        _shownKey = Key;
+        _tradition = TraditionCatalog.Find(Key);
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _catalogue = null;
+        _works = [];
+        if (_tradition is not { } tradition)
+        {
+            return;
+        }
+
+        ApiResult<IReadOnlyList<TextVersionSummaryDto>> catalogue;
+        try
+        {
+            catalogue = await Api.GetTextVersionsAsync(Preferences.CurrentCulture, token);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        _catalogue = catalogue;
+        _works = catalogue.Outcome == ApiOutcome.Ok ? TraditionCatalog.WorksIn(tradition, catalogue.Value!) : [];
+    }
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

@@ -1,0 +1,46 @@
+@* The legend of a fragmentary transcription (RDR-24, UI_UX_GUIDELINES §12.9): each kind of marking the record holds, with
+   its first example as the text shows it, its name and what it means. Shared by the transcription and Witnesses
+   demonstrations. *@
+@inject IStringLocalizer<DemoText> T
+
+<section aria-labelledby="demo-legend" class="mb-8">
+    <MudText Typo="Typo.h2" id="demo-legend" Class="rt-heading mb-2">@T["Demo.Legend.Title"]</MudText>
+    <MudText Typo="Typo.body2" Class="rt-meta mb-3">@T["Demo.Legend.Intro"]</MudText>
+    <dl class="rt-tx-legend">
+        @foreach (var (key, example) in Index.Legend)
+        {
+            <div class="rt-tx-legend-item" data-legend="@key">
+                <dt>
+                    <span class="rt-tx-example rt-tx-greek" lang="@Language" dir="ltr" aria-hidden="true">
+                        @if (example is not null)
+                        {
+                            <TranscriptionView Nodes="[example]" NoteNumbers="Index.NoteNumbers" />
+                        }
+                        else if (key == "Continues")
+                        {
+                            <span class="rt-tx-sign">-</span>
+                        }
+                        else
+                        {
+                            <span class="rt-tx-ln" lang="@Ui">@FirstLine</span>
+                        }
+                    </span>
+                    <span>@T[$"Demo.Legend.{key}"]</span>
+                </dt>
+                <dd>@T[$"Demo.Legend.{key}.Help"]</dd>
+            </div>
+        }
+    </dl>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public TranscriptionIndex Index { get; set; } = default!;
+
+    /// <summary>The transcription's language, for the examples.</summary>
+    [Parameter, EditorRequired] public string Language { get; set; } = "";
+
+    /// <summary>The number of the first line, the example of a line number.</summary>
+    [Parameter, EditorRequired] public string FirstLine { get; set; } = "";
+
+    private static string Ui => CultureInfo.CurrentUICulture.Name;
+}

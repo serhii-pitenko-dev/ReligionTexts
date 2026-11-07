@@ -4,8 +4,8 @@
 
 ## Before a frontend task
 
-1. Read [README.md](README.md) (project status, packages, commands, known template leftovers).
-2. Read [UI_UX_GUIDELINES](../docs/UI_UX_GUIDELINES.md) for any UI work, and [M04_IMPLEMENTATION_BLUEPRINT §5, §6, §10](../docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for hosting, contracts and the reader slice.
+1. Read [README.md](README.md) (the frontend as built: structure, behaviour, packages, commands, editorial content and known gaps).
+2. Read [UI_UX_GUIDELINES](../docs/UI_UX_GUIDELINES.md) for any UI work, [TERMINOLOGY](../docs/TERMINOLOGY.md) for any visible text (every term is provisional), and [M04_IMPLEMENTATION_BLUEPRINT §5, §6, §10](../docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for hosting, contracts and the reader slice.
 3. Inspect the existing code. Implement only the blueprint step you were asked for.
 
 ## Rules

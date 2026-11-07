@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Name" xml:space="preserve"><value>ReligionTexts</value></data>
+  <data name="Shell.SkipToContent" xml:space="preserve"><value>Skip to main content</value></data>
+  <data name="Shell.Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Shell.Language.Label" xml:space="preserve"><value>Interface language</value></data>
+  <data name="Shell.Language.CompactLabel" xml:space="preserve"><value>{0}, interface language: {1}</value></data>
+  <data name="Shell.Language.en" xml:space="preserve"><value>English</value></data>
+  <data name="Shell.Language.uk" xml:space="preserve"><value>Українська</value></data>
+  <data name="Shell.Language.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Shell.Theme.ToDark" xml:space="preserve"><value>Switch to dark theme</value></data>
+  <data name="Shell.Theme.ToLight" xml:space="preserve"><value>Switch to light theme</value></data>
+  <data name="Shell.Footer.Private" xml:space="preserve"><value>A private local copy on this computer. Texts are shown only for the uses authorized in this copy.</value></data>
+  <data name="Shell.Error.Message" xml:space="preserve"><value>An unexpected error has occurred.</value></data>
+  <data name="Shell.Error.Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="Shell.Error.Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Shell.Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Shell.Navigation" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="Shell.NavigationMenu" xml:space="preserve"><value>Navigation menu</value></data>
+  <data name="Shell.Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="Shell.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Shell.Language.NotSaved" xml:space="preserve"><value>This browser did not let the site save the interface language, so it was not changed.</value></data>
+  <data name="Shell.Traditions" xml:space="preserve"><value>Traditions</value></data>
+  <data name="Shell.Navigation.Expand" xml:space="preserve"><value>Expand navigation</value></data>
+  <data name="Shell.Navigation.Collapse" xml:space="preserve"><value>Collapse navigation</value></data>
+</root>

@@ -1,24 +1,32 @@
 # Docker Deployment Architecture — ReligionTexts (M03)
 
-**Status:** revised after the owner decision "Simplify the Monolith" (D-092) · **Date:** 2026-10-23
-Related: [PERSISTENCE_DESIGN §6](PERSISTENCE_DESIGN.md) · [TEXT_STORAGE_STRATEGY §10](TEXT_STORAGE_STRATEGY.md) · [TECHNICAL_CONSTRAINTS §9](../TECHNICAL_CONSTRAINTS.md) · [DECISIONS D-022, D-034, D-035, D-048, D-083, D-092](../DECISIONS.md)
+**Status:** revised after the owner decision "Simplify the Monolith" (D-092); reconciled with the owner decision on the database and deployment (D-098–D-101, 2026-10-25) · implementation notes in §12 (M04 blueprint step 6, 2026-10-26) · **Date:** 2026-10-23 (reconciled 2026-10-25)
+Related: [PERSISTENCE_DESIGN §6](PERSISTENCE_DESIGN.md) · [TEXT_STORAGE_STRATEGY §10](TEXT_STORAGE_STRATEGY.md) · [TECHNICAL_CONSTRAINTS §9](../TECHNICAL_CONSTRAINTS.md) · [M04_IMPLEMENTATION_BLUEPRINT §9](M04_IMPLEMENTATION_BLUEPRINT.md#9-docker-compose) · [DECISIONS D-022, D-034, D-035, D-048, D-083, D-092, D-098–D-101](../DECISIONS.md)
 
-**Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-36) · **[O]** open (OQ-xx). **No Dockerfile or Compose file is created in M03.** They are created in M06 from this design.
+**Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-36) · **[O]** open (OQ-xx). **No Dockerfile or Compose file is created in M03.** They are created in blueprint step 6 (M06 scope) from this design, under `backend/` (D-098).
+
+> **Navigation note (2026-11-06).** §1–§11 are the design, reconciled with D-098–D-101 on 2026-10-25. §12 is the dated record of what blueprint step 6 built (2026-10-26), and in places it differs from the design: for example, the backend image is `religiontexts-api:local`, and a `cli` service was added. The commands to use are kept in [backend/README](../../backend/README.md#commands).
 
 ## 1. Approved constraints
 
+A summary only: each row is a short reminder, and the linked record is canonical, with its full wording, qualifications and rationale ([ARCHITECTURE_DECISIONS](ARCHITECTURE_DECISIONS.md) for architectural decisions, [DECISIONS](../DECISIONS.md) for the others). The sections below explain how this design applies them.
+
 | Constraint | Decision |
 |---|---|
-| Docker and Docker Compose for the local environment | [A] D-022 |
-| **One .NET application image for the backend.** The Blazor hosting arrangement is decided in M04 | [A] D-092 |
-| **One separate PostgreSQL/pgvector image with one data volume.** PostgreSQL is never packaged with the application | [A] D-083, D-092 |
-| The application reaches PostgreSQL by Compose service name, never `localhost` | [A] D-083 |
-| Source archives apart from the PostgreSQL data directory and never in the application image | [A] D-083, D-034 |
-| Configuration from environment variables or secret files; no secrets in Git; health checks; startup ordering; internal network; minimal exposed ports | [A] D-083, D-048 |
-| A volume is not a backup; backups and recovery are planned | [A] D-083 |
-| **A one-off migration process may use the existing application image**; no separate project or image. **No automatic migration during normal API startup** | [A] D-092 |
-| Importers and background tasks run inside the monolith. External AI runtimes are tools, not ReligionTexts business services | [A] D-092 |
-| No Kubernetes, Helm, message brokers, distributed caches or unnecessary infrastructure | [A] D-083, D-092, D-035 |
+| Docker and Docker Compose for the local environment | [A] [D-022](ARCHITECTURE_DECISIONS.md#d-022) |
+| **One .NET application image for the backend.** The Blazor hosting arrangement is decided in M04 | [A] [D-092](ARCHITECTURE_DECISIONS.md#d-092) |
+| **One separate PostgreSQL image with one data volume.** PostgreSQL is never packaged with the application | [A] [D-083](ARCHITECTURE_DECISIONS.md#d-083), [D-092](ARCHITECTURE_DECISIONS.md#d-092) |
+| **One PostgreSQL database dedicated to ReligionTexts**, in its own container, with its data in a Docker volume | [A] [D-098](ARCHITECTURE_DECISIONS.md#d-098) |
+| **The PostgreSQL deployment configuration belongs under `backend/`**; persistence code and migrations stay in `ReligionTexts.Infrastructure` | [A] [D-098](ARCHITECTURE_DECISIONS.md#d-098) |
+| **pgvector is not required** by the application database of the initial public deployment. Which image is used is open | [A] [D-099](ARCHITECTURE_DECISIONS.md#d-099) · [O] [OQ-54](../OPEN_QUESTIONS.md#oq-54--postgresql-image-and-deployment-files-of-the-application-database) |
+| The AI runtime and any vector storage belong to future **local AI processing** on the owner's computer, never to the initial public deployment | [A] [D-099](ARCHITECTURE_DECISIONS.md#d-099), [D-100](ARCHITECTURE_DECISIONS.md#d-100) |
+| The application reaches PostgreSQL by Compose service name, never `localhost` | [A] [D-083](ARCHITECTURE_DECISIONS.md#d-083) |
+| Source archives apart from the PostgreSQL data directory and never in the application image | [A] [D-083](ARCHITECTURE_DECISIONS.md#d-083), [D-034](ARCHITECTURE_DECISIONS.md#d-034) |
+| Configuration from environment variables or secret files; no secrets in Git; health checks; startup ordering; internal network; minimal exposed ports | [A] [D-083](ARCHITECTURE_DECISIONS.md#d-083), [D-048](../DECISIONS.md#d-048) |
+| A volume is not a backup; backups and recovery are planned | [A] [D-083](ARCHITECTURE_DECISIONS.md#d-083) |
+| **A one-off migration process may use the existing application image**; no separate project or image. **No automatic migration during normal API startup** | [A] [D-092](ARCHITECTURE_DECISIONS.md#d-092) |
+| Importers and background tasks run inside the monolith. External AI runtimes are tools, not ReligionTexts business services | [A] [D-092](ARCHITECTURE_DECISIONS.md#d-092) |
+| No Kubernetes, Helm, message brokers, distributed caches or unnecessary infrastructure | [A] [D-083](ARCHITECTURE_DECISIONS.md#d-083), [D-092](ARCHITECTURE_DECISIONS.md#d-092), [D-035](ARCHITECTURE_DECISIONS.md#d-035) |
 
 ## 2. Service topology **[R] R-36**
 
@@ -29,8 +37,8 @@ flowchart LR
         subgraph Net["Compose network"]
             Api["api<br/>backend image: ASP.NET Core monolith<br/>+ background worker (from M08)"]
             Mig["migrate (one-off)<br/>same backend image, command: migrate"]
-            Db[("postgres<br/>PostgreSQL + pgvector")]
-            Ai["ai-runtime (M11, optional)"]
+            Db[("postgres<br/>dedicated ReligionTexts database")]
+            Ai["ai-runtime (M11, optional)<br/>local AI processing only"]
         end
         PgVol[("volume: pgdata")]
         SrcDir[("source files")]
@@ -47,17 +55,19 @@ flowchart LR
 
 | Service | Image | Role | Ports |
 |---|---|---|---|
-| `postgres` | An image that bundles pgvector for the chosen PostgreSQL major version (for example `pgvector/pgvector`). **Tag and digest pinned in M06** after checking that `vector`, `pg_trgm` and `btree_gist` are available | The one application database | Not published by default; a development override may publish `127.0.0.1:5432` |
+| `postgres` | A PostgreSQL image for the chosen major version. **Open (OQ-54):** a pgvector-bundled image (for example `pgvector/pgvector`, the blueprint baseline) or one without pgvector, since the application database does not need `vector` (D-099). **Tag and digest pinned in step 6** after checking that `pg_trgm` and `btree_gist` are available | The one application database, dedicated to ReligionTexts (D-098) | Not published by default; a development override may publish `127.0.0.1:5432` |
 | `api` | **The backend image**, built from the four backend projects with a multi-stage Dockerfile | API, background worker (from M08), health endpoints | `127.0.0.1:<port>` |
 | `migrate` | **The same backend image**, started with the `migrate` command | Applies pending migrations, then exits | None |
-| Web | Decided in M04 (OQ-02): served as static files by `api`, or by a small static-file container | Frontend | `127.0.0.1:<port>` if separate |
-| `ai-runtime` | Chosen in M11 (OQ-29) | Local inference, internal only | None |
+| Web | Decided in M04 (OQ-02): served as static files by `api`, or by a small static-file container. The owner-approved [M04A blueprint](M04_IMPLEMENTATION_BLUEPRINT.md) (§4–§5) uses `api` as the implementation baseline, with the static-file container as fallback | Frontend | `127.0.0.1:<port>` if separate |
+| `ai-runtime` | Chosen in M11 (OQ-29) | Local inference for local AI processing on the owner's computer (D-100), internal only. Never part of the initial public deployment (D-099). How local processing is hosted is open (OQ-55) | None |
+
+The diagram shows the local developer machine. `ai-runtime` appears there only as part of future local AI processing on the owner's computer (§11). The public deployment is described in §10.
 
 The backend image contains only built application code. Corpora, source files, model weights and secrets are never copied into an image.
 
 ## 3. Images
 
-- **Two images in Phase 1:** the published PostgreSQL/pgvector image (used as is) and the backend image. A web image only if M04 chooses separate static hosting; an AI runtime image only from M11.
+- **Two images in Phase 1:** the published PostgreSQL image (used as is; which one is OQ-54) and the backend image. A web image only if M04 chooses separate static hosting; an AI runtime image only from M11, and only for local AI processing (D-100).
 - **Backend image:** multi-stage build (SDK to build, ASP.NET Core runtime to run), non-root user, `.dockerignore` excluding `bin/`, `obj/`, `.env*`, `data/`, `corpora/` and other ignored folders (D-048).
 - **Pinning:** base images by exact tag, and digest where practical. Upgrades are deliberate changes followed by a verification run.
 
@@ -68,7 +78,7 @@ The backend image contains only built application code. Corpora, source files, m
 | PostgreSQL data directory | **Named volume `pgdata`** | Survives rebuilds and `docker compose down`. Not bind-mounted onto NTFS (performance and permission problems through the Windows file-sharing layer) |
 | Original source files | A host directory outside the repository, or a separate volume, mounted into `api` | Content-addressed layout (TEXT_STORAGE_STRATEGY §10). Choice: **[O] OQ-49** |
 | Backups | Host directory outside every volume and outside the Git working tree (or the gitignored `/backups/`) | §8 |
-| AI model cache (M11) | Named volume of `ai-runtime` | Never in Git |
+| AI model cache (M11) | Named volume of `ai-runtime` | Never in Git. Local AI processing only (D-100) |
 
 `docker compose down -v` deletes volumes. It is destructive and needs the owner's explicit confirmation (CLAUDE.md). PostgreSQL major-version upgrades need a dump and restore; the major version is pinned.
 
@@ -90,12 +100,12 @@ The backend image contains only built application code. Corpora, source files, m
 - **Local convenience [O] OQ-50:** the explicit two-step start (`migrate`, then `up`) is recommended because it matches every other environment. If you prefer a single `docker compose up` locally, `migrate` can run as a dependency of `api` (`service_completed_successfully`). That is still a separate, visible step, not API startup.
 - **Shared or production deployments:** a reviewed idempotent script or the same `migrate` command, after a backup (PERSISTENCE_DESIGN §6.3).
 
-**Illustrative excerpt** (documentation only; names and values are placeholders):
+**Illustrative excerpt** (documentation only; names and values are placeholders). Since D-098 the Compose file lives under `backend/`, so its relative paths (build context, Dockerfile, secrets, `.env`) change. The exact file layout is set in blueprint step 6 ([§12.1](M04_IMPLEMENTATION_BLUEPRINT.md#121-implementation-notes)).
 
 ```yaml
 services:
   postgres:
-    image: <pgvector image pinned in M06>
+    image: <PostgreSQL image pinned in step 6 (OQ-54)>
     environment:
       POSTGRES_DB: religiontexts
       POSTGRES_USER: religiontexts_owner
@@ -140,14 +150,46 @@ A volume protects against container recreation, not against deletion, corruption
 
 ## 9. Local development workflow
 
+*Navigation note (2026-11-06):* these are the design-time steps. The commands to use, as built, are kept in [backend/README](../../backend/README.md#commands).
+
 - First run: `docker compose build`, `docker compose up -d postgres`, `docker compose run --rm migrate`, `docker compose up -d`.
 - IDE work: run `postgres` with the development override (`127.0.0.1:5432`), apply migrations with `dotnet run --project ReligionTexts.Api -- migrate` or `dotnet ef database update`, then run the API from the IDE with user secrets.
 - Resetting the database (dropping volumes) is destructive and needs the owner's explicit approval.
-- GPU access for an AI runtime through WSL 2 is checked in M11.
+- GPU access for an AI runtime through WSL 2 is checked in M11. It concerns local AI processing only (§11).
 
-## 10. Future deployment implications
+## 10. Future public deployment **[A] D-099**
 
-- **Same images, different configuration.** A multi-user deployment (D-054) keeps the backend image and a PostgreSQL service (self-hosted from the same image, or a managed PostgreSQL that offers pgvector, verified then).
+- **Target:** a **low-cost virtual machine in Europe**. No hosting provider is selected. No milestone or date is set; Phase 1 stays local-first and initially private (D-054).
+- **It contains:** the ReligionTexts application; PostgreSQL with the published texts and their metadata; provenance, licensing, references and text-version information; published, prepared analysis results once those features exist; user data once Phase 2 accounts exist.
+- **The initial public deployment does not require:** an AI inference runtime or a GPU; embeddings or vector indexes; pgvector; a continuously available connection to the owner's home computer. So `ai-runtime` and the AI model cache (§2, §4) are not part of it.
+- **Same images, different configuration.** It keeps the backend image and a PostgreSQL service in its own container with a data volume (D-083, D-098). The earlier note about a managed PostgreSQL "that offers pgvector" no longer applies, because pgvector is not required. Which PostgreSQL image is used is OQ-54.
 - **Migrations** are a reviewed release step after a backup.
 - **TLS and a reverse proxy** are added for any non-local exposure. The deployment profile switches to `Public`, which changes rights verdicts (PROVENANCE_AND_RIGHTS §9).
-- **Scaling:** if background or AI work hurts API responsiveness, the first step is running the same backend image a second time in a worker mode against the same database. That is a deployment change, not a new project, and it needs a decision record. Kubernetes, Helm, brokers and distributed caches stay excluded (D-092).
+- **Scaling:** if background work hurts API responsiveness, the first step is running the same backend image a second time in a worker mode against the same database. That is a deployment change, not a new project, and it needs a decision record. AI work does not run on the public server (D-100). Kubernetes, Helm, brokers and distributed caches stay excluded (D-092).
+
+## 11. Future local AI processing **[A] D-100** (direction only)
+
+- AI preparation and analysis run **separately on the owner's local computer**, as background or batch work. That is where `ai-runtime`, the model cache and GPU access (§9) belong.
+- Local processing may eventually use **its own storage** for embeddings, intermediate results, job state and model metadata. The technology, the structure and how local processing is hosted are **open (OQ-55)**.
+- Prepared results are eventually **published to the public ReligionTexts database**. The publication protocol is **open (OQ-56)**.
+- **Not designed here, and not created at the current stage:** a publication protocol, a synchronization system, a local AI database, vector storage, a worker framework or additional services. Any later choice needs its own decision record (D-035, D-081, D-085, D-092).
+
+## 12. As implemented in M04 (2026-10-26)
+
+Blueprint step 6 was built in Bridge run 20261026-001. Details are in [M04_IMPLEMENTATION_BLUEPRINT §14.6](M04_IMPLEMENTATION_BLUEPRINT.md#146-docker-commands-and-locations). This section records how the implementation applies R-36; it adds no decision.
+
+- **Files under `backend/` (D-098):**
+  - `docker-compose.yml`: project name `religiontexts`;
+  - `docker-compose.dev.yml`: PostgreSQL on `127.0.0.1:${POSTGRES_DEV_PORT:-55432}`;
+  - `Dockerfile` and `Dockerfile.dockerignore`: build context is the repository root, with an allowlist of `backend/`, `frontend/`, `nuget.config` and the root props files;
+  - `.env.example`. The real `backend/.env` is gitignored.
+- **Services:**
+  - `postgres`: the official `postgres:18` image, pinned by digest (PostgreSQL 18.6; OQ-54 annotated). Volume `pgdata` (`religiontexts_pgdata`) at `/var/lib/postgresql`; `pg_isready` health check; no host port. `pg_trgm` 1.6 and `btree_gist` 1.8 are available and not installed; `vector` is absent (D-099).
+  - `api`: the backend image (`religiontexts-api:local`), which serves the API and the Blazor app on `127.0.0.1:${API_PORT:-8080}`. It runs as a non-root user and has a health check through the image's `probe` verb.
+  - `migrate` and `cli`: the same image under profile `tools`. Only `cli` mounts the original-file store (`${SOURCE_FILES_DIR:-../data/source-files}` → `/data/source-files`).
+- **Migrations:** applied only by `docker compose --profile tools run --rm migrate`. The API never migrates. `/health/ready` answers 503 with the pending migrations until they are applied. This was observed on a fresh disposable database.
+- **Verified on 2026-10-26:**
+  - services healthy;
+  - data kept across `docker compose down` and `up` (without `-v`);
+  - a fresh-database migration in a disposable Compose project (`religiontexts-verify`), removed afterwards.
+- **Not built:** backups and a restore drill (§8), separate DDL and DML roles (OQ-50), HTTPS. None of them is needed for local, loopback-only use.

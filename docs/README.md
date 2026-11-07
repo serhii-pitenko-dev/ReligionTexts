@@ -1,0 +1,223 @@
+# Documentation map — ReligionTexts
+
+**Created:** 2026-11-06, in the documentation reorganization (Bridge run 20261106-002) · **Updated:** 2026-11-07 · Related: [Project README](../README.md) · [Status](STATUS.md) · [Decision register](DECISIONS.md)
+
+This page says where each kind of information is kept, what to read before a task, how to tell a document's lifecycle from the authority of what it says, and how local IDs are cited. It accounts for every Markdown file in the repository: the 60 existing files and the 4 added on 2026-11-06. It makes no decision and changes no status.
+
+> **Reorganization note (2026-11-07).** The documentation was reorganized on 2026-11-06 and 2026-11-07 (Bridge run 20261106-002) so that each kind of information has one home (§1) and the other documents link to it. Historical records gained only dated navigation notes. The implementation was independently reviewed and accepted as complete within the approved documentation-only scope on 2026-11-07. Known disagreements between documents, and superseded historical wording, are listed in [STATUS §5](STATUS.md#5-known-discrepancies-between-documents), and the decision register's process entry is in its [change log](DECISIONS.md#3-change-log).
+
+## 1. Where each kind of information is kept
+
+| To find… | Read | Note |
+|---|---|---|
+| What the owner decided, and why | [DECISIONS](DECISIONS.md): the index of all 103 D-IDs and the full records of the 66 non-architectural decisions. [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md): the full records of the 37 architectural decisions | IDs never change. Only the owner approves a decision |
+| Recommendations (proposals; not owner decisions) | [DECISIONS §2.1](DECISIONS.md#21-provisional-recommendations-not-approved) for the R-IDs. Unregistered [R] proposals stay where they are written | Not binding. A recommendation becomes a decision only when the owner approves it |
+| Delegated defaults (not owner decisions) | [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions): one list, pointing to the record of each | In force within its delegated scope until the owner confirms or changes it. Never an owner decision |
+| Choices that have no decision record | [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record): one list, pointing to the source of each | Each keeps the standing its source gives it. Recording one as a decision is the owner's step |
+| What is unresolved | [OPEN_QUESTIONS](OPEN_QUESTIONS.md): open questions OQ, and the tensions found in the brief (§4) | A question closes only on a recorded basis |
+| What the product is for | [PRODUCT_VISION](PRODUCT_VISION.md) | |
+| What the system must do, and how a result is judged | [REQUIREMENTS](REQUIREMENTS.md) and [USER_JOURNEYS](USER_JOURNEYS.md) | An approved requirement can carry proposed [R] details; the marker applies to the part |
+| The plan: milestones, order, scope and criteria | [ROADMAP](ROADMAP.md) | |
+| Where things stand now, and what is still open | [STATUS](STATUS.md) | No task history |
+| Whether M05 was accepted | [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md) | Outcome evidence of 2026-11-05 |
+| What a domain concept means | [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) | English concepts only |
+| How a UI term is rendered in en/uk/ru | [TERMINOLOGY](TERMINOLOGY.md) | Every term is provisional (D-075) |
+| UI rules: design, typography, accessibility, behaviour, localization mechanics, date patterns | [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md) | |
+| Technical constraints at a glance | [TECHNICAL_CONSTRAINTS](TECHNICAL_CONSTRAINTS.md) | A summary that points to D, R and OQ records |
+| How the system is designed | The documents in [§2.3](#23-architecture-designs-8-files) | A design explains a decision; the decision itself is recorded in the registers |
+| How the backend or frontend is built, run and checked now | [backend/README](../backend/README.md), [frontend/README](../frontend/README.md) | As built, with dated observations |
+| Rules for an agent working in the repository | [CLAUDE.md](../CLAUDE.md), [backend/CLAUDE.md](../backend/CLAUDE.md), [frontend/CLAUDE.md](../frontend/CLAUDE.md) | Rules give their decision IDs where one exists |
+| Sources, rights and the target corpus | [SOURCE_CATALOG](research/SOURCE_CATALOG.md), [INITIAL_CORPUS](research/INITIAL_CORPUS.md), [RIGHTS_EVALUATION_TEMPLATE](research/RIGHTS_EVALUATION_TEMPLATE.md); the dated research behind them in [§2.4](#24-research-and-sources-15-files) | Findings keep their verification dates |
+| A demonstration sample or a shipped font | Its [manifest](#25-demonstration-samples-fonts-and-a-source-copy-9-files), and [fonts/README](fonts/README.md) | Provenance, rights, checksums and limits |
+| What was done and checked in M05 | The M05 history in [§2.6](#26-m05-history-5-files) | Dated; not rewritten |
+| Stored source and evidence files | `docs/demo-samples/*/source/` and `data/verification/` | Byte-frozen |
+
+## 2. Every file and its responsibility
+
+Paths are relative to the repository root. **Lifecycle** is defined in [§3](#3-lifecycle-and-authority). ★ marks the files added on 2026-11-06.
+
+### 2.1 Entry points and the applications (6 files)
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`README.md`](../README.md) | The project's purpose, a short entry point, and links to status, documentation and running the app | Current |
+| [`CLAUDE.md`](../CLAUDE.md) | Standing instructions for the agent: rules, constraints and what to read first | Current |
+| [`backend/README.md`](../backend/README.md) | The backend as built: projects, configuration, commands, Docker, and dated environment observations | Current |
+| [`backend/CLAUDE.md`](../backend/CLAUDE.md) | Additional rules for backend work | Current |
+| [`frontend/README.md`](../frontend/README.md) | The frontend as built: structure, behaviour, commands, editorial content and known gaps | Current |
+| [`frontend/CLAUDE.md`](../frontend/CLAUDE.md) | Additional rules for frontend work | Current |
+
+### 2.2 Product, requirements and project records (12 files)
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`docs/README.md`](README.md) ★ | This map: where information is kept, reading paths, lifecycle and authority, local IDs | Current |
+| [`docs/STATUS.md`](STATUS.md) ★ | The short current state of milestones, open follow-ups and known discrepancies, with links; no task history | Current |
+| [`docs/TERMINOLOGY.md`](TERMINOLOGY.md) ★ | The working register of UI terms in en/uk/ru: applied form, proposed forms, review status and open questions | Current |
+| [`docs/PRODUCT_VISION.md`](PRODUCT_VISION.md) | The product's mission, audiences, pillars and boundaries | Current |
+| [`docs/REQUIREMENTS.md`](REQUIREMENTS.md) | Requirements with permanent IDs, assumptions and acceptance criteria | Current; its review notes (§21–§27) are dated change history |
+| [`docs/USER_JOURNEYS.md`](USER_JOURNEYS.md) | User journeys J-01–J-24 and the requirements they exercise | Current |
+| [`docs/DOMAIN_GLOSSARY.md`](DOMAIN_GLOSSARY.md) | What the domain concepts mean and how they differ | Current; its §4 table of M03 recommendations is history |
+| [`docs/UI_UX_GUIDELINES.md`](UI_UX_GUIDELINES.md) | UI rules: design, typography, accessibility, localization mechanics and date formats, behaviour | Current |
+| [`docs/TECHNICAL_CONSTRAINTS.md`](TECHNICAL_CONSTRAINTS.md) | A short overview of technical constraints, pointing to decisions, recommendations and questions | Current |
+| [`docs/DECISIONS.md`](DECISIONS.md) | The index of all D-IDs and the non-architectural decision records; the recommendations and the delegated defaults, kept apart and not owner decisions; the list of choices without a decision record; the change log | Current |
+| [`docs/OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) | Open questions, the tensions in the brief, and the basis on which each was resolved | Current; the dated log in §1 and the planning lists in §2.1–§2.3 are history |
+| [`docs/ROADMAP.md`](ROADMAP.md) | Milestones, dependencies, order, scope and completion criteria | Current; its dated milestone status entries are history, and the current state is in STATUS |
+
+### 2.3 Architecture designs (8 files)
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`docs/architecture/ARCHITECTURE_DECISIONS.md`](architecture/ARCHITECTURE_DECISIONS.md) ★ | The full records of the 37 architectural owner decisions, with their IDs, text, rationale, status and source | Current |
+| [`docs/architecture/DOMAIN_MODEL.md`](architecture/DOMAIN_MODEL.md) | The domain model: entities, relationships and invariants | Current |
+| [`docs/architecture/ONION_CQRS_MODULES.md`](architecture/ONION_CQRS_MODULES.md) | Projects, dependencies, logical areas, CQRS and the Mediator | Current; its account of the first M03 design is history |
+| [`docs/architecture/PERSISTENCE_DESIGN.md`](architecture/PERSISTENCE_DESIGN.md) | How the model maps to PostgreSQL and EF Core: keys, migrations, data access | Current |
+| [`docs/architecture/TEXT_STORAGE_STRATEGY.md`](architecture/TEXT_STORAGE_STRATEGY.md) | Original text, structural markup, derived layers, segments, identifiers and reading | Current |
+| [`docs/architecture/PROVENANCE_AND_RIGHTS.md`](architecture/PROVENANCE_AND_RIGHTS.md) | The provenance and rights model, how permissions are enforced, and the implemented `russyn` example (§10) | Current |
+| [`docs/architecture/DOCKER_DEPLOYMENT.md`](architecture/DOCKER_DEPLOYMENT.md) | Deployment topology and design, storage and recovery; dated implementation notes. The current commands are in backend/README | Current design with dated history |
+| [`docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md`](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) | The owner-approved M04 implementation baseline of the first vertical slice, and the history of its implementation | Historical narrative; the approval it records stands |
+
+### 2.4 Research and sources (15 files)
+
+Eleven files are **dated** research: findings as of their date, or in one case the M02 handoff. [LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md) is a **dated assessment** too, but the class codes that its legend defines (§2) are the vocabulary still in use. Three are **current registers** that later work keeps up to date: the corpus target, the rights-evaluation procedure and the source catalogue. Listing a file here, or keeping a register current, does not re-verify its findings: each finding keeps its own verification date.
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`docs/research/INITIAL_CORPUS.md`](research/INITIAL_CORPUS.md) | The owner-approved MVP corpus target (D-097), the roles of its datasets and their readiness. Not an import authorization | Current register |
+| [`docs/research/RIGHTS_EVALUATION_TEMPLATE.md`](research/RIGHTS_EVALUATION_TEMPLATE.md) | The procedure and checklist for evaluating a source's rights before ingestion | Current procedure |
+| [`docs/research/SOURCE_CATALOG.md`](research/SOURCE_CATALOG.md) | The consolidated register of the sources considered, pointing to the detailed records; every row keeps its own verification date | Current register |
+| [`docs/research/BUDDHIST_CHRONOLOGY.md`](research/BUDDHIST_CHRONOLOGY.md) | Dates of Buddhist works, witnesses, translations and editions, with event type and uncertainty | Dated research (2026-10-23) |
+| [`docs/research/BUDDHIST_PARALLELS.md`](research/BUDDHIST_PARALLELS.md) | Sources of Buddhist parallels, the correspondences and differences of specific pairs, and the limits of comparison. Its recommended dataset is superseded as the target by INITIAL_CORPUS | Dated research (2026-10-23) |
+| [`docs/research/BUDDHIST_SOURCES.md`](research/BUDDHIST_SOURCES.md) | Detailed records BS-xx of Buddhist sources: access, formats and limits. The detail behind SOURCE_CATALOG | Dated research (2026-10-23) |
+| [`docs/research/CHRISTIAN_SOURCES.md`](research/CHRISTIAN_SOURCES.md) | Detailed records S-xx of Christian sources: access, formats and limits. The detail behind SOURCE_CATALOG | Dated research (2026-10-22) |
+| [`docs/research/CHRISTIAN_VARIANTS.md`](research/CHRISTIAN_VARIANTS.md) | The evidence for the variants of John 7:53–8:11 and Mark 16:9–20, including witness readings. Its corpus plan does not replace INITIAL_CORPUS | Dated research (2026-10-22) |
+| [`docs/research/CHRISTIAN_WITNESSES.md`](research/CHRISTIAN_WITNESSES.md) | The ancient Gospel witnesses and the availability of their transcriptions | Dated research (2026-10-22) |
+| [`docs/research/DOMAIN_IMPLICATIONS.md`](research/DOMAIN_IMPLICATIONS.md) | The M02 findings handed to modelling: which distinctions the data requires. DOMAIN_MODEL and the decisions supersede it in force | Historical narrative (M02 handoff) |
+| [`docs/research/HISTORICAL_CHRONOLOGY.md`](research/HISTORICAL_CHRONOLOGY.md) | The consolidated chronology of Christianity and Buddhism, with kinds of date and links to the detail | Dated research (2026-10-23) |
+| [`docs/research/LANGUAGE_COVERAGE.md`](research/LANGUAGE_COVERAGE.md) | Which originals and published translations exist, by language, and the gaps. Not the content of the local database | Dated research (2026-10-23) |
+| [`docs/research/LICENSING_ASSESSMENT.md`](research/LICENSING_ASSESSMENT.md) | The rights reading of specific datasets (the C/B matrix) and its open conditions; defines the class codes used elsewhere. Not an owner authorization or a legal determination | Dated assessment (2026-10-23); its class codes are current vocabulary |
+| [`docs/research/SOURCE_FORMAT_ANALYSIS.md`](research/SOURCE_FORMAT_ANALYSIS.md) | Observed formats, encodings, markup, locators and conversion limits, for future adapters. Not an importer | Dated research (2026-10-23) |
+| [`docs/research/TEXTUAL_VARIANTS_CASE_STUDIES.md`](research/TEXTUAL_VARIANTS_CASE_STUDIES.md) | Two consolidated case studies of text comparison and the limits of what they allow to be concluded, pointing to the detailed evidence | Dated research (2026-10-23) |
+
+### 2.5 Demonstration samples, fonts and a source copy (9 files)
+
+Each manifest is a provenance record of a stored source, a specification of a UI demonstration, or both. Five samples keep their unmodified source files in a `source/` folder with a `SHA256SUMS` file: classical-chinese, coptic, fragmentary-greek, hebrew and witness-attestation. gospel-parallel and timeline have no `source/` folder. The demonstrations are isolated from the catalogue and the reader, and labelled as demonstration data.
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`docs/demo-samples/classical-chinese/MANIFEST.md`](demo-samples/classical-chinese/MANIFEST.md) | Provenance and fidelity of the Chinese Wikisource sample, its script and character forms, its font, and the limits of the specimen | Current |
+| [`docs/demo-samples/coptic/MANIFEST.md`](demo-samples/coptic/MANIFEST.md) | Provenance of the Coptic SCRIPTORIUM sample, its combining characters, its font, and the limits of the specimen | Current |
+| [`docs/demo-samples/fragmentary-greek/MANIFEST.md`](demo-samples/fragmentary-greek/MANIFEST.md) | The Greek papyrus transcription and the evidential meaning of its lacunae, corrections and other markings | Current |
+| [`docs/demo-samples/gospel-parallel/MANIFEST.md`](demo-samples/gospel-parallel/MANIFEST.md) | One cited pair of Gospel references and its isolated demonstration. A demonstration, not a corpus relationship | Current |
+| [`docs/demo-samples/hebrew/MANIFEST.md`](demo-samples/hebrew/MANIFEST.md) | The exact bytes of the pointed Hebrew sample, character order, RTL, its font and its limits. Never Unicode-normalized | Current |
+| [`docs/demo-samples/timeline/MANIFEST.md`](demo-samples/timeline/MANIFEST.md) | One dated object, the basis of its date, the year numbering, and the timeline demonstration. Its status lines predate the later reviews, and dated notes (2026-11-07) point to the acceptance evidence | Current |
+| [`docs/demo-samples/witness-attestation/MANIFEST.md`](demo-samples/witness-attestation/MANIFEST.md) | One witness of its own text, the basis of its line statuses, and the comparisons it does not support | Current |
+| [`docs/demo-samples/witness-attestation/source/idp.data-README.md`](demo-samples/witness-attestation/source/idp.data-README.md) | A stored external copy of the papyri/idp.data licence information | Byte-frozen evidence |
+| [`docs/fonts/README.md`](fonts/README.md) | The register of shipped fonts: versions, origin, licences, checksums, use and limits. General typography rules stay in UI_UX_GUIDELINES | Current |
+
+### 2.6 M05 history (5 files)
+
+Read [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md) first: it records the outcome and supersedes earlier pending-review wording in the others.
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`docs/M05_FINAL_REVIEW.md`](M05_FINAL_REVIEW.md) | The final acceptance of M05 within the approved scope, and its limits (2026-11-05) | Historical narrative; outcome evidence |
+| [`docs/M05_ACCEPTANCE_REPORT.md`](M05_ACCEPTANCE_REPORT.md) | Each M05 criterion mapped to its checks and evidence at hand-over | Historical narrative |
+| [`docs/M05_HANDOFF.md`](M05_HANDOFF.md) | The hand-over of M05's state, decisions and limits | Historical narrative |
+| [`docs/M05_PROGRESS.md`](M05_PROGRESS.md) | M05 tasks and reviews, checks, editorial sources, findings and evidence | Historical narrative |
+| [`docs/M05_TERMINOLOGY_REVIEW.md`](M05_TERMINOLOGY_REVIEW.md) | The snapshot of terms and audit results of M05 (tasks 049–050) | Historical narrative; the working register is TERMINOLOGY |
+
+### 2.7 Local evidence (9 files)
+
+All under `data/verification/20261027-001/`. The folder is gitignored, so it exists only in this working tree. Its files are byte-frozen copies kept as evidence and are never project instructions. Three of them hold relative links that do not resolve (8 links in all), which is part of the recorded baseline and is never repaired.
+
+| File under the prefix | Content | Lifecycle |
+|---|---|---|
+| `task-010/sources/idp.data-README.md` | An external copy of the papyri/idp.data licence information | Byte-frozen evidence |
+| `task-013/source-fetch/corpora-README.at-6fb5145.md` | An external copy of the Coptic SCRIPTORIUM description and licences, at that revision | Byte-frozen evidence |
+| `task-015/font-source/google-fonts-upstream_info.md` | Stored external metadata of Noto Sans Coptic | Byte-frozen evidence |
+| `task-019/font-source/gf-upstream_info.md` | Stored external metadata of Noto Serif TC | Byte-frozen evidence |
+| `task-019/font-source/meta/Serif-README.md` | The external description of the Noto Serif CJK distributions | Byte-frozen evidence |
+| `task-019/font-source/meta/Serif-NEWS.md` | The external release notes of the font | Byte-frozen evidence |
+| `task-020/source-meta/pby-README.md` | Project Ben-Yehuda's stored statement on distributing its texts | Byte-frozen evidence |
+| `task-021/checks/MANIFEST-before-task021.md` | A snapshot of the Hebrew manifest before its correction, for comparison | Byte-frozen evidence |
+| `task-042/screenshots/OUTPUT_INDEX.md` | The index of the 90 screenshots of one build, with relative links | Byte-frozen evidence |
+
+## 3. Lifecycle and authority
+
+These are two independent things. A document's **lifecycle** says how it is maintained. The **authority** of a statement says who decided it. A historical document can record a decision that still stands, and a current document can contain a proposal.
+
+**Lifecycle** (of a document, or of a section where a document is mixed):
+- **Current:** kept up to date and edited in place.
+- **Historical narrative:** records what was done and checked at a time. The body is kept as written; only dated navigation notes are added. Superseded claims are not silently rewritten.
+- **Byte-frozen evidence:** stored source or evidence files. Never edited, normalized or re-encoded, and checked by SHA-256.
+
+**Authority** (of a statement or record):
+
+| Authority | Meaning | Usual marker |
+|---|---|---|
+| Owner decision | Decided by the owner | A D-ID; "Approved" or [A] |
+| Owner scope instruction | An owner instruction for one run or milestone, such as the exclusion of screen-reader validation from M05 on 2026-11-01 | The dated instruction in the run's records |
+| Review-accepted | Accepted by an independent review within its stated scope. Not an owner approval | The review's record |
+| Delegated default | A working choice that the owner delegated to the implementer within a stated scope. In force within that scope until the owner confirms or changes it. Not an owner decision | Listed in [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions), which points to the record that marks it [R] or "delegated" |
+| Proposed | A recommendation. Not binding; it becomes an owner decision only when the owner approves it | An R-ID ([DECISIONS §2.1](DECISIONS.md#21-provisional-recommendations-not-approved)), or [R] |
+| Open | Unresolved | An OQ-ID, or [O] |
+| Superseded or withdrawn | Replaced or withdrawn; kept for the record | The superseding record |
+
+- A review acceptance is never written as an approval, and a delegated default never as a decision.
+- The [R] marker alone does not separate a proposal from a delegated default: the M05 records mark delegated defaults [R] too. [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions) lists the recorded delegations.
+- Worker evidence (the implementer's own checks) and an independent review are reported separately.
+- A finding in a current register keeps its verification date. Being current does not mean it was re-verified.
+- The root README's status vocabulary maps onto this: *Approved* is an owner decision, *Recommended* is proposed, *Open* is open.
+
+## 4. Reading paths
+
+Read the general entry first, then the path for the task. Inspect the code before planning any change.
+
+- **Every task:** the [project README](../README.md), [CLAUDE.md](../CLAUDE.md) and [STATUS](STATUS.md).
+- **Scope or planning:** [ROADMAP](ROADMAP.md), [REQUIREMENTS](REQUIREMENTS.md), [USER_JOURNEYS](USER_JOURNEYS.md), [PRODUCT_VISION](PRODUCT_VISION.md), [DECISIONS](DECISIONS.md), [OPEN_QUESTIONS](OPEN_QUESTIONS.md).
+- **Backend:** [backend/README](../backend/README.md) and [backend/CLAUDE.md](../backend/CLAUDE.md); [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md); the [M04 blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) and the architecture designs that apply ([§2.3](#23-architecture-designs-8-files)).
+- **Frontend or UI:** [frontend/README](../frontend/README.md) and [frontend/CLAUDE.md](../frontend/CLAUDE.md); [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md); [TERMINOLOGY](TERMINOLOGY.md) for any visible text.
+- **Localization and terms:** [TERMINOLOGY](TERMINOLOGY.md), [UI_UX §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization), the L10N requirements in [REQUIREMENTS §16](REQUIREMENTS.md), and [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) for meanings.
+- **Sources, rights or import:** [INITIAL_CORPUS](research/INITIAL_CORPUS.md), [SOURCE_CATALOG](research/SOURCE_CATALOG.md), [RIGHTS_EVALUATION_TEMPLATE](research/RIGHTS_EVALUATION_TEMPLATE.md), [LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md), [PROVENANCE_AND_RIGHTS](architecture/PROVENANCE_AND_RIGHTS.md), then the dated research that applies.
+- **A demonstration sample or a font:** that sample's manifest, [fonts/README](fonts/README.md) and [UI_UX §4](UI_UX_GUIDELINES.md#4-typography).
+- **A question about M05:** [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md), then [M05_ACCEPTANCE_REPORT](M05_ACCEPTANCE_REPORT.md), [M05_HANDOFF](M05_HANDOFF.md) and [M05_PROGRESS](M05_PROGRESS.md).
+- **Documentation work:** this map, [STATUS](STATUS.md) and the [rules of the decision register](DECISIONS.md#rules).
+
+## 5. IDs and how to cite them
+
+**Project-wide IDs.** These are unique in the project and are cited as they are.
+
+| IDs | What they are | Defined in |
+|---|---|---|
+| D-001–D-103 | Owner decisions | [DECISIONS](DECISIONS.md) (index); 37 records in [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md) |
+| R-01–R-39 | Recommendations, not owner decisions | [DECISIONS §2.1](DECISIONS.md#21-provisional-recommendations-not-approved) |
+| OQ-01–OQ-57 | Open questions | [OPEN_QUESTIONS §3](OPEN_QUESTIONS.md) |
+| T-01–T-27 | Tensions found in the brief | [OPEN_QUESTIONS §4](OPEN_QUESTIONS.md#4-tensions-found-in-the-brief-and-how-the-documents-resolve-them) |
+| INT, LIB, TXH, TRA, IMP, SRCH, TL, RDR, CAI, RA, INF, DATA, UX, L10N, CLP, SEC, USR (for example LIB-01) | Requirements, by area | [REQUIREMENTS](REQUIREMENTS.md) |
+| A-01–A-09 | Assumptions | [REQUIREMENTS §2](REQUIREMENTS.md) |
+| J-01–J-24 | User journeys | [USER_JOURNEYS](USER_JOURNEYS.md) |
+| M01–M17 | Milestones | [ROADMAP](ROADMAP.md) |
+| I-01–I-17, W-01–W-12 | Domain invariants; weaknesses found during validation | [DOMAIN_MODEL §7](architecture/DOMAIN_MODEL.md#7-domain-invariants-consolidated), [§13](architecture/DOMAIN_MODEL.md#13-weaknesses-found-during-validation-and-refinements-made) |
+| S-01–S-19, BS-01–BS-33 | Christian and Buddhist source records | [CHRISTIAN_SOURCES](research/CHRISTIAN_SOURCES.md), [BUDDHIST_SOURCES](research/BUDDHIST_SOURCES.md), [SOURCE_CATALOG](research/SOURCE_CATALOG.md) |
+| IC-* (for example IC-C1) | Initial-corpus dataset records | [INITIAL_CORPUS](research/INITIAL_CORPUS.md) |
+| §n.n, P01A, P03A, OD-SC, OD-SM, OD-DB, OD-RT and the other codes in a decision's Source | Where a decision came from | [DECISIONS, Rules](DECISIONS.md#rules) |
+
+**Local IDs.** These are numbered inside one document, and the same label can mean different things in different documents. Cited outside their document, they are qualified by it.
+
+| Local IDs | Document | Cite as |
+|---|---|---|
+| B1, D1–D6, F1–F7, G1–G9, K1–K3, L1–L3, V1–V4 (with V3a, V3b), the I items (such as I1a, I1b), and the O and R items | M05 findings and scope questions ([M05_PROGRESS](M05_PROGRESS.md), [M05_ACCEPTANCE_REPORT](M05_ACCEPTANCE_REPORT.md)) | "M05 §6.3 D2", "M05 B1" |
+| T1–T10 | M05 terminology questions ([TERMINOLOGY §5](TERMINOLOGY.md#5-questions-and-inconsistencies-for-the-reviewer)) | "M05 terminology T3" |
+| T1, T2 of task 045 | M05 findings on short passages and note markers ([M05_PROGRESS §2.41](M05_PROGRESS.md#241-short-passages-and-note-markers-run-20261027-001-task-045)) | "M05 §2.41 T1" |
+| D1–D5 | Documented textual differences of a Buddhist pair ([BUDDHIST_PARALLELS](research/BUDDHIST_PARALLELS.md)) | "BUDDHIST_PARALLELS D3" |
+| C and B rows (for example C7, B1); the class codes VS, CS, RC, EX, NS, IE | The dataset matrix and classes of [LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md#3-summary-matrix) | "LICENSING_ASSESSMENT C7" |
+| A1…, B-10–B-12 and similar row codes | Tables inside individual research documents | The document's name and the code |
+
+Do not cite a bare local ID such as "T3", "D2" or "B1" outside its document: T3 could be a terminology question or a tension (T-03), D2 a scope question or a decision (D-002), and B1 an M05 blocker or a licensing row.
+
+## 6. Keeping this map current
+
+- A new Markdown file gets a row in §2 in the same change, with its responsibility and lifecycle.
+- A file that moves or splits keeps its old path or leaves a pointer, because Bridge task records and historical sections cite the old paths.
+- One kind of information has one home (§1). Other documents link to it rather than repeat it.

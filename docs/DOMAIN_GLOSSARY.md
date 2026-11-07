@@ -1,6 +1,6 @@
 # Domain Glossary — ReligionTexts
 
-**Status:** v1.4 (M03 terms added; updated for "Simplify the Monolith") · **Last updated:** 2026-10-23
+**Status:** v1.5 (2026-11-07, documentation reorganization: the §3.13 heading, dated notes in §3.13 and §4, a cross-reference in §3.6 to the eligibility classes, and the UI wording pointed to TERMINOLOGY; no definition changed) · v1.4 (M03 terms added; updated for "Simplify the Monolith"; 2026-10-23) · **Last updated:** 2026-11-07
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [DECISIONS](DECISIONS.md)
 
 ## 1. Purpose and conventions
@@ -9,7 +9,7 @@ This glossary defines the shared vocabulary for requirements, design, code and U
 
 - *(Proposed term)* marks vocabulary introduced in M01 for clarity. It needs owner confirmation (R-06).
 - Examples illustrate concepts only. They are not a commitment to import any particular source. Some examples come from traditions scheduled for Phase 2 (Judaism, Hinduism; D-061). The Phase 1 corpus is Christianity and Buddhism (D-059).
-- UI wording for these terms in English, Ukrainian and Russian is in [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md).
+- UI wording for these terms in English, Ukrainian and Russian is in [TERMINOLOGY](TERMINOLOGY.md), the working register, in which no term is approved yet. The localization mechanics are in [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization).
 
 ## 2. Concept map (simplified)
 
@@ -203,6 +203,8 @@ Earliest surviving manuscript ≠ composition date. The timeline keeps the two v
 
 **Rights Evaluation.** The documented assessment, made **before ingestion** (D-028), of whether a source may be stored, displayed, redistributed, or used for derived data such as embeddings. Possible outcomes: *permitted*, *permitted with conditions*, *private research use only*, *not permitted*.
 
+> *Cross-reference (2026-11-07):* recorded evaluations classify a source with the eligibility classes of [LICENSING_ASSESSMENT §2](research/LICENSING_ASSESSMENT.md#2-legend): **VS** verified suitable under stated conditions, **CS** conditionally suitable, **RC** requires clarification or permission, **EX** excluded by owner decision, **NS** not suitable and **IE** insufficient evidence. The outcome part of the [rights evaluation template](research/RIGHTS_EVALUATION_TEMPLATE.md#2-record) and the Class column of the [source catalogue](research/SOURCE_CATALOG.md) use the same codes. The four outcome words above are not mapped one to one onto these classes, and this note defines no such mapping.
+
 ### 3.7 Language, script and linguistic analysis
 
 **Language (language tag).** Identified by a **BCP 47** tag. Examples:
@@ -379,7 +381,15 @@ Both are expressed in the work's reference scheme. How they map to statuses is p
 
 **External Archive Link.** A link from a witness record to an external archive's page, for verification. The app itself shows no manuscript images in Phases 1–3 (D-066).
 
-### 3.13 Terms introduced in M03 *(proposed, R-20–R-30)*
+<a id="313-terms-introduced-in-m03-proposed-r-20r-30"></a><a id="313-terms-introduced-in-m03-proposed-r-20%E2%80%93r-30"></a>
+
+### 3.13 Terms introduced in M03
+
+> *Dated note (2026-11-07).* Until then this heading read "Terms introduced in M03 *(proposed, R-20–R-30)*"; its old link targets are kept above. That label no longer fits every term below, because several of the concepts now rest on owner decisions. The definitions are unchanged, and each term keeps its *(Proposed term)* marker, which concerns its name (§1). Of R-20–R-30, owner decisions superseded R-20, R-21, R-22, R-26, R-28 and R-29; R-23, R-24, R-25, R-27 and R-30 are still recommendations ([DECISIONS §2.1](DECISIONS.md#21-provisional-recommendations-not-approved)).
+>
+> - **Resting on owner decisions:** the nine uses that a *Usage Decision* assesses (D-084, D-094); *provisional* as the label of unreviewed inferred findings (D-095); counts per text version and *reading layer* (D-096); business modules as folders and namespaces inside the five projects, which a *Logical Area* names (D-085, D-086); `text` for ordinary segments and `jsonb` where structured source content requires it, the storage behind a *Projection* (D-091); owner-approved decisions kept apart from licence conditions, as a *Usage Authorization* records them (D-084); and rights enforced by explicit application policies, permissions recomputed synchronously when practical and unknown rights denied, which *Effective Usage* computes (D-090, D-093).
+> - **Still proposed** (M03 recommendations, not owner decisions): the list of logical areas (R-31); the review states of inferred findings (R-38); a segment's `text` as the rendering of the default reading layer (R-34); the three coverage concepts, *Transcription Coverage* among them (R-25); the rights entities and the table of verdicts (R-35); and date claims on publications (R-30). *Publication*, *Translation (lineage)* and *Siglum* are terms of the M03 domain design ([DOMAIN_MODEL](architecture/DOMAIN_MODEL.md)); no decision adopts them, although D-091 keeps translation editions and their revision histories in the domain.
+> - Whether the owner's approval of the simplified M03 foundation also signed off these recommendations is unconfirmed ([STATUS §5](STATUS.md#5-known-discrepancies-between-documents), item 1).
 
 **Publication** *(Proposed term)*. A bibliographic edition or translation edition as a whole, which may contain many works: SBLGNT (2010), the CBETA digital edition of the Taishō, an eBible translation package. A text version is "work W in publication P". Publications are linked by *revision of*, *reprint of*, *digitization of* and *derived from*.
 
@@ -404,6 +414,8 @@ Both are expressed in the work's reference scheme. How they map to statuses is p
 **Effective Usage** *(Proposed term)*. The computed verdict for a dataset, a use and the deployment profile. Jobs and queries use it to keep restricted material out of storage, search, embeddings and AI analysis.
 
 ## 4. Which concepts remain independent (recommendations for M03)
+
+> *Dated note (2026-11-07):* this section is history: the recommendations made for M03 before its design, with the outcome note below. The current model is [DOMAIN_MODEL](architecture/DOMAIN_MODEL.md), with the decisions and recommendations it links; the outcome note names the two rows that the M03 design changed.
 
 *M03 outcome (Prompt 03A):* the recommendations below are adopted in the M03 design, with two refinements: parallel discourses are modelled as separate works linked by evidence-backed relations (R-24), and source-attested relations and AI relationship results are **separate aggregates** that share value objects, instead of one shared relationship core ([DOMAIN_MODEL §5.6](architecture/DOMAIN_MODEL.md)).
 

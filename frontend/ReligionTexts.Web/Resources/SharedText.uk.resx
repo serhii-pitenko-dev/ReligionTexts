@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.en" xml:space="preserve"><value>Англійська</value></data>
+  <data name="Language.uk" xml:space="preserve"><value>Українська</value></data>
+  <data name="Language.ru" xml:space="preserve"><value>Російська</value></data>
+  <data name="Language.Badge" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="TitleLanguage" xml:space="preserve"><value>Назва мовою: {0}</value></data>
+  <data name="TitleOrigin.Editorial" xml:space="preserve"><value>Редакційна назва, не з джерела</value></data>
+  <data name="Kind.Translation" xml:space="preserve"><value>Переклад</value></data>
+  <data name="Kind.Edition" xml:space="preserve"><value>Видання</value></data>
+  <data name="Chapters.One" xml:space="preserve"><value>{0} розділ</value></data>
+  <data name="Chapters.Few" xml:space="preserve"><value>{0} розділи</value></data>
+  <data name="Chapters.Many" xml:space="preserve"><value>{0} розділів</value></data>
+  <data name="Chapters.Other" xml:space="preserve"><value>{0} розділу</value></data>
+  <data name="Verses.One" xml:space="preserve"><value>{0} вірш</value></data>
+  <data name="Verses.Few" xml:space="preserve"><value>{0} вірші</value></data>
+  <data name="Verses.Many" xml:space="preserve"><value>{0} віршів</value></data>
+  <data name="Verses.Other" xml:space="preserve"><value>{0} вірша</value></data>
+  <data name="Use.LocalStorage" xml:space="preserve"><value>Локальне зберігання</value></data>
+  <data name="Use.PrivateReading" xml:space="preserve"><value>Приватне читання</value></data>
+  <data name="Use.PublicDisplay" xml:space="preserve"><value>Публічний показ</value></data>
+  <data name="Use.Redistribution" xml:space="preserve"><value>Поширення</value></data>
+  <data name="Use.LexicalIndexing" xml:space="preserve"><value>Індексування для пошуку</value></data>
+  <data name="Use.Embeddings" xml:space="preserve"><value>Векторні представлення</value></data>
+  <data name="Use.LlmInference" xml:space="preserve"><value>ШІ-аналіз</value></data>
+  <data name="Use.ModelTraining" xml:space="preserve"><value>Навчання моделей</value></data>
+  <data name="Use.CommercialUse" xml:space="preserve"><value>Комерційне використання</value></data>
+  <data name="Classification.VerifiedSuitable" xml:space="preserve"><value>Перевірено: придатне</value></data>
+  <data name="Classification.ConditionallySuitable" xml:space="preserve"><value>Придатне за умов</value></data>
+  <data name="Classification.RequiresClarification" xml:space="preserve"><value>Потребує з’ясування</value></data>
+  <data name="Classification.Excluded" xml:space="preserve"><value>Виключено</value></data>
+  <data name="Classification.NotSuitable" xml:space="preserve"><value>Непридатне</value></data>
+  <data name="Classification.InsufficientEvidence" xml:space="preserve"><value>Недостатньо даних</value></data>
+  <data name="Anchor.LastModified" xml:space="preserve"><value>Last-Modified</value></data>
+  <data name="Anchor.CommitSha" xml:space="preserve"><value>коміт</value></data>
+  <data name="Anchor.Release" xml:space="preserve"><value>реліз</value></data>
+  <data name="Anchor.PackageDate" xml:space="preserve"><value>дата пакета</value></data>
+  <data name="Works.One" xml:space="preserve"><value>{0} твір</value></data>
+  <data name="Works.Few" xml:space="preserve"><value>{0} твори</value></data>
+  <data name="Works.Many" xml:space="preserve"><value>{0} творів</value></data>
+  <data name="Works.Other" xml:space="preserve"><value>{0} твору</value></data>
+  <data name="TextVersions.One" xml:space="preserve"><value>{0} версія тексту</value></data>
+  <data name="TextVersions.Few" xml:space="preserve"><value>{0} версії тексту</value></data>
+  <data name="TextVersions.Many" xml:space="preserve"><value>{0} версій тексту</value></data>
+  <data name="TextVersions.Other" xml:space="preserve"><value>{0} версії тексту</value></data>
+  <data name="TextSize.Value" xml:space="preserve"><value>{0} пкс</value></data>
+  <data name="TextSize.NotSaved" xml:space="preserve"><value>Цей браузер не зберігає налаштування, тому цей розмір тексту діятиме лише до перезавантаження або закриття сторінки.</value></data>
+</root>

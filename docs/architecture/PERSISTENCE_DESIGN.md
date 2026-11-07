@@ -1,22 +1,26 @@
 # Persistence Design — EF Core Code First on PostgreSQL (M03)
 
-**Status:** revised after the owner decision "Simplify the Monolith" (D-085–D-093) · **Date:** 2026-10-23
+**Status:** revised after the owner decision "Simplify the Monolith" (D-085–D-093); reconciled with the database and deployment decisions D-098–D-101 (2026-10-25) · **Date:** 2026-10-23
 Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE_STRATEGY.md) · [ONION_CQRS_MODULES](ONION_CQRS_MODULES.md) · [DOCKER_DEPLOYMENT](DOCKER_DEPLOYMENT.md) · [TECHNICAL_CONSTRAINTS §7](../TECHNICAL_CONSTRAINTS.md) · [DECISIONS](../DECISIONS.md)
 
 **Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx). Table lists are **logical** designs. Tables are created by reviewed migrations **only when a feature needs them** (D-093); the "First needed" column says when.
 
 ## 1. Approved constraints
 
+A summary only: each row is a short reminder, and the linked record is canonical, with its full wording, qualifications and rationale ([ARCHITECTURE_DECISIONS](ARCHITECTURE_DECISIONS.md) for architectural decisions, [DECISIONS](../DECISIONS.md) for the others). The sections below explain how this design applies them.
+
 | Constraint | Decision |
 |---|---|
-| PostgreSQL is the primary database; pgvector; FTS and `pg_trgm` | [A] D-003, D-004, D-005 |
-| EF Core Code First with the official Npgsql provider; Fluent API and `IEntityTypeConfiguration<T>`; no persistence attributes in Domain; EF Core Migrations in Git, reviewed before they are applied; PostgreSQL-specific SQL allowed in migrations; no Database First | [A] D-081 |
-| **One PostgreSQL instance, one logical database, one initial DbContext.** No database or DbContext per module. Schemas only where useful; **no schema per module requirement**; no views or cross-schema indirection to simulate boundaries; foreign keys and joins used normally; no distributed-consistency mechanisms | [A] D-089 |
-| `text` for ordinary segments; `jsonb` only where structured source content requires it | [A] D-091 |
-| Schema migrations separate from text ingestion; corpora never in migrations | [A] D-082 |
-| No automatic migration during normal API startup; a one-off migration process may use the application image | [A] D-083, D-092 |
-| No repository per entity; EF Core is the persistence abstraction; SQL and Dapper allowed for complex reads | [A] D-088 |
-| EF Core batched inserts first; optimize only when measured | [A] D-093 |
+| PostgreSQL is the primary database; pgvector is the preferred vector solution (scope narrowed by D-099 and D-100, below); FTS and `pg_trgm` | [A] [D-003](ARCHITECTURE_DECISIONS.md#d-003), [D-004](ARCHITECTURE_DECISIONS.md#d-004), [D-005](ARCHITECTURE_DECISIONS.md#d-005) |
+| **One PostgreSQL database dedicated to ReligionTexts**, not shared with AI Collaboration Bridge; EF Core persistence and migrations in `ReligionTexts.Infrastructure`; deployment configuration under `backend/` | [A] [D-098](ARCHITECTURE_DECISIONS.md#d-098) |
+| **pgvector is not required in the initial public database.** Embeddings and vector indexes belong to future local AI processing, which may have its own storage (technology open, OQ-55). Prepared results are published to this database (OQ-56) | [A] [D-099](ARCHITECTURE_DECISIONS.md#d-099), [D-100](ARCHITECTURE_DECISIONS.md#d-100) |
+| EF Core Code First with the official Npgsql provider and Fluent API; EF Core Migrations in Git, reviewed before they are applied; no Database First | [A] [D-081](ARCHITECTURE_DECISIONS.md#d-081) |
+| **One PostgreSQL instance, one logical database, one initial DbContext**; **no schema per module requirement**; foreign keys and joins used normally | [A] [D-089](ARCHITECTURE_DECISIONS.md#d-089) |
+| `text` for ordinary segments; `jsonb` only where structured source content requires it | [A] [D-091](ARCHITECTURE_DECISIONS.md#d-091) |
+| Schema migrations separate from text ingestion; corpora never in migrations | [A] [D-082](ARCHITECTURE_DECISIONS.md#d-082) |
+| No automatic migration during normal API startup; a one-off migration process may use the application image | [A] [D-083](ARCHITECTURE_DECISIONS.md#d-083), [D-092](ARCHITECTURE_DECISIONS.md#d-092) |
+| No repository per entity; EF Core is the persistence abstraction; SQL and Dapper allowed for complex reads | [A] [D-088](ARCHITECTURE_DECISIONS.md#d-088) |
+| EF Core batched inserts first; optimize only when measured | [A] [D-093](ARCHITECTURE_DECISIONS.md#d-093) |
 
 ## 2. Code First principles
 
@@ -34,10 +38,11 @@ Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE
 - Application handlers use it through `IAppDbContext` (**[R] R-32**; allowed by the owner, OQ-53): `DbSet<T>` properties for the aggregates the use cases need, plus `SaveChangesAsync`. No repositories and no Unit-of-Work wrapper (D-088).
 - PostgreSQL-specific queries run in Infrastructure query services on the same context or its connection (ONION_CQRS_MODULES §5.3).
 - A second DbContext would need a concrete justification and an owner decision (D-081, D-089).
+- **D-098 (2026-10-25)** keeps this one application DbContext for the current implementation. How many DbContexts a future local analysis component needs is not decided (D-100, OQ-55).
 
 ## 4. Schema organization and naming **[R] R-33**
 
-- **One schema** (`public`) for all application tables. The logical areas are visible in table names and in the configuration folders, not in schemas. Revisit only if the number of tables makes the database hard to navigate.
+- **One schema** (`public`) for all application tables. The logical areas are visible in table names and in the configuration folders, not in schemas. Revisit only if the number of tables makes the database hard to navigate. **D-098** keeps this baseline: the database is not shared, so no `religiontexts` or `aibridge` schemas are introduced.
 - **snake_case** names for tables, columns, constraints and indexes. Use the `EFCore.NamingConventions` package or explicit names in configurations; the package is a dependency to confirm in M06 (SEC-10).
 - **Foreign keys are used normally**, in whatever direction the domain relationship has (D-089). Cross-area foreign keys use `ON DELETE RESTRICT`; nothing cascades into authentic content or provenance.
 - **No views to simulate boundaries** (D-089). A view is created only when it simplifies a specific query.
@@ -45,6 +50,7 @@ Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE
 ## 5. Keys, concurrency and audit columns
 
 - **Database keys [O] OQ-48.** Recommended: UUIDv7 (`Guid.CreateVersion7()`) for aggregate roots; `bigint` identity for high-volume rows (divisions, segments, locators), which are addressed by `(revision_id, seq)` or `(revision_id, segment_key)`. Public identifiers are the stable keys of DOMAIN_MODEL §6.11, never database keys (LIB-07).
+  - *Navigation note (2026-11-06):* the owner approved the M04A blueprint, which applies this recommended default, as the implementation baseline ([blueprint §4](M04_IMPLEMENTATION_BLUEPRINT.md#4-key-technical-choices)), and the domain types use it since blueprint step 3 (2026-10-25). That approval is not a decision record: OQ-48 has no D-ID and is listed in [DECISIONS §4](../DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record.
 - **Optimistic concurrency** with PostgreSQL's `xmin` on aggregate roots. Authentic content is immutable after validation and needs none.
 - **Audit:** `created_at` / `updated_at` as `timestamptz` (UTC) on curated records; actor and decision reference on owner decisions and reviews.
 
@@ -63,8 +69,8 @@ Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE
 | Included | Examples |
 |---|---|
 | Tables, columns, constraints, indexes | §7, §9 |
-| Extensions | `vector`, `pg_trgm`, `btree_gist` through `HasPostgresExtension`, added when first used |
-| PostgreSQL-specific SQL | Check constraints EF cannot express; GiST indexes on generated ranges; text search configurations (M10); pgvector indexes (M11) |
+| Extensions | `pg_trgm`, `btree_gist` through `HasPostgresExtension`, added when first used. `vector` is not required in the application database (D-099); it is needed only if local analysis storage uses pgvector (OQ-55) |
+| PostgreSQL-specific SQL | Check constraints EF cannot express; GiST indexes on generated ranges; text search configurations (M10); pgvector indexes only where vectors are stored (local analysis, OQ-55) |
 
 | Excluded (D-082) | Where it goes |
 |---|---|
@@ -149,7 +155,7 @@ One schema; "→" marks a foreign key; owned collections are separate tables.
 | `validation_finding` | import_run_id →, severity, code, location, message, detail (`jsonb`) | M08 |
 | `job` | type, payload (`jsonb`), status, lease_until, attempts, progress, idempotency_key, last_error | M08 (R-37) |
 
-Search (M10) and Analysis (M11–M12) tables are designed in those milestones.
+Search (M10) and Analysis (M11–M12) tables are designed in those milestones. In this database, Analysis tables hold the **published, prepared results** (D-099). Embeddings, intermediate results, job state and model metadata of local AI processing may live in its own storage (D-100, OQ-55). Neither that storage nor any vector storage is created at the current stage.
 
 ## 8. PostgreSQL features and where they are used
 
@@ -160,7 +166,7 @@ Search (M10) and Analysis (M11–M12) tables are designed in those milestones.
 | Foreign keys, check constraints, partial unique indexes | Exactly-one subject; transcription ⇒ witness; at most one published revision per text version (`UNIQUE (text_version_id) WHERE status = 'published'`) | — |
 | Range types + GiST (`btree_gist`) | Which attestations, coverage ranges or alignment links overlap a passage | From M08 |
 | FTS (`tsvector`, GIN) and `pg_trgm` | Lexical search (M10) | §11 |
-| pgvector | Embeddings (M11) | Index type and dimensions chosen in M11 |
+| pgvector | Embeddings (M11), **only if local analysis storage uses it** (D-100, OQ-55). Not in the initial public database (D-099) | Index type and dimensions chosen in M11 |
 | ICU collations | Sorting titles per UI language | Keys compare ordinally |
 
 ## 9. Recommended indexes
@@ -208,6 +214,6 @@ PostgreSQL's default tokenization is not sufficient for the Phase 1 originals (D
 | Ordinary queries | LINQ projections with `AsNoTracking` |
 | PostgreSQL-specific reads | Infrastructure query services using SQL (`Database.SqlQuery<T>`) or Dapper (D-088) |
 | Revision content | **EF Core batched inserts** in batches per checkpoint. Npgsql `COPY` only if INF-16 measurements show a need (D-093) |
-| Vector queries (M11) | SQL with pgvector operators, or the pgvector EF Core plugin |
+| Vector queries (M11) | In local AI processing (D-100): SQL with pgvector operators, or the pgvector EF Core plugin, if its storage uses pgvector (OQ-55). The public database serves published results without vector queries (D-099) |
 
-**Packages (pinned at M06, reviewed under SEC-10):** `Npgsql.EntityFrameworkCore.PostgreSQL` (Infrastructure); `Microsoft.EntityFrameworkCore` (Application, allowed by the owner: OQ-53); `Microsoft.EntityFrameworkCore.Design` (Api, tooling); `Dapper` only where used; `EFCore.NamingConventions` optional; `Pgvector.EntityFrameworkCore` from M11.
+**Packages (pinned at M06, reviewed under SEC-10):** `Npgsql.EntityFrameworkCore.PostgreSQL` (Infrastructure); `Microsoft.EntityFrameworkCore` (Application, allowed by the owner: OQ-53); `Microsoft.EntityFrameworkCore.Design` (Api, tooling); `Dapper` only where used; `EFCore.NamingConventions` optional; `Pgvector.EntityFrameworkCore` from M11, only if local analysis storage uses pgvector (OQ-55).

@@ -15,18 +15,18 @@ Example records in this document use **only facts recorded in the M02 research**
 
 This document defines the conceptual and logical domain model: concepts, aggregates, entities, value objects, invariants and relationships. Physical tables and indexes are in [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) and [TEXT_STORAGE_STRATEGY](TEXT_STORAGE_STRATEGY.md). The five-project structure, the logical areas and the use cases are in [ONION_CQRS_MODULES](ONION_CQRS_MODULES.md).
 
-It covers Phase 1 (Christianity and Buddhism, D-059) and keeps the Phase 2 and 3 foundations (D-061, RA-10) without modelling them in detail.
+It covers Phase 1 (Christianity and Buddhism, [D-059](../DECISIONS.md#d-059)) and keeps the Phase 2 and 3 foundations ([D-061](../DECISIONS.md#d-061), RA-10) without modelling them in detail.
 
 ## 2. Principles that shape the model
 
 | Principle | Consequence in the model | Basis |
 |---|---|---|
-| Work ≠ manuscript ≠ transcription ≠ edition ≠ translation | Separate concepts with separate identities. A transcription points to its witness; it is never the witness | [A] D-063, TXH-01 |
-| Absence is not removal; older is not original; transmission is not linear | Five attestation statuses, each with evidence. No genealogy, no "original reading" field | [A] D-063, D-072, TXH-03 |
-| Rights belong to concrete datasets and editions | Rights evaluations attach to datasets and dataset versions, never to works | [A] D-084, LIB-21 |
-| Authentic text is never changed | Authoritative segment content (plain `text`, or `markup` where the source is structured) is stored once; every rendering, index, count and embedding is derived and regenerable | [A] D-027, D-091, INT-08 |
-| Evidence first | Every claim (date, attribution, attestation, parallel) carries citations or dataset provenance. AI output is a separate kind of data | [A] D-058, D-072, D-029 |
-| Small aggregates, built when needed | No aggregate contains a whole work's text. Segment content is written in batches and read by paging queries. No repository per aggregate | [A] D-079, D-088, D-091, D-093 |
+| Work ≠ manuscript ≠ transcription ≠ edition ≠ translation | Separate concepts with separate identities. A transcription points to its witness; it is never the witness | [A] [D-063](../DECISIONS.md#d-063), TXH-01 |
+| Absence is not removal; older is not original; transmission is not linear | Five attestation statuses, each with evidence. No genealogy, no "original reading" field | [A] [D-063](../DECISIONS.md#d-063), [D-072](../DECISIONS.md#d-072), TXH-03 |
+| Rights belong to concrete datasets and editions | Rights evaluations attach to datasets and dataset versions, never to works | [A] [D-084](../DECISIONS.md#d-084), LIB-21 |
+| Authentic text is never changed | Authoritative segment content (plain `text`, or `markup` where the source is structured) is stored once; every rendering, index, count and embedding is derived and regenerable | [A] [D-027](ARCHITECTURE_DECISIONS.md#d-027), [D-091](ARCHITECTURE_DECISIONS.md#d-091), INT-08 |
+| Evidence first | Every claim (date, attribution, attestation, parallel) carries citations or dataset provenance. AI output is a separate kind of data | [A] [D-058](../DECISIONS.md#d-058), [D-072](../DECISIONS.md#d-072), [D-029](../DECISIONS.md#d-029) |
+| Small aggregates, built when needed | No aggregate contains a whole work's text. Segment content is written in batches and read by paging queries. No repository per aggregate | [A] [D-079](ARCHITECTURE_DECISIONS.md#d-079), [D-088](ARCHITECTURE_DECISIONS.md#d-088), [D-091](ARCHITECTURE_DECISIONS.md#d-091), [D-093](ARCHITECTURE_DECISIONS.md#d-093) |
 | Many translations per language | No uniqueness on (work, language) | [A] LIB-21 |
 
 ## 3. Core concepts and how each is modelled
@@ -173,7 +173,7 @@ The model above is the target. Aggregates, tables and handlers are created when 
 | **With the data that needs them** | `ApparatusSource`, `VariationUnit`, `TextualTradition`, `Translation` lineage, `Canon`, `ScholarlyHypothesis`, `VersificationMapping`, `EditorialText`, key crosswalks | — |
 | **M10, M11–M12** | Search data; Analysis aggregates | — |
 
-## 6. Key modelling decisions explained
+<a id="6-key-modelling-decisions-explained-1"></a>
 
 ## 6. Key modelling decisions explained
 
@@ -607,6 +607,6 @@ Every term in [DOMAIN_GLOSSARY §3](../DOMAIN_GLOSSARY.md) is mapped:
 
 ## 14. Open points for the owner
 
-- **Resolved by the owner:** OQ-45 (→ D-094), OQ-46 (→ D-095), OQ-47 (→ D-096), OQ-13 as target scope (→ D-097).
-- **Still to sign off:** R-23 (work granularity), R-24 (parallels), R-25 (attestation rules, with D-095), R-27 (identifiers and alignment), R-30 (dates), and the mechanisms R-31–R-39 that replace R-20, R-21, R-22, R-26, R-28 and R-29 ([DECISIONS §2](../DECISIONS.md)).
-- **Open:** OQ-48 (database key types; the M04A blueprint applies the recommended default). OQ-53 was answered by the owner in the M04A brief.
+- **Resolved by the owner:** [OQ-45](../OPEN_QUESTIONS.md#oq-45--which-use-governs-private-local-reading) (→ [D-094](../DECISIONS.md#d-094)), [OQ-46](../OPEN_QUESTIONS.md#oq-46--display-of-rule-derived-absent-where-text-survives-before-review) (→ [D-095](../DECISIONS.md#d-095)), [OQ-47](../OPEN_QUESTIONS.md#oq-47--character-count-for-transcriptions-with-several-reading-layers) (→ [D-096](../DECISIONS.md#d-096)), [OQ-13](../OPEN_QUESTIONS.md#oq-13--initial-corpus-selection) as target scope (→ [D-097](../DECISIONS.md#d-097)).
+- **Still to sign off:** R-23 (work granularity), R-24 (parallels), R-25 (attestation rules, with D-095), R-27 (identifiers and alignment), R-30 (dates), and the mechanisms R-31–R-39 that replace R-20, R-21, R-22, R-26, R-28 and R-29 ([DECISIONS §2.1](../DECISIONS.md#21-provisional-recommendations-not-approved)).
+- **Open:** [OQ-48](../OPEN_QUESTIONS.md#oq-48--database-key-types) (database key types; the M04A blueprint applies the recommended default). [OQ-53](../OPEN_QUESTIONS.md#oq-53--may-application-reference-the-provider-independent-ef-core-package) was answered by the owner in the M04A brief. Neither has a decision record; both are listed in [DECISIONS §4](../DECISIONS.md#4-choices-without-a-decision-record).

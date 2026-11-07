@@ -1,0 +1,51 @@
+using Microsoft.EntityFrameworkCore;
+using ReligionTexts.Application.Common.Persistence;
+using ReligionTexts.Domain.Corpus;
+using ReligionTexts.Domain.Ingestion;
+using ReligionTexts.Domain.Library;
+using ReligionTexts.Domain.Sources;
+
+namespace ReligionTexts.Infrastructure.Persistence;
+
+/// <summary>
+/// The one application DbContext (D-089, PERSISTENCE_DESIGN §3): the <c>public</c> schema of the dedicated
+/// ReligionTexts database (D-098), snake_case names, configurations from <c>Persistence/Configurations</c>.
+/// </summary>
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IAppDbContext
+{
+    public DbSet<Dataset> Datasets => Set<Dataset>();
+
+    public DbSet<DatasetVersion> DatasetVersions => Set<DatasetVersion>();
+
+    public DbSet<SourceFile> SourceFiles => Set<SourceFile>();
+
+    public DbSet<RightsEvaluation> RightsEvaluations => Set<RightsEvaluation>();
+
+    public DbSet<UsageVerdict> UsageVerdicts => Set<UsageVerdict>();
+
+    public DbSet<Work> Works => Set<Work>();
+
+    public DbSet<Publication> Publications => Set<Publication>();
+
+    public DbSet<TextVersion> TextVersions => Set<TextVersion>();
+
+    public DbSet<TextVersionRevision> Revisions => Set<TextVersionRevision>();
+
+    public DbSet<Division> Divisions => Set<Division>();
+
+    public DbSet<Segment> Segments => Set<Segment>();
+
+    public DbSet<ImportRun> ImportRuns => Set<ImportRun>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasDefaultSchema("public");
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+    }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        // Authentic strings are never length-limited (PERSISTENCE_DESIGN §8).
+        configurationBuilder.Properties<string>().HaveColumnType("text");
+    }
+}

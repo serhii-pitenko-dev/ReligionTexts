@@ -1,0 +1,7 @@
+@* Marks editorial text that has not been reviewed (D-051, LIB-19): it is neither approved content nor a primary text. *@
+@inject IStringLocalizer<TraditionText> T
+
+<MudText Typo="Typo.caption" Class="rt-meta rt-editorial-label">
+    <MudIcon Icon="@Icons.Material.Outlined.EditNote" Size="Size.Small" aria-hidden="true" />
+    <span>@T["Editorial.Draft"]</span>
+</MudText>

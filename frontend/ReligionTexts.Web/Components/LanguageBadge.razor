@@ -1,0 +1,29 @@
+@* The language of a text, independent of the UI language (CLP-05): its localized name and its BCP 47 tag. The chip is a
+   generic element, which may not carry a name (ARIA 1.2), so its visible text is what assistive technology reads. *@
+@inject IStringLocalizer<SharedText> S
+
+<MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Primary" Icon="@Icons.Material.Outlined.Translate"
+         Class="ma-0">@Label</MudChip>
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+
+    private string Label => LanguageLabel(S, Tag);
+
+    /// <summary>
+    /// The name of a language with its tag, such as "Russian (ru)", or only the tag when no localized name is defined, so
+    /// no name is ever guessed.
+    /// </summary>
+    public static string LanguageLabel(IStringLocalizer<SharedText> localizer, string tag)
+    {
+        var name = localizer[$"Language.{tag}"];
+        return name.ResourceNotFound ? tag : localizer["Language.Badge", name.Value, tag];
+    }
+
+    /// <summary>The localized name of a language tag, or the tag itself when no name is defined.</summary>
+    public static string LanguageName(IStringLocalizer<SharedText> localizer, string tag)
+    {
+        var name = localizer[$"Language.{tag}"];
+        return name.ResourceNotFound ? tag : name.Value;
+    }
+}

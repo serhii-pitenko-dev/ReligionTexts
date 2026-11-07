@@ -1,6 +1,6 @@
 # Solution Structure, Onion Architecture, CQRS and Mediator — ReligionTexts (M03)
 
-**Status:** revised after the owner decision "Simplify the Monolith" (D-085–D-093) · **Date:** 2026-10-23
+**Status:** revised after the owner decision "Simplify the Monolith" (D-085–D-093); §2 and §10 noted for D-099–D-100 (2026-10-25) · **Date:** 2026-10-23
 Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) · [PROVENANCE_AND_RIGHTS](PROVENANCE_AND_RIGHTS.md) · [TECHNICAL_CONSTRAINTS §3](../TECHNICAL_CONSTRAINTS.md) · [DECISIONS](../DECISIONS.md)
 
 **Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx).
@@ -9,15 +9,17 @@ Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN](PERSISTENCE_DES
 
 ## 1. Approved constraints
 
+A summary only: each row is a short reminder, and the linked record is canonical, with its full wording, qualifications and rationale ([ARCHITECTURE_DECISIONS](ARCHITECTURE_DECISIONS.md) for architectural decisions, [DECISIONS](../DECISIONS.md) for the others). The sections below explain how this design applies them.
+
 | Constraint | Decision |
 |---|---|
-| Modular monolith, Onion Architecture, CQRS, DI; no circular module dependencies; no microservices, distributed transactions or databases per module | [A] D-006, D-077 |
-| **Exactly five production projects:** Domain, Application, Infrastructure, Api, Web. A sixth needs explicit owner approval and a demonstrated need | [A] D-085 |
-| Business modules are **logical**: folders and namespaces, encapsulated with C# access modifiers. No mandatory `InternalsVisibleTo`, contracts assemblies or public interface per class; no module-communication framework | [A] D-086 |
-| Onion dependencies between the projects; no EF Core, PostgreSQL, ASP.NET Core or AI SDK in Domain | [A] D-078, D-087 |
-| CQRS with commands, queries, handlers and a lightweight custom Mediator. No MediatR, event sourcing, messaging, service buses or separate read/write databases. No repository or interface per entity; EF Core is the persistence abstraction; optimized SQL and Dapper allowed for complex reads | [A] D-007, D-079, D-080, D-088 |
-| Direct application code between modules; the Mediator is not a message bus; read-only SQL joins across modules are allowed; restrictions are enforced by explicit application policies | [A] D-090 |
-| Search does not depend on Analysis for lexical search; create features, handlers, tables and jobs only when needed | [A] D-093 |
+| Modular monolith, Onion Architecture, CQRS, DI; no circular module dependencies; no microservices, distributed transactions or databases per module | [A] [D-006](ARCHITECTURE_DECISIONS.md#d-006), [D-077](ARCHITECTURE_DECISIONS.md#d-077) |
+| **Exactly five production projects:** Domain, Application, Infrastructure, Api, Web. A sixth needs explicit owner approval and a demonstrated need | [A] [D-085](ARCHITECTURE_DECISIONS.md#d-085) |
+| Business modules are **logical**: folders and namespaces inside the five projects, encapsulated with C# access modifiers | [A] [D-086](ARCHITECTURE_DECISIONS.md#d-086) |
+| Onion dependencies between the projects; no EF Core, PostgreSQL, ASP.NET Core or AI SDK in Domain | [A] [D-078](ARCHITECTURE_DECISIONS.md#d-078), [D-087](ARCHITECTURE_DECISIONS.md#d-087) |
+| CQRS with commands, queries, handlers and a lightweight custom Mediator; no MediatR; no repository or interface per entity; optimized SQL and Dapper allowed for complex reads | [A] [D-007](ARCHITECTURE_DECISIONS.md#d-007), [D-079](ARCHITECTURE_DECISIONS.md#d-079), [D-080](ARCHITECTURE_DECISIONS.md#d-080), [D-088](ARCHITECTURE_DECISIONS.md#d-088) |
+| Direct application code between modules; the Mediator is not a message bus; read-only SQL joins across modules are allowed; restrictions are enforced by explicit application policies | [A] [D-090](ARCHITECTURE_DECISIONS.md#d-090) |
+| Search does not depend on Analysis for lexical search; create features, handlers, tables and jobs only when needed | [A] [D-093](ARCHITECTURE_DECISIONS.md#d-093) |
 
 ## 2. The five projects (mandatory for the initial implementation)
 
@@ -39,7 +41,7 @@ Separate projects for modules, contracts, the Mediator, migrations, importers, b
 |---|---|---|
 | Domain | — | None beyond the .NET base library |
 | Application | Domain | `Microsoft.Extensions.DependencyInjection.Abstractions`, `Microsoft.Extensions.Logging.Abstractions`; **`Microsoft.EntityFrameworkCore`** (provider-independent) for `IAppDbContext` (**[R] R-32**; allowed by the owner, OQ-53) |
-| Infrastructure | Application, Domain | `Npgsql.EntityFrameworkCore.PostgreSQL`; `Microsoft.Extensions.Hosting.Abstractions` (background worker); `Dapper` only where used; pgvector and AI client packages from M11 |
+| Infrastructure | Application, Domain | `Npgsql.EntityFrameworkCore.PostgreSQL`; `Microsoft.Extensions.Hosting.Abstractions` (background worker); `Dapper` only where used; pgvector and AI client packages from M11, for local AI processing (D-100, OQ-55) |
 | Api | Application, Infrastructure | ASP.NET Core, OpenAPI, health checks; `Microsoft.EntityFrameworkCore.Design` (migration tooling) |
 | Web | No backend project **[R]** (OQ-03) | Blazor, MudBlazor, localization |
 
@@ -208,6 +210,7 @@ public interface IMediator
 
 - Introduced when the first background use case exists: **M08 imports** (D-093). Until then nothing runs in the background.
 - **[R] R-37:** a PostgreSQL job table (claimed with `FOR UPDATE SKIP LOCKED`, with a lease for crash recovery) and one hosted worker inside the Api process (Infrastructure `Background/`). The first job type is the checkpointed import (acquire → parse → validate → write → publish → derive). Further job types (embeddings in M11) are added when needed. A separate worker host would be a sixth project or a second deployable and needs a decision (D-085).
+- **D-100 (2026-10-25):** embedding and analysis work runs as local AI processing on the owner's computer, as background or batch work. Its prepared results are published to the public database (D-099). How that processing is hosted, where its job state lives, and how many DbContexts it needs are open (OQ-55). The D-085 limit still applies.
 
 ## 11. Keeping the rules honest (no unit tests, D-019)
 
@@ -230,6 +233,8 @@ public interface IMediator
 **Unavoidable constraints that remain:** the rights policy must exist before the first import (D-028, D-084, D-093), and witness transcriptions need structured `jsonb` content (D-091). Both are kept small.
 
 ## 13. What changed from the first M03 design
+
+*Navigation note (2026-11-06):* this table is history. It records how the first M03 design changed after the owner decision "Simplify the Monolith" (D-085–D-093). The current design is §1–§12, and the decision records are canonical.
 
 | First design (Claude recommendation) | Now | Basis |
 |---|---|---|

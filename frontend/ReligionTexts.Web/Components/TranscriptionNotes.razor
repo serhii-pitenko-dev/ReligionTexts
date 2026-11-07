@@ -1,0 +1,64 @@
+@* The notes of a fragmentary transcription (RDR-24, UI_UX_GUIDELINES §12.9): each correction or regularization with both
+   of its readings, each in its own markings. A marker in the text moves focus to its note, and the note's button moves it
+   back (§15); the page holds the markers, so it does that step. Shared by the transcription and Witnesses demonstrations. *@
+@inject IStringLocalizer<DemoText> T
+@inject IJSRuntime JS
+
+@if (Notes.Count > 0)
+{
+    <section aria-labelledby="demo-notes" class="mb-8">
+        <MudText Typo="Typo.h2" id="demo-notes" Class="rt-heading mb-2">@T["Demo.Notes.Title"]</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mb-3">@T["Demo.Notes.Intro"]</MudText>
+        <ol class="rt-tx-notes">
+            @foreach (var note in Notes)
+            {
+                var isCorrection = note.Node is Correction;
+                @* A marker in the text moves focus here, and the button below moves it back (UI_UX_GUIDELINES §15). *@
+                <li class="rt-tx-note" data-note="@note.Number" data-line="@note.Line">
+                    <p class="rt-tx-note-heading" id="@($"demo-note-{note.Number}")" tabindex="-1" @ref="_noteHeadings[note.Number]"><span class="rt-tx-noteref-label">@T[isCorrection ? "Demo.Mark.CorrectionRef" : "Demo.Mark.RegularizationRef", note.Number]</span> @T[isCorrection ? "Demo.Note.Correction" : "Demo.Note.Regularization", note.Line]</p>
+                    @if (note.Node is Correction correction)
+                    {
+                        <dl class="rt-meta-list">
+                            <dt>@T["Demo.Note.Correction.Corrected"]</dt>
+                            <dd class="rt-tx-greek" lang="@Language" dir="ltr" data-reading="corrected"><TranscriptionView Nodes="correction.Corrected" /></dd>
+                            <dt>@T["Demo.Note.Correction.FirstWritten"]</dt>
+                            <dd class="rt-tx-greek" lang="@Language" dir="ltr" data-reading="first-written"><TranscriptionView Nodes="correction.FirstWritten" /></dd>
+                        </dl>
+                        <MudText Typo="Typo.body2" Class="rt-meta mt-1">@T["Demo.Note.Correction.NoHand"]</MudText>
+                    }
+                    else if (note.Node is Regularization regularization)
+                    {
+                        <dl class="rt-meta-list">
+                            <dt>@T["Demo.Note.Regularization.Written"]</dt>
+                            <dd class="rt-tx-greek" lang="@Language" dir="ltr" data-reading="written"><TranscriptionView Nodes="regularization.Written" /></dd>
+                            <dt>@T["Demo.Note.Regularization.Regularized"]</dt>
+                            <dd class="rt-tx-greek" lang="@Language" dir="ltr" data-reading="regularized"><TranscriptionView Nodes="regularization.Regularized" /></dd>
+                        </dl>
+                    }
+                    <MudButton Variant="Variant.Text" Size="Size.Small" Class="rt-tx-back mt-1" OnClick="() => OnBack.InvokeAsync(note.Number)">@T["Demo.Note.Back", note.Line]</MudButton>
+                </li>
+            }
+        </ol>
+    </section>
+}
+
+@code {
+    private readonly Dictionary<int, ElementReference> _noteHeadings = [];
+
+    [Parameter, EditorRequired] public IReadOnlyList<TranscriptionNote> Notes { get; set; } = [];
+
+    /// <summary>The transcription's language, for the readings.</summary>
+    [Parameter, EditorRequired] public string Language { get; set; } = "";
+
+    /// <summary>A note's "Back to line" button was pressed: the page moves focus back to that note's marker.</summary>
+    [Parameter] public EventCallback<int> OnBack { get; set; }
+
+    /// <summary>Moves focus to a note's heading and brings it into view.</summary>
+    public async Task FocusAsync(int note)
+    {
+        if (_noteHeadings.TryGetValue(note, out var heading))
+        {
+            await JS.InvokeVoidAsync("rtShell.focusAt", heading, "start");
+        }
+    }
+}

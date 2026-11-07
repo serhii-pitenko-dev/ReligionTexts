@@ -1,21 +1,23 @@
 # Text Storage Strategy — ReligionTexts (M03)
 
-**Status:** revised after the owner decision "Simplify the Monolith" (D-091, D-093) · **Date:** 2026-10-23
+**Status:** revised after the owner decision "Simplify the Monolith" (D-091, D-093); §12 noted for D-099–D-100 (2026-10-25) · **Date:** 2026-10-23
 Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) · [PROVENANCE_AND_RIGHTS](PROVENANCE_AND_RIGHTS.md) · [research/SOURCE_FORMAT_ANALYSIS](../research/SOURCE_FORMAT_ANALYSIS.md) · [research/TEXTUAL_VARIANTS_CASE_STUDIES](../research/TEXTUAL_VARIANTS_CASE_STUDIES.md)
 
 **Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx).
 
 ## 1. Constraints
 
+A summary only: each row is a short reminder, and the linked record is canonical, with its full wording, qualifications and rationale ([ARCHITECTURE_DECISIONS](ARCHITECTURE_DECISIONS.md) for architectural decisions, [DECISIONS](../DECISIONS.md) for the others). The sections below explain how this design applies them.
+
 | Constraint | Source |
 |---|---|
-| Authentic text is never modified by normalization, indexing, embeddings or AI; derived data can be regenerated | [A] D-027, INT-08 |
-| Original files may live outside PostgreSQL, with identity, hash, import metadata, licence and links to records | [A] D-034, IMP-04 |
-| Transcription markup (lacunae, uncertain and supplied text, corrections, physical locators) is structured data, never flattened | [A] D-063, IMP-11 |
-| Flexible hierarchies; no universal book–chapter–verse | [A] D-026, LIB-06 |
-| **`text` for ordinary segments; `jsonb` only where structured source content requires it**; no whole works loaded as aggregates | [A] D-091 |
-| Schema migrations and text import are separate | [A] D-082 |
-| EF Core batched inserts first; checkpointed, idempotent imports; build only what is needed | [A] D-093 |
+| Authentic text is never modified by normalization, indexing, embeddings or AI; derived data can be regenerated | [A] [D-027](ARCHITECTURE_DECISIONS.md#d-027), INT-08 |
+| Original files may live outside PostgreSQL, with identity, hash, import metadata, licence and links to records | [A] [D-034](ARCHITECTURE_DECISIONS.md#d-034), IMP-04 |
+| Transcription markup (lacunae, uncertain and supplied text, corrections, physical locators) is structured data, never flattened | [A] [D-063](../DECISIONS.md#d-063), IMP-11 |
+| Flexible hierarchies; no universal book–chapter–verse | [A] [D-026](../DECISIONS.md#d-026), LIB-06 |
+| **`text` for ordinary segments; `jsonb` only where structured source content requires it**; no whole works loaded as aggregates | [A] [D-091](ARCHITECTURE_DECISIONS.md#d-091) |
+| Schema migrations and text import are separate | [A] [D-082](ARCHITECTURE_DECISIONS.md#d-082) |
+| EF Core batched inserts first; checkpointed, idempotent imports; build only what is needed | [A] [D-093](ARCHITECTURE_DECISIONS.md#d-093) |
 
 ## 2. Three storage layers
 
@@ -235,3 +237,4 @@ acquire (access rules, exclusions) ─► store raw file (SHA-256) ─► record
 - **Separate from text** (D-027, CAI-04): dropping embeddings leaves the corpus untouched.
 - **Rights-gated:** only revisions whose datasets allow **embeddings** are embedded; retrieval returns only units that are still allowed (DOMAIN_MODEL §9 scenario E).
 - One embedding space per configuration; scores are never compared across configurations. Index type and dimensions are decided in M11.
+- **Where embeddings live (D-099, D-100, 2026-10-25):** in the storage of future local AI processing on the owner's computer (technology open, OQ-55), not in the initial public database. The public database receives published, prepared results (OQ-56).

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Shell.SkipToContent" xml:space="preserve"><value>Перейти к основному содержимому</value></data>
+  <data name="Shell.Library" xml:space="preserve"><value>Библиотека</value></data>
+  <data name="Shell.Language.Label" xml:space="preserve"><value>Язык интерфейса</value></data>
+  <data name="Shell.Language.CompactLabel" xml:space="preserve"><value>{0}, язык интерфейса: {1}</value></data>
+  <data name="Shell.Theme.ToDark" xml:space="preserve"><value>Включить тёмную тему</value></data>
+  <data name="Shell.Theme.ToLight" xml:space="preserve"><value>Включить светлую тему</value></data>
+  <data name="Shell.Footer.Private" xml:space="preserve"><value>Частная локальная копия на этом компьютере. Тексты показываются только для видов использования, разрешённых в этой копии.</value></data>
+  <data name="Shell.Error.Message" xml:space="preserve"><value>Произошла непредвиденная ошибка.</value></data>
+  <data name="Shell.Error.Reload" xml:space="preserve"><value>Перезагрузить</value></data>
+  <data name="Shell.Error.Dismiss" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="Shell.Home" xml:space="preserve"><value>Главная</value></data>
+  <data name="Shell.Navigation" xml:space="preserve"><value>Основная навигация</value></data>
+  <data name="Shell.NavigationMenu" xml:space="preserve"><value>Меню навигации</value></data>
+  <data name="Shell.Breadcrumb" xml:space="preserve"><value>Навигационная цепочка</value></data>
+  <data name="Shell.Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Shell.Language.NotSaved" xml:space="preserve"><value>Этот браузер не позволил сайту сохранить язык интерфейса, поэтому он не изменён.</value></data>
+  <data name="Shell.Traditions" xml:space="preserve"><value>Традиции</value></data>
+  <data name="Shell.Navigation.Expand" xml:space="preserve"><value>Развернуть навигацию</value></data>
+  <data name="Shell.Navigation.Collapse" xml:space="preserve"><value>Свернуть навигацию</value></data>
+</root>

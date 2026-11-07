@@ -1,28 +1,16 @@
+> **M05 final status (2026-11-05): accepted complete in approved prototype scope.** Task053 reviewed; no open mandatory M05 blockers. Recorded in the [final review](docs/M05_FINAL_REVIEW.md); its limits and owner exclusions remain explicit ([STATUS](docs/STATUS.md#3-m05-limits-that-stay-in-force)).
+
 # ReligionTexts
 
 ReligionTexts is a non-commercial, AI-assisted platform for comparative religious studies. It collects, preserves, explores, compares and analyzes religious texts from different traditions, historical periods and languages.
 
 It is a **research tool, not a devotional application**, and it is **evidence-first**: **the application provides evidence, and users form their own conclusions** (D-058). It does not promote any religion or theological interpretation. AI never declares which religion is true and never tells users what to believe.
 
-> **Project status (2026-10-23):** Milestone **M01 — Product documentation** is **complete**. It was reconciled with the owner's decisions in Prompt 01A, and its product scope was updated in Prompt 02A (D-058–D-067). The project is connected to its official GitHub repository (see [Repository](#repository)).
->
-> Milestone **M02 — Source repository and licensing research** is **complete as research**:
-> - **02A** (scope reconciliation): completed.
-> - **02B** (Christianity sources): completed.
-> - **02C** (Buddhism sources): completed. Its SuttaCentral parts are superseded by D-076.
-> - **02D** (licensing, translation coverage and data formats): completed.
-> - **02E** (final synthesis): completed.
->
-> The recommended MVP corpus is in [INITIAL_CORPUS](docs/research/INITIAL_CORPUS.md), and all sources are listed in [SOURCE_CATALOG](docs/research/SOURCE_CATALOG.md). **The corpus is approved as the target MVP scope (D-097), not as a blanket import authorization.** Each dataset still needs its rights record and authorizations, and permission decisions OQ-40–OQ-44 are open. No dataset is authorized for ingestion yet. The **Phase 1 corpus is not complete** (D-070).
->
-> Milestone **M03 — Domain and data model design** is **complete**. The design is in [docs/architecture/](docs/architecture/DOMAIN_MODEL.md). The owner's architecture requirements are recorded as **D-077–D-084**. The owner then **simplified the architecture** ("Simplify the Monolith", **D-085–D-097**) and approved the resulting foundation: a straightforward modular monolith with **exactly five production projects**, logical modules, one PostgreSQL database and one DbContext.
->
-> Milestone **M04 — Technical architecture** is **in progress**. M04A delivered the [implementation blueprint](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice: one demonstration work and edition, stored in PostgreSQL, served by a CQRS query and shown in a basic en/uk/ru reader. The owner approved the blueprint as the implementation baseline, and it is implemented one step at a time:
-> - **Step 1** (solution foundation, Prompt 04B): completed. `ReligionTexts.sln` holds exactly five production projects with the approved references, central package management and the `dotnet-ef` tool manifest. See [backend/README.md](backend/README.md) and [frontend/README.md](frontend/README.md).
-> - **Step 2** (custom Mediator, `AddApplication()`, application exception types): completed.
-> - **Steps 3–8** (domain, persistence, use cases and API, Docker, Web, smoke script): not started.
->
-> The projects are still empty shells: no domain model, use cases, database schema, migrations, Docker infrastructure or imported texts exist yet.
+**Current state:** [docs/STATUS.md](docs/STATUS.md) says where each milestone stands, what is still open and which limits are in force. The plan is in [docs/ROADMAP.md](docs/ROADMAP.md), and M05's outcome in its [final review](docs/M05_FINAL_REVIEW.md).
+
+**Running locally:** <http://127.0.0.1:8080>. Start with `docker compose up -d` and stop with `docker compose stop`, both in `backend/`. All commands, data locations and limits are in [blueprint §14](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md#14-real-text-slice-od-rt-d-102-d-103) and [backend/README.md](backend/README.md).
+
+**Rights limits (D-103):** the local text, the Russian Synodal Gospel of John from eBible, is authorized only for local storage and private reading on this computer. Public display, redistribution, indexing, embeddings, AI use, model training and commercial use are **not authorized** in this copy ([D-103](docs/DECISIONS.md#d-103); the source's own terms: [backend/README](backend/README.md#rights-limits)).
 
 ## Repository
 
@@ -31,7 +19,7 @@ It is a **research tool, not a devotional application**, and it is **evidence-fi
 | **Official repository** | **https://github.com/serhii-pitenko-dev/ReligionTexts** (the only authoritative repository, D-048) |
 | Clone URL | `https://github.com/serhii-pitenko-dev/ReligionTexts.git` |
 | Default branch | `main` |
-| Local development directory | `D:\ReligionTexts` |
+| Local development directory | `D:\Development\ReligionTexts` (earlier `D:\ReligionTexts`, the path recorded in D-048) |
 | Hosting / VCS | GitHub / Git |
 
 ```
@@ -64,11 +52,11 @@ The user interface is fully localized in **English, Ukrainian and Russian** from
 
 | Area | Approved | Still open (see [OPEN_QUESTIONS](docs/OPEN_QUESTIONS.md)) |
 |---|---|---|
-| Backend | .NET, ASP.NET Core, modular monolith, Onion Architecture, CQRS, custom Mediator (**no MediatR**); **five production projects** (Domain, Application, Infrastructure, Api, Web) with logical modules as folders (D-085–D-088, D-090) | Exact .NET version (M04A blueprint: .NET 10) |
-| Frontend | Blazor, MudBlazor, separate from the backend; standard .NET localization (`.resx`, `IStringLocalizer`) | Blazor hosting model (recommended: standalone WebAssembly) |
-| Data | PostgreSQL (primary), pgvector, PostgreSQL Full-Text Search, `pg_trgm`; **EF Core Code First with Npgsql**, migrations in Git, separate from text import (D-081, D-082); SQL or Dapper for reads (D-079); **one database, one DbContext** (D-089); `text` for ordinary segments, `jsonb` only for structured content (D-091) | Schema details (recommended: one schema, R-33); key types (OQ-48) |
-| AI | Local inference; providers replaceable behind application interfaces | Inference runtime and models (Ollama is an option, not a requirement) |
-| Infrastructure | Docker, Docker Compose; **application and PostgreSQL/pgvector in separate containers and images**, persistent database volume, source files outside the database and the image, planned backups (D-083); one backend image that also runs the one-off `migrate` (D-092) | Background job mechanism (recommended: R-37) |
+| Backend | .NET, ASP.NET Core, modular monolith, Onion Architecture, CQRS, custom Mediator (**no MediatR**); **five production projects** (Domain, Application, Infrastructure, Api, Web) with logical modules as folders (D-085–D-088, D-090). **.NET 10** is the implementation baseline of the owner-approved [M04A blueprint](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md#4-key-technical-choices) (§4) | No decision entry records the .NET version yet (OQ-01) |
+| Frontend | Blazor, MudBlazor, separate from the backend; standard .NET localization (`.resx`, `IStringLocalizer`). **Standalone Blazor WebAssembly served by the Api** is the implementation baseline of the owner-approved M04A blueprint (§4–§5) | No decision entry records the hosting model yet (OQ-02) |
+| Data | PostgreSQL (primary), PostgreSQL Full-Text Search, `pg_trgm`; **EF Core Code First with Npgsql**, migrations in Git, separate from text import (D-081, D-082); SQL or Dapper for reads (D-079); **one database, one DbContext** (D-089), **dedicated to ReligionTexts and not shared with AI Collaboration Bridge** (D-098); `text` for ordinary segments, `jsonb` only for structured content (D-091). pgvector is the preferred vector solution (D-004) but **not required in the initial public database** (D-099) | Schema details (`public` schema baseline kept by D-098; rest of R-33); key types (OQ-48); storage of local AI processing (OQ-55) |
+| AI | Local inference; providers replaceable behind application interfaces. AI preparation and analysis run as **local AI processing on the owner's computer**; prepared results are published to the public database (D-100) | Inference runtime and models (Ollama is an option, not a requirement); publication of results (OQ-56); explanation localization (OQ-31) |
+| Infrastructure | Docker, Docker Compose; **application and PostgreSQL in separate containers and images**, persistent database volume, source files outside the database and the image, planned backups (D-083); one backend image that also runs the one-off `migrate` (D-092); **PostgreSQL deployment configuration under `backend/`** (D-098). Future public deployment: a **low-cost European VM** with no AI runtime, GPU, embeddings, vector indexes or pgvector (D-099) | Background job mechanism (recommended: R-37); PostgreSQL image and deployment files (OQ-54) |
 | Version control | Git, hosted on GitHub ([official repository](https://github.com/serhii-pitenko-dev/ReligionTexts)) | n/a |
 
 Approved decisions are listed in [docs/DECISIONS.md](docs/DECISIONS.md).
@@ -85,20 +73,7 @@ The product phases are fixed. Milestones are recommendations. See [docs/ROADMAP.
 
 ## Documentation
 
-| Document | Contents |
-|---|---|
-| [CLAUDE.md](CLAUDE.md) | Standing instructions for Claude Code (read before every task) |
-| [docs/PRODUCT_VISION.md](docs/PRODUCT_VISION.md) | Mission, audiences, pillars, research philosophy, boundaries, success criteria |
-| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Functional and non-functional requirements with IDs, priorities, phases and acceptance criteria |
-| [docs/USER_JOURNEYS.md](docs/USER_JOURNEYS.md) | Representative user journeys (MVP and later phases) |
-| [docs/DOMAIN_GLOSSARY.md](docs/DOMAIN_GLOSSARY.md) | Domain terminology and concept boundaries |
-| [docs/TECHNICAL_CONSTRAINTS.md](docs/TECHNICAL_CONSTRAINTS.md) | Approved technologies, architectural constraints, provisional recommendations |
-| [docs/UI_UX_GUIDELINES.md](docs/UI_UX_GUIDELINES.md) | Modern Academic design specification, layouts, localization UX |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Incremental milestones, dependencies, acceptance criteria |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Decision register (approved vs provisional) |
-| [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) | Unresolved questions with recommended defaults and deadlines |
-| [docs/research/](docs/research/INITIAL_CORPUS.md) | M02 source, licensing, format and textual-history research |
-| [docs/architecture/](docs/architecture/DOMAIN_MODEL.md) | M03 design: [domain model](docs/architecture/DOMAIN_MODEL.md), [modules, Onion, CQRS, Mediator](docs/architecture/ONION_CQRS_MODULES.md), [persistence](docs/architecture/PERSISTENCE_DESIGN.md), [text storage](docs/architecture/TEXT_STORAGE_STRATEGY.md), [provenance and rights](docs/architecture/PROVENANCE_AND_RIGHTS.md), [Docker deployment](docs/architecture/DOCKER_DEPLOYMENT.md); M04A [implementation blueprint](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md) |
+[docs/README.md](docs/README.md) is the documentation map. It says where each kind of information is kept and what to read before a task, gives every Markdown file's responsibility, and explains how statuses and local IDs are read. [CLAUDE.md](CLAUDE.md) holds the standing instructions for Claude Code (read before every task).
 
 ### Status vocabulary used in all documents
 
@@ -106,12 +81,14 @@ The product phases are fixed. Milestones are recommendations. See [docs/ROADMAP.
 - **Recommended**: a proposal made during documentation or architecture work. It is not binding until the owner approves it.
 - **Open**: unresolved. Each open item is tracked in [OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
 
+A delegated default is none of these: it is in force within its delegated scope and is not an owner decision. [docs/README §3](docs/README.md#3-lifecycle-and-authority) defines every status used in the documents.
+
 ## Repository layout
 
-The solution and its five projects exist since blueprint step 1. `docker-compose.yml` and the other Docker files are added in blueprint step 6 ([M04_IMPLEMENTATION_BLUEPRINT §2](docs/architecture/M04_IMPLEMENTATION_BLUEPRINT.md)).
+The solution and its five projects exist since blueprint step 1. The Docker files were added under `backend/` in blueprint step 6 (D-098). The `data/` folder is gitignored.
 
 ```
-D:\ReligionTexts
+D:\Development\ReligionTexts
 ├── README.md                 ← this file
 ├── CLAUDE.md
 ├── .gitignore                ← excludes secrets, models, corpora, generated data, volumes (D-048)
@@ -128,10 +105,14 @@ D:\ReligionTexts
 │   ├── ReligionTexts.Domain/
 │   ├── ReligionTexts.Application/
 │   ├── ReligionTexts.Infrastructure/
-│   └── ReligionTexts.Api/
+│   ├── ReligionTexts.Api/
+│   ├── Dockerfile, Dockerfile.dockerignore ← backend image (Api hosting Web), build context = repository root
+│   ├── docker-compose.yml, docker-compose.dev.yml ← project `religiontexts`: postgres, api, migrate, cli (D-098)
+│   └── .env.example          ← template; the real backend/.env is gitignored
 ├── frontend/                 ← own README.md + CLAUDE.md
 │   └── ReligionTexts.Web/
-└── docker-compose.yml        ← (step 6) PostgreSQL + pgvector, backend image
+├── scripts/smoke.ps1         ← smoke, coverage and source-fidelity checks of the running stack
+└── data/                     ← gitignored: source-files/ (stored packages), sources/ (terms evidence), verification/
 ```
 
 The folder split is recommended (R-31) and confirmed in M04. Business modules are folders inside these projects, not separate projects (D-086).
@@ -144,7 +125,7 @@ The folder split is recommended (R-31) and confirmed in M04. Business modules ar
 - AI-generated content is always labeled as such and traceable to its evidence, model and configuration.
 - AI-generated translations are never presented as authentic published translations.
 - Unit tests are excluded by owner decision (D-019). Every change is still built, started and verified with automated smoke checks. Integration tests are added where functionality or data-integrity risks justify them (D-050).
-- Phase 1 is local-first and initially private. The architecture must not prevent later multi-user deployment (D-054).
+- Phase 1 is local-first and initially private. The architecture must not prevent later multi-user deployment (D-054). The intended public deployment is a low-cost European VM without an AI runtime. AI work runs locally and publishes prepared results (D-099, D-100).
 
 ## Licensing
 

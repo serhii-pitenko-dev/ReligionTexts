@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.en" xml:space="preserve"><value>Английский</value></data>
+  <data name="Language.uk" xml:space="preserve"><value>Украинский</value></data>
+  <data name="Language.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Language.Badge" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="TitleLanguage" xml:space="preserve"><value>Название на языке: {0}</value></data>
+  <data name="TitleOrigin.Editorial" xml:space="preserve"><value>Редакционное название, не из источника</value></data>
+  <data name="Kind.Translation" xml:space="preserve"><value>Перевод</value></data>
+  <data name="Kind.Edition" xml:space="preserve"><value>Издание</value></data>
+  <data name="Chapters.One" xml:space="preserve"><value>{0} глава</value></data>
+  <data name="Chapters.Few" xml:space="preserve"><value>{0} главы</value></data>
+  <data name="Chapters.Many" xml:space="preserve"><value>{0} глав</value></data>
+  <data name="Chapters.Other" xml:space="preserve"><value>{0} главы</value></data>
+  <data name="Verses.One" xml:space="preserve"><value>{0} стих</value></data>
+  <data name="Verses.Few" xml:space="preserve"><value>{0} стиха</value></data>
+  <data name="Verses.Many" xml:space="preserve"><value>{0} стихов</value></data>
+  <data name="Verses.Other" xml:space="preserve"><value>{0} стиха</value></data>
+  <data name="Use.LocalStorage" xml:space="preserve"><value>Локальное хранение</value></data>
+  <data name="Use.PrivateReading" xml:space="preserve"><value>Частное чтение</value></data>
+  <data name="Use.PublicDisplay" xml:space="preserve"><value>Публичный показ</value></data>
+  <data name="Use.Redistribution" xml:space="preserve"><value>Распространение</value></data>
+  <data name="Use.LexicalIndexing" xml:space="preserve"><value>Индексирование для поиска</value></data>
+  <data name="Use.Embeddings" xml:space="preserve"><value>Векторные представления</value></data>
+  <data name="Use.LlmInference" xml:space="preserve"><value>ИИ-анализ</value></data>
+  <data name="Use.ModelTraining" xml:space="preserve"><value>Обучение моделей</value></data>
+  <data name="Use.CommercialUse" xml:space="preserve"><value>Коммерческое использование</value></data>
+  <data name="Classification.VerifiedSuitable" xml:space="preserve"><value>Проверено: пригодно</value></data>
+  <data name="Classification.ConditionallySuitable" xml:space="preserve"><value>Пригодно при условиях</value></data>
+  <data name="Classification.RequiresClarification" xml:space="preserve"><value>Требует уточнения</value></data>
+  <data name="Classification.Excluded" xml:space="preserve"><value>Исключено</value></data>
+  <data name="Classification.NotSuitable" xml:space="preserve"><value>Непригодно</value></data>
+  <data name="Classification.InsufficientEvidence" xml:space="preserve"><value>Недостаточно данных</value></data>
+  <data name="Anchor.LastModified" xml:space="preserve"><value>Last-Modified</value></data>
+  <data name="Anchor.CommitSha" xml:space="preserve"><value>коммит</value></data>
+  <data name="Anchor.Release" xml:space="preserve"><value>релиз</value></data>
+  <data name="Anchor.PackageDate" xml:space="preserve"><value>дата пакета</value></data>
+  <data name="Works.One" xml:space="preserve"><value>{0} произведение</value></data>
+  <data name="Works.Few" xml:space="preserve"><value>{0} произведения</value></data>
+  <data name="Works.Many" xml:space="preserve"><value>{0} произведений</value></data>
+  <data name="Works.Other" xml:space="preserve"><value>{0} произведения</value></data>
+  <data name="TextVersions.One" xml:space="preserve"><value>{0} версия текста</value></data>
+  <data name="TextVersions.Few" xml:space="preserve"><value>{0} версии текста</value></data>
+  <data name="TextVersions.Many" xml:space="preserve"><value>{0} версий текста</value></data>
+  <data name="TextVersions.Other" xml:space="preserve"><value>{0} версии текста</value></data>
+  <data name="TextSize.Value" xml:space="preserve"><value>{0} пкс</value></data>
+  <data name="TextSize.NotSaved" xml:space="preserve"><value>Этот браузер не сохраняет настройки, поэтому этот размер текста будет действовать только до перезагрузки или закрытия страницы.</value></data>
+</root>

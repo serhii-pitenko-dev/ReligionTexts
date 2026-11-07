@@ -1,0 +1,227 @@
+@page "/settings"
+@implements IDisposable
+@inject IStringLocalizer<SettingsText> T
+@inject IStringLocalizer<ShellText> Shell
+@inject IStringLocalizer<SharedText> S
+@inject IStringLocalizer<StateText> States
+@inject Preferences Prefs
+@inject ReaderApi Api
+
+@* Settings (M05; UI_UX_GUIDELINES §3, §4, §18, §19): the interface language, the preferred language of texts, the theme
+   and the reading text size, stored in this browser (D-042, R-17). The interface language and the theme are the same
+   preferences as the app bar's controls, and the reading text size is the same as the reader's control. *@
+
+<PageTitle>@T["Settings.Title"] · ReligionTexts</PageTitle>
+
+<MudText Typo="Typo.h1" tabindex="-1" Class="mb-2">@T["Settings.Title"]</MudText>
+<MudText Typo="Typo.body1" Class="rt-meta mb-6">@T["Settings.Intro"]</MudText>
+
+<div class="rt-settings">
+    @if (!Prefs.StorageAvailable)
+    {
+        <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Class="mb-6" role="status">@T["Settings.StorageUnavailable"]</MudAlert>
+    }
+
+    <section aria-labelledby="settings-languages" class="mb-8">
+        <MudText Typo="Typo.h2" id="settings-languages" Class="mb-4">@T["Settings.Languages"]</MudText>
+
+        @* Choosing reloads the page, so only Enter or a click chooses; the arrow keys only move the highlight (WCAG 3.2.2).
+           The control is disabled when the browser cannot keep the choice, because the reload would lose it. It is
+           re-created then, so it shows the language that is actually in use. *@
+        <div id="@LanguageFocusTarget">
+            <MudSelect @key="Prefs.StorageAvailable" T="string" Value="Preferences.CurrentCulture" ValueChanged="ChangeCultureAsync"
+                       ToStringFunc="LanguageName" Label="@Shell["Shell.Language.Label"]" HelperText="@T["Settings.InterfaceLanguage.Help"]"
+                       Disabled="!Prefs.StorageAvailable" Error="_languageNotSaved" ErrorText="@T["Settings.InterfaceLanguage.NotSaved"]"
+                       Variant="Variant.Outlined" AnchorOrigin="Origin.BottomLeft" TransformOrigin="Origin.TopLeft" SelectionOnEnter="true">
+                @foreach (var culture in Preferences.Cultures)
+                {
+                    <MudSelectItem T="string" Value="culture"><span lang="@culture">@LanguageName(culture)</span></MudSelectItem>
+                }
+            </MudSelect>
+        </div>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Settings.InterfaceLanguage.Reload"]</MudText>
+
+        @* Independent of the interface language (D-040): "Same as interface language" follows it, any other choice stays
+           until it is changed here. The options are the UI languages and every other language the rights-filtered
+           catalogue returns (§19). A choice applies at once and reloads nothing. *@
+        <div id="settings-content-language" class="mt-6">
+            <MudSelect T="string" Value="ContentValue" ValueChanged="ChangeContentLanguageAsync" ToStringFunc="ContentOptionName"
+                       Label="@T["Settings.ContentLanguage"]" HelperText="@T["Settings.ContentLanguage.Help"]"
+                       Variant="Variant.Outlined" AnchorOrigin="Origin.BottomLeft" TransformOrigin="Origin.TopLeft" SelectionOnEnter="true">
+                @foreach (var option in ContentOptions)
+                {
+                    <MudSelectItem T="string" Value="option">@ContentOptionName(option)</MudSelectItem>
+                }
+            </MudSelect>
+        </div>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Settings.ContentLanguage.Effect"]</MudText>
+        @if (_catalogue is null)
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta mt-2" role="status">@T["Settings.ContentLanguage.Loading"]</MudText>
+        }
+        else if (_catalogue.Outcome != ApiOutcome.Ok)
+        {
+            @* A failed request is never shown as "no texts in this language". *@
+            <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true" Class="mt-2" role="alert">
+                @T["Settings.ContentLanguage.LoadFailed"]
+                <MudButton Variant="Variant.Text" Color="Color.Primary" Class="ml-2" OnClick="LoadCatalogueAsync">@States["State.Error.Retry"]</MudButton>
+            </MudAlert>
+        }
+        else if (!HasTextsIn(Prefs.PreferredContentLanguage))
+        {
+            var preferred = Prefs.PreferredContentLanguage;
+            <MudText Typo="Typo.body2" Class="rt-meta mt-2">
+                @T[VersionSelection.SameLanguage(preferred, "en") ? "Settings.ContentLanguage.NoTexts.English" : "Settings.ContentLanguage.NoTexts", LanguageLabel(preferred)]
+            </MudText>
+        }
+    </section>
+
+    <section aria-labelledby="settings-theme">
+        <MudText Typo="Typo.h2" id="settings-theme" Class="mb-2">@T["Settings.Theme"]</MudText>
+
+        @* A theme applies at once and changes no context, so the arrow keys may choose. *@
+        <MudRadioGroup T="ThemePreference" Value="Prefs.Theme" ValueChanged="Prefs.SetThemeAsync" Class="rt-settings-options"
+                       aria-labelledby="settings-theme">
+            <MudRadio T="ThemePreference" Value="ThemePreference.Light" Color="Color.Primary">@T["Settings.Theme.Light"]</MudRadio>
+            <MudRadio T="ThemePreference" Value="ThemePreference.Dark" Color="Color.Primary">@T["Settings.Theme.Dark"]</MudRadio>
+            <MudRadio T="ThemePreference" Value="ThemePreference.System" Color="Color.Primary">@T["Settings.Theme.System"]</MudRadio>
+        </MudRadioGroup>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-2">
+            @T["Settings.Theme.System.Help"] @(Prefs.SystemDark ? T["Settings.Theme.System.NowDark"] : T["Settings.Theme.System.NowLight"])
+        </MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Settings.Theme.ToggleNote"]</MudText>
+    </section>
+
+    <section aria-labelledby="settings-reading" class="mt-8">
+        <MudText Typo="Typo.h2" id="settings-reading" Class="mb-2">@T["Settings.Reading"]</MudText>
+        <MudText Typo="Typo.body1" id="settings-reading-size">@T["Settings.ReadingSize"]</MudText>
+
+        @* RDR-13: the same preference as the reader's A− A+ control. A size applies at once and changes no context, so the
+           arrow keys may choose. It changes only the reading text, as the sample below shows. *@
+        <MudRadioGroup T="int" Value="Prefs.ReadingSize" ValueChanged="ChangeReadingSizeAsync" Class="rt-settings-options"
+                       aria-labelledby="settings-reading-size">
+            @foreach (var size in Preferences.ReadingSizes)
+            {
+                <MudRadio T="int" Value="size" Color="Color.Primary">@ReadingSizeName(size)</MudRadio>
+            }
+        </MudRadioGroup>
+        @if (_readingSizeNotSaved)
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta mt-2" role="status">@S["TextSize.NotSaved"]</MudText>
+        }
+        <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Settings.ReadingSize.Help"]</MudText>
+        <p class="rt-reading mt-3" lang="@Preferences.CurrentCulture" id="settings-reading-sample">@T["Settings.ReadingSize.Sample"]</p>
+    </section>
+
+    @* The only entry to the isolated demonstrations (INT-03): not the reader, the research panel or a tradition page. *@
+    <section aria-labelledby="settings-demonstrations" class="mt-8">
+        <MudText Typo="Typo.h2" id="settings-demonstrations" Class="mb-2">@T["Settings.Demonstrations"]</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta mb-3">@T["Settings.Demonstrations.Intro"]</MudText>
+        <ul class="rt-demo-list">
+            <li><a href="demo/fragmentary-transcription" class="rt-link rt-demo-link">@T["Settings.Demonstrations.Fragmentary"]</a></li>
+            <li><a href="demo/coptic-script" class="rt-link rt-demo-link">@T["Settings.Demonstrations.Coptic"]</a></li>
+            <li><a href="demo/classical-chinese" class="rt-link rt-demo-link">@T["Settings.Demonstrations.ClassicalChinese"]</a></li>
+            <li><a href="demo/hebrew" class="rt-link rt-demo-link">@T["Settings.Demonstrations.Hebrew"]</a></li>
+            <li><a href="demo/gospel-parallel" class="rt-link rt-demo-link">@T["Settings.Demonstrations.GospelParallel"]</a></li>
+            <li><a href="demo/witness-attestation" class="rt-link rt-demo-link">@T["Settings.Demonstrations.Witnesses"]</a></li>
+            <li><a href="demo/timeline" class="rt-link rt-demo-link">@T["Settings.Demonstrations.Timeline"]</a></li>
+        </ul>
+    </section>
+</div>
+
+@code {
+    private const string LanguageFocusTarget = "settings-interface-language";
+
+    // The select's value for "Same as interface language" (the stored value is the same word).
+    private const string Follow = "follow";
+
+    private CancellationTokenSource _cancellation = new();
+    private ApiResult<IReadOnlyList<TextVersionSummaryDto>>? _catalogue;
+    private bool _languageNotSaved;
+    private bool _readingSizeNotSaved;
+
+    protected override Task OnInitializedAsync()
+    {
+        Prefs.Changed += OnPreferencesChanged;
+        return LoadCatalogueAsync();
+    }
+
+    private string LanguageName(string culture) => Shell[$"Shell.Language.{culture}"];
+
+    private string ContentValue => Prefs.ContentLanguage ?? Follow;
+
+    /// <summary>
+    /// "Same as interface language", the UI languages, then the other languages of the available texts by tag. An explicit
+    /// choice that is no longer among them stays listed, so it is never replaced silently.
+    /// </summary>
+    private IReadOnlyList<string> ContentOptions
+    {
+        get
+        {
+            var languages = new List<string>(Preferences.Cultures);
+            if (_catalogue is { Outcome: ApiOutcome.Ok, Value: { } versions })
+            {
+                languages.AddRange(versions.Select(v => v.Language).Distinct(StringComparer.Ordinal)
+                    .Where(tag => !Preferences.Cultures.Any(c => VersionSelection.SameLanguage(c, tag)))
+                    .OrderBy(tag => tag, StringComparer.Ordinal));
+            }
+
+            if (Prefs.ContentLanguage is { } chosen && !languages.Contains(chosen, StringComparer.Ordinal))
+            {
+                languages.Add(chosen);
+            }
+
+            return [Follow, .. languages];
+        }
+    }
+
+    private string ContentOptionName(string option) => option == Follow
+        ? T["Settings.ContentLanguage.Follow", LanguageName(Preferences.CurrentCulture)]
+        : LanguageLabel(option);
+
+    private string LanguageLabel(string tag) => LanguageBadge.LanguageLabel(S, tag);
+
+    private bool HasTextsIn(string tag) => _catalogue?.Value?.Any(v => VersionSelection.SameLanguage(v.Language, tag)) == true;
+
+    private Task ChangeContentLanguageAsync(string option) => Prefs.SetContentLanguageAsync(option == Follow ? null : option);
+
+    private async Task LoadCatalogueAsync()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _catalogue = null;
+        try
+        {
+            var catalogue = await Api.GetTextVersionsAsync(Preferences.CurrentCulture, token);
+            if (!token.IsCancellationRequested)
+            {
+                _catalogue = catalogue;
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+    }
+
+    private string ReadingSizeName(int size) => size == Preferences.DefaultReadingSize
+        ? T["Settings.ReadingSize.Default", S["TextSize.Value", size]]
+        : S["TextSize.Value", size];
+
+    private async Task ChangeReadingSizeAsync(int size) => _readingSizeNotSaved = !await Prefs.SetReadingSizeAsync(size);
+
+    // Reloads on the same URL in the new language, with focus back on this control (§18).
+    private async Task ChangeCultureAsync(string culture) =>
+        _languageNotSaved = !await Prefs.ChangeCultureAsync(culture, LanguageFocusTarget);
+
+    // The app bar toggle or the system setting changed the theme.
+    private void OnPreferencesChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        Prefs.Changed -= OnPreferencesChanged;
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

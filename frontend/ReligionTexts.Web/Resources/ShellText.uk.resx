@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Shell.SkipToContent" xml:space="preserve"><value>Перейти до основного вмісту</value></data>
+  <data name="Shell.Library" xml:space="preserve"><value>Бібліотека</value></data>
+  <data name="Shell.Language.Label" xml:space="preserve"><value>Мова інтерфейсу</value></data>
+  <data name="Shell.Language.CompactLabel" xml:space="preserve"><value>{0}, мова інтерфейсу: {1}</value></data>
+  <data name="Shell.Theme.ToDark" xml:space="preserve"><value>Увімкнути темну тему</value></data>
+  <data name="Shell.Theme.ToLight" xml:space="preserve"><value>Увімкнути світлу тему</value></data>
+  <data name="Shell.Footer.Private" xml:space="preserve"><value>Приватна локальна копія на цьому комп’ютері. Тексти показуються лише для видів використання, дозволених у цій копії.</value></data>
+  <data name="Shell.Error.Message" xml:space="preserve"><value>Сталася неочікувана помилка.</value></data>
+  <data name="Shell.Error.Reload" xml:space="preserve"><value>Перезавантажити</value></data>
+  <data name="Shell.Error.Dismiss" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Shell.Home" xml:space="preserve"><value>Головна</value></data>
+  <data name="Shell.Navigation" xml:space="preserve"><value>Основна навігація</value></data>
+  <data name="Shell.NavigationMenu" xml:space="preserve"><value>Меню навігації</value></data>
+  <data name="Shell.Breadcrumb" xml:space="preserve"><value>Навігаційний ланцюжок</value></data>
+  <data name="Shell.Settings" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Shell.Language.NotSaved" xml:space="preserve"><value>Цей браузер не дозволив сайту зберегти мову інтерфейсу, тому її не змінено.</value></data>
+  <data name="Shell.Traditions" xml:space="preserve"><value>Традиції</value></data>
+  <data name="Shell.Navigation.Expand" xml:space="preserve"><value>Розгорнути навігацію</value></data>
+  <data name="Shell.Navigation.Collapse" xml:space="preserve"><value>Згорнути навігацію</value></data>
+</root>

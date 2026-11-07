@@ -1,0 +1,50 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using ReligionTexts.Domain.Corpus;
+using ReligionTexts.Domain.Ingestion;
+using ReligionTexts.Domain.Library;
+using ReligionTexts.Domain.Sources;
+
+namespace ReligionTexts.Application.Common.Persistence;
+
+/// <summary>
+/// The application's view of the one EF Core context (D-088, R-32): the sets the use cases need and
+/// <see cref="SaveChangesAsync"/>. No repositories and no Unit-of-Work wrapper.
+/// </summary>
+/// <remarks>
+/// <see cref="Dataset"/> is the aggregate root of versions, files, rights evaluations, authorizations and verdicts.
+/// The sets of those entities are for read queries only; commands change them through the dataset.
+/// </remarks>
+public interface IAppDbContext
+{
+    DbSet<Dataset> Datasets { get; }
+
+    DbSet<DatasetVersion> DatasetVersions { get; }
+
+    DbSet<SourceFile> SourceFiles { get; }
+
+    DbSet<RightsEvaluation> RightsEvaluations { get; }
+
+    DbSet<UsageVerdict> UsageVerdicts { get; }
+
+    DbSet<Work> Works { get; }
+
+    DbSet<Publication> Publications { get; }
+
+    DbSet<TextVersion> TextVersions { get; }
+
+    DbSet<TextVersionRevision> Revisions { get; }
+
+    DbSet<Division> Divisions { get; }
+
+    DbSet<Segment> Segments { get; }
+
+    DbSet<ImportRun> ImportRuns { get; }
+
+    DatabaseFacade Database { get; }
+
+    ChangeTracker ChangeTracker { get; }
+
+    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+}

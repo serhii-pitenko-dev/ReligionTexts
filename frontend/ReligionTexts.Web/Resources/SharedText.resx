@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.en" xml:space="preserve"><value>English</value></data>
+  <data name="Language.uk" xml:space="preserve"><value>Ukrainian</value></data>
+  <data name="Language.ru" xml:space="preserve"><value>Russian</value></data>
+  <data name="Language.Badge" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="TitleLanguage" xml:space="preserve"><value>Title in {0}</value></data>
+  <data name="TitleOrigin.Editorial" xml:space="preserve"><value>Editorial title, not from the source</value></data>
+  <data name="Kind.Translation" xml:space="preserve"><value>Translation</value></data>
+  <data name="Kind.Edition" xml:space="preserve"><value>Edition</value></data>
+  <data name="Chapters.One" xml:space="preserve"><value>{0} chapter</value></data>
+  <data name="Chapters.Other" xml:space="preserve"><value>{0} chapters</value></data>
+  <data name="Verses.One" xml:space="preserve"><value>{0} verse</value></data>
+  <data name="Verses.Other" xml:space="preserve"><value>{0} verses</value></data>
+  <data name="Use.LocalStorage" xml:space="preserve"><value>Local storage</value></data>
+  <data name="Use.PrivateReading" xml:space="preserve"><value>Private reading</value></data>
+  <data name="Use.PublicDisplay" xml:space="preserve"><value>Public display</value></data>
+  <data name="Use.Redistribution" xml:space="preserve"><value>Redistribution</value></data>
+  <data name="Use.LexicalIndexing" xml:space="preserve"><value>Text search indexing</value></data>
+  <data name="Use.Embeddings" xml:space="preserve"><value>Vector embeddings</value></data>
+  <data name="Use.LlmInference" xml:space="preserve"><value>AI analysis</value></data>
+  <data name="Use.ModelTraining" xml:space="preserve"><value>Model training</value></data>
+  <data name="Use.CommercialUse" xml:space="preserve"><value>Commercial use</value></data>
+  <data name="Classification.VerifiedSuitable" xml:space="preserve"><value>Verified suitable</value></data>
+  <data name="Classification.ConditionallySuitable" xml:space="preserve"><value>Conditionally suitable</value></data>
+  <data name="Classification.RequiresClarification" xml:space="preserve"><value>Requires clarification</value></data>
+  <data name="Classification.Excluded" xml:space="preserve"><value>Excluded</value></data>
+  <data name="Classification.NotSuitable" xml:space="preserve"><value>Not suitable</value></data>
+  <data name="Classification.InsufficientEvidence" xml:space="preserve"><value>Insufficient evidence</value></data>
+  <data name="Anchor.LastModified" xml:space="preserve"><value>Last-Modified</value></data>
+  <data name="Anchor.CommitSha" xml:space="preserve"><value>commit</value></data>
+  <data name="Anchor.Release" xml:space="preserve"><value>release</value></data>
+  <data name="Anchor.PackageDate" xml:space="preserve"><value>package date</value></data>
+  <data name="Works.One" xml:space="preserve"><value>{0} work</value></data>
+  <data name="Works.Other" xml:space="preserve"><value>{0} works</value></data>
+  <data name="TextVersions.One" xml:space="preserve"><value>{0} text version</value></data>
+  <data name="TextVersions.Other" xml:space="preserve"><value>{0} text versions</value></data>
+  <data name="TextSize.Value" xml:space="preserve"><value>{0} px</value></data>
+  <data name="TextSize.NotSaved" xml:space="preserve"><value>This browser is not saving settings, so this text size applies only until the page is reloaded or closed.</value></data>
+</root>

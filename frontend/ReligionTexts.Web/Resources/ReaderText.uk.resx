@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Reader.Chapter" xml:space="preserve"><value>Розділ {0}</value></data>
+  <data name="Reader.ChapterSelect" xml:space="preserve"><value>Розділ</value></data>
+  <data name="Reader.ChapterOf" xml:space="preserve"><value>Розділ {0} з {1}</value></data>
+  <data name="Reader.PreviousChapter" xml:space="preserve"><value>Попередній розділ</value></data>
+  <data name="Reader.NextChapter" xml:space="preserve"><value>Наступний розділ</value></data>
+  <data name="Reader.ChapterNavigation" xml:space="preserve"><value>Навігація розділами</value></data>
+  <data name="Reader.ChapterNavigationAfter" xml:space="preserve"><value>Навігація розділами після тексту</value></data>
+  <data name="Reader.Pages" xml:space="preserve"><value>Сторінки цього розділу</value></data>
+  <data name="Reader.PageOf" xml:space="preserve"><value>Сторінка {0} з {1}</value></data>
+  <data name="Reader.VerseRange" xml:space="preserve"><value>Вірші {0}–{1}</value></data>
+  <data name="Reader.Verse" xml:space="preserve"><value>Вірш {0}</value></data>
+  <data name="Reader.TextLanguage" xml:space="preserve"><value>Мова тексту: {0}</value></data>
+  <data name="Reader.PrivateNotice" xml:space="preserve"><value>Цю локальну копію налаштовано для приватного читання.</value></data>
+  <data name="About.Title" xml:space="preserve"><value>Про цей текст</value></data>
+  <data name="About.WorkTitle" xml:space="preserve"><value>Назва твору</value></data>
+  <data name="About.WorkTitle.Editorial" xml:space="preserve"><value>Редакційна назва: додана для каталогу цього застосунку, не взята з джерела.</value></data>
+  <data name="About.WorkTitle.SourceProvided" xml:space="preserve"><value>Як у джерелі.</value></data>
+  <data name="About.Source" xml:space="preserve"><value>Джерело</value></data>
+  <data name="About.Distributor" xml:space="preserve"><value>Розповсюджувач</value></data>
+  <data name="About.Publication" xml:space="preserve"><value>Версія, як її опубліковано</value></data>
+  <data name="About.Terms" xml:space="preserve"><value>Умови джерела, як їх опубліковано</value></data>
+  <data name="About.TermsPage" xml:space="preserve"><value>Сторінка умов</value></data>
+  <data name="About.Licence" xml:space="preserve"><value>Ліцензія за оцінкою</value></data>
+  <data name="About.Evaluation" xml:space="preserve"><value>Оцінка прав</value></data>
+  <data name="About.EvaluatedBy" xml:space="preserve"><value>{0}, {1}; оцінив: {2}</value></data>
+  <data name="About.Allowed" xml:space="preserve"><value>Дозволено в цій копії</value></data>
+  <data name="About.NotAuthorized" xml:space="preserve"><value>Не дозволено в цій копії</value></data>
+  <data name="About.RightsNote" xml:space="preserve"><value>Ці дозволи визначено для цієї локальної копії окремо від умов джерела, наведених вище. «Не дозволено» означає, що цей вид використання тут не ввімкнено, а не що джерело його забороняє.</value></data>
+  <data name="About.Basis" xml:space="preserve"><value>Основа перекладу</value></data>
+  <data name="About.Basis.Unknown" xml:space="preserve"><value>Невідома: джерело не вказує, з якого тексту зроблено переклад.</value></data>
+  <data name="About.Evidence" xml:space="preserve"><value>Примітка куратора</value></data>
+  <data name="About.File" xml:space="preserve"><value>Файл джерела</value></data>
+  <data name="About.FileUrl" xml:space="preserve"><value>Завантажено з</value></data>
+  <data name="About.Retrieved" xml:space="preserve"><value>Отримано</value></data>
+  <data name="About.TermsChecked" xml:space="preserve"><value>Умови перевірено</value></data>
+  <data name="About.VersionAnchor" xml:space="preserve"><value>Прив’язка версії ({0})</value></data>
+  <data name="About.Size" xml:space="preserve"><value>Розмір</value></data>
+  <data name="About.Bytes" xml:space="preserve"><value>{0} байтів</value></data>
+  <data name="About.Sha256" xml:space="preserve"><value>SHA-256</value></data>
+  <data name="About.Import" xml:space="preserve"><value>Імпорт</value></data>
+  <data name="About.Adapter" xml:space="preserve"><value>Адаптер</value></data>
+  <data name="About.Revision" xml:space="preserve"><value>Ревізія</value></data>
+  <data name="About.Digest" xml:space="preserve"><value>Дайджест вмісту (SHA-256)</value></data>
+  <data name="About.Published" xml:space="preserve"><value>Опубліковано</value></data>
+  <data name="Reader.OpenWork.Title" xml:space="preserve"><value>Відкриття твору</value></data>
+  <data name="Reader.OpenWork.NotFound" xml:space="preserve"><value>Жодна версія цього твору не доступна для читання.</value></data>
+  <data name="Reader.Fallback.English" xml:space="preserve"><value>Відкрито автоматично для вашої бажаної мови текстів: {0}. Версії цього твору цією мовою немає, тому показано версію англійською.</value></data>
+  <data name="Reader.Fallback.Other" xml:space="preserve"><value>Відкрито автоматично для вашої бажаної мови текстів: {0}. Версії цього твору цією мовою або англійською немає, тому показано версію іншою мовою: {1}.</value></data>
+  <data name="Reader.Fallback.OtherVersions" xml:space="preserve"><value>Вибрати іншу версію в бібліотеці</value></data>
+  <data name="Reader.Fallback.Another" xml:space="preserve"><value>Відкрито автоматично для вашої бажаної мови текстів: {0}. Версії цього твору цією мовою немає, тому показано версію іншою мовою: {1}.</value></data>
+  <data name="Reader.TextSize" xml:space="preserve"><value>Розмір тексту</value></data>
+  <data name="Reader.TextSize.Smaller" xml:space="preserve"><value>Зменшити розмір тексту</value></data>
+  <data name="Reader.TextSize.Larger" xml:space="preserve"><value>Збільшити розмір тексту</value></data>
+  <data name="Reader.Passage.NotFound" xml:space="preserve"><value>Уривка «{0}», на який веде посилання, немає в розділі {1} цього тексту.</value></data>
+  <data name="Research.Title" xml:space="preserve"><value>Дослідження</value></data>
+  <data name="Research.PanelLabel" xml:space="preserve"><value>Панель дослідження</value></data>
+  <data name="Research.PanelFor" xml:space="preserve"><value>Панель дослідження: {0}</value></data>
+  <data name="Research.Reference" xml:space="preserve"><value>Розділ {0}, вірш {1}</value></data>
+  <data name="Research.ReferenceLabel" xml:space="preserve"><value>Місце в тексті</value></data>
+  <data name="Research.VersionLabel" xml:space="preserve"><value>Версія</value></data>
+  <data name="Research.KeyLabel" xml:space="preserve"><value>Ключ уривка</value></data>
+  <data name="Research.SelectedText" xml:space="preserve"><value>Вибраний текст</value></data>
+  <data name="Research.Scope" xml:space="preserve"><value>Розділи нижче показують, що ще є в цій локальній копії для цього уривка.</value></data>
+  <data name="Research.Loading" xml:space="preserve"><value>Завантаження уривка…</value></data>
+  <data name="Research.Error" xml:space="preserve"><value>Текст не вдалося завантажити, тому уривок не вибрано.</value></data>
+  <data name="Research.None" xml:space="preserve"><value>Уривок не вибрано.</value></data>
+  <data name="Research.NoneShort" xml:space="preserve"><value>Уривок не вибрано</value></data>
+  <data name="Research.Close" xml:space="preserve"><value>Закрити панель дослідження</value></data>
+  <data name="Research.SectionButton" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Research.Status.Unavailable" xml:space="preserve"><value>Недоступно в цій копії</value></data>
+  <data name="Research.Status.Checking" xml:space="preserve"><value>Перевірка…</value></data>
+  <data name="Research.Status.CheckFailed" xml:space="preserve"><value>Не вдалося перевірити</value></data>
+  <data name="Research.Status.NotAligned" xml:space="preserve"><value>Не зіставлено</value></data>
+  <data name="Research.Original.Title" xml:space="preserve"><value>Текст оригіналу</value></data>
+  <data name="Research.Original.Unavailable" xml:space="preserve"><value>У цій локальній копії немає тексту мовою оригіналу, зіставленого з цим уривком.</value></data>
+  <data name="Research.Original.Reason" xml:space="preserve"><value>У цій локальній копії уривки різних версій не зіставлені між собою. Це стосується лише того, що є в цій копії, і не означає, що тексту мовою оригіналу не існує або що він не зберігся.</value></data>
+  <data name="Research.Original.ShownIsTranslation" xml:space="preserve"><value>Показана версія — переклад, а не текст мовою оригіналу. Мова перекладу: {0}.</value></data>
+  <data name="Research.Translations.Title" xml:space="preserve"><value>Переклади</value></data>
+  <data name="Research.Translations.Checking" xml:space="preserve"><value>Перевірка, які ще версії цього твору є в цій локальній копії…</value></data>
+  <data name="Research.Translations.Failed" xml:space="preserve"><value>Не вдалося перевірити інші версії цього твору: сервер повернув помилку.</value></data>
+  <data name="Research.Translations.Unreachable" xml:space="preserve"><value>Не вдалося перевірити інші версії цього твору: сервер недоступний.</value></data>
+  <data name="Research.Translations.Retry" xml:space="preserve"><value>Перевірити ще раз</value></data>
+  <data name="Research.Translations.None" xml:space="preserve"><value>У цій локальній копії немає іншої версії цього твору, тому цей уривок не можна показати в іншому перекладі.</value></data>
+  <data name="Research.Translations.NotAClaim" xml:space="preserve"><value>Це стосується лише того, що є в цій копії, а не того, чи існують інші переклади.</value></data>
+  <data name="Research.Translations.NotAligned.One" xml:space="preserve"><value>У цій локальній копії є ще {0} версія цього твору, але уривки різних версій тут не зіставлені, тому цей уривок не можна показати в ній.</value></data>
+  <data name="Research.Translations.NotAligned.Few" xml:space="preserve"><value>У цій локальній копії є ще {0} версії цього твору, але уривки різних версій тут не зіставлені, тому цей уривок не можна показати в них.</value></data>
+  <data name="Research.Translations.NotAligned.Many" xml:space="preserve"><value>У цій локальній копії є ще {0} версій цього твору, але уривки різних версій тут не зіставлені, тому цей уривок не можна показати в них.</value></data>
+  <data name="Research.Translations.ListLabel" xml:space="preserve"><value>Інші версії цього твору в цій локальній копії</value></data>
+  <data name="Research.Translations.ReadFromStart" xml:space="preserve"><value>Читати з початку</value></data>
+  <data name="Research.Translations.ReadFromStartNamed" xml:space="preserve"><value>Читати з початку: {0}</value></data>
+  <data name="Research.Witnesses.Title" xml:space="preserve"><value>Свідки тексту</value></data>
+  <data name="Research.Witnesses.Unavailable" xml:space="preserve"><value>У цій локальній копії немає даних про рукописних свідків тексту та про засвідчення уривків, тому для цього уривка не можна показати жодного свідка.</value></data>
+  <data name="Research.Witnesses.NotAClaim" xml:space="preserve"><value>Це стосується лише цієї копії. Це не означає, що цей уривок не засвідчений у жодному рукописі, і нічого не каже про те, чи він наявний, відсутній, пошкоджений або поза обсягом рукопису.</value></data>
+  <data name="Research.Parallels.Title" xml:space="preserve"><value>Паралелі</value></data>
+  <data name="Research.Parallels.Unavailable" xml:space="preserve"><value>У цій локальній копії немає даних про паралелі, підтверджені вказаним джерелом, тому для цього уривка не можна показати жодної паралелі.</value></data>
+  <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>Це стосується лише цієї копії. Це не означає, що в цього уривка немає паралелей.</value></data>
+</root>
