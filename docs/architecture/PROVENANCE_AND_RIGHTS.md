@@ -173,6 +173,8 @@ A stricter evaluation, a refused authorization or a new exclusion updates the ve
 
 Assessments come from M02. **All authorizations are pending**; D-097 fixes the target scope only (OQ-40–OQ-43 still apply).
 
+*Note (2026-11-09):* that sentence describes the M02 assessments. Since 2026-10-26 one exception exists: for the eBible Russian Synodal package `russyn` (C7) the owner authorized only *local storage* and *private reading* (D-103, §10). Every other use of that dataset and every authorization for the other datasets is still pending.
+
 | Dataset | Store | Private read.* | Disp. | Redist. | Lex. | Emb. | LLM | Train | Com. | Needed besides authorization |
 |---|---|---|---|---|---|---|---|---|---|---|
 | NTVMR transcriptions (C1) | Y | Y | Y | Y | Y | Y | Y | Y | Y | INTF contact (OQ-43) |

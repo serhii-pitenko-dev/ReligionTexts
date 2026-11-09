@@ -364,6 +364,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - P2 sync is opt-in. On conflict, the most recent explicit change wins.
   - Every storage access tolerates storage being unavailable.
 - **Decide by:** M04 (P1 mechanism), M14 (sync).
+- **As built (note of 2026-11-09):** the M05 frontend keeps the UI language, theme, preferred content language and reading text size in browser `localStorage` (`wwwroot/js/preferences.js`, keys `rt.ui-culture`, `rt.theme`, `rt.content-language` and `rt.reader.font-size`). Every access tolerates storage being unavailable. This records the implementation, which follows the recommended default. **The question stays open:** no decision entry records the mechanism.
 
 #### OQ-20 · Ancient language processing
 - **Why it matters:** search, comparison and translation analysis (D-064) for the Phase 1 originals need normalization, tokenization and lemmas that PostgreSQL does not provide (TECHNICAL_CONSTRAINTS §7.3). Phase 1 originals: Koine Greek, Coptic, Pali, Classical Chinese, Sanskrit, Gāndhārī. Phase 2: Biblical Hebrew, Aramaic.
@@ -743,6 +744,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
   - the database name, role, ports and credentials handling: the blueprint values (`religiontexts`, `127.0.0.1` bindings, password from `.env`) are the implementation baseline, not decisions. D-098 does not approve them. Database roles stay OQ-50.
 - **Why it matters:** step 6 creates these files. The image determines which extensions are available to the application database.
 - **Recommended default:** none yet. It is chosen in step 6 after the extension check. PostgreSQL 18 stays the baseline major version (blueprint §4).
+- **Current observation (2026-11-09):** the local stack runs the official `postgres:18` image pinned by digest (`sha256:edb0c08d…`, PostgreSQL 18.6), as the §2 note of 2026-10-26 and [M06_ACCEPTANCE_REPORT §10.3](M06_ACCEPTANCE_REPORT.md#103-owner-questions) record. This is the as-built state only. The choice of image and deployment files above stays open.
 - **Decide by:** blueprint step 6.
 - **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 

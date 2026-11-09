@@ -2,7 +2,7 @@
 
 # Roadmap — ReligionTexts
 
-**Status:** v1.20. This roadmap is the plan: the milestones, their order, scope and acceptance criteria. Where each milestone stands now, with the open follow-ups, the limits in force and the known discrepancies, is kept in [STATUS](STATUS.md); M05's outcome is recorded in [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md). Phases and order are unchanged. · **Last updated:** 2026-11-07
+**Status:** v1.20. This roadmap is the plan: the milestones, their order, scope and acceptance criteria. Where each milestone stands now, with the open follow-ups, the limits in force and the known discrepancies, is kept in [STATUS](STATUS.md); M05's outcome is recorded in [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md). Phases and order are unchanged. · **Last updated:** 2026-11-09
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
@@ -30,7 +30,7 @@ This table summarizes the plan's milestones. Their current state, with its basis
 | M03 | Domain and data model design | P1 | **Complete (2026-10-23).** Simplified five-project foundation approved by the owner (M04A brief). Whether that approval also signs off the M03 recommendations is for the owner to confirm ([STATUS §5](STATUS.md#5-known-discrepancies-between-documents), item 1) |
 | M04 | Technical architecture | P1 | **In progress.** M04A: [implementation blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) for the first vertical slice delivered 2026-10-23 and approved by the owner as the implementation baseline. M04B: **blueprint steps 1–8 implemented** (steps 1–3 on 2026-10-23 to 2026-10-25; steps 4–8 on 2026-10-26, Bridge run 20261026-001), on a real text by owner decision OD-RT (D-102, D-103): the Russian Synodal Gospel of John from eBible, running at `http://127.0.0.1:8080`. The remaining M04 topics are open |
 | M05 | UI prototype (Modern Academic, en/uk/ru) | P1 | **Accepted as complete within the approved prototype scope** by the final independent review of 2026-11-05 ([M05_FINAL_REVIEW](M05_FINAL_REVIEW.md)). The limits that stay in force and the follow-ups: [STATUS](STATUS.md#3-m05-limits-that-stay-in-force). Stages and tasks: [M05_PROGRESS §1](M05_PROGRESS.md#1-staged-plan-bridge-run-20261026-002) and [§1.1](M05_PROGRESS.md#11-run-20261027-001-completing-m05-in-small-reviewed-steps) |
-| M06 | Project bootstrap | P1 | **Not complete.** Its bootstrap scope is delivered through the first vertical slice of the M04A blueprint (§3 order change): the five-project solution, the Mediator with real requests, OpenAPI, health checks, the `migrate` verb, Docker Compose under `backend/` and `.env.example` exist and were verified on 2026-10-26. Configuration validation beyond required settings, and structured logging, are not done; the owner has not accepted M06 |
+| M06 | Project bootstrap | P1 | **Technical completion recommended; owner acceptance not recorded.** Its bootstrap scope is delivered through the first vertical slice of the M04A blueprint (§3 order change). The five-project solution, the Mediator with real requests, OpenAPI, health checks, the `migrate` verb, Docker Compose under `backend/` and `.env.example` exist and were verified on 2026-10-26. Configuration validation and structured logging were added in Bridge run 20261107-001 (2026-11-07 to 2026-11-08), and the four acceptance criteria were checked on isolated verification images. The final independent review of 2026-11-08 found no mandatory technical blocker and recommended acceptance as a local prototype. The changes were deployed to the local stack on 2026-11-09 ([M06_ACCEPTANCE_REPORT](M06_ACCEPTANCE_REPORT.md); current state in [STATUS](STATUS.md)) |
 | M07 | Database foundation | P1 | **Started, not complete.** Only the slice's tables exist (`InitialSlice`: sources, rights, import runs, works, publications, text versions, revisions, divisions, segments). References, dating, traditions, editorial seeds and the related read APIs do not |
 | M08 | Text import pipeline and initial corpus | P1 | **Started, not complete.** One owner-authorized dataset (eBible `russyn`, D-103), one adapter (`ebible-usfx`) and one imported book (John) through the local CLI. No job table or worker, no other adapters, no superseding of revisions; the initial corpus is not imported |
 | M09 | Initial multilingual library UI (first UI release on real data) | P1 | **Started, not complete.** A basic Library and chapter/verse Reader on the real text in en/uk/ru. The M09 scope beyond the slice is not built |
@@ -241,7 +241,9 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   4. Layouts work at 360, 768, 1280 and 1920 px.
   5. Polytonic Greek, Coptic, Classical Chinese and an RTL sample, for example pointed Hebrew, render correctly. Only authentic excerpts with recorded provenance are used.
   6. The home page shows Christianity and Buddhism (D-067). The reader layout includes the *Witnesses* and *Parallels* sections and the fragmentary transcription markings (§12.7–§12.9 of the UI guidelines), with labeled demonstration data.
-  6. The keyboard and contrast checks pass.
+  7. The keyboard and contrast checks pass.
+
+  *Numbering note (2026-11-09):* until this date the list had two items numbered 6. The M05 records cite the first item 6 as **6a** (the home page) and **6b** (the reader layout and markings), and this item as **7**. The renumbering only removes the duplicate; the criteria are unchanged.
 - **Verification:** build and run; journeys J-01, J-03 (layout), J-11, J-15, J-18; automated accessibility scan.
 - **Resolves:** OQ-21–OQ-24.
 - **Requirements:** UX-01–UX-16, L10N-01–L10N-07, L10N-10, L10N-11.
@@ -261,6 +263,12 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
   4. The frontend loads in all three languages.
 - **Verification:** build, compose up, health endpoints, HTTP smoke calls, frontend load.
 - **Requirements:** INF-01–INF-12, INF-14, INF-15, INF-17, INF-18, SEC-02.
+- **Status:** technical completion recommended; owner acceptance not recorded.
+  - The implementation and its isolated verification were delivered on 2026-11-08 (Bridge run 20261107-001).
+  - The final independent review of 2026-11-08 found no mandatory technical blocker and recommended accepting M06 as a local prototype, with limits.
+  - The changes were deployed to the local stack and checked there on 2026-11-09 (Bridge run 20261109-002).
+  - Evidence and open items: [M06_ACCEPTANCE_REPORT](M06_ACCEPTANCE_REPORT.md).
+  - The current state: [STATUS](STATUS.md#1-milestones).
 
 ### M07 — Database foundation · P1
 - **Scope:** migrations for the tables the first vertical slice needs (DOMAIN_MODEL §5.8, D-093): catalogue, text versions and segments, references, provenance and rights, dating, localized metadata. The job table arrives with the M08 imports. Extensions are enabled by the migration that first uses them (`pg_trgm` in M10); their availability in the image is checked in M06. The application database does not need `vector` (D-099); embeddings belong to local AI processing (D-100, OQ-55). Seed the traditions with owner-approved editorial descriptions, labeled *editorial*; read APIs for traditions and works.

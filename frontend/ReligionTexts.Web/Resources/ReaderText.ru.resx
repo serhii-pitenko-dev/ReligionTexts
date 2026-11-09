@@ -13,9 +13,7 @@
   <data name="Reader.ChapterNavigationAfter" xml:space="preserve"><value>Навигация по главам после текста</value></data>
   <data name="Reader.Pages" xml:space="preserve"><value>Страницы этой главы</value></data>
   <data name="Reader.PageOf" xml:space="preserve"><value>Страница {0} из {1}</value></data>
-  <data name="Reader.VerseRange" xml:space="preserve"><value>Стихи {0}–{1}</value></data>
   <data name="Reader.Verse" xml:space="preserve"><value>Стих {0}</value></data>
-  <data name="Reader.TextLanguage" xml:space="preserve"><value>Язык текста: {0}</value></data>
   <data name="Reader.PrivateNotice" xml:space="preserve"><value>Эта локальная копия настроена для частного чтения.</value></data>
   <data name="About.Title" xml:space="preserve"><value>Об этом тексте</value></data>
   <data name="About.WorkTitle" xml:space="preserve"><value>Название произведения</value></data>
@@ -26,7 +24,6 @@
   <data name="About.Publication" xml:space="preserve"><value>Версия, как она опубликована</value></data>
   <data name="About.Terms" xml:space="preserve"><value>Условия источника, как они опубликованы</value></data>
   <data name="About.TermsPage" xml:space="preserve"><value>Страница условий</value></data>
-  <data name="About.Licence" xml:space="preserve"><value>Лицензия по оценке</value></data>
   <data name="About.Evaluation" xml:space="preserve"><value>Оценка прав</value></data>
   <data name="About.EvaluatedBy" xml:space="preserve"><value>{0}, {1}; оценил: {2}</value></data>
   <data name="About.Allowed" xml:space="preserve"><value>Разрешено в этой копии</value></data>
@@ -43,7 +40,6 @@
   <data name="About.Size" xml:space="preserve"><value>Размер</value></data>
   <data name="About.Bytes" xml:space="preserve"><value>{0} байт</value></data>
   <data name="About.Sha256" xml:space="preserve"><value>SHA-256</value></data>
-  <data name="About.Import" xml:space="preserve"><value>Импорт</value></data>
   <data name="About.Adapter" xml:space="preserve"><value>Адаптер</value></data>
   <data name="About.Revision" xml:space="preserve"><value>Ревизия</value></data>
   <data name="About.Digest" xml:space="preserve"><value>Дайджест содержимого (SHA-256)</value></data>

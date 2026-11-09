@@ -58,7 +58,10 @@ public sealed record CuratedImportProfile(
 
 public sealed record CuratedTitle(string Language, string Value, LocalizedTextOrigin Origin);
 
-/// <summary>Reads curated source records. The Infrastructure implementation reads version-controlled JSON files.</summary>
+/// <summary>
+/// Reads curated source records. The Infrastructure implementation reads version-controlled JSON files. The first
+/// lookup loads every record; when they cannot be used, lookups throw <see cref="CuratedSourceRecordsException"/>.
+/// </summary>
 public interface ICuratedSourceCatalog
 {
     CuratedSource? Find(string sourceKey);

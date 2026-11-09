@@ -8,7 +8,8 @@ namespace ReligionTexts.Api.Errors;
 /// <summary>
 /// Maps the Application and Domain exceptions to Problem Details (M04 blueprint §7, §12.1): invalid input 400, not
 /// found 404, broken domain rules or invariants 422. <see cref="ArgumentException"/> and
-/// <see cref="InvalidOperationException"/> are programming errors and stay 500 without details.
+/// <see cref="InvalidOperationException"/> are programming errors and stay 500 without details
+/// (<see cref="UnexpectedExceptionHandler"/>).
 /// </summary>
 internal sealed class ProblemDetailsExceptionHandler(IProblemDetailsService problemDetails) : IExceptionHandler
 {
@@ -48,12 +49,15 @@ internal sealed class ProblemDetailsExceptionHandler(IProblemDetailsService prob
             return false;
         }
 
+        // The status stands even when no Problem Details writer accepts the request (an Accept header without JSON): the
+        // response is then empty. Returning false would pass a known error on as an unexpected one.
         httpContext.Response.StatusCode = problem.Status!.Value;
-        return await problemDetails.TryWriteAsync(new ProblemDetailsContext
+        await problemDetails.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = httpContext,
             ProblemDetails = problem,
             Exception = exception,
         });
+        return true;
     }
 }

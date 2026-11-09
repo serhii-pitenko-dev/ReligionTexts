@@ -1,4 +1,10 @@
+using System.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Logging.Console;
+using Microsoft.Extensions.Logging.EventLog;
+using Microsoft.Extensions.Logging.EventSource;
+using ReligionTexts.Api.Configuration;
+using ReligionTexts.Api.Diagnostics;
 using ReligionTexts.Api.Endpoints;
 using ReligionTexts.Api.Errors;
 using ReligionTexts.Api.Health;
@@ -7,25 +13,68 @@ using ReligionTexts.Application;
 using ReligionTexts.Infrastructure;
 
 // Local commands (migrate, acquire, import, rights, probe) share this composition root but never start the web server.
+// probe, help and malformed command lines (exit 2) are handled first, without reading any configuration.
 if (await CommandLine.TryRunWithoutHostAsync(args) is { } exitCode)
 {
     return exitCode;
 }
 
 var isCommand = CommandLine.IsVerb(args);
-var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = isCommand ? [] : args });
+var what = isCommand ? $"the '{args[0]}' command cannot run" : "the API cannot start";
+
+WebApplicationBuilder builder;
+try
+{
+    builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = isCommand ? [] : args });
+}
+catch (InvalidDataException exception)
+{
+    // An appsettings file that cannot be parsed. The message names the file; the parser's details are not shown.
+    return StartupConfiguration.Fail(what, [exception.Message]);
+}
+
+// Each mode is checked for what it needs before anything is composed (INF-09); see StartupConfiguration.
+var (settings, problems) = StartupConfiguration.Check(builder.Configuration, builder.Environment.ContentRootPath,
+    isCommand ? CommandLine.SourceFilesUseOf(args) : SourceFilesUse.None);
+if (settings is null)
+{
+    return StartupConfiguration.Fail(what, problems);
+}
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(new InfrastructureOptions(
-    builder.Configuration.GetConnectionString("Main")
-        ?? throw new InvalidOperationException("ConnectionStrings:Main is not configured (see backend/.env.example)."),
-    Path.GetFullPath(
-        builder.Configuration["SourceFiles:Root"] ?? throw new InvalidOperationException("SourceFiles:Root is not configured."),
-        builder.Environment.ContentRootPath),
-    Path.Combine(AppContext.BaseDirectory, "Curation")));
+    settings.ConnectionString, settings.SourceFilesRoot, Path.Combine(AppContext.BaseDirectory, "Curation")));
 
-builder.Services.AddProblemDetails();
+// Logging (INF-11). The console format, scopes and UTC timestamps are set in the Logging section of appsettings.
+// ASP.NET Core's hosting diagnostics logger is off for every provider: its request scope carries the raw path into every
+// entry of the request, whichever provider writes it, and its request entries log the full URL with the query string.
+// RequestLogging writes the request entry instead. The EventSource provider (enabled by a session such as dotnet-trace
+// or dotnet-monitor) and Windows' EventLog provider have their own rules, which would otherwise win over the first one.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.None);
+builder.Logging.AddFilter<EventSourceLoggerProvider>("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.None);
+if (OperatingSystem.IsWindows())
+{
+    builder.Logging.AddFilter<EventLogLoggerProvider>("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.None);
+}
+
+// When something listens for Activities (a tracing agent, for example), ASP.NET Core starts one per request and the
+// logger adds its TraceId, SpanId and ParentId as scopes. This propagator keeps that Activity from adopting the trace
+// context a client sends, so those scopes never hold client values.
+builder.Services.AddSingleton<DistributedContextPropagator, IgnoreClientTraceContext>();
+
+if (isCommand)
+{
+    // A command's result is its standard output (JSON for acquire, import and rights); its log entries go to standard error.
+    builder.Services.Configure<ConsoleLoggerOptions>(options => options.LogToStandardErrorThreshold = LogLevel.Trace);
+}
+
+// traceId is the RequestId of the request's log entries (RequestLogging), set here rather than left to the framework's
+// default, which is the Activity's ID when there is one.
+builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
+    context.ProblemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier);
+// Known errors first; UnexpectedExceptionHandler takes every other exception and logs only its types and SQLSTATE.
 builder.Services.AddExceptionHandler<ProblemDetailsExceptionHandler>();
+builder.Services.AddExceptionHandler<UnexpectedExceptionHandler>();
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks().AddCheck<DatabaseReadinessCheck>("database", tags: ["ready"]);
@@ -34,9 +83,14 @@ var app = builder.Build();
 
 if (isCommand)
 {
-    return await CommandLine.RunAsync(app.Services, args);
+    // Disposing the host flushes the console logger's queue before the process ends.
+    await using (app)
+    {
+        return await CommandLine.RunAsync(app.Services, args);
+    }
 }
 
+app.UseMiddleware<RequestLogging>();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 

@@ -1,11 +1,17 @@
 # Docker Deployment Architecture — ReligionTexts (M03)
 
-**Status:** revised after the owner decision "Simplify the Monolith" (D-092); reconciled with the owner decision on the database and deployment (D-098–D-101, 2026-10-25) · implementation notes in §12 (M04 blueprint step 6, 2026-10-26) · **Date:** 2026-10-23 (reconciled 2026-10-25)
+**Status:** revised after the owner decision "Simplify the Monolith" (D-092); reconciled with the owner decision on the database and deployment (D-098–D-101, 2026-10-25) · implementation notes in §12 (M04 blueprint step 6, 2026-10-26) and §13 (M06, 2026-11-08) · **Date:** 2026-10-23 (reconciled 2026-10-25; configuration as built marked on 2026-11-08)
 Related: [PERSISTENCE_DESIGN §6](PERSISTENCE_DESIGN.md) · [TEXT_STORAGE_STRATEGY §10](TEXT_STORAGE_STRATEGY.md) · [TECHNICAL_CONSTRAINTS §9](../TECHNICAL_CONSTRAINTS.md) · [M04_IMPLEMENTATION_BLUEPRINT §9](M04_IMPLEMENTATION_BLUEPRINT.md#9-docker-compose) · [DECISIONS D-022, D-034, D-035, D-048, D-083, D-092, D-098–D-101](../DECISIONS.md)
 
 **Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-36) · **[O]** open (OQ-xx). **No Dockerfile or Compose file is created in M03.** They are created in blueprint step 6 (M06 scope) from this design, under `backend/` (D-098).
 
 > **Navigation note (2026-11-06).** §1–§11 are the design, reconciled with D-098–D-101 on 2026-10-25. §12 is the dated record of what blueprint step 6 built (2026-10-26), and in places it differs from the design: for example, the backend image is `religiontexts-api:local`, and a `cli` service was added. The commands to use are kept in [backend/README](../../backend/README.md#commands).
+
+> **Navigation note (2026-11-08).** §6, §7 and §9 now mark where the configuration as built differs from the design:
+> - the connection string is one setting;
+> - no secret files and no .NET user secrets are used.
+>
+> §13 records the M06 changes. They were deployed to the local stack on 2026-11-09 (§13). The approved constraints (§1) and the open questions OQ-49, OQ-50 and OQ-54 are unchanged.
 
 ## 1. Approved constraints
 
@@ -76,7 +82,7 @@ The backend image contains only built application code. Corpora, source files, m
 | Data | Storage | Notes |
 |---|---|---|
 | PostgreSQL data directory | **Named volume `pgdata`** | Survives rebuilds and `docker compose down`. Not bind-mounted onto NTFS (performance and permission problems through the Windows file-sharing layer) |
-| Original source files | A host directory outside the repository, or a separate volume, mounted into `api` | Content-addressed layout (TEXT_STORAGE_STRATEGY §10). Choice: **[O] OQ-49** |
+| Original source files | A host directory outside the repository, or a separate volume, mounted into `api` | Content-addressed layout (TEXT_STORAGE_STRATEGY §10). Choice: **[O] OQ-49**. *As built (note of 2026-11-09; §12):* the gitignored folder `data/source-files` inside the repository (override `SOURCE_FILES_DIR`), mounted only into `cli`, not into `api`. This records the implementation; OQ-49 stays open |
 | Backups | Host directory outside every volume and outside the Git working tree (or the gitignored `/backups/`) | §8 |
 | AI model cache (M11) | Named volume of `ai-runtime` | Never in Git. Local AI processing only (D-100) |
 
@@ -99,8 +105,11 @@ The backend image contains only built application code. Corpora, source files, m
 
 - **Local convenience [O] OQ-50:** the explicit two-step start (`migrate`, then `up`) is recommended because it matches every other environment. If you prefer a single `docker compose up` locally, `migrate` can run as a dependency of `api` (`service_completed_successfully`). That is still a separate, visible step, not API startup.
 - **Shared or production deployments:** a reviewed idempotent script or the same `migrate` command, after a backup (PERSISTENCE_DESIGN §6.3).
+- **As built (2026-11-08):** the steps above are implemented, with two differences:
+  - the command is `docker compose --profile tools run --rm migrate` ([backend/README](../../backend/README.md#commands));
+  - `migrate` and `api` use the same database role, because the owner and application roles of §7 are not built (OQ-50).
 
-**Illustrative excerpt** (documentation only; names and values are placeholders). Since D-098 the Compose file lives under `backend/`, so its relative paths (build context, Dockerfile, secrets, `.env`) change. The exact file layout is set in blueprint step 6 ([§12.1](M04_IMPLEMENTATION_BLUEPRINT.md#121-implementation-notes)).
+**Illustrative excerpt** (documentation only; names and values are placeholders). Since D-098 the Compose file lives under `backend/`, so its relative paths (build context, Dockerfile, secrets, `.env`) change. The exact file layout is set in blueprint step 6 ([§12.1](M04_IMPLEMENTATION_BLUEPRINT.md#121-implementation-notes)). The excerpt shows the design. The Compose file as built uses no Compose secrets and no `POSTGRES_PASSWORD_FILE` (§7, §12).
 
 ```yaml
 services:
@@ -130,10 +139,25 @@ secrets: { pg_owner_password: { file: ./secrets/pg_owner_password.txt } }
 
 ## 7. Configuration and secrets
 
-- **Sources:** `appsettings.json` (no secrets) → `appsettings.{Environment}.json` → environment variables → secret files. The connection string is built from parts (`Database__Host`, `Database__Name`, `Database__User`, password from a file).
-- **Secrets:** Compose secrets (files under `/run/secrets/`; the PostgreSQL image supports `POSTGRES_PASSWORD_FILE`) or a gitignored `.env`. `secrets/` and `.env` are already gitignored; a committed `.env.example` documents every variable (INF-09). .NET user secrets when running the API from the IDE.
-- **Validation:** missing or invalid configuration stops startup with a clear message (INF-09).
-- **Database roles [O] OQ-50:** recommended an owner role (DDL) used only by `migrate`, and an application role (DML) used by `api`.
+The approved constraint is D-083's "configuration from environment variables or secret files" (§1). The first list below is the design. The second states what is built, which uses environment variables.
+
+**Design [R] R-36.** Parts of it were not built; each item says which.
+- **Sources:** `appsettings.json` (no secrets) → `appsettings.{Environment}.json` → environment variables → secret files. The design builds the connection string from parts (`Database__Host`, `Database__Name`, `Database__User`, password from a file). *Not built:* the secret files and the connection string from parts.
+- **Secrets:** Compose secrets (files under `/run/secrets/`; the PostgreSQL image supports `POSTGRES_PASSWORD_FILE`) or a gitignored `.env`. `secrets/` and `.env` are already gitignored; a committed `.env.example` documents every variable (INF-09). .NET user secrets when running the API from the IDE. *Built:* only the gitignored `.env` and `.env.example`.
+- **Validation:** missing or invalid configuration stops startup with a clear message (INF-09). *Built in M06* (below, and §13).
+- **Database roles [O] OQ-50:** recommended an owner role (DDL) used only by `migrate`, and an application role (DML) used by `api`. *Not built.*
+
+**As built (code as of 2026-11-08).** The full validation rules are in [backend/README](../../backend/README.md#configuration-and-its-validation).
+- **Sources:** `appsettings.json`, `appsettings.{Environment}.json` and environment variables. The API also reads command-line arguments.
+  - No secret-file source is used, and the Compose file uses no Compose secrets and no `*_FILE` variables.
+  - No project has a user-secrets ID, so .NET user secrets are not read.
+- **Connection string:** one setting, `ConnectionStrings:Main` (the environment variable `ConnectionStrings__Main`), which holds a complete Npgsql connection string.
+  - In Docker, `backend/docker-compose.yml` sets it with `Host=postgres`, the database and role `religiontexts`, and the password from `POSTGRES_PASSWORD`.
+  - Compose reads `POSTGRES_PASSWORD` from the gitignored `backend/.env`. The same variable sets the role's password when the PostgreSQL volume is first initialized.
+  - `.env.example` lists the variables.
+  - The store root is a separate setting, `SourceFiles:Root`, which the image sets to `/data/source-files`.
+- **Validation (INF-09):** each mode checks the settings it needs before anything is composed, and reports problems by setting name, never by value. It was added in Bridge run 20261107-001 (tasks 002 and 003); on 2026-11-08 it is uncommitted and not deployed (§13).
+- **Database roles:** one role, `religiontexts`, used by both `migrate` and `api`. OQ-50 stays open.
 
 ## 8. Backups and recovery
 
@@ -156,6 +180,11 @@ A volume protects against container recreation, not against deletion, corruption
 - IDE work: run `postgres` with the development override (`127.0.0.1:5432`), apply migrations with `dotnet run --project ReligionTexts.Api -- migrate` or `dotnet ef database update`, then run the API from the IDE with user secrets.
 - Resetting the database (dropping volumes) is destructive and needs the owner's explicit approval.
 - GPU access for an AI runtime through WSL 2 is checked in M11. It concerns local AI processing only (§11).
+
+*As built (2026-11-08):*
+- `docker-compose.dev.yml` publishes PostgreSQL on `127.0.0.1:${POSTGRES_DEV_PORT:-55432}`, not 5432.
+- The API reads no .NET user secrets (§7). A host run needs `ConnectionStrings__Main` set through the sources of §7, normally an environment variable; `acquire` and `import` also need `SourceFiles__Root`.
+- `dotnet run` has not been verified ([backend/README](../../backend/README.md#configuration-and-its-validation)).
 
 ## 10. Future public deployment **[A] D-099**
 
@@ -193,3 +222,34 @@ Blueprint step 6 was built in Bridge run 20261026-001. Details are in [M04_IMPLE
   - data kept across `docker compose down` and `up` (without `-v`);
   - a fresh-database migration in a disposable Compose project (`religiontexts-verify`), removed afterwards.
 - **Not built:** backups and a restore drill (§8), separate DDL and DML roles (OQ-50), HTTPS. None of them is needed for local, loopback-only use.
+
+## 13. M06 changes (2026-11-08; deployed locally on 2026-11-09)
+
+Bridge run 20261107-001 added configuration validation and structured logging to the backend. It changed no Compose file, Dockerfile, image name, service, port or volume. This section records what was built and checked; it adds no decision. Details and evidence: [M06_ACCEPTANCE_REPORT](../M06_ACCEPTANCE_REPORT.md).
+
+- **At run time, once deployed:**
+  - each mode validates its configuration before it starts (§7);
+  - in the image (Production), the Api's log records on the console are JSON, one object per line, with request and command correlation ([backend/README](../../backend/README.md#logging-and-correlation)).
+- **Reading those records through Docker.**
+  - `docker compose logs api` adds Docker Compose's own presentation: a prefix naming the container on every line, and possibly colour.
+  - To read the records as JSON lines, use `docker compose logs --no-color --no-log-prefix api`.
+  - Not every line of the container's output is an application JSON record. For example, the plain-text `Configuration error: …` lines are written to standard error before logging starts.
+- **Verified on separate images** built from the same source ([M06_ACCEPTANCE_REPORT §2](../M06_ACCEPTANCE_REPORT.md#2-tested-source-state-and-images)), in disposable Compose projects:
+  - `religiontexts-api:verify-t006-20261108` in `religiontexts-t006v`;
+  - `religiontexts-api:verify-t006-20261108-final` in `religiontexts-t007v`.
+
+  Both used the shipped `backend/docker-compose.yml`, with an override outside the repository for the image tag, the port and a dummy password. The checks:
+  - **In both projects:** readiness answered 503 for the pending migration; `migrate` ran; readiness answered 200; a second `migrate` had nothing to apply.
+  - **In `religiontexts-t006v`:** readiness 503 with the database stopped, and persistence across a restart.
+- **Until 2026-11-08 not deployed.** On that date the live stack (`religiontexts`) still ran the image `religiontexts-api:local` of 2026-11-05.
+- **Local deployment, 2026-11-09** (Bridge run 20261109-002, task 002, under the owner's request in that run to complete the closeout). Details and evidence are in [M06_ACCEPTANCE_REPORT §10.4](../M06_ACCEPTANCE_REPORT.md#104-deployment-status).
+  - The image was rebuilt with `docker compose build api` from the M06 changes plus the localization cleanup of Bridge run 20261109-001. It used the pinned base images and no `--pull`. Its package inputs equal the verification image's, and the restore step came from the build cache. It is tagged `religiontexts-api:local` and `religiontexts-api:m06-20261109`.
+  - Only `api` was recreated, with `docker compose up -d --no-deps --no-build api` and the same Compose file. The `postgres` container, its volume `religiontexts_pgdata` and the source store were not touched, and no migration, import, acquisition or rights command ran.
+  - Worker checks on the live stack afterwards:
+    - liveness and readiness 200, with all migrations applied;
+    - `scripts/smoke.ps1` without `-Import`: 29/29, all 879 verses identical to the source;
+    - the database fingerprints unchanged, with no new import run;
+    - the browser in en, uk and ru;
+    - JSON log lines, with the `traceId` of a 400 and of a 404 each matching one request record.
+  - The previous image is kept as `religiontexts-api:rollback-m05-20261105`. To roll back: `docker tag religiontexts-api:rollback-m05-20261105 religiontexts-api:local`, then `docker compose up -d --no-deps --no-build --force-recreate api` in `backend/`.
+- **Still not built:** secret files (§7), separate DDL and DML roles (OQ-50), backups and a restore drill (§8), and HTTPS. OQ-49 and OQ-54 stay open.

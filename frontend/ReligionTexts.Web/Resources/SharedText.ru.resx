@@ -15,11 +15,9 @@
   <data name="Chapters.One" xml:space="preserve"><value>{0} глава</value></data>
   <data name="Chapters.Few" xml:space="preserve"><value>{0} главы</value></data>
   <data name="Chapters.Many" xml:space="preserve"><value>{0} глав</value></data>
-  <data name="Chapters.Other" xml:space="preserve"><value>{0} главы</value></data>
   <data name="Verses.One" xml:space="preserve"><value>{0} стих</value></data>
   <data name="Verses.Few" xml:space="preserve"><value>{0} стиха</value></data>
   <data name="Verses.Many" xml:space="preserve"><value>{0} стихов</value></data>
-  <data name="Verses.Other" xml:space="preserve"><value>{0} стиха</value></data>
   <data name="Use.LocalStorage" xml:space="preserve"><value>Локальное хранение</value></data>
   <data name="Use.PrivateReading" xml:space="preserve"><value>Частное чтение</value></data>
   <data name="Use.PublicDisplay" xml:space="preserve"><value>Публичный показ</value></data>
@@ -42,11 +40,9 @@
   <data name="Works.One" xml:space="preserve"><value>{0} произведение</value></data>
   <data name="Works.Few" xml:space="preserve"><value>{0} произведения</value></data>
   <data name="Works.Many" xml:space="preserve"><value>{0} произведений</value></data>
-  <data name="Works.Other" xml:space="preserve"><value>{0} произведения</value></data>
   <data name="TextVersions.One" xml:space="preserve"><value>{0} версия текста</value></data>
   <data name="TextVersions.Few" xml:space="preserve"><value>{0} версии текста</value></data>
   <data name="TextVersions.Many" xml:space="preserve"><value>{0} версий текста</value></data>
-  <data name="TextVersions.Other" xml:space="preserve"><value>{0} версии текста</value></data>
   <data name="TextSize.Value" xml:space="preserve"><value>{0} пкс</value></data>
   <data name="TextSize.NotSaved" xml:space="preserve"><value>Этот браузер не сохраняет настройки, поэтому этот размер текста будет действовать только до перезагрузки или закрытия страницы.</value></data>
 </root>

@@ -13,9 +13,7 @@
   <data name="Reader.ChapterNavigationAfter" xml:space="preserve"><value>Навігація розділами після тексту</value></data>
   <data name="Reader.Pages" xml:space="preserve"><value>Сторінки цього розділу</value></data>
   <data name="Reader.PageOf" xml:space="preserve"><value>Сторінка {0} з {1}</value></data>
-  <data name="Reader.VerseRange" xml:space="preserve"><value>Вірші {0}–{1}</value></data>
   <data name="Reader.Verse" xml:space="preserve"><value>Вірш {0}</value></data>
-  <data name="Reader.TextLanguage" xml:space="preserve"><value>Мова тексту: {0}</value></data>
   <data name="Reader.PrivateNotice" xml:space="preserve"><value>Цю локальну копію налаштовано для приватного читання.</value></data>
   <data name="About.Title" xml:space="preserve"><value>Про цей текст</value></data>
   <data name="About.WorkTitle" xml:space="preserve"><value>Назва твору</value></data>
@@ -26,7 +24,6 @@
   <data name="About.Publication" xml:space="preserve"><value>Версія, як її опубліковано</value></data>
   <data name="About.Terms" xml:space="preserve"><value>Умови джерела, як їх опубліковано</value></data>
   <data name="About.TermsPage" xml:space="preserve"><value>Сторінка умов</value></data>
-  <data name="About.Licence" xml:space="preserve"><value>Ліцензія за оцінкою</value></data>
   <data name="About.Evaluation" xml:space="preserve"><value>Оцінка прав</value></data>
   <data name="About.EvaluatedBy" xml:space="preserve"><value>{0}, {1}; оцінив: {2}</value></data>
   <data name="About.Allowed" xml:space="preserve"><value>Дозволено в цій копії</value></data>
@@ -43,7 +40,6 @@
   <data name="About.Size" xml:space="preserve"><value>Розмір</value></data>
   <data name="About.Bytes" xml:space="preserve"><value>{0} байтів</value></data>
   <data name="About.Sha256" xml:space="preserve"><value>SHA-256</value></data>
-  <data name="About.Import" xml:space="preserve"><value>Імпорт</value></data>
   <data name="About.Adapter" xml:space="preserve"><value>Адаптер</value></data>
   <data name="About.Revision" xml:space="preserve"><value>Ревізія</value></data>
   <data name="About.Digest" xml:space="preserve"><value>Дайджест вмісту (SHA-256)</value></data>

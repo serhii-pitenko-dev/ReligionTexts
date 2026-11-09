@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 using ReligionTexts.Application.Common.Files;
@@ -15,10 +16,16 @@ using ReligionTexts.Infrastructure.Sources;
 
 namespace ReligionTexts.Infrastructure;
 
-/// <param name="ConnectionString">The connection string of the dedicated ReligionTexts database (D-098).</param>
-/// <param name="SourceFilesRoot">The original-file store; in Docker a bind mount of <c>data/source-files</c>.</param>
+/// <param name="ConnectionString">
+/// The connection string of the dedicated ReligionTexts database (D-098), already accepted by
+/// <see cref="ConnectionStringCheck"/>.
+/// </param>
+/// <param name="SourceFilesRoot">
+/// The original-file store; in Docker a bind mount of <c>data/source-files</c>. Null in the modes that never use it
+/// (the API, <c>migrate</c> and <c>rights</c>).
+/// </param>
 /// <param name="CuratedSourcesDirectory">The version-controlled curated source records (<c>*.json</c>).</param>
-public sealed record InfrastructureOptions(string ConnectionString, string SourceFilesRoot, string CuratedSourcesDirectory);
+public sealed record InfrastructureOptions(string ConnectionString, string? SourceFilesRoot, string CuratedSourcesDirectory);
 
 public static class DependencyInjection
 {
@@ -33,13 +40,24 @@ public static class DependencyInjection
         var dataSource = new NpgsqlDataSourceBuilder(options.ConnectionString).Build();
         services.AddSingleton(dataSource);
         // Single queries: the only multi-collection load is the small Dataset aggregate (Application/Sources/DatasetLoading).
+        // EF Core logs a failed query or save as an Error entry that holds the whole exception (QueryIterationFailed,
+        // SaveChangesFailed): Npgsql's and PostgreSQL's messages, which can name the database user or quote input and
+        // stored values. Both events only repeat an exception that still propagates, so they are ignored: no logging level
+        // and no EventSource logging session brings them back. Where the exception ends, only its types and SQLSTATE are
+        // logged (the API's UnexpectedExceptionHandler, a command's CommandFailedUnexpectedly entry); the readiness check
+        // reports only a description. Import catches the exception first to record the failed run, then rethrows it,
+        // except when the stored run shows that the commit succeeded. Ignore applies to logging only: EF Core still raises
+        // both events on its DiagnosticListener. EF Core's other events are unchanged. See the backend README, "Logging
+        // and correlation".
         services.AddDbContext<AppDbContext>(db => db
             .UseNpgsql(dataSource, npgsql => npgsql.UseQuerySplittingBehavior(QuerySplittingBehavior.SingleQuery))
-            .UseSnakeCaseNamingConvention());
+            .UseSnakeCaseNamingConvention()
+            .ConfigureWarnings(events => events.Ignore(CoreEventId.QueryIterationFailed, CoreEventId.SaveChangesFailed)));
         services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
 
         services.AddSingleton<IExclusiveLock, PostgresAdvisoryLock>();
-        services.AddSingleton<IFileStore>(_ => new LocalFileStore(options.SourceFilesRoot));
+        services.AddSingleton<IFileStore>(_ => new LocalFileStore(options.SourceFilesRoot ?? throw new InvalidOperationException(
+            "No original-file store is configured. Only acquire and import use it, and they require SourceFiles:Root.")));
         services.AddSingleton<ICuratedSourceCatalog>(_ => new JsonCuratedSourceCatalog(options.CuratedSourcesDirectory));
         services.AddSingleton<IUsfxSourceAdapter, EbibleUsfxAdapter>();
         services.AddSingleton<ISourceDownloader>(provider => new HttpSourceDownloader(

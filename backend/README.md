@@ -84,7 +84,175 @@ Where things are:
 - **Stored source packages:** `data/source-files/` (gitignored). It is mounted only into the `cli` service.
 - **Terms evidence:** `data/sources/ebible-russyn/evidence/`.
 
-The API reads `ConnectionStrings:Main` and `SourceFiles:Root`. Running it with `dotnet run` outside Docker needs `ConnectionStrings__Main` (for example, through the dev override's port) and was not verified on 2026-10-26.
+### Configuration and its validation
+
+Settings come from `appsettings.json`, `appsettings.{Environment}.json` and environment variables (`ConnectionStrings__Main`, `SourceFiles__Root`). The API also reads command-line arguments; the commands do not. In Docker, Compose sets `ConnectionStrings__Main` from `backend/.env`, and the image sets `SourceFiles__Root=/data/source-files`.
+
+Before anything is composed, `ReligionTexts.Api/Configuration/StartupConfiguration.cs` checks what the mode needs (INF-09):
+
+| Mode | Settings it needs | Checks |
+|---|---|---|
+| API (no verb) | `ConnectionStrings:Main` | Set, not empty, and accepted by Npgsql: syntax, keywords, value types and required parts such as `Host`. The check uses Npgsql's own parser and data-source validation and adds no rules |
+| `migrate`, `rights revoke` | `ConnectionStrings:Main` | As for the API |
+| `acquire <source>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for the API. `SourceFiles:Root` is set, not empty, a valid path and not a file. A folder that does not exist yet is allowed: the store creates it when it saves a file |
+| `import <profile>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for `acquire`, and the folder must exist |
+| `probe [url]`, `help` | None | None |
+
+- **On a problem:** exit code 1. Standard error lists every problem by setting name, never by value: `Configuration error: the API cannot start. Nothing was changed.` (or `the 'import' command cannot run`), then one line per problem. An `appsettings` file that is not valid JSON is reported the same way, by the file's path, without the parser's details.
+- **Not part of the check:** whether the database is reachable and accepts the credentials, and whether the store folder is writable. The check never connects to the database, creates a folder or writes a file. `/health/ready` answers 503 until the database is reachable and migrated.
+- **Unexpected runtime failures**, such as a command that cannot reach the database, end with exit code 1 and one controlled line that names the exception types and an execution ID, without the exception's message or stack trace. See [Logging and correlation](#logging-and-correlation).
+- **Malformed command lines** are usage errors (exit code 2), reported before any configuration is read. Only the verb is echoed. An unknown use in `rights revoke` is reported by the argument's name (`<use>`) and the list of supported uses, not by the value given.
+- **Curated source records** (`Curation/*.json`, next to the application) are used only by `acquire` and `import`. Both look them up before they take a lock, read the database or download. A problem ends the command with exit code 1 and `CuratedSourceRecordsException: …`, without a stack trace. The message names the folder, or the record by its number in file-name order (`Curated record 2 of 3`), and the category:
+  - the folder does not exist or cannot be read;
+  - a record cannot be read;
+  - a record is not well-formed JSON, or does not match the record format (an unknown, missing, null or wrongly typed property), with the line and byte position;
+  - a record's source key differs from its file name;
+  - an import profile key is defined more than once.
+
+  It never quotes file names, keys, JSON property names or paths, or the parser's message. The commands' own checks are separate: an unknown source or profile is reported as `NotFoundException` and names the requested key.
+- **ASP.NET Core's own settings** (ports and URLs, logging, `AllowedHosts`) are not part of this check; the framework checks them when it uses them.
+- **Checked on 2026-11-07** (Bridge run 20261107-001, tasks 002 and 003). The published Api ran on Windows outside Docker (`dotnet ReligionTexts.Api.dll`), with dummy settings and canary values; task 002 also used a disposable PostgreSQL project on a loopback port. The evidence is kept outside the repository. `dotnet run` itself was not run.
+
+### Logging and correlation
+
+Logs go to the console (INF-11). On Windows host runs, ASP.NET Core's default EventLog provider also writes `Warning` and above to the Windows Application log; the Linux image has no such provider. The format is set in the `Logging` section of `appsettings.json`. The rest is in `ReligionTexts.Api/Program.cs`, `Diagnostics/` and `Errors/UnexpectedExceptionHandler.cs`, and for EF Core in `ReligionTexts.Infrastructure/DependencyInjection.cs`. No logging package is used.
+
+**Format:**
+- **Production**, which covers the image and any run without `ASPNETCORE_ENVIRONMENT`, uses the built-in JSON console formatter: one JSON object per line. Each object has these fields:
+  - `Timestamp`: UTC, round-trip format, ending in `+00:00` (the JSON escapes the plus sign as `\u002B`);
+  - `EventId`, `LogLevel`, `Category` and `Message`;
+  - `State`: the entry's structured fields;
+  - `Scopes`.
+- **Development** (`appsettings.Development.json`, which `dotnet run` uses) uses the simple formatter: one readable line per entry, with a UTC timestamp ending in `Z` and the scopes after `=>`. The fields and the correlation are the same; only the layout differs.
+- **Levels:** `Information` by default, and `Warning` for `Microsoft.AspNetCore` and `Microsoft.EntityFrameworkCore`. Two EF Core events are never logged (see **Failures** below).
+
+**HTTP requests.** `RequestLogging` runs first in the pipeline. It writes one `RequestCompleted` entry per request:
+- Category `ReligionTexts.Api.Diagnostics.RequestLogging`, event 1.
+- Level `Information`, or `Error` for status 500 and above.
+- Fields `Method`, `Route`, `StatusCode` and `ElapsedMilliseconds`.
+
+What the fields contain:
+- **`Route`** is the template of the endpoint that routing matched, never the path itself. Examples: `/api/text-versions/{key}`, `/api/{**path}`, `{*path:nonfile}` for the reader's pages, `css/app.css` for a static file. A request that matches no endpoint gets `(unmatched)`.
+- **`Method`** names the standard methods. Any other method is logged as `OTHER`.
+- **`RequestId`** is a scope on every entry written during the request, including the framework's. It is `HttpContext.TraceIdentifier`, which Kestrel generates (for example `0HNPTG4LG4K2D:00000001`).
+- **Problem Details** return the same value as `traceId`. To find the log entries of a failed request, search for its `traceId`.
+
+Never logged: the path or route values, the query string, headers, cookies and the body.
+
+**ASP.NET Core's hosting logger is off.** `Program.cs` switches off `Microsoft.AspNetCore.Hosting.Diagnostics` for every provider. That logger writes request entries with the full URL and query string. It also opens a request scope, `RequestPath`, which holds the raw path. Once any one provider enables the logger, that scope reaches the entries of every provider. Two providers have their own rules that would otherwise win, so each gets its own filter:
+- the EventSource provider, which a diagnostics session such as dotnet-trace or dotnet-monitor enables;
+- Windows' EventLog provider.
+
+**Activities and client trace context.** ASP.NET Core starts an Activity per request only when something listens for Activities, such as a tracing agent. The logger then adds the Activity's `TraceId`, `SpanId` and `ParentId` as a scope on every entry. `Diagnostics/IgnoreClientTraceContext.cs` is the propagator ASP.NET Core uses for incoming requests. It ignores the trace context and baggage a client sends: `traceparent`, `tracestate`, `baggage`, `Request-Id` and `Correlation-Context`. So a request's Activity starts a new trace:
+- its `TraceId` is generated by the server;
+- its `ParentId` is `0000000000000000`;
+- no client value enters a scope.
+
+Outgoing HTTP requests are not affected. Problem Details' `traceId` stays the `RequestId`, with or without an Activity. Ignoring incoming trace context is the current local implementation choice (see **Trace continuation** under **Remaining limits**).
+
+**Local commands:**
+- **Output streams.** Every log entry goes to standard error. Standard output carries only the command's result: JSON for `acquire`, `import` and `rights revoke`, text for `migrate`, the usage text for `help`.
+- **Scopes.** Each command that builds the host gets two scopes, on every entry including EF Core's:
+  - `Command`: the fixed name `migrate`, `acquire`, `import` or `rights revoke`;
+  - `ExecutionId`: a new GUID of 32 hex digits.
+
+  Arguments are never logged.
+- **Entries** (category `ReligionTexts.Api.Tools.CommandLine`):
+  - `CommandStarted` (10);
+  - `CommandCompleted` (11), with `ExitCode` and `ElapsedMilliseconds`;
+  - `CommandFailed` (12, `Warning`), a known failure, with `ErrorType`;
+  - `CommandFailedUnexpectedly` (13, `Error`), with `ExceptionTypes` and `SqlState`.
+- **Commands without a host.** `help`, `probe`, usage errors (exit code 2) and configuration errors (exit code 1) run before the host exists. They write no log entries and have no execution ID; their output is unchanged.
+- **Flushing.** The host is disposed when a command ends, so the log is flushed before the process exits.
+
+**Failures.** The log entry for an unexpected failure names only:
+- the exception types, outermost first;
+- PostgreSQL's `SQLSTATE`, when there is one and it has the five-character form (`Diagnostics/ExceptionSummary.cs`).
+
+It never holds the exception's messages, its stack trace or other exception data. Those come from Npgsql and PostgreSQL. They can name the database user (`28P01`), or quote input and stored values (a trigger's or a constraint's message).
+
+- **API.** `UnexpectedExceptionHandler` is the last exception handler. It takes every exception that `ProblemDetailsExceptionHandler` does not map and logs `RequestFailedUnexpectedly`:
+  - category `ReligionTexts.Api.Errors.UnexpectedExceptionHandler`, event 2, `Error`;
+  - fields `Method`, `Route`, `StatusCode`, `ExceptionTypes` and `SqlState`;
+  - in the request's `RequestId` scope.
+
+  It then answers with a 500 Problem Details without `detail`, as before. In .NET 10 the exception handler middleware writes its own entry, with the whole exception, only when no handler service handles the exception. Here one always does, so that entry is never written.
+- **Clients that accept no JSON.** When the client's `Accept` header allows no JSON, both handlers keep their status and the response is empty. Before, a known 404 sent with `Accept: text/html` became a 500, and the middleware and Kestrel logged the whole exception, including the requested key.
+- **Commands.** An unexpected failure logs `CommandFailedUnexpectedly`, exits with code 1, and prints one line instead of the full exception:
+
+  `Failed unexpectedly: <exception types, outermost first> (SQLSTATE <code>). Execution ID <id>; …`
+
+  Known failures still print `Type: message`, as before; their entry names only the type.
+- **EF Core.** `QueryIterationFailed` (10100) and `SaveChangesFailed` (10000) hold the whole exception and only repeat it, so they are ignored (`ConfigureWarnings` in `DependencyInjection.cs`). They are not logged at any level, nor in an EventSource session at `Verbose`. The exception still propagates. Where it ends:
+  - the API's `UnexpectedExceptionHandler` logs `RequestFailedUnexpectedly`;
+  - a command logs `CommandFailedUnexpectedly`.
+
+  Two paths handle a database exception themselves. Neither logs the exception:
+  - **Readiness.** EF Core's `CanConnectAsync` returns false when the connection fails (wrong credentials, server unreachable), and the check reports `The database is not reachable.` It reports any other exception as `The database check failed: <type name>.` The health check service's entry (event 103, in the request's `RequestId` scope) holds only that description.
+  - **Import.** It catches the exception, records the failed run in the database with the error's message, and rethrows it, so the command's failure entry follows. When the stored run shows that the commit succeeded, the import returns success instead, with a note that quotes the error's message in its result. No log entry records that error.
+
+  EF Core's other error entries stay at `Error`. None of them holds an exception, also with EF Core logging at `Trace`:
+  - `ConnectionError` (20004) names the configured database and server.
+  - `CommandError` (20102) gives the SQL with parameter placeholders; values show as `'?'`. This includes the harmless entry that `migrate` logs for a missing history table.
+  - `TransactionError` (20205) says only that a transaction failed.
+- **Npgsql** writes no log entries: its data source is built without a logger factory.
+
+**Where database error texts still appear.** These guarantees cover the application's diagnostic logs: the entries the Api writes through .NET logging to the console (which `docker compose logs api` shows), to Windows' Event Log on host runs, and to EventSource sessions. The full error texts still reach places that are not those logs:
+- **PostgreSQL's own server log** (`docker compose logs postgres`). The server logs each failed statement with its error message, detail and hint, which can quote input and stored values, and each failed login with the user name.
+- **Command results**: see **Command output is not a log** below.
+- **The database**: a failed import keeps the error's message in its import run.
+- **EF Core's DiagnosticListener**: see **Remaining limits**.
+
+**Command output is not a log.** Standard output and the fixed lines a command writes to standard error are the command's result, not log entries. The fixed lines are:
+- `Failed unexpectedly: …`;
+- `Type: message`;
+- `Configuration error: …` and its problem lines;
+- the usage text.
+
+Some of them quote what the operator typed, as before:
+- `rights revoke`'s JSON includes the revocation reason in the verdict reason;
+- `NotFoundException` and `DomainInvariantException` name the dataset key.
+
+**Remaining limits:**
+- **Debug and diagnostics sessions are explicit opt-ins.** The two EF Core events stay absent with EF Core logging at `Debug` or `Trace`, and in an EventSource session at `Verbose`. Such a session still receives the entries of every category at its own level:
+  - at `Debug`, ASP.NET Core's routing entries quote the raw request path;
+  - at `Information`, EF Core's executed commands appear, with parameter placeholders.
+
+  EF Core's `OptimisticConcurrencyException` event (10006, `Debug`) still holds EF Core's own concurrency exception, which carries no database text. This was not exercised.
+- **EF Core's DiagnosticListener.** Ignoring applies to logging only: EF Core still raises both events, with the exception, on its DiagnosticListener. They reach an in-process subscriber, or a diagnostics session that asks the DiagnosticSource bridge (`Microsoft-Diagnostics-DiagnosticSource`) for them. A bridge session that asked for `SaveChangesFailed` received the database's error text.
+- **Escaped exceptions.** Kestrel logs the whole exception when an exception escapes both handlers. That happens when the response has already started or a handler itself fails. No endpoint writes its response before its database calls finish.
+- **Imports.**
+  - A failed import still stores the error's message in its import run in the database, as before.
+  - An error can arrive after the commit succeeded. The import then reports success with a note that quotes the error's message, and no log entry records that error. This path was not exercised.
+- **Problem Details echo some input to the client, as before.** The `detail` of a 400 (a value that cannot be bound) and of a 404 (an unknown key) contains the client's own value. It is not logged.
+- **Requests that Kestrel rejects** before the application runs, such as a malformed header line or an unsupported HTTP version, get no entry. Kestrel logs them only at `Debug`, which is off.
+- **Trace continuation.** A request never continues the trace of a client or a proxy. This is the current local implementation choice for a loopback-only deployment, not a policy. Whether a deployment behind a trusted reverse proxy should continue that proxy's trace is not decided; it would need a different propagator.
+- **Checked on 2026-11-08** (Bridge run 20261107-001, tasks 004 to 006).
+  - **Windows host.** The published Api ran outside Docker, against disposable PostgreSQL databases. The checks covered:
+    - query, connection and write failures, including write failures whose database messages quote the input;
+    - EF Core logging at `Trace`;
+    - EventSource sessions at `Informational` and `Verbose`, and a DiagnosticSource bridge session;
+    - the Windows Event Log;
+    - an external Activity listener (a startup hook outside the repository);
+    - one successful `rights revoke` on synthetic rights metadata.
+  - **Linux container** (task 006). An image was built from the working tree under its own tag and run in its own Compose project, with its own volume and port and a dummy password. The checks covered:
+    - readiness reporting the pending migration before `migrate`, healthy after it, and nothing to apply on a second run;
+    - OpenAPI, and 400, 404 and database-related 500 responses;
+    - JSON logs, request correlation and the separation of command output from log entries;
+    - one successful `rights revoke` on synthetic rights metadata;
+    - readiness with the database stopped, and persistence across a restart of the stack;
+    - configuration errors (absent and empty values, a malformed connection string, the store folder), and `help` and `probe` without configuration.
+
+  Not checked: `dotnet run`, the browser load in en, uk and ru, and the import path where an error arrives after a successful commit. The running stack was not redeployed, so it does not have this code yet.
+- **Later checks, 2026-11-08** (Bridge run 20261107-001, tasks 007 and 008). The block above records what tasks 004 to 006 checked, and is kept as written. Later checks ran on the isolated verification image `religiontexts-api:verify-t006-20261108-final`:
+  - tasks 007 and 008 verified the actual frontend in a browser, in en, uk and ru;
+  - task 008 also verified the John import, with all 879 verses identical to the source, and the repeat import (`Unchanged`, with the same revision).
+
+  These are still not checked:
+  - `dotnet run`;
+  - the import path where an error arrives after a successful commit.
+
+  On 2026-11-08 the running stack was still not redeployed. Its current deployment state is recorded in [STATUS §2](../docs/STATUS.md#2-repository-and-application-as-last-recorded). Details are in the [M06 acceptance report](../docs/M06_ACCEPTANCE_REPORT.md).
 
 ### Rights limits
 
