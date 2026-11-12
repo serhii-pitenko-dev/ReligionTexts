@@ -7,39 +7,65 @@
 @inject IStringLocalizer<StateText> States
 @inject Preferences Prefs
 
-@* A tradition page (M05 stages 1–2): name, the editorial introduction, the timeline area and the works of this
-   collection that the rights-filtered catalogue API returns, grouped by work. Which works belong to the page comes from
-   the explicit presentation mapping in TraditionCatalog. Tradition search (UI_UX_GUIDELINES §9) does not exist yet; no
+@* A tradition page: name, the editorial introduction, the timeline area and the works of this collection. The tradition,
+   its name and its works come from the catalogue API (GET /api/traditions/{key}, M07-A), which lists only works with a
+   readable text version and only their readable versions. Tradition search (UI_UX_GUIDELINES §9) does not exist yet; no
    placeholder for it is shown. *@
-@if (_tradition is not { } tradition)
+@if (_result is null)
 {
+    <PageTitle>ReligionTexts</PageTitle>
+    <MudSkeleton SkeletonType="SkeletonType.Text" Width="40%" Height="3rem" />
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="6" />
+}
+else if (_result.Outcome == ApiOutcome.NotFound || _result.StatusCode == 400)
+{
+    @* 400: a key the API cannot accept (for example longer than 200 characters); the UI language is always supported. *@
     <PageTitle>@States["State.NotFound.Title"] · ReligionTexts</PageTitle>
     <MudText Typo="Typo.h1" tabindex="-1" Class="mb-4">@States["State.NotFound.Title"]</MudText>
     <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@States["State.TraditionNotFound"]"
                 ActionText="@States["State.GoHome"]" ActionHref="" />
 }
+else if (_result is not { Outcome: ApiOutcome.Ok, Value: { } tradition })
+{
+    @* A failed request is never shown as an unknown tradition or an empty collection. *@
+    <PageTitle>ReligionTexts</PageTitle>
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == ApiOutcome.Unreachable)"
+                StatusCode="_result.StatusCode" TraceId="@_result.TraceId" OnRetry="LoadAsync" />
+}
 else
 {
-    var name = T[$"Tradition.{tradition.Key}.Name"];
-    <PageTitle>@name · ReligionTexts</PageTitle>
+    var name = tradition.Name;
+    var intro = T[$"Tradition.{tradition.Key}.Intro"];
+    <PageTitle>@name.Value · ReligionTexts</PageTitle>
 
     <nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
         <ol>
             <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
-            <li aria-current="page">@name</li>
+            <li aria-current="page" lang="@name.Language">@name.Value</li>
         </ol>
     </nav>
 
     <header class="mb-8">
         <div class="rt-tradition-title">
-            <TraditionSymbol Kind="tradition.Symbol" Size="40" />
-            <MudText Typo="Typo.h1" tabindex="-1">@name</MudText>
+            @if (TraditionPresentation.SymbolFor(tradition.Key) is { } symbol)
+            {
+                <TraditionSymbol Kind="symbol" Size="40" />
+            }
+            <MudText Typo="Typo.h1" tabindex="-1" lang="@name.Language">@name.Value</MudText>
         </div>
-        <MudText Typo="Typo.body1" Class="rt-tradition-intro mt-3">@T[$"Tradition.{tradition.Key}.Intro"]</MudText>
-        <div class="rt-work-entry mt-2">
-            <EditorialDraftLabel />
-            <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.ScopeBasis"]</MudText>
-        </div>
+        @if (name.Language != Preferences.CurrentCulture)
+        {
+            <div class="mt-2"><LanguageBadge Tag="@name.Language" /></div>
+        }
+        @* The introductions stay UI resources: unapproved editorial drafts (D-051), shown only for the keys that have one. *@
+        @if (!intro.ResourceNotFound)
+        {
+            <MudText Typo="Typo.body1" Class="rt-tradition-intro mt-3">@intro</MudText>
+            <div class="rt-work-entry mt-2">
+                <EditorialDraftLabel />
+                <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.ScopeBasis"]</MudText>
+            </div>
+        }
     </header>
 
     @* UI_UX_GUIDELINES §9, §10 (UX-07, TL-01). Neither the catalogue nor any other API holds dating data for any work,
@@ -48,7 +74,7 @@ else
     <section aria-labelledby="tradition-timeline" class="mb-8">
         <MudText Typo="Typo.h2" id="tradition-timeline" Class="rt-heading mb-2">@T["Tradition.Timeline.Title"]</MudText>
         <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Tradition.Timeline.Unavailable"]" Detail="@T["Tradition.Timeline.NotAClaim"]" />
-        @if (_catalogue?.Outcome == ApiOutcome.Ok && _works.Count > 0)
+        @if (tradition.Works.Count > 0)
         {
             <MudText Typo="Typo.body2" Class="rt-meta">@T["Tradition.Timeline.Undated"]</MudText>
         }
@@ -56,26 +82,18 @@ else
 
     <section aria-labelledby="tradition-texts" class="mb-8">
         <MudText Typo="Typo.h2" id="tradition-texts" Class="rt-heading mb-2">@T["Tradition.Texts.Title"]</MudText>
-        @if (_catalogue is null)
-        {
-            <StatePanel Kind="StatePanel.StateKind.Loading" Lines="4" />
-        }
-        else if (_catalogue.Outcome != ApiOutcome.Ok)
-        {
-            @* A failed request is never shown as an empty collection. *@
-            <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_catalogue.Outcome == ApiOutcome.Unreachable)"
-                        StatusCode="_catalogue.StatusCode" TraceId="@_catalogue.TraceId" OnRetry="LoadAsync" />
-        }
-        else if (_works.Count == 0)
+        @if (tradition.Works.Count == 0)
         {
             <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Tradition.Texts.Empty"]" />
         }
         else
         {
-            <MudText Typo="Typo.body2" Class="rt-meta mb-4">
-                @S.Plural("Works", _works.Count) · @S.Plural("TextVersions", _works.Sum(w => w.Versions.Count))
+            <MudText Typo="Typo.body2" Class="rt-meta mb-1">
+                @S.Plural("Works", tradition.Works.Count) · @S.Plural("TextVersions", tradition.Works.Sum(w => w.Versions.Count))
             </MudText>
-            @foreach (var work in _works)
+            @* Every association in the catalogue is editorial (made by the project), so the list says so once. *@
+            <MudText Typo="Typo.body2" Class="rt-meta mb-4">@T["Tradition.Texts.Assignment"]</MudText>
+            @foreach (var work in tradition.Works)
             {
                 <section class="mb-6" aria-labelledby="@($"work-{work.WorkKey}")">
                     <MudText Typo="Typo.h3" id="@($"work-{work.WorkKey}")" Class="rt-heading" lang="@work.Title.Language">@work.Title.Value</MudText>
@@ -120,16 +138,14 @@ else
 @code {
     private CancellationTokenSource _cancellation = new();
     private string? _shownKey;
-    private TraditionPresentation? _tradition;
-    private ApiResult<IReadOnlyList<TextVersionSummaryDto>>? _catalogue;
-    private IReadOnlyList<TraditionWork> _works = [];
+    private ApiResult<TraditionDetailsDto>? _result;
 
     [Parameter] public string Key { get; set; } = "";
 
     private string PreferredLabel => LanguageBadge.LanguageLabel(S, Prefs.PreferredContentLanguage);
 
     // The same component instance serves every /traditions/{key} route, so a change of key cancels the previous request
-    // and clears its results: data of one tradition never appears under another or under an unknown key.
+    // and clears its result: data of one tradition never appears under another or under an unknown key.
     protected override Task OnParametersSetAsync()
     {
         if (_shownKey == Key)
@@ -138,7 +154,6 @@ else
         }
 
         _shownKey = Key;
-        _tradition = TraditionCatalog.Find(Key);
         return LoadAsync();
     }
 
@@ -148,30 +163,22 @@ else
         _cancellation.Dispose();
         _cancellation = new CancellationTokenSource();
         var token = _cancellation.Token;
-        _catalogue = null;
-        _works = [];
-        if (_tradition is not { } tradition)
-        {
-            return;
-        }
+        _result = null;
 
-        ApiResult<IReadOnlyList<TextVersionSummaryDto>> catalogue;
+        ApiResult<TraditionDetailsDto> result;
         try
         {
-            catalogue = await Api.GetTextVersionsAsync(Preferences.CurrentCulture, token);
+            result = await Api.GetTraditionAsync(Key, Preferences.CurrentCulture, token);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
             return;
         }
 
-        if (token.IsCancellationRequested)
+        if (!token.IsCancellationRequested)
         {
-            return;
+            _result = result;
         }
-
-        _catalogue = catalogue;
-        _works = catalogue.Outcome == ApiOutcome.Ok ? TraditionCatalog.WorksIn(tradition, catalogue.Value!) : [];
     }
 
     public void Dispose()

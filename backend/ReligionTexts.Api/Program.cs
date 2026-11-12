@@ -12,7 +12,7 @@ using ReligionTexts.Api.Tools;
 using ReligionTexts.Application;
 using ReligionTexts.Infrastructure;
 
-// Local commands (migrate, acquire, import, rights, probe) share this composition root but never start the web server.
+// Local commands (migrate, acquire, import, catalogue, rights, probe) share this composition root but never start the web server.
 // probe, help and malformed command lines (exit 2) are handled first, without reading any configuration.
 if (await CommandLine.TryRunWithoutHostAsync(args) is { } exitCode)
 {
@@ -43,7 +43,10 @@ if (settings is null)
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(new InfrastructureOptions(
-    settings.ConnectionString, settings.SourceFilesRoot, Path.Combine(AppContext.BaseDirectory, "Curation")));
+    settings.ConnectionString,
+    settings.SourceFilesRoot,
+    Path.Combine(AppContext.BaseDirectory, "Curation"),
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "catalogue.json")));
 
 // Logging (INF-11). The console format, scopes and UTC timestamps are set in the Logging section of appsettings.
 // ASP.NET Core's hosting diagnostics logger is off for every provider: its request scope carries the raw path into every
@@ -107,6 +110,7 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
 });
 
 app.MapTextVersionEndpoints();
+app.MapCatalogueEndpoints();
 app.MapFallback("/api/{**path}", () => Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Not found."));
 
 // The Blazor WebAssembly app (ReligionTexts.Web); every other path falls back to it (M04 blueprint §5). Static-asset

@@ -1,4 +1,6 @@
-# M06 acceptance report: for review
+# M06 acceptance report
+
+> **Owner acceptance — 2026-11-09:** M06 is accepted as complete within the reviewed local-prototype scope. The owner explicitly stated in the project conversation: «Да, я принимаю М06». This dated record supersedes the earlier pending-acceptance wording below. The existing evidence, exclusions and open questions remain in force; this does not accept later milestones or declare MVP/Phase 1 complete. The report below is retained as the historical pre-acceptance record. Closeout changes were committed and pushed as 59bd98ba2665b0bb012224ec24f27b13ce8edf1e; the local API was deployed and independently checked.
 
 **Prepared:** 2026-11-08 by the worker (Claude Code), Bridge run 20261107-001, task 009; corrected in task 010; updated on 2026-11-09 in Bridge run 20261109-002, task 002 (the independent review record in §13, the local deployment in §10.4) · Related: [ROADMAP M06](ROADMAP.md#m06--project-bootstrap--p1) · [STATUS](STATUS.md#1-milestones) · [backend/README](../backend/README.md) · [DOCKER_DEPLOYMENT](architecture/DOCKER_DEPLOYMENT.md)
 

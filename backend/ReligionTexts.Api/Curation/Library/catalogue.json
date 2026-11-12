@@ -1,0 +1,29 @@
+{
+  "traditions": [
+    {
+      "key": "buddhism",
+      "names": [
+        { "language": "en", "value": "Buddhism" },
+        { "language": "uk", "value": "Буддизм" },
+        { "language": "ru", "value": "Буддизм" }
+      ],
+      "decisionReference": "Owner approval of the M07-A catalogue block on 2026-11-09 (Bridge run 20261109-004): tradition key and en/uk/ru names"
+    },
+    {
+      "key": "christianity",
+      "names": [
+        { "language": "en", "value": "Christianity" },
+        { "language": "uk", "value": "Християнство" },
+        { "language": "ru", "value": "Христианство" }
+      ],
+      "decisionReference": "Owner approval of the M07-A catalogue block on 2026-11-09 (Bridge run 20261109-004): tradition key and en/uk/ru names"
+    }
+  ],
+  "workAssociations": [
+    {
+      "workKey": "john",
+      "traditionKey": "christianity",
+      "decisionReference": "Owner approval of the M07-A catalogue block on 2026-11-09 (Bridge run 20261109-004): association of the existing work john with christianity"
+    }
+  ]
+}

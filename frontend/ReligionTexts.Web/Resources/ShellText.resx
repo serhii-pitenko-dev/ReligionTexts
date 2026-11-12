@@ -25,6 +25,8 @@
   <data name="Shell.Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="Shell.Language.NotSaved" xml:space="preserve"><value>This browser did not let the site save the interface language, so it was not changed.</value></data>
   <data name="Shell.Traditions" xml:space="preserve"><value>Traditions</value></data>
+  <data name="Shell.Traditions.None" xml:space="preserve"><value>None in this copy</value></data>
+  <data name="Shell.Traditions.Unavailable" xml:space="preserve"><value>Could not load the traditions.</value></data>
   <data name="Shell.Navigation.Expand" xml:space="preserve"><value>Expand navigation</value></data>
   <data name="Shell.Navigation.Collapse" xml:space="preserve"><value>Collapse navigation</value></data>
 </root>

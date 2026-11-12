@@ -1,7 +1,8 @@
 ﻿@inherits LayoutComponentBase
 @implements IDisposable
 @inject IStringLocalizer<ShellText> T
-@inject IStringLocalizer<TraditionText> Traditions
+@inject IStringLocalizer<StateText> States
+@inject TraditionDirectory Traditions
 @inject Preferences Prefs
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
@@ -83,10 +84,35 @@
             <li>@NavLink("", T["Shell.Home"], HomeCurrent, Icons.Material.Outlined.Home)</li>
             <li class="rt-nav-group">
                 <span class="rt-nav-group-label" id="rt-nav-traditions">@T["Shell.Traditions"]</span>
+                @* The traditions come from the catalogue API (M07-A), shared with the home page; there is no built-in list to
+                   fall back on. While they load, and when they cannot be loaded, the group says so. *@
                 <ul class="rt-nav-list" aria-labelledby="rt-nav-traditions">
-                    @foreach (var tradition in TraditionCatalog.InDisplayOrder(TraditionName))
+                    @switch (Traditions.Current)
                     {
-                        <li>@NavLink($"traditions/{tradition.Key}", TraditionName(tradition), TraditionCurrent(tradition), null, tradition.Symbol)</li>
+                        case null:
+                            <li class="rt-nav-status" role="status">
+                                <span class="mud-sr-only">@States["State.Loading"]</span>
+                                <MudSkeleton SkeletonType="SkeletonType.Text" Height="2rem" aria-hidden="true" />
+                                <MudSkeleton SkeletonType="SkeletonType.Text" Height="2rem" aria-hidden="true" />
+                            </li>
+                            break;
+                        case { Outcome: ApiOutcome.Ok, Value: { Count: 0 } }:
+                            <li class="rt-nav-status rt-meta">@T["Shell.Traditions.None"]</li>
+                            break;
+                        case { Outcome: ApiOutcome.Ok, Value: { } traditions }:
+                            foreach (var tradition in TraditionPresentation.InDisplayOrder(traditions))
+                            {
+                                <li>@NavLink(TraditionPresentation.Href(tradition.Key), tradition.Name.Value, TraditionCurrent(tradition.Key), null,
+                                        TraditionPresentation.SymbolFor(tradition.Key), tradition.Name.Language)</li>
+                            }
+                            break;
+                        default:
+                            <li class="rt-nav-status" role="alert">
+                                <span class="rt-meta">@T["Shell.Traditions.Unavailable"]</span>
+                                <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Class="rt-nav-retry"
+                                           OnClick="RetryTraditionsAsync">@States["State.Error.Retry"]</MudButton>
+                            </li>
+                            break;
                     }
                 </ul>
             </li>
@@ -159,7 +185,8 @@
     /// A destination: icon and label side by side, or stacked in the rail. The current one is marked by aria-current,
     /// a Primary bar, a heavier weight and the Primary colour, not colour alone (§7).
     /// </summary>
-    private RenderFragment NavLink(string href, string label, string? current, string? icon, TraditionSymbolKind? symbol = null) => __builder =>
+    private RenderFragment NavLink(string href, string label, string? current, string? icon, TraditionSymbolKind? symbol = null,
+        string? labelLanguage = null) => __builder =>
     {
         <a href="@href" class="@(current is null ? "rt-nav-item" : "rt-nav-item rt-nav-item-active")" aria-current="@current"
            @onclick="() => OnNavLinkClickAsync(current)">
@@ -168,12 +195,12 @@
                 {
                     <TraditionSymbol Kind="kind" Size="24" />
                 }
-                else
+                else if (icon is not null)
                 {
                     <MudIcon Icon="@icon" />
                 }
             </span>
-            <span class="rt-nav-label">@label</span>
+            <span class="rt-nav-label" lang="@labelLanguage">@label</span>
         </a>
     };
 
@@ -196,20 +223,24 @@
     // the attribute is left out.
     private string? HomeCurrent => CurrentPath.Length == 0 ? "page" : null;
 
-    private string? TraditionCurrent(TraditionPresentation tradition) =>
-        string.Equals(CurrentPath, $"traditions/{tradition.Key}", StringComparison.OrdinalIgnoreCase) ? "page" : null;
+    private string? TraditionCurrent(string key) =>
+        string.Equals(CurrentPath, TraditionPresentation.Href(key), StringComparison.OrdinalIgnoreCase) ? "page" : null;
 
     private string? LibraryCurrent => CurrentPath == "library" ? "page" : IsReader ? "true" : null;
 
     private string? SettingsCurrent => CurrentPath == "settings" ? "page" : null;
 
-    private string TraditionName(TraditionPresentation tradition) => Traditions[$"Tradition.{tradition.Key}.Name"];
-
     protected override void OnInitialized()
     {
         Navigation.LocationChanged += OnLocationChanged;
         Prefs.Changed += OnPreferencesChanged;
+        Traditions.Changed += OnTraditionsChanged;
+        _ = Traditions.GetAsync();
     }
+
+    private Task RetryTraditionsAsync() => Traditions.RetryAsync();
+
+    private void OnTraditionsChanged() => _ = InvokeAsync(StateHasChanged);
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -337,6 +368,7 @@
     {
         Navigation.LocationChanged -= OnLocationChanged;
         Prefs.Changed -= OnPreferencesChanged;
+        Traditions.Changed -= OnTraditionsChanged;
         _dotNet?.Dispose();
     }
 

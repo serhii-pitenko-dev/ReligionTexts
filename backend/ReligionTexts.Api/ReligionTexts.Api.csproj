@@ -19,9 +19,11 @@
     </PackageReference>
   </ItemGroup>
 
-  <!-- Curated source records (rights evaluations, owner authorizations, import profiles): data in Git, never migrations (D-082). -->
+  <!-- Curated source records (rights evaluations, owner authorizations, import profiles): data in Git, never migrations (D-082).
+       The catalogue record (traditions and work associations, M07-A) is in Curation\Library, outside the source records' folder scan. -->
   <ItemGroup>
     <None Include="Curation\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Curation\Library\catalogue.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

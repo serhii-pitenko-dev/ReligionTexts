@@ -333,6 +333,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasColumnName("started_at");
 
                     b.Property<string>("Status")
+                        .IsConcurrencyToken()
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("status");
@@ -361,6 +362,36 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Library.Tradition", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("key");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_tradition");
+
+                    b.HasIndex("Key")
+                        .IsUnique()
+                        .HasDatabaseName("ix_tradition_key");
+
+                    b.ToTable("tradition", "public");
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Library.Work", b =>
                 {
                     b.Property<Guid>("Id")
@@ -380,6 +411,42 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_work_key");
 
                     b.ToTable("work", "public");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.WorkTraditionAssociation", b =>
+                {
+                    b.Property<Guid>("WorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_id");
+
+                    b.Property<Guid>("TraditionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tradition_id");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("origin");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.HasKey("WorkId", "TraditionId")
+                        .HasName("pk_work_tradition_association");
+
+                    b.HasIndex("TraditionId")
+                        .HasDatabaseName("ix_work_tradition_association_tradition_id");
+
+                    b.ToTable("work_tradition_association", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_work_tradition_association_origin", "origin IN ('editorial')");
+                        });
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Sources.Dataset", b =>
@@ -828,6 +895,57 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_import_run_text_version_revision_revision_id");
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Library.Tradition", b =>
+                {
+                    b.OwnsMany("ReligionTexts.Domain.Common.LocalizedText", "Names", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint")
+                                .HasColumnName("id");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<long>("Id"));
+
+                            b1.Property<string>("Language")
+                                .IsRequired()
+                                .HasMaxLength(64)
+                                .HasColumnType("character varying(64)")
+                                .HasColumnName("language");
+
+                            b1.Property<string>("Origin")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("origin");
+
+                            b1.Property<Guid>("TraditionId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("tradition_id");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("value");
+
+                            b1.HasKey("Id")
+                                .HasName("pk_tradition_name");
+
+                            b1.HasIndex("TraditionId", "Language")
+                                .IsUnique()
+                                .HasDatabaseName("ix_tradition_name_tradition_id_language");
+
+                            b1.ToTable("tradition_name", "public", t =>
+                                {
+                                    t.HasCheckConstraint("ck_tradition_name_origin", "origin IN ('source_provided', 'editorial')");
+                                });
+
+                            b1.WithOwner()
+                                .HasForeignKey("TraditionId")
+                                .HasConstraintName("fk_tradition_name_tradition_tradition_id");
+                        });
+
+                    b.Navigation("Names");
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Library.Work", b =>
                 {
                     b.OwnsMany("ReligionTexts.Domain.Common.LocalizedText", "Titles", b1 =>
@@ -877,6 +995,23 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
 
                     b.Navigation("Titles");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.WorkTraditionAssociation", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Library.Tradition", null)
+                        .WithMany()
+                        .HasForeignKey("TraditionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_tradition_association_tradition_tradition_id");
+
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithMany()
+                        .HasForeignKey("WorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_tradition_association_work_work_id");
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Sources.DatasetVersion", b =>

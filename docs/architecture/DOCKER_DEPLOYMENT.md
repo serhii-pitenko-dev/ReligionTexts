@@ -252,4 +252,17 @@ Bridge run 20261107-001 added configuration validation and structured logging to
     - the browser in en, uk and ru;
     - JSON log lines, with the `traceId` of a 400 and of a 404 each matching one request record.
   - The previous image is kept as `religiontexts-api:rollback-m05-20261105`. To roll back: `docker tag religiontexts-api:rollback-m05-20261105 religiontexts-api:local`, then `docker compose up -d --no-deps --no-build --force-recreate api` in `backend/`.
+- **M07-A, deployed locally on 2026-11-12** (Bridge run 20261110-001, task 002, under the owner's authorization of the local rollout). It is recorded here because the [deployment plan](../M07A_DEPLOYMENT_PLAN.md)'s step 8 asks for it. It changed no Compose file, Dockerfile, `.env`, service, port or volume. Details and evidence: [M07_PROGRESS](../M07_PROGRESS.md#authorized-rollout-run-20261110-001-task-002-deployed-2026-11-12).
+  - **Image.** The reviewed image `sha256:dcfb0963e84cfead28feaaa2753cd6755c9d55c9705b8d424ca8a5189af81bf7` was promoted by ID, not rebuilt. It is tagged `religiontexts-api:local`, `religiontexts-api:m07a-20261110` and `religiontexts-api:verify-m07a-r1-20261110`.
+  - **Rollback tag.** M06 (`sha256:d73fccf6dca713d29bd0f5c331639f7cf51c0a286729fd983acbed4eb261e174`) is kept as `religiontexts-api:rollback-m06-20261109`, and `m06-20261109` is unchanged.
+  - **Order.** `migrate` applied only `CatalogueTraditions`, then `catalogue traditions` and `catalogue associations` ran, then only `api` was recreated with `up -d --no-deps --no-build --force-recreate --wait api`.
+  - **PostgreSQL.** The `postgres` container, its volume `religiontexts_pgdata` and the source store were not touched. No `down`, `build`, import, acquisition or rights command ran.
+  - **Backup.** Before the change, a `pg_dump` of the live database was restored in a disposable project and compared there. This one-off backup is not the backup procedure and restore drill of §8, which stay unbuilt.
+  - **Worker checks on the live stack afterwards:**
+    - readiness 200, with all migrations applied;
+    - the original tables' fingerprints unchanged;
+    - `scripts/smoke.ps1` without `-Import`: 42/42;
+    - the browser in en, uk and ru: 70/70;
+    - no API log record at Error or Critical level.
+  - **To roll back to M06 (API only).** Run the plan's *api-rollback* block ([M07A_DEPLOYMENT_PLAN §6](../M07A_DEPLOYMENT_PLAN.md#6-failure-states-and-recovery)). In short: `docker tag religiontexts-api:rollback-m06-20261109 religiontexts-api:local`, then `docker compose up -d --no-deps --no-build --force-recreate --wait api` in `backend/`. The new tables and rows stay, and M06 ignores them. A database restore is not part of any rollback and would need its own decision.
 - **Still not built:** secret files (§7), separate DDL and DML roles (OQ-50), backups and a restore drill (§8), and HTTPS. OQ-49 and OQ-54 stay open.

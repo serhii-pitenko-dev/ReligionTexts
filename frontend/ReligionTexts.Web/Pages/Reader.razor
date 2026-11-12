@@ -9,7 +9,6 @@
 @inject IStringLocalizer<SharedText> S
 @inject IStringLocalizer<StateText> States
 @inject IStringLocalizer<ShellText> Shell
-@inject IStringLocalizer<TraditionText> Traditions
 
 <PageTitle>@PageTitle</PageTitle>
 
@@ -38,18 +37,20 @@
 else
 {
     var summary = _details.Summary;
-    var tradition = TraditionCatalog.ForWork(summary.WorkKey);
-    @* RDR-06: Home › Tradition › Work › Chapter, from this version's catalogue metadata and the explicit tradition mapping.
-       No Collection level: no collection metadata exists. The work is text, not a link: its only route,
-       /works/{work}/read, chooses a version by language, and the breadcrumb must not switch versions. A work that no
-       tradition page lists has no tradition item. The chapter comes from the route and the loaded divisions, so it is
-       never left over from the previous chapter; a chapter that does not exist is left out. *@
+    var tradition = BreadcrumbTradition;
+    @* RDR-06: Home › Tradition › Work › Chapter, from this version's catalogue metadata and the work's traditions in the
+       catalogue API (GET /api/works/{work}, M07-A). No Collection level: no collection metadata exists. The work is text,
+       not a link: its only route, /works/{work}/read, chooses a version by language, and the breadcrumb must not switch
+       versions. A work the catalogue lists under no tradition, or under more than one, has no tradition item: none is
+       inferred or chosen. While the work request runs, or when it fails, the item is left out; the text stays usable. The
+       chapter comes from the route and the loaded divisions, so it is never left over from the previous chapter; a
+       chapter that does not exist is left out. *@
     <nav class="rt-breadcrumb mb-2 mb-sm-3" aria-label="@Shell["Shell.Breadcrumb"]">
         <ol>
             <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
             @if (tradition is not null)
             {
-                <li><a href="@($"traditions/{tradition.Key}")" class="rt-link">@Traditions[$"Tradition.{tradition.Key}.Name"]</a></li>
+                <li><a href="@TraditionPresentation.Href(tradition.Key)" class="rt-link" lang="@tradition.Name.Language">@tradition.Name.Value</a></li>
             }
             <li lang="@summary.WorkTitle.Language">@summary.WorkTitle.Value</li>
             @if (CurrentDivision is { } current)
@@ -311,6 +312,9 @@ else
     private bool _showResearchSheet;
     private (string Key, Task<ApiResult<IReadOnlyList<TextVersionSummaryDto>>> Request)? _catalogue;
     private (string Key, ApiResult<IReadOnlyList<TextVersionSummaryDto>> Result)? _otherVersions;
+    // This version's work in the catalogue (GET /api/works/{work}), for the breadcrumb's tradition item. Requested once
+    // per version and not cancelled: a result for another version is ignored.
+    private (string Key, ApiResult<WorkDetailsDto> Result)? _work;
 
     // The research panel's closed sections; all are open by default. Held here, so the panel and the sheet agree; kept for
     // the visit across passages, pages and chapters, and not stored.
@@ -448,6 +452,13 @@ else
             await Prefs.ScrollToTopAsync();
         }
 
+        // The breadcrumb's tradition item has its own request; the text is shown first.
+        if (_work?.Key != VersionKey && _details is { } loaded && !token.IsCancellationRequested)
+        {
+            StateHasChanged();
+            await LoadWorkAsync(loaded.Summary.WorkKey);
+        }
+
         // The Translations section has its own loading state: the text is shown first and stays usable meanwhile (§11).
         if (_otherVersions?.Key != VersionKey && !token.IsCancellationRequested)
         {
@@ -469,6 +480,20 @@ else
         }
 
         return catalogue.Request;
+    }
+
+    /// <summary>The one tradition the catalogue lists this version's work under, or null (none, several, loading or failed).</summary>
+    private WorkTraditionDto? BreadcrumbTradition =>
+        _work is { Result: { Outcome: ApiOutcome.Ok, Value.Traditions: [var only] } } work && work.Key == VersionKey ? only : null;
+
+    private async Task LoadWorkAsync(string workKey)
+    {
+        var key = VersionKey;
+        var result = await Api.GetWorkAsync(workKey, Preferences.CurrentCulture, CancellationToken.None);
+        if (key == VersionKey)
+        {
+            _work = (key, result);
+        }
     }
 
     private async Task LoadOtherVersionsAsync()
@@ -764,6 +789,7 @@ else
         _autoChecked = null;
         _catalogue = null;
         _otherVersions = null;
+        _work = null;
         await OnParametersSetAsync();
     }
 

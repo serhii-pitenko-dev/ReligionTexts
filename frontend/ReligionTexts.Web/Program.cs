@@ -14,6 +14,8 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 
 builder.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 builder.Services.AddScoped<ReaderApi>();
+// The catalogue's tradition list, shared by the navigation and the home page (one request per app load).
+builder.Services.AddScoped<TraditionDirectory>();
 // The isolated sample provider of the fragmentary-transcription demonstration (INT-03): a static file, never the API.
 builder.Services.AddScoped<FragmentaryDemoSampleProvider>();
 builder.Services.AddScoped<CopticDemoSampleProvider>();

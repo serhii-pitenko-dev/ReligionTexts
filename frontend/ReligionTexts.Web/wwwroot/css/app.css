@@ -837,6 +837,20 @@ html:has(.rt-research-sheet[open]) {
     letter-spacing: 0.04em;
 }
 
+/* The tradition group while the catalogue loads, when it has none, or when it cannot be loaded (M07-A). */
+.rt-nav-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.rt-nav-status .mud-skeleton {
+    align-self: stretch;
+}
+
 .rt-nav-item {
     position: relative;
     display: flex;

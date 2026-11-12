@@ -30,6 +30,10 @@ public interface IAppDbContext
 
     DbSet<Work> Works { get; }
 
+    DbSet<Tradition> Traditions { get; }
+
+    DbSet<WorkTraditionAssociation> WorkTraditionAssociations { get; }
+
     DbSet<Publication> Publications { get; }
 
     DbSet<TextVersion> TextVersions { get; }

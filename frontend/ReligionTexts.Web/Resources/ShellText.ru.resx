@@ -21,6 +21,8 @@
   <data name="Shell.Settings" xml:space="preserve"><value>Настройки</value></data>
   <data name="Shell.Language.NotSaved" xml:space="preserve"><value>Этот браузер не позволил сайту сохранить язык интерфейса, поэтому он не изменён.</value></data>
   <data name="Shell.Traditions" xml:space="preserve"><value>Традиции</value></data>
+  <data name="Shell.Traditions.None" xml:space="preserve"><value>В этой копии нет</value></data>
+  <data name="Shell.Traditions.Unavailable" xml:space="preserve"><value>Не удалось загрузить традиции.</value></data>
   <data name="Shell.Navigation.Expand" xml:space="preserve"><value>Развернуть навигацию</value></data>
   <data name="Shell.Navigation.Collapse" xml:space="preserve"><value>Свернуть навигацию</value></data>
 </root>

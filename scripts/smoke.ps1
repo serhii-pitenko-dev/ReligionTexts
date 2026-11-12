@@ -3,28 +3,39 @@
     Smoke, coverage and source-fidelity check of a running ReligionTexts stack (M04 blueprint section 12.1, step 8).
 
 .DESCRIPTION
-    Talks to the running API anonymously, as the Reader does, and checks health, the catalogue, provenance, rights
-    exposure and error responses. It then reads every published verse of John through the paged reader endpoint and
-    compares it, character for character, with an independent extraction from the stored source package: an XML DOM
+    Talks to the running API anonymously, as the Reader does, and checks health, the text-version catalogue, the
+    tradition catalogue (M07-A: traditions, the work's tradition, localized names and their fallback), provenance,
+    rights exposure and error responses. It then reads every published verse of John through the paged reader endpoint
+    and compares it, character for character, with an independent extraction from the stored source package: an XML DOM
     walk over the package's USFX file that shares no code with the import adapter.
 
+    The tradition checks expect the curated catalogue to be recorded ('catalogue traditions', then 'catalogue
+    associations' after the import), as backend/README describes.
+
     With -Import it also runs the import command once more through Docker Compose and expects "Unchanged" with the
-    same revision (repeat imports create nothing). Everything else is read-only.
+    same revision (repeat imports create nothing; the import adds one import run). The Compose call uses -ComposeProject,
+    -ComposeFile and -EnvFile, so an isolated stack's own files, image, password and source store are used; without
+    them it uses backend/docker-compose.yml and backend/.env, the live stack's files. Everything else is read-only.
 
     Windows PowerShell 5.1 or PowerShell 7. Exit code 0 when every check passes, 1 otherwise.
 
 .EXAMPLE
     ./scripts/smoke.ps1
     ./scripts/smoke.ps1 -Import
-    ./scripts/smoke.ps1 -BaseUrl http://127.0.0.1:18080 -ComposeProject religiontexts-verify -SourceFilesRoot D:\scratch\files -Import
+    ./scripts/smoke.ps1 -BaseUrl http://127.0.0.1:18080 -ComposeProject religiontexts-verify -SourceFilesRoot D:\scratch\files `
+        -ComposeFile backend\docker-compose.yml, D:\scratch\verify.override.yml -EnvFile D:\scratch\verify.env -Import
 #>
 param(
     [string]$BaseUrl = 'http://127.0.0.1:8080',
     [string]$SourceFilesRoot = (Join-Path $PSScriptRoot '..\data\source-files'),
     [string]$ComposeProject = 'religiontexts',
+    [string[]]$ComposeFile = @((Join-Path $PSScriptRoot '..\backend\docker-compose.yml')),
+    [string]$EnvFile = '',
     [string]$TextVersion = 'synodal-john',
     [string]$BookCode = 'JHN',
     [string]$ImportProfile = 'ebible-russyn-john',
+    [string]$WorkKey = 'john',
+    [string]$TraditionKey = 'christianity',
     [switch]$Import
 )
 
@@ -87,6 +98,45 @@ foreach ($case in @(
         @("/api/text-versions/$TextVersion/reader?division=1&size=101", 400),
         @("/api/text-versions/$TextVersion/reader?division=abc", 400),
         @('/api/text-versions?lang=de', 400))) {
+    $r = Get-Api $case[0]
+    Check "errors: $($case[0]) answers $($case[1]) problem details" ($r.Status -eq $case[1] -and $r.Body -like '*"status":*') $r.Status
+}
+
+# ---------------------------------------------------------------- tradition catalogue (M07-A)
+# The names are the owner-approved catalogue records (Curation/Library/catalogue.json); every one is editorial. The
+# Cyrillic names are written as \u escapes, so this file stays ASCII for Windows PowerShell 5.1.
+$buddhismCyrillic = [regex]::Unescape('\u0411\u0443\u0434\u0434\u0438\u0437\u043c')
+$expectedNames = @{
+    en = @{ buddhism = 'Buddhism'; christianity = 'Christianity' }
+    uk = @{ buddhism = $buddhismCyrillic; christianity = [regex]::Unescape('\u0425\u0440\u0438\u0441\u0442\u0438\u044f\u043d\u0441\u0442\u0432\u043e') }
+    ru = @{ buddhism = $buddhismCyrillic; christianity = [regex]::Unescape('\u0425\u0440\u0438\u0441\u0442\u0438\u0430\u043d\u0441\u0442\u0432\u043e') }
+}
+foreach ($lang in 'en', 'uk', 'ru') {
+    $t = Get-Api "/api/traditions?lang=$lang"
+    $keys = @($t.Json | ForEach-Object { $_.key }) -join ','
+    $names = @($t.Json | Where-Object { $expectedNames[$lang][$_.key] -ceq $_.name.value -and $_.name.language -eq $lang -and $_.name.origin -eq 'Editorial' }).Count
+    Check "traditions ($lang): buddhism and christianity, names in $lang, origin Editorial" ($t.Status -eq 200 -and $keys -eq 'buddhism,christianity' -and $names -eq 2) "$($t.Status) [$keys] $names name(s) as expected"
+}
+$t = Get-Api '/api/traditions'
+Check 'traditions: without lang the names fall back to en' ($t.Status -eq 200 -and @($t.Json | Where-Object { $_.name.language -eq 'en' }).Count -eq @($t.Json).Count -and @($t.Json).Count -gt 0) $t.Status
+
+$tradition = Get-Api "/api/traditions/${TraditionKey}?lang=uk"
+$work = @($tradition.Json.works | Where-Object { $_.workKey -eq $WorkKey })
+Check "tradition ${TraditionKey}: lists $WorkKey with $TextVersion, association Editorial" ($tradition.Status -eq 200 -and $work.Count -eq 1 -and @($work[0].versions | Where-Object { $_.key -eq $TextVersion }).Count -eq 1 -and $work[0].association.origin -eq 'Editorial' -and $tradition.Json.name.language -eq 'uk') "$($tradition.Status), $(@($tradition.Json.works).Count) work(s)"
+$others = @(@('buddhism', 'christianity') | Where-Object { $_ -ne $TraditionKey })
+foreach ($other in $others) {
+    $o = Get-Api "/api/traditions/${other}?lang=en"
+    Check "tradition ${other}: answers 200 without $WorkKey" ($o.Status -eq 200 -and @($o.Json.works | Where-Object { $_.workKey -eq $WorkKey }).Count -eq 0) "$($o.Status), $(@($o.Json.works).Count) work(s)"
+}
+$w = Get-Api "/api/works/${WorkKey}?lang=ru"
+Check "work ${WorkKey}: tradition $TraditionKey only, readable version $TextVersion, actual title language" ($w.Status -eq 200 -and (@($w.Json.traditions | ForEach-Object { $_.key }) -join ',') -eq $TraditionKey -and @($w.Json.versions | Where-Object { $_.key -eq $TextVersion }).Count -eq 1 -and $w.Json.title.language -eq 'ru' -and $w.Json.traditions[0].name.language -eq 'ru') "$($w.Status) [$(@($w.Json.traditions | ForEach-Object { $_.key }) -join ',')] title $($w.Json.title.language)"
+foreach ($case in @(
+        @('/api/traditions/no-such-tradition', 404),
+        @('/api/works/no-such-work', 404),
+        @('/api/works', 404),
+        @('/api/traditions?lang=de', 400),
+        @("/api/traditions/${TraditionKey}?lang=de", 400),
+        @("/api/works/${WorkKey}?lang=de", 400))) {
     $r = Get-Api $case[0]
     Check "errors: $($case[0]) answers $($case[1]) problem details" ($r.Status -eq $case[1] -and $r.Body -like '*"status":*') $r.Status
 }
@@ -194,11 +244,13 @@ Check 'fidelity: text of every verse equals the source character for character' 
 
 # ---------------------------------------------------------------- optional: repeat import
 if ($Import) {
-    $compose = Join-Path $PSScriptRoot '..\backend\docker-compose.yml'
+    $composeArgs = @('compose', '-p', $ComposeProject)
+    if ($EnvFile) { $composeArgs += @('--env-file', $EnvFile) }
+    foreach ($file in $ComposeFile) { $composeArgs += @('-f', $file) }
     # Compose writes progress to stderr and the command's JSON to stdout. Windows PowerShell 5.1 turns redirected
     # stderr lines into error records, so they are separated here instead of stopping the script.
     $ErrorActionPreference = 'Continue'
-    $output = & docker compose -p $ComposeProject -f $compose --profile tools run --rm --no-TTY cli import $ImportProfile 2>&1
+    $output = & docker @composeArgs --profile tools run --rm --no-TTY cli import $ImportProfile 2>&1
     $exit = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     $text = ($output | Where-Object { $_ -isnot [Management.Automation.ErrorRecord] } | Out-String)

@@ -7,10 +7,12 @@ using ReligionTexts.Application.Common.Files;
 using ReligionTexts.Application.Common.Locking;
 using ReligionTexts.Application.Common.Persistence;
 using ReligionTexts.Application.Ingestion;
+using ReligionTexts.Application.Library.Curation;
 using ReligionTexts.Application.Sources.Acquisition;
 using ReligionTexts.Application.Sources.Curation;
 using ReligionTexts.Infrastructure.Files;
 using ReligionTexts.Infrastructure.Ingestion;
+using ReligionTexts.Infrastructure.Library;
 using ReligionTexts.Infrastructure.Persistence;
 using ReligionTexts.Infrastructure.Sources;
 
@@ -25,7 +27,12 @@ namespace ReligionTexts.Infrastructure;
 /// (the API, <c>migrate</c> and <c>rights</c>).
 /// </param>
 /// <param name="CuratedSourcesDirectory">The version-controlled curated source records (<c>*.json</c>).</param>
-public sealed record InfrastructureOptions(string ConnectionString, string? SourceFilesRoot, string CuratedSourcesDirectory);
+/// <param name="CuratedCatalogueFile">
+/// The version-controlled catalogue record (<c>Curation/Library/catalogue.json</c>): traditions and work associations.
+/// It is in a subfolder, so the source records' folder scan never reads it.
+/// </param>
+public sealed record InfrastructureOptions(
+    string ConnectionString, string? SourceFilesRoot, string CuratedSourcesDirectory, string CuratedCatalogueFile);
 
 public static class DependencyInjection
 {
@@ -59,6 +66,7 @@ public static class DependencyInjection
         services.AddSingleton<IFileStore>(_ => new LocalFileStore(options.SourceFilesRoot ?? throw new InvalidOperationException(
             "No original-file store is configured. Only acquire and import use it, and they require SourceFiles:Root.")));
         services.AddSingleton<ICuratedSourceCatalog>(_ => new JsonCuratedSourceCatalog(options.CuratedSourcesDirectory));
+        services.AddSingleton<ICuratedCatalogueSource>(_ => new JsonCuratedCatalogueSource(options.CuratedCatalogueFile));
         services.AddSingleton<IUsfxSourceAdapter, EbibleUsfxAdapter>();
         services.AddSingleton<ISourceDownloader>(provider => new HttpSourceDownloader(
             CreateHttpClient(), provider.GetRequiredService<IFileStore>(), provider.GetRequiredService<TimeProvider>()));

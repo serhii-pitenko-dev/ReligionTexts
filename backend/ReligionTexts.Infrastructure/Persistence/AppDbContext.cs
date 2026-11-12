@@ -25,6 +25,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<Work> Works => Set<Work>();
 
+    public DbSet<Tradition> Traditions => Set<Tradition>();
+
+    public DbSet<WorkTraditionAssociation> WorkTraditionAssociations => Set<WorkTraditionAssociation>();
+
     public DbSet<Publication> Publications => Set<Publication>();
 
     public DbSet<TextVersion> TextVersions => Set<TextVersion>();

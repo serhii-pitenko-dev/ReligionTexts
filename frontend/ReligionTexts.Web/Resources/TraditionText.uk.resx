@@ -14,6 +14,7 @@
   <data name="Tradition.Texts.Library" xml:space="preserve"><value>Бібліотека містить усі тексти, доступні для читання в цій копії, зокрема тексти, не віднесені до жодної традиції.</value></data>
   <data name="Tradition.Texts.OpenLibrary" xml:space="preserve"><value>Відкрити бібліотеку</value></data>
   <data name="Tradition.Texts.Empty" xml:space="preserve"><value>У цій колекції немає текстів, доступних для читання.</value></data>
+  <data name="Tradition.Texts.Assignment" xml:space="preserve"><value>Ці твори вказано в цій традиції за редакційним віднесенням цього проєкту, а не за джерелом.</value></data>
   <data name="Tradition.Paths" xml:space="preserve"><value>Інші сторінки</value></data>
   <data name="Tradition.BackHome" xml:space="preserve"><value>Усі релігійні традиції</value></data>
   <data name="Tradition.Work.Read" xml:space="preserve"><value>Читати цей твір</value></data>

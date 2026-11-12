@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using ReligionTexts.Application.Contracts.Corpus;
+using ReligionTexts.Application.Contracts.Library;
 
 namespace ReligionTexts.Web.Services;
 
@@ -34,6 +35,16 @@ public sealed class ReaderApi(HttpClient http)
             ApiJson.Default.ReaderPageDto,
             cancellationToken);
 
+    // The catalogue (M07-A): traditions, the works listed under them, and single works.
+    public Task<ApiResult<IReadOnlyList<TraditionSummaryDto>>> GetTraditionsAsync(string lang, CancellationToken cancellationToken) =>
+        GetAsync($"api/traditions?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.IReadOnlyListTraditionSummaryDto, cancellationToken);
+
+    public Task<ApiResult<TraditionDetailsDto>> GetTraditionAsync(string key, string lang, CancellationToken cancellationToken) =>
+        GetAsync($"api/traditions/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.TraditionDetailsDto, cancellationToken);
+
+    public Task<ApiResult<WorkDetailsDto>> GetWorkAsync(string key, string lang, CancellationToken cancellationToken) =>
+        GetAsync($"api/works/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.WorkDetailsDto, cancellationToken);
+
     private async Task<ApiResult<T>> GetAsync<T>(string url, JsonTypeInfo<T> type, CancellationToken cancellationToken)
     {
         try
@@ -41,7 +52,7 @@ public sealed class ReaderApi(HttpClient http)
             using var response = await http.GetAsync(url, cancellationToken);
             if (response.IsSuccessStatusCode)
             {
-                var value = await response.Content.ReadFromJsonAsync(type, cancellationToken);
+                var value = await ReadValueAsync(response, type, cancellationToken);
                 return value is null
                     ? new ApiResult<T>(ApiOutcome.Failed, default, (int)response.StatusCode)
                     : new ApiResult<T>(ApiOutcome.Ok, value);
@@ -57,6 +68,29 @@ public sealed class ReaderApi(HttpClient http)
         catch (HttpRequestException)
         {
             return new ApiResult<T>(ApiOutcome.Unreachable, default);
+        }
+        // HttpClient's timeout ends the request with a TaskCanceledException that the caller did not ask for: the API did
+        // not answer, as when it cannot be reached. The caller's own cancellation (a page left or a changed route) is not
+        // caught here; it still reaches the page, which abandons the request without an error state.
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            return new ApiResult<T>(ApiOutcome.Unreachable, default);
+        }
+    }
+
+    /// <summary>
+    /// The body of a success response, or null when it is not the expected JSON (for example an HTML page served in place
+    /// of the API), so that such an answer becomes a failure with its status instead of an exception.
+    /// </summary>
+    private static async Task<T?> ReadValueAsync<T>(HttpResponseMessage response, JsonTypeInfo<T> type, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await response.Content.ReadFromJsonAsync(type, cancellationToken);
+        }
+        catch (JsonException)
+        {
+            return default;
         }
     }
 
@@ -82,5 +116,8 @@ public sealed record ProblemInfo(string? Title, int? Status, string? TraceId);
 [JsonSerializable(typeof(IReadOnlyList<TextVersionSummaryDto>))]
 [JsonSerializable(typeof(TextVersionDetailsDto))]
 [JsonSerializable(typeof(ReaderPageDto))]
+[JsonSerializable(typeof(IReadOnlyList<TraditionSummaryDto>))]
+[JsonSerializable(typeof(TraditionDetailsDto))]
+[JsonSerializable(typeof(WorkDetailsDto))]
 [JsonSerializable(typeof(ProblemInfo))]
 internal sealed partial class ApiJson : JsonSerializerContext;

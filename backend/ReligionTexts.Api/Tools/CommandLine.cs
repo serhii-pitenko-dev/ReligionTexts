@@ -9,6 +9,8 @@ using ReligionTexts.Application.Common.Exceptions;
 using ReligionTexts.Application.Common.Mediator;
 using ReligionTexts.Application.Ingestion;
 using ReligionTexts.Application.Ingestion.Commands;
+using ReligionTexts.Application.Library.Commands;
+using ReligionTexts.Application.Library.Curation;
 using ReligionTexts.Application.Sources.Commands;
 using ReligionTexts.Application.Sources.Curation;
 using ReligionTexts.Domain.Common;
@@ -24,7 +26,7 @@ namespace ReligionTexts.Api.Tools;
 /// </summary>
 internal static partial class CommandLine
 {
-    private static readonly string[] Verbs = ["migrate", "acquire", "import", "rights", "probe", "help"];
+    private static readonly string[] Verbs = ["migrate", "acquire", "import", "catalogue", "rights", "probe", "help"];
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
@@ -80,7 +82,7 @@ internal static partial class CommandLine
     // password, ends up here. A wrong use is reported by the argument's name and the fixed list of uses.
     private static string? UsageProblem(string[] args) => args switch
     {
-        ["migrate"] or ["acquire", _] or ["import", _] => null,
+        ["migrate"] or ["acquire", _] or ["import", _] or ["catalogue", "traditions" or "associations"] => null,
         ["rights", "revoke", _, var use, "--reason", _] => TryParseUse(use, out _)
             ? null
             : $"The <use> argument of 'rights revoke' is not a supported use. Uses: {string.Join(", ", Enum.GetNames<UsageType>())}.",
@@ -115,7 +117,7 @@ internal static partial class CommandLine
             exitCode = await ExecuteAsync(scope.ServiceProvider, args, cancellation.Token);
         }
         catch (Exception exception) when (exception is NotFoundException or DomainRuleException or DomainInvariantException
-            or SourceFormatException or CuratedSourceRecordsException or OperationCanceledException)
+            or SourceFormatException or CuratedSourceRecordsException or CuratedCatalogueRecordsException or OperationCanceledException)
         {
             // Known failures keep their controlled messages; the log entry names only the exception type.
             await Console.Error.WriteLineAsync($"{exception.GetType().Name}: {exception.Message}");
@@ -151,6 +153,10 @@ internal static partial class CommandLine
                 return Print(await provider.GetRequiredService<IMediator>().Send(new AcquireSourcePackage(source), cancellationToken));
             case ["import", var profile]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new ImportTextVersion(profile), cancellationToken));
+            case ["catalogue", "traditions"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedTraditions(), cancellationToken));
+            case ["catalogue", "associations"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedWorkAssociations(), cancellationToken));
             case ["rights", "revoke", var dataset, var use, "--reason", var reason] when TryParseUse(use, out var usage):
                 var revoked = await provider.GetRequiredService<IMediator>()
                     .Send(new RevokeUsageAuthorization(dataset, usage, reason), cancellationToken);
@@ -171,6 +177,8 @@ internal static partial class CommandLine
         ["migrate"] => "migrate",
         ["acquire", _] => "acquire",
         ["import", _] => "import",
+        ["catalogue", "traditions"] => "catalogue traditions",
+        ["catalogue", "associations"] => "catalogue associations",
         ["rights", "revoke", ..] => "rights revoke",
         _ => "(unknown)",
     };
@@ -233,6 +241,8 @@ internal static partial class CommandLine
           migrate                                        apply pending EF Core migrations
           acquire <source>                               register a curated source and download its package (e.g. ebible-russyn)
           import <profile>                               import and publish one work (e.g. ebible-russyn-john); repeatable
+          catalogue traditions                           record the curated traditions and their names; needs no work; repeatable
+          catalogue associations                         record the curated work-tradition associations; every work must exist; repeatable
           rights revoke <dataset> <use> --reason <text>  revoke an owner authorization (e.g. PrivateReading)
           probe [url]                                    exit 0 when the URL answers 2xx (container health check)
           help                                           show this text

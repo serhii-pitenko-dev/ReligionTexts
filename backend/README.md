@@ -20,7 +20,7 @@ The backend is four of the five production projects of the ReligionTexts modular
 | `ReligionTexts.Domain` | Entities, value objects, invariants | none | none |
 | `ReligionTexts.Application` | Commands, queries, handlers, custom Mediator, `IAppDbContext`, API contract records | Domain | `Microsoft.EntityFrameworkCore` (provider-independent), `Microsoft.Extensions.DependencyInjection.Abstractions` |
 | `ReligionTexts.Infrastructure` | `AppDbContext`, EF Core configurations and migrations, PostgreSQL-specific code | Application | `Npgsql.EntityFrameworkCore.PostgreSQL`, `EFCore.NamingConventions` |
-| `ReligionTexts.Api` | ASP.NET Core host and composition root: read-only endpoints, Problem Details, DI, configuration, health checks, the curated source records (`Curation/`) and the local CLI verbs `migrate`, `acquire`, `import`, `rights revoke`, `probe` | Application, Infrastructure, Web (hosting only; `Aliases="web"` against CS0433) | `Microsoft.AspNetCore.OpenApi`, `Microsoft.AspNetCore.Components.WebAssembly.Server`, `Microsoft.EntityFrameworkCore.Design` (private, tooling) |
+| `ReligionTexts.Api` | ASP.NET Core host and composition root: read-only endpoints, Problem Details, DI, configuration, health checks, the curated source records (`Curation/`), the curated catalogue record (`Curation/Library/catalogue.json`, M07-A) and the local CLI verbs `migrate`, `acquire`, `import`, `catalogue`, `rights revoke`, `probe` | Application, Infrastructure, Web (hosting only; `Aliases="web"` against CS0433) | `Microsoft.AspNetCore.OpenApi`, `Microsoft.AspNetCore.Components.WebAssembly.Server`, `Microsoft.EntityFrameworkCore.Design` (private, tooling) |
 
 The Api references Web only so that it can serve Web's compiled static files (blueprint §5). Api code never uses Web types. Web references no backend project.
 
@@ -76,6 +76,8 @@ Compose project `religiontexts`. Run these commands in `backend/`. They need `ba
 | Apply migrations (never automatic) | `docker compose --profile tools run --rm migrate` |
 | Acquire the eBible `russyn` package | `docker compose --profile tools run --rm cli acquire ebible-russyn` |
 | Import John (repeatable; unchanged input imports nothing) | `docker compose --profile tools run --rm cli import ebible-russyn-john` |
+| Record the curated traditions (repeatable; needs no work) | `docker compose --profile tools run --rm cli catalogue traditions` |
+| Record the curated work associations (repeatable; after the import) | `docker compose --profile tools run --rm cli catalogue associations` |
 | Revoke an owner authorization | `docker compose --profile tools run --rm cli rights revoke ebible-russyn PrivateReading --reason "…"` |
 | Smoke and fidelity checks | `./scripts/smoke.ps1` from the repository root (`-Import` adds a repeat import) |
 
@@ -93,7 +95,7 @@ Before anything is composed, `ReligionTexts.Api/Configuration/StartupConfigurati
 | Mode | Settings it needs | Checks |
 |---|---|---|
 | API (no verb) | `ConnectionStrings:Main` | Set, not empty, and accepted by Npgsql: syntax, keywords, value types and required parts such as `Host`. The check uses Npgsql's own parser and data-source validation and adds no rules |
-| `migrate`, `rights revoke` | `ConnectionStrings:Main` | As for the API |
+| `migrate`, `rights revoke`, `catalogue traditions`, `catalogue associations` | `ConnectionStrings:Main` | As for the API |
 | `acquire <source>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for the API. `SourceFiles:Root` is set, not empty, a valid path and not a file. A folder that does not exist yet is allowed: the store creates it when it saves a file |
 | `import <profile>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for `acquire`, and the folder must exist |
 | `probe [url]`, `help` | None | None |
@@ -151,9 +153,9 @@ Never logged: the path or route values, the query string, headers, cookies and t
 Outgoing HTTP requests are not affected. Problem Details' `traceId` stays the `RequestId`, with or without an Activity. Ignoring incoming trace context is the current local implementation choice (see **Trace continuation** under **Remaining limits**).
 
 **Local commands:**
-- **Output streams.** Every log entry goes to standard error. Standard output carries only the command's result: JSON for `acquire`, `import` and `rights revoke`, text for `migrate`, the usage text for `help`.
+- **Output streams.** Every log entry goes to standard error. Standard output carries only the command's result: JSON for `acquire`, `import`, `catalogue` and `rights revoke`, text for `migrate`, the usage text for `help`.
 - **Scopes.** Each command that builds the host gets two scopes, on every entry including EF Core's:
-  - `Command`: the fixed name `migrate`, `acquire`, `import` or `rights revoke`;
+  - `Command`: the fixed name `migrate`, `acquire`, `import`, `catalogue traditions`, `catalogue associations` or `rights revoke`;
   - `ExecutionId`: a new GUID of 32 hex digits.
 
   Arguments are never logged.
@@ -253,6 +255,41 @@ Some of them quote what the operator typed, as before:
   - the import path where an error arrives after a successful commit.
 
   On 2026-11-08 the running stack was still not redeployed. Its current deployment state is recorded in [STATUS §2](../docs/STATUS.md#2-repository-and-application-as-last-recorded). Details are in the [M06 acceptance report](../docs/M06_ACCEPTANCE_REPORT.md).
+
+### Catalogue: traditions and work associations (M07-A)
+
+The first block of M07, approved by the owner on 2026-11-09 (Bridge run 20261109-004). It moves the traditions, their names and the assignment of works to traditions from the frontend into the database and the API. It holds no collections, classification schemes, bibliography, datings or approved descriptions; those remain M07 work ([M07_PROGRESS](../docs/M07_PROGRESS.md)).
+
+**Model.** Migration `20261109220020_CatalogueTraditions` is additive only: three tables and three indexes. It changes no existing table, trigger, function or extension.
+- `tradition`: `id` (UUIDv7), `key` (unique), `decision_reference`, `recorded_at`.
+- `tradition_name`: at most one name per language (unique `(tradition_id, language)`), with its `origin` (only `editorial` exists).
+- `work_tradition_association`: primary key `(work_id, tradition_id)`, `origin` (`editorial`), `decision_reference`, `recorded_at`. Its foreign keys restrict deletes. It has no role: it says only that the project lists the work under the tradition.
+
+**Curated record.** `ReligionTexts.Api/Curation/Library/catalogue.json`, copied next to the application, outside the folder that `acquire` and `import` read. It holds the tradition keys `buddhism` and `christianity` with their en, uk and ru names, and the association `john` → `christianity`, each with the decision reference of the owner's approval. It is read strictly: an unknown, missing, null or wrongly typed property is refused.
+
+**Commands.** `catalogue traditions` and `catalogue associations` each run under one advisory lock and print JSON:
+- They record what is missing and leave what is equal. The outcome is `Recorded` when something was written, else `Unchanged`; the keys are listed in `recorded`, `unchanged` and `notInCuratedFile` (recorded, but no longer in the file; never deleted).
+- Recorded rows are never overwritten. A tradition whose names or decision reference differ from the file, or an association whose origin or decision reference differs, is refused with `DomainRuleException` and exit code 1, and nothing of that run is written, not even the file's new entries.
+- `catalogue associations` never creates a work or a tradition. If a work has not been imported or a tradition is not recorded, it names the keys and writes nothing.
+- A file that is not well-formed JSON or does not match the format ends with `CuratedCatalogueRecordsException`, with the line and byte position and without the parser's message. A duplicate key, or two names in one language, is refused before anything is written.
+
+**Order.**
+- New database: `migrate`, then `catalogue traditions` (it needs no work), then the source registration and `import ebible-russyn-john`, then `catalogue associations`.
+- Existing database (the M06 state): `migrate` (adds the three tables), `catalogue traditions`, `catalogue associations`.
+
+Every step can be repeated. Until `catalogue associations` has run, John stays readable in the library and the reader but is listed under no tradition, and the reader shows no tradition in its breadcrumb.
+
+**API.** Read-only, with `?lang=en|uk|ru` (default `en`; any other value answers 400). A name or title is the one in the requested language, else English, else the first by language tag, and it carries its language and origin.
+
+| Route | Answer |
+|---|---|
+| `GET /api/traditions` | Every recorded tradition, ordered by key: its key and name |
+| `GET /api/traditions/{key}` | The tradition, its decision reference, and its associated works that have a readable text version: each with its title, its association (origin, decision reference) and its readable versions. An unknown key answers 404 |
+| `GET /api/works/{key}` | The work's title, its traditions with their associations, and its readable versions. A work that is unknown or has no readable version answers 404 |
+
+"Readable" is the same rights filter as `GET /api/text-versions`. After `rights revoke ebible-russyn PrivateReading`, the tradition lists no work and `GET /api/works/john` answers 404; the catalogue rows stay.
+
+**Checked on 2026-11-09** (Bridge run 20261109-004) on the verification image `religiontexts-api:verify-m07a-20261109`, in disposable Compose projects with their own volumes, loopback ports and dummy passwords: a fresh database, an upgrade of a restored copy of the live database, and a revocation. The running stack was not changed. Results: [M07_PROGRESS](../docs/M07_PROGRESS.md). *2026-11-12:* deployed to the local stack in the order above for an existing database (Bridge run 20261110-001). The deployment state is recorded in [STATUS §2](../docs/STATUS.md#2-repository-and-application-as-last-recorded).
 
 ### Rights limits
 

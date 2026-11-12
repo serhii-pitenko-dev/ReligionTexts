@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ReligionTexts.Application.Common;
 using ReligionTexts.Application.Common.Exceptions;
 using ReligionTexts.Application.Common.Persistence;
 using ReligionTexts.Application.Contracts.Corpus;
@@ -121,16 +122,20 @@ internal static class ReadableTextVersions
 
     /// <summary>
     /// The title in the requested UI language, otherwise English, otherwise the first by language tag (L10N-09). The
-    /// returned language is always the title's actual language, so the UI can mark a fallback.
+    /// returned language is always the title's actual language, so the UI can mark a fallback. Several titles in one
+    /// language are ordered by value, so the choice is deterministic (<see cref="LocalizedValues.Choose"/>).
     /// </summary>
-    public static LocalizedValueDto ChooseTitle(Work work, string? lang)
-    {
-        var title = work.Titles.FirstOrDefault(t => lang is not null && t.Language.Value == lang)
-            ?? work.Titles.FirstOrDefault(t => t.Language.Value == "en")
-            ?? work.Titles.OrderBy(t => t.Language.Value, StringComparer.Ordinal).First();
+    public static LocalizedValueDto ChooseTitle(Work work, string? lang) => LocalizedValues.Choose(work.Titles, lang);
 
-        return new LocalizedValueDto(title.Value, title.Language.Value, title.Origin.ToString());
-    }
+    /// <summary>A catalogue key from the route: required and at most 200 characters (400 otherwise).</summary>
+    public static string ValidateKey(string? key, string what) =>
+        string.IsNullOrWhiteSpace(key) || key.Length > 200
+            ? throw RequestValidationException.For("key", $"A {what} key is required and has at most 200 characters.")
+            : key;
+
+    /// <summary>Text versions in the order the catalogue lists them within one work: by language tag, then key.</summary>
+    public static IReadOnlyList<TextVersionSummaryDto> InWorkOrder(IEnumerable<TextVersionSummaryDto> versions) =>
+        versions.OrderBy(v => v.Language, StringComparer.Ordinal).ThenBy(v => v.Key, StringComparer.Ordinal).ToList();
 
     public static async Task<IReadOnlyList<DivisionDto>> DivisionsAsync(
         IAppDbContext db, Guid revisionId, int? ordinal, CancellationToken cancellationToken)

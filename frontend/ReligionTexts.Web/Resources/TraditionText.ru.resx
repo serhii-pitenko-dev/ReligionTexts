@@ -14,6 +14,7 @@
   <data name="Tradition.Texts.Library" xml:space="preserve"><value>В библиотеке собраны все тексты, доступные для чтения в этой копии, в том числе тексты, не отнесённые ни к одной традиции.</value></data>
   <data name="Tradition.Texts.OpenLibrary" xml:space="preserve"><value>Открыть библиотеку</value></data>
   <data name="Tradition.Texts.Empty" xml:space="preserve"><value>В этой коллекции нет текстов, доступных для чтения.</value></data>
+  <data name="Tradition.Texts.Assignment" xml:space="preserve"><value>Эти произведения указаны в этой традиции по редакционному отнесению этого проекта, а не по источнику.</value></data>
   <data name="Tradition.Paths" xml:space="preserve"><value>Другие страницы</value></data>
   <data name="Tradition.BackHome" xml:space="preserve"><value>Все религиозные традиции</value></data>
   <data name="Tradition.Work.Read" xml:space="preserve"><value>Читать это произведение</value></data>

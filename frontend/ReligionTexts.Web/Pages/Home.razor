@@ -1,6 +1,8 @@
 @page "/"
+@implements IDisposable
 @inject IStringLocalizer<HomeText> T
-@inject IStringLocalizer<TraditionText> Traditions
+@inject IStringLocalizer<TraditionText> TraditionTexts
+@inject TraditionDirectory Traditions
 
 <PageTitle>@T["Home.Title"] · ReligionTexts</PageTitle>
 
@@ -12,25 +14,54 @@
         <MudText Typo="Typo.h1" tabindex="-1" Class="mb-2">@T["Home.Title"]</MudText>
         <MudText Typo="Typo.body1" Class="rt-meta mb-6">@T["Home.Intro"]</MudText>
 
-        @* Phase 1 shows Christianity and Buddhism as cards of equal weight (D-067, UX-06, INT-01): the same size,
-           structure, symbol style and colours. Each card is one link, named by the tradition, that covers the whole card. *@
-        <ul class="rt-tradition-grid">
-            @foreach (var tradition in TraditionCatalog.InDisplayOrder(Name))
-            {
-                <li class="rt-tradition-card">
-                    <TraditionSymbol Kind="tradition.Symbol" />
-                    <MudText Typo="Typo.h2" Class="rt-heading">
-                        <a class="rt-card-link" href="@($"traditions/{tradition.Key}")">@Name(tradition)</a>
-                    </MudText>
-                    <MudText Typo="Typo.body1" Class="rt-tradition-intro">@Traditions[$"Tradition.{tradition.Key}.Intro"]</MudText>
-                    <EditorialDraftLabel />
-                    <span class="rt-card-affordance" aria-hidden="true">
-                        @T["Home.OpenTradition"]
-                        <MudIcon Icon="@Icons.Material.Outlined.ArrowForward" Size="Size.Small" />
-                    </span>
-                </li>
-            }
-        </ul>
+        @* The traditions and their names come from the catalogue API (M07-A). Phase 1 shows them as cards of equal weight
+           (D-067, UX-06, INT-01): the same size, structure, symbol style and colours. Each card is one link, named by the
+           tradition, that covers the whole card. A failed request is never shown as an empty list. *@
+        @switch (Traditions.Current)
+        {
+            case null:
+                <StatePanel Kind="StatePanel.StateKind.Loading" Lines="4" />
+                break;
+            case { Outcome: ApiOutcome.Ok, Value: { Count: 0 } }:
+                <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Home.Traditions.Empty"]" />
+                break;
+            case { Outcome: ApiOutcome.Ok, Value: { } traditions }:
+                <ul class="rt-tradition-grid">
+                    @foreach (var tradition in TraditionPresentation.InDisplayOrder(traditions))
+                    {
+                        @* The introductions stay UI resources: unapproved editorial drafts (D-051), shown only for the keys
+                           that have one. The catalogue holds no description. *@
+                        var intro = TraditionTexts[$"Tradition.{tradition.Key}.Intro"];
+                        <li class="rt-tradition-card">
+                            @if (TraditionPresentation.SymbolFor(tradition.Key) is { } symbol)
+                            {
+                                <TraditionSymbol Kind="symbol" />
+                            }
+                            <MudText Typo="Typo.h2" Class="rt-heading">
+                                <a class="rt-card-link" href="@TraditionPresentation.Href(tradition.Key)" lang="@tradition.Name.Language">@tradition.Name.Value</a>
+                            </MudText>
+                            @if (tradition.Name.Language != Preferences.CurrentCulture)
+                            {
+                                <LanguageBadge Tag="@tradition.Name.Language" />
+                            }
+                            @if (!intro.ResourceNotFound)
+                            {
+                                <MudText Typo="Typo.body1" Class="rt-tradition-intro">@intro</MudText>
+                                <EditorialDraftLabel />
+                            }
+                            <span class="rt-card-affordance" aria-hidden="true">
+                                @T["Home.OpenTradition"]
+                                <MudIcon Icon="@Icons.Material.Outlined.ArrowForward" Size="Size.Small" />
+                            </span>
+                        </li>
+                    }
+                </ul>
+                break;
+            default:
+                <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(Traditions.Current.Outcome == ApiOutcome.Unreachable)"
+                            StatusCode="Traditions.Current.StatusCode" TraceId="@Traditions.Current.TraceId" OnRetry="RetryAsync" />
+                break;
+        }
     </div>
 
     @* The product's own principles (PRODUCT_VISION §1, INT-01, INT-02), not facts about any tradition or text. *@
@@ -43,5 +74,15 @@
 </div>
 
 @code {
-    private string Name(TraditionPresentation tradition) => Traditions[$"Tradition.{tradition.Key}.Name"];
+    protected override void OnInitialized()
+    {
+        Traditions.Changed += OnTraditionsChanged;
+        _ = Traditions.GetAsync();
+    }
+
+    private Task RetryAsync() => Traditions.RetryAsync();
+
+    private void OnTraditionsChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Traditions.Changed -= OnTraditionsChanged;
 }
