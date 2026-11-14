@@ -22,4 +22,5 @@
   <data name="State.GoFirstPage" xml:space="preserve"><value>Перейти на первую страницу</value></data>
   <data name="State.TraditionNotFound" xml:space="preserve"><value>По этому адресу нет страницы традиции.</value></data>
   <data name="State.GoHome" xml:space="preserve"><value>Перейти на главную страницу</value></data>
+  <data name="State.CollectionNotFound" xml:space="preserve"><value>По этому адресу нет страницы собрания.</value></data>
 </root>

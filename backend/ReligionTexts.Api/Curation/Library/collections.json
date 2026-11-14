@@ -1,0 +1,20 @@
+{
+  "collections": [
+    {
+      "key": "new-testament",
+      "names": [
+        { "language": "en", "value": "New Testament" },
+        { "language": "uk", "value": "Новий Заповіт" },
+        { "language": "ru", "value": "Новый Завет" }
+      ],
+      "contents": "PartialSelection",
+      "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): the New Testament as an editorial organisation of this library (block M07-B). It lists only works available in this library, not the collection's full contents.",
+      "members": [
+        {
+          "work": "john",
+          "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): the existing work john listed in the New Testament collection as an editorial organisation of this library."
+        }
+      ]
+    }
+  ]
+}

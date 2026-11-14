@@ -5,12 +5,14 @@
 .DESCRIPTION
     Talks to the running API anonymously, as the Reader does, and checks health, the text-version catalogue, the
     tradition catalogue (M07-A: traditions, the work's tradition, localized names and their fallback), provenance,
-    rights exposure and error responses. It then reads every published verse of John through the paged reader endpoint
-    and compares it, character for character, with an independent extraction from the stored source package: an XML DOM
-    walk over the package's USFX file that shares no code with the import adapter.
+    rights exposure, the collections (M07-B: the curated collection, its member, the work's collections, localized
+    names and their fallback) and error responses. It then reads every published verse of John through the paged reader
+    endpoint and compares it, character for character, with an independent extraction from the stored source package: an
+    XML DOM walk over the package's USFX file that shares no code with the import adapter.
 
     The tradition checks expect the curated catalogue to be recorded ('catalogue traditions', then 'catalogue
-    associations' after the import), as backend/README describes.
+    associations' after the import), and the collection checks expect 'catalogue collections' after the import, as
+    backend/README describes.
 
     With -Import it also runs the import command once more through Docker Compose and expects "Unchanged" with the
     same revision (repeat imports create nothing; the import adds one import run). The Compose call uses -ComposeProject,
@@ -36,6 +38,8 @@ param(
     [string]$ImportProfile = 'ebible-russyn-john',
     [string]$WorkKey = 'john',
     [string]$TraditionKey = 'christianity',
+    [string]$CollectionKey = 'new-testament',
+    [string]$SchemeKey = 'nt-verse',
     [switch]$Import
 )
 
@@ -141,6 +145,37 @@ foreach ($case in @(
     Check "errors: $($case[0]) answers $($case[1]) problem details" ($r.Status -eq $case[1] -and $r.Body -like '*"status":*') $r.Status
 }
 
+# ---------------------------------------------------------------- collections (M07-B)
+# The curated example (Curation/Library/collections.json): the New Testament as an editorial, explicitly partial
+# selection with the work as its only member, at the top of the collection tree. The checks expect 'catalogue
+# collections' to have been run after the import.
+$expectedCollectionNames = @{
+    en = 'New Testament'
+    uk = [regex]::Unescape('\u041d\u043e\u0432\u0438\u0439 \u0417\u0430\u043f\u043e\u0432\u0456\u0442')
+    ru = [regex]::Unescape('\u041d\u043e\u0432\u044b\u0439 \u0417\u0430\u0432\u0435\u0442')
+}
+foreach ($lang in 'en', 'uk', 'ru') {
+    $c = Get-Api "/api/collections?lang=$lang"
+    $entry = @($c.Json | Where-Object { $_.key -eq $CollectionKey })
+    Check "collections ($lang): lists $CollectionKey at the top, name in $lang, partial selection, 1 readable work" ($c.Status -eq 200 -and $entry.Count -eq 1 -and $entry[0].name.value -ceq $expectedCollectionNames[$lang] -and $entry[0].name.language -eq $lang -and $entry[0].name.origin -eq 'Editorial' -and $null -eq $entry[0].parentKey -and $entry[0].contents -eq 'PartialSelection' -and $entry[0].readableWorkCount -eq 1) "$($c.Status), $(@($c.Json).Count) collection(s)"
+}
+$c = Get-Api '/api/collections'
+Check 'collections: without lang the names fall back to en' ($c.Status -eq 200 -and @($c.Json | Where-Object { $_.name.language -eq 'en' }).Count -eq @($c.Json).Count -and @($c.Json).Count -gt 0) $c.Status
+$collection = Get-Api "/api/collections/${CollectionKey}?lang=uk"
+$members = @($collection.Json.members)
+Check "collection ${CollectionKey}: one direct member, the work $WorkKey at position 1 with $TextVersion, membership Editorial, no ancestors or nested works" ($collection.Status -eq 200 -and $members.Count -eq 1 -and $members[0].kind -eq 'Work' -and $members[0].position -eq 1 -and $members[0].work.workKey -eq $WorkKey -and @($members[0].work.versions | Where-Object { $_.key -eq $TextVersion }).Count -eq 1 -and $members[0].membership.origin -eq 'Editorial' -and $null -eq $members[0].collection -and @($collection.Json.ancestors).Count -eq 0 -and @($collection.Json.nestedWorks).Count -eq 0 -and $collection.Json.contents -eq 'PartialSelection' -and $collection.Json.name.language -eq 'uk') "$($collection.Status), $($members.Count) member(s)"
+$wc = Get-Api "/api/works/${WorkKey}?lang=en"
+Check "work ${WorkKey}: direct member of $CollectionKey at position 1, membership Editorial" ($wc.Status -eq 200 -and (@($wc.Json.collections | ForEach-Object { $_.key }) -join ',') -eq $CollectionKey -and $wc.Json.collections[0].position -eq 1 -and $wc.Json.collections[0].membership.origin -eq 'Editorial') "$($wc.Status) [$(@($wc.Json.collections | ForEach-Object { $_.key }) -join ',')]"
+$deepCollection = Get-Api "/collections/$CollectionKey"
+Check 'web: a collection deep link serves the app shell' ($deepCollection.Status -eq 200 -and $deepCollection.Body -like '*_framework/blazor.webassembly.js*') $deepCollection.Status
+foreach ($case in @(
+        @('/api/collections/no-such-collection', 404),
+        @('/api/collections?lang=de', 400),
+        @("/api/collections/${CollectionKey}?lang=de", 400))) {
+    $r = Get-Api $case[0]
+    Check "errors: $($case[0]) answers $($case[1]) problem details" ($r.Status -eq $case[1] -and $r.Body -like '*"status":*') $r.Status
+}
+
 # ---------------------------------------------------------------- stored package
 $sha = $p.fileSha256
 $package = Join-Path $SourceFilesRoot ("sha256\{0}\{1}.zip" -f $sha.Substring(0, 2), $sha)
@@ -242,6 +277,53 @@ for ($i = 0; $i -lt [Math]::Min($published.Count, $source.Count); $i++) {
 Check 'fidelity: chapter, verse label and key of every verse equal the source' ($keyMismatches.Count -eq 0) (($keyMismatches | Select-Object -First 3) -join '; ')
 Check 'fidelity: text of every verse equals the source character for character' ($textMismatches.Count -eq 0 -and $published.Count -eq $source.Count) $(if ($textMismatches.Count) { "differs: $(($textMismatches | Select-Object -First 10) -join ', ')" } else { "$($published.Count) verses identical" })
 
+# ---------------------------------------------------------------- reference schemes and locators (M07-C)
+# The curated scheme (Curation/Library/reference-schemes.json) and the locators derived by 'catalogue schemes', then
+# 'catalogue locators', after the import. Every locator is checked against the independent source extraction above: its
+# source locator is the USFX book, chapter and verse id, its locus is the work's prefix with the same chapter and verse,
+# and the loci in sort-key order are the verses in reading order.
+$expectedLevels = @{
+    en = 'Book,Chapter,Verse'
+    uk = [regex]::Unescape('\u041a\u043d\u0438\u0433\u0430,\u0420\u043e\u0437\u0434\u0456\u043b,\u0412\u0456\u0440\u0448')
+    ru = [regex]::Unescape('\u041a\u043d\u0438\u0433\u0430,\u0413\u043b\u0430\u0432\u0430,\u0421\u0442\u0438\u0445')
+}
+foreach ($lang in 'en', 'uk', 'ru') {
+    $rs = Get-Api "/api/reference-schemes?lang=$lang"
+    $scheme = @($rs.Json | Where-Object { $_.key -eq $SchemeKey })
+    $levels = if ($scheme.Count -eq 1) { @($scheme[0].levels) } else { @() }
+    Check "schemes ($lang): $SchemeKey is BookChapterVerse with levels book, chapter, verse named in $lang" ($rs.Status -eq 200 -and $scheme.Count -eq 1 -and $scheme[0].syntax -eq 'BookChapterVerse' -and (@($levels | ForEach-Object { $_.key }) -join ',') -eq 'book,chapter,verse' -and (@($levels | ForEach-Object { $_.name.value }) -join ',') -ceq $expectedLevels[$lang] -and @($levels | Where-Object { $_.name.language -eq $lang -and $_.name.origin -eq 'Editorial' }).Count -eq 3) "$($rs.Status), $(@($rs.Json).Count) scheme(s)"
+}
+$ws = Get-Api "/api/works/${WorkKey}?lang=en"
+Check "work ${WorkKey}: canonical scheme $SchemeKey with prefix John, assignment Editorial" ($ws.Status -eq 200 -and $ws.Json.canonicalScheme.key -eq $SchemeKey -and $ws.Json.canonicalScheme.locusPrefix -eq 'John' -and $ws.Json.canonicalScheme.assignment.origin -eq 'Editorial') $ws.Status
+$loc = Get-Api "/api/text-versions/$TextVersion/locators"
+$locators = @(if ($loc.Json) { $loc.Json.locators })
+Check "locators: default scheme $SchemeKey, UsfxBcv v1, one per verse, digest recorded" ($loc.Status -eq 200 -and $loc.Json.schemeKey -eq $SchemeKey -and $loc.Json.method -eq 'UsfxBcv' -and $loc.Json.methodVersion -eq 1 -and $loc.Json.locatorCount -eq $source.Count -and $locators.Count -eq $source.Count -and $loc.Json.digest -match '^[0-9a-f]{64}$') "$($loc.Status), $($locators.Count) locator(s)"
+$locatorMismatches = @()
+for ($i = 0; $i -lt [Math]::Min($locators.Count, $source.Count); $i++) {
+    $l = $locators[$i]
+    $src = $source[$i]
+    $expectedLocus = 'John.{0}.{1}' -f $src.Chapter, $src.Label
+    if ($l.sourceLocator -cne ('{0}.{1}.{2}' -f $BookCode, $src.Chapter, $src.Label) -or $l.locus -cne $expectedLocus -or $l.segmentKey -cne $expectedLocus -or $l.sequence -ne $i + 1 -or $l.sourceLabel -ne 'usfx-bcv' -or ($i -gt 0 -and $l.sortKey -le $locators[$i - 1].sortKey)) {
+        $locatorMismatches += "#$($i + 1): $($l.segmentKey) $($l.sourceLocator) -> $($l.locus)"
+    }
+}
+Check 'locators: source locator, locus and order of every verse equal the source (round trip)' ($locatorMismatches.Count -eq 0 -and $locators.Count -eq $source.Count) $(if ($locatorMismatches.Count) { ($locatorMismatches | Select-Object -First 3) -join '; ' } else { "$($locators.Count) locators" })
+$same = Get-Api "/api/text-versions/$TextVersion/locators?scheme=$SchemeKey"
+Check 'locators: the explicit scheme gives the same set' ($same.Status -eq 200 -and $same.Json.digest -eq $loc.Json.digest -and @($same.Json.locators).Count -eq $locators.Count) $same.Status
+$chapter3 = Get-Api "/api/text-versions/$TextVersion/locators?division=3"
+$expected3 = @($source | Where-Object { $_.Chapter -eq '3' }).Count
+Check 'locators: division 3 only' ($chapter3.Status -eq 200 -and $chapter3.Json.division -eq 3 -and @($chapter3.Json.locators).Count -eq $expected3 -and @($chapter3.Json.locators | Where-Object { $_.division -ne 3 }).Count -eq 0 -and $chapter3.Json.locatorCount -eq $source.Count) "$($chapter3.Status), $(@($chapter3.Json.locators).Count) of $expected3"
+foreach ($case in @(
+        @('/api/reference-schemes/no-such-scheme', 404),
+        @('/api/reference-schemes?lang=de', 400),
+        @("/api/text-versions/$TextVersion/locators?scheme=no-such-scheme", 404),
+        @("/api/text-versions/$TextVersion/locators?division=0", 400),
+        @("/api/text-versions/$TextVersion/locators?division=999", 404),
+        @('/api/text-versions/no-such-version/locators', 404))) {
+    $r = Get-Api $case[0]
+    Check "errors: $($case[0]) answers $($case[1]) problem details" ($r.Status -eq $case[1] -and $r.Body -like '*"status":*') $r.Status
+}
+
 # ---------------------------------------------------------------- optional: repeat import
 if ($Import) {
     $composeArgs = @('compose', '-p', $ComposeProject)
@@ -260,6 +342,8 @@ if ($Import) {
     Check 'import: repeat import keeps the published revision' ($result -and $result.revisionId -eq $p.revisionId) "$(if ($result) { $result.revisionId }) vs $($p.revisionId)"
     $after = Get-Api "/api/text-versions/${TextVersion}?lang=en"
     Check 'import: verse count unchanged after repeat import' ($after.Json.summary.segmentCount -eq $d.summary.segmentCount) $after.Json.summary.segmentCount
+    $afterLocators = Get-Api "/api/text-versions/$TextVersion/locators"
+    Check 'import: locators unchanged after repeat import' ($afterLocators.Status -eq 200 -and $afterLocators.Json.digest -eq $loc.Json.digest -and $afterLocators.Json.locatorCount -eq $loc.Json.locatorCount) $afterLocators.Status
 }
 
 $failed = @($results | Where-Object { -not $_.Ok }).Count

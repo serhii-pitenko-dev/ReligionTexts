@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Collections.Title" xml:space="preserve"><value>Збірки</value></data>
+  <data name="Collections.Intro" xml:space="preserve"><value>Збірки впорядковують твори цієї бібліотеки для перегляду, наприклад книги Нового Заповіту. Збірка — це організація цієї бібліотеки: вона не визначає канонічного статусу, релігійного авторитету чи традиції.</value></data>
+  <data name="Collections.List" xml:space="preserve"><value>Усі збірки</value></data>
+  <data name="Collections.Empty" xml:space="preserve"><value>У цій копії не записано жодної збірки.</value></data>
+  <data name="Collections.Readable" xml:space="preserve"><value>Доступно для читання: {0}</value></data>
+  <data name="Collections.PartialShort" xml:space="preserve"><value>Часткова добірка</value></data>
+  <data name="Collection.Partial" xml:space="preserve"><value>Часткова добірка: ця збірка містить лише твори, доступні в цій бібліотеці, а не весь свій склад.</value></data>
+  <data name="Collection.Assignment" xml:space="preserve"><value>Ці твори вказано в цій збірці за редакційною організацією цього проєкту, а не за джерелом. Наявність у збірці не визначає канонічного статусу.</value></data>
+  <data name="Collection.Members.Title" xml:space="preserve"><value>Склад</value></data>
+  <data name="Collection.Members.Empty" xml:space="preserve"><value>У цій копії немає текстів цієї збірки, доступних для читання.</value></data>
+  <data name="Collection.Nested.Title" xml:space="preserve"><value>Також у вкладених збірках</value></data>
+  <data name="Collection.Nested.Via" xml:space="preserve"><value>Входить до:</value></data>
+  <data name="Collection.Child" xml:space="preserve"><value>Збірка</value></data>
+  <data name="Collection.Label" xml:space="preserve"><value>Позначення в цій збірці: {0}</value></data>
+  <data name="Collection.Work.Read" xml:space="preserve"><value>Читати цей твір</value></data>
+  <data name="Collection.Work.ReadLabel" xml:space="preserve"><value>Читати цей твір: {0}</value></data>
+  <data name="Collection.Work.ReadHelp" xml:space="preserve"><value>Відкриває версію для вашої бажаної мови текстів, зараз це {0}: цією мовою, якщо така версія є, інакше англійською, інакше іншою доступною мовою. Кожна кнопка «Читати» нижче відкриває одну конкретну версію.</value></data>
+  <data name="Collection.Paths" xml:space="preserve"><value>Інші сторінки</value></data>
+  <data name="Collection.AllCollections" xml:space="preserve"><value>Усі збірки</value></data>
+</root>

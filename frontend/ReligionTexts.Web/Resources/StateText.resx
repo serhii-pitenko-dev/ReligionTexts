@@ -22,4 +22,5 @@
   <data name="State.GoFirstPage" xml:space="preserve"><value>Go to the first page</value></data>
   <data name="State.TraditionNotFound" xml:space="preserve"><value>There is no tradition page at this address.</value></data>
   <data name="State.GoHome" xml:space="preserve"><value>Go to the home page</value></data>
+  <data name="State.CollectionNotFound" xml:space="preserve"><value>There is no collection page at this address.</value></data>
 </root>

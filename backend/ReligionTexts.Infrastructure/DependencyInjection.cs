@@ -31,8 +31,17 @@ namespace ReligionTexts.Infrastructure;
 /// The version-controlled catalogue record (<c>Curation/Library/catalogue.json</c>): traditions and work associations.
 /// It is in a subfolder, so the source records' folder scan never reads it.
 /// </param>
+/// <param name="CuratedCollectionsFile">The version-controlled collections record (<c>Curation/Library/collections.json</c>, M07-B).</param>
+/// <param name="CuratedReferenceSchemesFile">
+/// The version-controlled reference-scheme record (<c>Curation/Library/reference-schemes.json</c>, M07-C).
+/// </param>
 public sealed record InfrastructureOptions(
-    string ConnectionString, string? SourceFilesRoot, string CuratedSourcesDirectory, string CuratedCatalogueFile);
+    string ConnectionString,
+    string? SourceFilesRoot,
+    string CuratedSourcesDirectory,
+    string CuratedCatalogueFile,
+    string CuratedCollectionsFile,
+    string CuratedReferenceSchemesFile);
 
 public static class DependencyInjection
 {
@@ -67,6 +76,8 @@ public static class DependencyInjection
             "No original-file store is configured. Only acquire and import use it, and they require SourceFiles:Root.")));
         services.AddSingleton<ICuratedSourceCatalog>(_ => new JsonCuratedSourceCatalog(options.CuratedSourcesDirectory));
         services.AddSingleton<ICuratedCatalogueSource>(_ => new JsonCuratedCatalogueSource(options.CuratedCatalogueFile));
+        services.AddSingleton<ICuratedCollectionsSource>(_ => new JsonCuratedCollectionsSource(options.CuratedCollectionsFile));
+        services.AddSingleton<ICuratedReferenceSchemesSource>(_ => new JsonCuratedReferenceSchemesSource(options.CuratedReferenceSchemesFile));
         services.AddSingleton<IUsfxSourceAdapter, EbibleUsfxAdapter>();
         services.AddSingleton<ISourceDownloader>(provider => new HttpSourceDownloader(
             CreateHttpClient(), provider.GetRequiredService<IFileStore>(), provider.GetRequiredService<TimeProvider>()));

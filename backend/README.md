@@ -78,6 +78,9 @@ Compose project `religiontexts`. Run these commands in `backend/`. They need `ba
 | Import John (repeatable; unchanged input imports nothing) | `docker compose --profile tools run --rm cli import ebible-russyn-john` |
 | Record the curated traditions (repeatable; needs no work) | `docker compose --profile tools run --rm cli catalogue traditions` |
 | Record the curated work associations (repeatable; after the import) | `docker compose --profile tools run --rm cli catalogue associations` |
+| Record the curated collections (repeatable; after the import; M07-B) | `docker compose --profile tools run --rm cli catalogue collections` |
+| Record the curated reference schemes and canonical schemes (repeatable; after the import; M07-C) | `docker compose --profile tools run --rm cli catalogue schemes` |
+| Derive and record the segment locators (repeatable; after `catalogue schemes`; M07-C) | `docker compose --profile tools run --rm cli catalogue locators` |
 | Revoke an owner authorization | `docker compose --profile tools run --rm cli rights revoke ebible-russyn PrivateReading --reason "…"` |
 | Smoke and fidelity checks | `./scripts/smoke.ps1` from the repository root (`-Import` adds a repeat import) |
 
@@ -95,7 +98,7 @@ Before anything is composed, `ReligionTexts.Api/Configuration/StartupConfigurati
 | Mode | Settings it needs | Checks |
 |---|---|---|
 | API (no verb) | `ConnectionStrings:Main` | Set, not empty, and accepted by Npgsql: syntax, keywords, value types and required parts such as `Host`. The check uses Npgsql's own parser and data-source validation and adds no rules |
-| `migrate`, `rights revoke`, `catalogue traditions`, `catalogue associations` | `ConnectionStrings:Main` | As for the API |
+| `migrate`, `rights revoke`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators` | `ConnectionStrings:Main` | As for the API |
 | `acquire <source>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for the API. `SourceFiles:Root` is set, not empty, a valid path and not a file. A folder that does not exist yet is allowed: the store creates it when it saves a file |
 | `import <profile>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for `acquire`, and the folder must exist |
 | `probe [url]`, `help` | None | None |
@@ -155,7 +158,7 @@ Outgoing HTTP requests are not affected. Problem Details' `traceId` stays the `R
 **Local commands:**
 - **Output streams.** Every log entry goes to standard error. Standard output carries only the command's result: JSON for `acquire`, `import`, `catalogue` and `rights revoke`, text for `migrate`, the usage text for `help`.
 - **Scopes.** Each command that builds the host gets two scopes, on every entry including EF Core's:
-  - `Command`: the fixed name `migrate`, `acquire`, `import`, `catalogue traditions`, `catalogue associations` or `rights revoke`;
+  - `Command`: the fixed name `migrate`, `acquire`, `import`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators` or `rights revoke`;
   - `ExecutionId`: a new GUID of 32 hex digits.
 
   Arguments are never logged.
@@ -290,6 +293,68 @@ Every step can be repeated. Until `catalogue associations` has run, John stays r
 "Readable" is the same rights filter as `GET /api/text-versions`. After `rights revoke ebible-russyn PrivateReading`, the tradition lists no work and `GET /api/works/john` answers 404; the catalogue rows stay.
 
 **Checked on 2026-11-09** (Bridge run 20261109-004) on the verification image `religiontexts-api:verify-m07a-20261109`, in disposable Compose projects with their own volumes, loopback ports and dummy passwords: a fresh database, an upgrade of a restored copy of the live database, and a revocation. The running stack was not changed. Results: [M07_PROGRESS](../docs/M07_PROGRESS.md). *2026-11-12:* deployed to the local stack in the order above for an existing database (Bridge run 20261110-001). The deployment state is recorded in [STATUS §2](../docs/STATUS.md#2-repository-and-application-as-last-recorded).
+
+### Catalogue: collections (M07-B)
+
+Approved by the owner on 2026-11-12 (Bridge run 20261112-001). **Implemented and verified in isolation on 2026-11-13; not reviewed, deployed or committed.** *Later on 2026-11-13:* independently reviewed, accepted by the owner and **deployed to the local stack** (run 20261113-002, [runbook](../docs/M07BC_DEPLOYMENT_RUNBOOK.md), [record](../docs/M07_PROGRESS.md#7-m07-bc-local-rollout-run-20261113-002)); not committed. The design, the implementation defaults and the checks are in [M07BC_DESIGN_VERIFICATION](../docs/M07BC_DESIGN_VERIFICATION.md).
+
+**Model.** Migration `20261112212207_CatalogueCollections` adds three tables, their indexes, and the trigger `trg_collection_member_no_cycle` with its function. It changes no existing table.
+- `collection`: `key` (unique), `contents` (`partial_selection` or `complete`), `decision_reference`, `recorded_at`.
+- `collection_name`: at most one name per language.
+- `collection_member`: `position` from 1 (unique in its collection), exactly one of `work_id` or `child_collection_id`, an optional `label`, and `origin` (`editorial`), `decision_reference` and `recorded_at`.
+
+Membership rows are the only hierarchy: a collection has at most one parent, is never its own member, and never contains itself (the trigger). A work may be in several collections. Deletes are restricted.
+
+**Curated record and command.** The record is `Curation/Library/collections.json`, read strictly. Today it holds `new-testament` (`PartialSelection`, names in en, uk and ru), with the one member `john`. `catalogue collections` follows the M07-A rules:
+- It validates the whole file against the whole resulting tree before writing, under the catalogue lock, in one transaction.
+- It never creates a work.
+- It never changes, moves or deletes a recorded collection or member. Any difference refuses the whole run.
+- It appends members at new positions.
+- It reports recorded entries the file no longer lists in `notInCuratedFile`.
+
+**API** (`?lang=en|uk|ru`):
+
+| Route | Answer |
+|---|---|
+| `GET /api/collections` | Every collection, ordered by key: name, `parentKey` and `position` (null at the top), `contents`, and `readableWorkCount` (distinct readable works in it and its nested collections) |
+| `GET /api/collections/{key}` | Name, `contents`, decision reference, `ancestors` (top down), the direct `members` in order (a work only with a readable version and only its readable versions, so positions can have gaps; a child collection always), and `nestedWorks`: readable works of nested collections that are not direct members, each once, with `via`. An unknown key answers 404 |
+| `GET /api/works/{key}` | Also `collections`: the collections the work is a direct member of, with position, label and membership. None of them is a canonical parent |
+
+**Order.** After the import: `catalogue collections`. On an M07-A database, `migrate` adds the tables first.
+
+### Reference schemes and segment locators (M07-C)
+
+Approved with M07-B; same state: **implemented and verified in isolation on 2026-11-13; not reviewed, deployed or committed**; *later on 2026-11-13:* reviewed, accepted and deployed to the local stack with M07-B (run 20261113-002), not committed ([record](../docs/M07BC_DESIGN_VERIFICATION.md#3-m07-c-reference-schemes-and-segment-locators)).
+
+**Model.** Migration `20261113094610_CatalogueReferenceSchemes` adds six tables. On an existing table it adds only the unique key `ak_segment_id_revision_id` on `segment (id, revision_id)`, which the composite foreign key below needs; no row changes.
+- `reference_scheme` (`key`, `syntax` `book_chapter_verse` or `number`), `reference_scheme_level` (depth and key, unique per scheme) and `reference_scheme_level_name` (one per language). The syntax fixes the number of levels: 3 or 1.
+- `work_canonical_scheme`: one per work, with the `locus_prefix` (required, without `.`, for book–chapter–verse) and the editorial origin and decision. No `work` row is changed.
+- `segment_locator_set`: one per revision and scheme, with `method` (`usfx_bcv`), `method_version`, `locator_count` and the `digest`.
+- `segment_locator`: per segment, the `source_label`, the verbatim source locator, the normalized `locus_path` and the `sort_key`. Segment, locus and sort key are each unique per set. Foreign keys on `(set_id, revision_id)` and `(segment_id, revision_id)` keep every locator on its set's revision.
+
+**Curated record:** `Curation/Library/reference-schemes.json`, read strictly. It holds the scheme `nt-verse` (levels book, chapter and verse, named in en, uk and ru), the assignment `john` → `nt-verse` with the prefix `John`, and the mapping `synodal-john` → `nt-verse` by `UsfxBcv` rule version 1 for the book `JHN`.
+
+**Commands,** both under the catalogue lock, in one transaction, all or nothing, and repeatable (`Unchanged`):
+- `catalogue schemes` records the schemes and the canonical-scheme assignments. Every work must exist. A recorded scheme or assignment that differs from the file refuses the run.
+- `catalogue locators` derives the locators of each mapped version's current published revision. Every source locator must be `{BOOK}.{chapter}.{verse}` in the mapping's book and agree with the division and segment labels. The locus is `{prefix}.{chapter}.{verse}`, and the sort key is `chapter × 1,000,000 + verse × 1,000`. Any segment the rule cannot address, an unknown method or rule version, or a recorded set with another digest or decision refuses the run. A recorded set is never recalculated in place.
+
+**Order.** After the import: `catalogue schemes`, then `catalogue locators`. Locators belong to a revision: after an import that publishes a new revision, run `catalogue locators` again.
+
+**API:**
+
+| Route | Answer |
+|---|---|
+| `GET /api/reference-schemes?lang=` | Every scheme, ordered by key: syntax, decision reference and levels (depth, key, name with the M07-A fallback). Not filtered by rights |
+| `GET /api/reference-schemes/{key}?lang=` | One scheme; unknown key 404 |
+| `GET /api/text-versions/{key}/locators?scheme=&division=` | The current revision's locators in the work's canonical scheme, or in `scheme`: scheme, method, version, count, digest and per segment `segmentKey`, `division`, `sequence`, `sourceLabel`, `sourceLocator`, `locus`, `sortKey`, in sort-key order. Never text. Rights as the reader: an unreadable version answers 404. A blank `scheme` or `division` below 1 answers 400; an unknown scheme, division or set 404 |
+| `GET /api/works/{key}` | Also `canonicalScheme`: key, syntax, prefix and assignment, or null |
+
+**Checked on 2026-11-12 and 2026-11-13** on `religiontexts-api:verify-m07b-20261112` and `religiontexts-api:verify-m07c-20261113`, in isolated Compose projects only:
+- an empty database;
+- a restored copy of the live M07-A database, through M07-B to M07-C and in one step;
+- synthetic fixtures, an isolated revocation, `scripts/smoke.ps1 -Import` (70/70) and the browser.
+
+The live stack was only read. Results: [M07BC_DESIGN_VERIFICATION §5](../docs/M07BC_DESIGN_VERIFICATION.md#5-verification-2026-11-12-to-2026-11-13). *2026-11-13 (run 20261113-002):* the live stack now runs this image. The live database has both migrations and the curated collection, scheme and 879 locators. The checks after the rollout (smoke without `-Import` 66/66, browser 241/241) are in [M07_PROGRESS §7](../docs/M07_PROGRESS.md#7-m07-bc-local-rollout-run-20261113-002).
 
 ### Rights limits
 

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Collections.Title" xml:space="preserve"><value>Собрания</value></data>
+  <data name="Collections.Intro" xml:space="preserve"><value>Собрания упорядочивают произведения этой библиотеки для просмотра, например книги Нового Завета. Собрание — это организация этой библиотеки: оно не определяет канонического статуса, религиозного авторитета или традиции.</value></data>
+  <data name="Collections.List" xml:space="preserve"><value>Все собрания</value></data>
+  <data name="Collections.Empty" xml:space="preserve"><value>В этой копии не записано ни одного собрания.</value></data>
+  <data name="Collections.Readable" xml:space="preserve"><value>Доступно для чтения: {0}</value></data>
+  <data name="Collections.PartialShort" xml:space="preserve"><value>Частичная подборка</value></data>
+  <data name="Collection.Partial" xml:space="preserve"><value>Частичная подборка: это собрание содержит только произведения, доступные в этой библиотеке, а не весь свой состав.</value></data>
+  <data name="Collection.Assignment" xml:space="preserve"><value>Эти произведения указаны в этом собрании по редакционной организации этого проекта, а не по источнику. Наличие в собрании не определяет канонического статуса.</value></data>
+  <data name="Collection.Members.Title" xml:space="preserve"><value>Состав</value></data>
+  <data name="Collection.Members.Empty" xml:space="preserve"><value>В этой копии нет текстов этого собрания, доступных для чтения.</value></data>
+  <data name="Collection.Nested.Title" xml:space="preserve"><value>Также во вложенных собраниях</value></data>
+  <data name="Collection.Nested.Via" xml:space="preserve"><value>Входит в:</value></data>
+  <data name="Collection.Child" xml:space="preserve"><value>Собрание</value></data>
+  <data name="Collection.Label" xml:space="preserve"><value>Обозначение в этом собрании: {0}</value></data>
+  <data name="Collection.Work.Read" xml:space="preserve"><value>Читать это произведение</value></data>
+  <data name="Collection.Work.ReadLabel" xml:space="preserve"><value>Читать это произведение: {0}</value></data>
+  <data name="Collection.Work.ReadHelp" xml:space="preserve"><value>Открывает версию для вашего предпочитаемого языка текстов, сейчас это {0}: на этом языке, если такая версия есть, иначе на английском, иначе на другом доступном языке. Каждая кнопка «Читать» ниже открывает одну конкретную версию.</value></data>
+  <data name="Collection.Paths" xml:space="preserve"><value>Другие страницы</value></data>
+  <data name="Collection.AllCollections" xml:space="preserve"><value>Все собрания</value></data>
+</root>

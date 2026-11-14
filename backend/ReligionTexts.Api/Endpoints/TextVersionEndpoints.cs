@@ -1,5 +1,6 @@
 using ReligionTexts.Application.Common.Mediator;
 using ReligionTexts.Application.Corpus.Queries;
+using ReligionTexts.Application.Library.Queries;
 
 namespace ReligionTexts.Api.Endpoints;
 
@@ -20,6 +21,10 @@ internal static class TextVersionEndpoints
 
         group.MapGet("/{key}/reader", (string key, int? division, int? after, int? size, string? lang, IMediator mediator, CancellationToken ct) =>
             mediator.Send(new GetReaderPage(key, division ?? 1, after ?? 0, size ?? DefaultPageSize, lang), ct));
+
+        // M07-C: the locators of the current revision in a reference scheme (by default the work's canonical scheme).
+        group.MapGet("/{key}/locators", (string key, string? scheme, int? division, IMediator mediator, CancellationToken ct) =>
+            mediator.Send(new GetSegmentLocators(key, scheme, division), ct));
 
         return app;
     }

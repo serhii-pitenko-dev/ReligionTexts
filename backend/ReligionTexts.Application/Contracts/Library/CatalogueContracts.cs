@@ -29,8 +29,20 @@ public sealed record CatalogueAssociationDto(string Origin, string DecisionRefer
 /// <summary>A work with at least one readable text version (M07-A).</summary>
 /// <param name="Traditions">Every tradition the catalogue lists the work under, ordered by key; empty when there is none.</param>
 /// <param name="Versions">Only the readable text versions, by language tag, then key.</param>
+/// <param name="Collections">
+/// Every collection the work is a direct member of, ordered by key; empty when there is none (M07-B). Added after M07-A:
+/// clients that ignore it keep working.
+/// </param>
+/// <param name="CanonicalScheme">
+/// The reference scheme in which the work's passages are cited, or null when none is recorded (M07-C). Added after M07-B.
+/// </param>
 public sealed record WorkDetailsDto(
-    string Key, LocalizedValueDto Title, IReadOnlyList<WorkTraditionDto> Traditions, IReadOnlyList<TextVersionSummaryDto> Versions);
+    string Key,
+    LocalizedValueDto Title,
+    IReadOnlyList<WorkTraditionDto> Traditions,
+    IReadOnlyList<TextVersionSummaryDto> Versions,
+    IReadOnlyList<WorkCollectionDto> Collections,
+    WorkCanonicalSchemeDto? CanonicalScheme);
 
 /// <summary>A tradition a work is listed under.</summary>
 public sealed record WorkTraditionDto(string Key, LocalizedValueDto Name, CatalogueAssociationDto Association);

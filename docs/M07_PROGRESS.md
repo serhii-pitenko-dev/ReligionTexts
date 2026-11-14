@@ -1,6 +1,6 @@
 # M07 progress — Database foundation
 
-**Created:** 2026-11-09 (Bridge run 20261109-004, task 001) · **Updated:** 2026-11-10 (task 002, correction R1; task 003, owner acceptance and deployment plan); 2026-11-12 (run 20261110-001, task 002, local deployment) · Related: [Roadmap M07](ROADMAP.md#m07--database-foundation--p1) · [Status](STATUS.md) · [backend/README](../backend/README.md#catalogue-traditions-and-work-associations-m07-a) · [frontend/README](../frontend/README.md)
+**Created:** 2026-11-09 (Bridge run 20261109-004, task 001) · **Updated:** 2026-11-10 (task 002, correction R1; task 003, owner acceptance and deployment plan); 2026-11-12 (run 20261110-001, task 002, local deployment); 2026-11-13 (run 20261112-001, task 001: blocks M07-B and M07-C, and the publication correction; run 20261113-001, task 001: continuation after that run was superseded; run 20261113-002, task 001: the owner's acceptance of M07-B and M07-C and their local rollout) · Related: [Roadmap M07](ROADMAP.md#m07--database-foundation--p1) · [Status](STATUS.md) · [backend/README](../backend/README.md#catalogue-traditions-and-work-associations-m07-a) · [frontend/README](../frontend/README.md)
 
 This is the worker's record of M07's blocks: what each one built, how it was checked, and what remains. It accepts nothing and makes no decision. The current state of M07 is in [STATUS](STATUS.md).
 
@@ -24,6 +24,8 @@ This is the worker's record of M07's blocks: what each one built, how it was che
 A deployment runbook for the owner's review is in [M07A_DEPLOYMENT_PLAN](M07A_DEPLOYMENT_PLAN.md). It has not been executed.
 
 **State on 2026-11-12:** deployed to the local stack by run 20261110-001, task 002, under the owner's authorization of the local rollout. The running application now reads the traditions and the work association from the catalogue API. Not committed or pushed ([record](#authorized-rollout-run-20261110-001-task-002-deployed-2026-11-12)).
+
+*Correction of 2026-11-13 (run 20261112-001):* M07-A has since been committed and pushed, after the owner's publication authorization of 2026-11-12 ([last section](#independent-rollout-review-and-publication-authorization-2026-11-12)). It is commit `d5625650bc2902364ff5b6d526a09e671564238b` on `main` ("feat: catalogue traditions and work associations from the database (M07-A)", 2026-11-12), and the local `origin/main` ref equals it (read on 2026-11-13 without a fetch). The statements in this file that M07-A is "not committed" or "not committed or pushed" describe the state of their own dates and are kept as written.
 
 ## 2. What was built
 
@@ -293,7 +295,7 @@ The step outputs, the dump and its listing are in the attempt folder.
   - The re-review closed R1, and the owner accepted M07-A.
   - The deployment is prepared in [M07A_DEPLOYMENT_PLAN](M07A_DEPLOYMENT_PLAN.md) but not executed.
   - *Corrected in task 004:* the owner's authorization is still needed, but not one per step. The plan proposes one combined authorization for the local rollout: the isolated rollback rehearsal, the backup and its restore check, the deployment, the checks, and API-only rollback or containment if a gate fails. It excludes any database restore. Commit and push can be authorized with it or separately. The acceptance is not that authorization. The rehearsal and the backup change no live resource; the live changes need a run whose goal includes deployment.
-  - *2026-11-12:* deployed to the local stack under the owner's authorization of the local rollout (run 20261110-001, task 002; [record](#authorized-rollout-run-20261110-001-task-002-deployed-2026-11-12)). Not committed or pushed; that needs its own authorization (plan §7).
+  - *2026-11-12:* deployed to the local stack under the owner's authorization of the local rollout (run 20261110-001, task 002; [record](#authorized-rollout-run-20261110-001-task-002-deployed-2026-11-12)). Not committed or pushed; that needs its own authorization (plan §7). *2026-11-13:* committed and pushed as `d5625650` after the authorization of 2026-11-12 ([correction](#1-block-m07-a-traditions-and-works)).
 - **Vulnerable package (found during this block).** On 2026-11-09, `dotnet list package --vulnerable` reported `Microsoft.AspNetCore.Components.WebAssembly.Server` 10.0.13, a top-level package of the Api, as High ([GHSA-g27p-qf6j-c96c](https://github.com/advisories/GHSA-g27p-qf6j-c96c)). The image build printed it as NU1903. M07-A changed no package, and the running M06 image has the same version. Whether and when to take a servicing update is the owner's decision. *2026-11-10, a separate note:*
   - The review cites Microsoft's updated advisory ([dotnet/aspnetcore GHSA-g27p-qf6j-c96c](https://github.com/dotnet/aspnetcore/security/advisories/GHSA-g27p-qf6j-c96c), clarified on 2026-10-25). It names 10.0.14 as the fixed version and describes a Blazor debugger scenario. The worker did not check the advisory independently.
   - The image build for task 002 again printed NU1903.
@@ -308,6 +310,11 @@ The step outputs, the dump and its listing are in the attempt folder.
 ## 5. What M07 still needs
 
 M07-A does not complete M07. Still to do, each only when separately approved:
+
+*2026-11-13:* collections (M07-B) and reference schemes with segment locators (M07-C) are now implemented and verified in isolation, not yet reviewed or deployed (§6). For them, acceptance 1 was checked in isolation: their migrations apply on an empty database, on a restored copy of the M07-A database, and in two steps through the intermediate M07-B state. The other items below remain.
+
+*Later on 2026-11-13 (run 20261113-002):* M07-B and M07-C were independently reviewed, accepted by the owner and deployed to the local stack (§7). Their migrations were applied on top of `CatalogueTraditions` on the live database. They are not committed. M07 is still not complete: classification schemes, bibliography, datings, approved descriptions and the remaining DOMAIN_MODEL §5.8 tables remain, and M07-D onward are not started.
+
 - tradition descriptions approved by the owner, seeded with *editorial* markers (acceptance 4, LIB-19);
 - collections, classification schemes, bibliography and datings;
 - references and the remaining DOMAIN_MODEL §5.8 tables, with the M03 sample records (acceptance 3);
@@ -321,3 +328,141 @@ Codex independently verified the deployed M07-A image: smoke 42/42 (all 879 vers
 Bridge run 20261110-001 is closed. Task 002 was reconciled with outcome `blocked` solely because the original worker disconnected and its replacement could not publish the result under the old claim. The successful worker report remains in `data/verification/20261110-001/rev2/task002-report.md`; the rollout itself is complete and independently verified. No deployment was repeated to fix the task status.
 
 After this review, the owner explicitly approved committing and pushing the reviewed M07-A changes, including the preserved M06 acceptance record, to `origin/main`. Earlier statements that publication still requires authorization are historical. This authorization does not complete M07 or authorize M07-B implementation. Publication is performed separately from deployment; the running image is not rebuilt.
+
+## 6. Blocks M07-B and M07-C: implemented and verified in isolation (2026-11-13)
+
+**Approved scope.** The owner-approved goal of Bridge run 20261112-001 (2026-11-12) covers M07-B (collections) and M07-C (reference schemes and segment locators), ready for independent review. It excludes M07-D onward, generic classification or canon systems, search, corpus expansion and any live change, and it authorizes no deployment, staging, commit or push.
+
+**State on 2026-11-13:** implemented in the working tree and verified in isolated Compose projects. Not reviewed, not accepted, not deployed, not committed. The live stack still runs M07-A, and its database was only read; the final read-only snapshot equals the baseline.
+
+*Later on 2026-11-13:* independently reviewed, accepted by the owner, and deployed to the local stack in run 20261113-002 (§7). Not committed. The paragraphs of this section keep the wording of their date.
+
+**What was built.**
+
+| Block | Change |
+|---|---|
+| M07-B | Migration `20261112212207_CatalogueCollections`: `collection`, `collection_name`, `collection_member`, and a cycle trigger. Command `catalogue collections` with `Curation/Library/collections.json` (`new-testament`, a partial selection holding `john`). `GET /api/collections`, `GET /api/collections/{key}`, and `collections` in `GET /api/works/{key}`. Pages `/collections` and `/collections/{key}`, a navigation entry and the `CollectionText` resources in en, uk and ru |
+| M07-C | Migration `20261113094610_CatalogueReferenceSchemes`: `reference_scheme`, `reference_scheme_level`, `reference_scheme_level_name`, `work_canonical_scheme`, `segment_locator_set`, `segment_locator`, and the unique key `(id, revision_id)` on `segment`. Commands `catalogue schemes` and `catalogue locators` with `Curation/Library/reference-schemes.json` (`nt-verse`, `john` → `nt-verse` with the prefix `John`, and the `UsfxBcv` v1 mapping for `synodal-john`). `GET /api/reference-schemes`, `GET /api/reference-schemes/{key}`, `GET /api/text-versions/{key}/locators`, and `canonicalScheme` in `GET /api/works/{key}`. No new UI |
+| Both | `scripts/smoke.ps1` gained the collection, scheme and locator checks and the parameters `-CollectionKey` and `-SchemeKey`; its isolation parameters are unchanged |
+
+**Checks, in short.**
+- Build: 0 warnings, 0 errors; five projects; no package changed; no pending model changes.
+- Migrations apply on an empty database, on a restored copy of the live M07-A database, and through the intermediate M07-B state. The original tables' fingerprints are unchanged throughout.
+- 24 B and 21 C refusal fixtures each left the database identical. Idempotent repeats, concurrency under the catalogue lock, and direct constraint probes passed.
+- Smoke 70/70 on the C image on all three C paths: 879 locators equal an independent parse of the source, and every repeat import added one `Unchanged` import run.
+- API checks passed, including the isolated rights revocation.
+- Browser checks in en, uk and ru: 153/153 and 8/8 revoked, on both images.
+
+The design, the implementation defaults, every result, the database deltas, the live comparison and the limits are in [M07BC_DESIGN_VERIFICATION](M07BC_DESIGN_VERIFICATION.md). The evidence is in `data/verification/20261112-001/` (gitignored).
+
+**Docker restart during the owner's pause.** At 2026-11-13T09:13:58Z all containers, live and isolated, restarted at the same instant, with unchanged container IDs, images and volume. The task ran no command then, and the host did not reboot. It is recorded in the evidence folder (`baseline/after-pause-live-containers.txt`).
+
+**Not done.** No deployment, live migration, seed, import, rights change, rebuild of a live tag, staging, commit, push or cleanup. The task's isolated projects, volumes and two verification tags are stopped and kept.
+
+*Note of 2026-11-13 (run 20261113-001, task 001):*
+- **Run 20261112-001 was closed as superseded.** Its worker session restarted while it held the task. The Bridge then closed the task by reconciliation as `blocked`, and its result was not accepted. The worker's finished report was refused by the Bridge and kept in the evidence folder (`data/verification/20261112-001/task001-report.md`).
+- **The owner-authorized continuation, run 20261113-001, resumed from the actual state without redoing the work.** It re-checked the working tree: only documentation files are newer than the image `verify-m07c-20261113`. *Corrected 2026-11-13 (run 20261113-002), after the independent review:* this note first concluded from those file times that the image contains the current code. File times support that, but do not prove it. The rollout therefore relied on the reviewed image ID, together with the build-input evidence that is available (§7). It also compared the live stack with the baseline again, read-only, and found it unchanged.
+- **The state is unchanged:** implemented and verified in isolation, not reviewed, not deployed, not committed. Evidence: `data/verification/20261113-001/` (gitignored).
+
+## 7. M07-B/C local rollout (run 20261113-002)
+
+**Independent review (2026-11-13, run 20261113-001, REVIEW-001).** The review found no mandatory correction in the scenarios it checked and recommended accepting the B/C implementation. This was not an acceptance of M07 as a whole, and not a deployment authorization. Its own checks:
+- the Release build of the solution: 0 warnings, 0 errors;
+- the candidate `verify-m07c-20261113` on the existing isolated `rtm07c-fresh`: smoke without `-Import` 66/66, including all 879 verses and locators against the source;
+- the browser, 103/103, in en, uk and ru, at 1440×900 light and 360×780 dark, without the synthetic tree or intercepted errors;
+- the live M07-A stack: the smoke published in `d5625650`, 42/42, and fingerprints, identifiers and schema objects equal to the baseline;
+- `git diff --check`.
+
+Its remarks:
+- The wording "only documentation changed after the build, so the image contains the current code" was stronger than the evidence, and the deployment had to pin the reviewed image ID. Corrected in §6 and in [M07BC_DESIGN_VERIFICATION](M07BC_DESIGN_VERIFICATION.md#54-database-deltas-and-live-comparison).
+- The SQL-level tree guarantees are shown by the saved fixtures, and the commands' concurrency by the catalogue lock. Arbitrary concurrent direct SQL writes outside the commands were not tested.
+- The fixtures, concurrency runs, repeat imports and revoked-API checks rest on the worker's saved evidence and were not all rerun.
+
+**Owner acceptance and authorization (2026-11-13).** After the review, the owner accepted blocks M07-B and M07-C and explicitly approved the five proposed closeout steps:
+- activating the Bridge fix, which the coordinator did;
+- a verified backup with an isolated restore;
+- the local rollout;
+- the checks;
+- publication of the reviewed ReligionTexts changes to `origin/main` after an independent review of the rollout.
+
+Run 20261113-002's owner-approved goal covers the rollout. Commit and push are reserved for the coordinator (Codex) after that review, so this task made none. No database restore, `Down` migration or destructive reversal was authorized, and none was run. This accepts the two blocks, not M07: M07-D onward are not started.
+
+**Runbook.** [M07BC_DEPLOYMENT_RUNBOOK](M07BC_DEPLOYMENT_RUNBOOK.md), written in this task and run as written. It follows the executed M07-A runbook's conventions with its Windows erratum. The executed version has SHA-256 `6ea18e9dee027446b165cac209dbfed0a8c079bc177ff566bd02d0ec7bd7e754`. Its blocks, the content query and the runners were extracted before the run and frozen read-only in `data/verification/20261113-002/runbook/` (`frozen.sha256`). After the run, only the runbook's status paragraph changed, so its current hash differs.
+
+**Inputs.**
+- **Candidate:** `sha256:43f8ce6e0a44b7fc025b6cbb9d8d04299aeece59cef58eed56cdc911e102f4d4` (`verify-m07c-20261113`), promoted by ID and not rebuilt.
+- **Source parity, as evidence and not proof:**
+  - no non-Markdown build input is newer than the image (only `backend/README.md` and `frontend/README.md` are);
+  - the 18 files that the image carries verbatim (3 curated JSON files and 15 static `wwwroot` files) have equal SHA-256 in the image and the working tree.
+
+  Compiled code cannot be compared this way.
+
+**Attempt** `backups/m07bc-deployment/attempt-20261113t173341z` (gitignored). Every block passed on its first run, and none was repeated. The times below are UTC, from `runs.log`.
+
+| Step | Result |
+|---|---|
+| 0 Pre-flight 17:33:45 | Pinned queries and the expected content hash verified; build-input evidence (above); M07-A and candidate IDs; `local` and the running `api` were M07-A; PostgreSQL healthy on its pinned image; Compose images; readiness 200; state `PRE` (2 migrations, no B/C table) |
+| 1 Backup 17:33:57 | `pg_dump --format=custom` in a read-only transaction: `01-live-before-m07bc.dump`, 109,716 bytes, SHA-256 `484d8976d6a1d1ba35d8752224998d8947ee9149c017612b4d55bf75e44ce2e5`. The `pg_restore --list` shows 19 table-data entries. The four snapshots (fingerprints, identifiers, schema objects, catalogue) were equal before and after the dump. The files were made read-only |
+| 2 Restore check 17:34:06 | Disposable project `rtm07bc-dc-20261113t173341z` (port 18491, own volume, empty source store, configuration checked first): `pg_restore --single-transaction --exit-on-error`, then all four snapshot sets equal to the baseline; stopped |
+| 3 Rehearsal 17:34:20 | Disposable project `rtm07bc-rh-20261113t173341z` (port 18492), restored from the same dump, following the live order. **M07-A serving** throughout these steps:<ul><li>`migrate` printed exactly `Applying 2 migration(s): 20261112212207_CatalogueCollections, 20261113094610_CatalogueReferenceSchemes`;</li><li>schema: 177 lines added, all for the B/C objects, nothing removed;</li><li>collections, schemes and locators `Recorded`, a repeat `Unchanged`;</li><li>the content equals the reviewed copy `rtm07c-upgrade`;</li><li>M07-A stayed ready.</li></ul>**Candidate API:** smoke 66/66. **API-only rollback to M07-A:** readiness 200, `/api/collections` 404, the M07-A smoke published in `d5625650` 42/42. The snapshots did not change; the project was stopped |
+| 4 Tags 17:37:21 | New `rollback-m07a-20261113` → M07-A and `m07bc-20261113` → candidate; `local` → candidate. Every other tag unchanged (the tag list differs from the pre-flight in exactly those three lines) |
+| 5 Migrate 17:37:34 | `migrate` (`--no-deps`) applied exactly the two migrations. Identifiers, schema objects and catalogue equal the rehearsal's after `migrate`. Original fingerprints and M07-A rows unchanged; M07-A stayed ready |
+| 6 Catalogue 17:37:48–17:38:06 | `catalogue collections`, `schemes`, `locators`: each `Recorded`, each gated by the state and the ID-free content (below) |
+| 7 API switch 17:38:18–17:38:26 | Only `api`, `up -d --no-deps --no-build --force-recreate --wait`: container `202158bc…` (M07-A) → `f5c75aee3c58…` (candidate, started 17:38:19.84). Gate: the running image ID |
+| 8 Checks 17:38:36 | Liveness and readiness 200; `scripts/smoke.ps1` without `-Import` **66/66** (all 879 verses equal to the source character for character, every locator against an independent parse of the source); API answers for collections, schemes, works and traditions in en, uk and ru, and the locators with the digest; deep links `/`, `/collections`, `/collections/new-testament`, `/traditions/christianity`, `/traditions/buddhism`, `/read/synodal-john/1`, `/read/synodal-john/21`, all 200; the source store's hashes; snapshots unchanged by the smoke |
+| 8b Browser 17:38:48 | **241/241** on live in Chrome 157 headless: en, uk and ru, each at 1440×900 light and 360×780 dark. Home and the navigation's two traditions → Christianity → John → chapter 1, with the breadcrumb keeping the tradition; refresh; the deep link; Buddhism's empty state. Navigation → Collections → New Testament (partial-selection and editorial notes, the member work) → reader; deep links and refresh; an unknown collection. No interception, fixture, clipboard use or verse text in output |
+| 9 Final 17:39:47 | Snapshots and content unchanged since step 8; state `FINAL`; tags unchanged since step 4; API log: 1,742 records, all at Information, none at Warning, Error or Critical |
+
+**Live database after the rollout.** Expected, and found at every gate:
+- **Migrations:** `InitialSlice`, `CatalogueTraditions`, `CatalogueCollections`, `CatalogueReferenceSchemes`.
+- **The nine new tables:** collection 1, collection_name 3, collection_member 1, reference_scheme 1, reference_scheme_level 3, reference_scheme_level_name 9, work_canonical_scheme 1, segment_locator_set 1, segment_locator 879.
+- **Locator digest:** `0057dce809be5e0600ac8693f2fd4fc2a90065b0824b940dd46cf9dc75794e76`. An independent SQL hash of the same listing equals it.
+- **Locator integrity:** every locator's segment belongs to the set's revision, which is `synodal-john`'s current revision (content digest `5d684d72…`), and no segment of it lacks a locator.
+- **Content:** the rows projected without IDs or times equal the reviewed isolated copy `rtm07c-upgrade`.
+- **Existing table `segment`:** it gained only the unique constraint `ak_segment_id_revision_id` and its index.
+- **Unchanged:**
+  - the 15 original tables (dataset, source, rights, import runs, works, publications, versions, revisions, divisions, segments): fingerprints equal the backup baseline;
+  - the identifiers, apart from the two new migration-history lines;
+  - the M07-A rows (tradition 2, tradition_name 6, work_tradition_association 1).
+
+**PostgreSQL and the source store, unchanged throughout:**
+- container `fc71d37474ce…`, image `edb0c08d…`;
+- started 2026-11-13T09:13:58.09Z, at the Docker engine restart of that morning, with 0 restarts; server start 09:13:58.60Z;
+- volume `religiontexts_pgdata`, created 2026-10-26;
+- the source store's SHA-256.
+
+**Interruption.** `with-poll.sh` sent `GET /health/ready` back to back during step 7 and recorded 150 samples. It had first been tested against live readiness with a harmless command, and on the rehearsal stack around the same switch. Readiness was unavailable or delayed for at most about 2.1 s:
+- 17:38:19.264: the last answer (200) before the switch;
+- 17:38:19.328 to 17:38:19.539: four requests without an HTTP response;
+- 17:38:19.712: a request answered 200 about 1.6 s later;
+- from 17:38:21.349: normal answers.
+
+No request received an error status.
+
+**Rollback.** API-only rollback to M07-A is the runbook's *api-rollback* block, rehearsed in step 3. It tags `rollback-m07a-20261113` as `local`, then recreates only `api`. The B/C migrations, tables and rows stay, and M07-A ignores them. A database restore or `Down` migration is not part of any rollback.
+
+**Retained resources** (nothing was removed; removal is the owner's call):
+- the attempt folder, with the read-only dump and its hash;
+- the stopped projects `rtm07bc-dc-20261113t173341z` and `rtm07bc-rh-20261113t173341z`, with their containers, volumes and networks;
+- the tags `m07bc-20261113` and `rollback-m07a-20261113`, beside every earlier tag;
+- the earlier `rtm07b-*` and `rtm07c-*` projects. The postgres of `rtm07c-upgrade` was started once at 17:25:40Z for a read-only test of the content query, then stopped again;
+- the evidence in `data/verification/20261113-002/` (gitignored).
+
+**Not done.** No commit or push, which are reserved for the coordinator after its rollout review. No image build, `down`, import, acquisition, rights command, restore, `Down` migration, cleanup or package change. No change to `.env`, the Compose file or the source store.
+
+**Limits.**
+- Source parity of compiled code is not proven; the image ID is what was reviewed and deployed.
+- The browser evidence is from Chrome on Windows only.
+- The uk and ru names have had no native-speaker review.
+- The `Microsoft.AspNetCore.Components.WebAssembly.Server` 10.0.13 advisory is unchanged, because the candidate has the same version.
+- The Bridge was not used for anything beyond this task.
+
+## Independent rollout verification (2026-11-14)
+
+Codex independently checked the live M07-B/C rollout before the already-authorized publication. Smoke without import passed 66/66, including all 879 source-identical verses and their locators. Current original-table fingerprints equal the pre-rollout snapshot; identifiers and schema objects equal the final rollout snapshot. B/C content equals the frozen expected output. The pre-change dump SHA-256 is 484d8976d6a1d1ba35d8752224998d8947ee9149c017612b4d55bf75e44ce2e5; the saved isolated-restore fingerprints, identifiers, schema and catalogue equal the pre-change snapshots. Restoration and API rollback were not repeated during this review.
+
+The running API image is sha256:43f8ce6e0a44b7fc025b6cbb9d8d04299aeece59cef58eed56cdc911e102f4d4. On this later inspection, the API and PostgreSQL report start times around 2026-11-14T14:15:58Z, after the rollout report was completed; their container IDs are unchanged, both RestartCount values are zero, and both are healthy. This review did not restart them. The deployment record's start times describe the earlier observation.
+
+The owner authorized commit and push on 2026-11-13 after the independent rollout review. Historical pending-publication wording above records the state before this closeout. M07 as a whole remains incomplete; M07-D onward have not started.
+
+The independent live browser rerun also passed 241/241 checks in en/uk/ru at desktop/light and narrow/dark layouts. No unexpected browser errors were reported. The publication commit contains the reviewed B/C implementation and this closeout record; ignored evidence, backups and local settings are excluded.

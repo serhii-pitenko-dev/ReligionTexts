@@ -35,3 +35,6 @@ public sealed class DemoText;
 /// are MudBlazor's own; <see cref="Localization.MudBlazorLocalizer"/> passes them on.
 /// </summary>
 public sealed class MudBlazorText;
+
+/// <summary>The collection pages (<c>/collections</c> and <c>/collections/{key}</c>, M07-B).</summary>
+public sealed class CollectionText;

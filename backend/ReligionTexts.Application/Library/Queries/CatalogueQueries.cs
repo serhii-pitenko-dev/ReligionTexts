@@ -107,6 +107,21 @@ internal sealed class GetWorkHandler(IAppDbContext db) : IRequestHandler<GetWork
             .Where(t => traditionIds.Contains(t.Id))
             .ToListAsync(cancellationToken);
 
+        // The collections the work is a direct member of (M07-B). None of them is chosen as the work's parent.
+        var memberships = await db.CollectionMembers.AsNoTracking()
+            .Where(m => m.WorkId == work.Id)
+            .ToListAsync(cancellationToken);
+        var collectionIds = memberships.Select(m => m.CollectionId).ToList();
+        var collections = await db.Collections.AsNoTracking()
+            .Where(c => collectionIds.Contains(c.Id))
+            .ToDictionaryAsync(c => c.Id, cancellationToken);
+
+        // The work's canonical reference scheme (M07-C), when one is recorded.
+        var assignment = await db.WorkCanonicalSchemes.AsNoTracking().SingleOrDefaultAsync(a => a.WorkId == work.Id, cancellationToken);
+        var scheme = assignment is null
+            ? null
+            : await db.ReferenceSchemes.AsNoTracking().SingleAsync(s => s.Id == assignment.SchemeId, cancellationToken);
+
         return new WorkDetailsDto(
             work.Key,
             ReadableTextVersions.ChooseTitle(work, lang),
@@ -115,6 +130,18 @@ internal sealed class GetWorkHandler(IAppDbContext db) : IRequestHandler<GetWork
                 .Select(t => new WorkTraditionDto(
                     t.Key, LocalizedValues.Choose(t.Names, lang), GetTraditionHandler.Association(associations[t.Id])))
                 .ToList(),
-            versions);
+            versions,
+            memberships
+                .Select(m => (Member: m, Collection: collections[m.CollectionId]))
+                .OrderBy(x => x.Collection.Key, StringComparer.Ordinal)
+                .Select(x => new WorkCollectionDto(
+                    x.Collection.Key, LocalizedValues.Choose(x.Collection.Names, lang), x.Member.Position, x.Member.Label,
+                    CollectionReads.Membership(x.Member)))
+                .ToList(),
+            scheme is null
+                ? null
+                : new WorkCanonicalSchemeDto(
+                    scheme.Key, scheme.Syntax.ToString(), assignment!.LocusPrefix,
+                    new CatalogueAssociationDto(assignment.Origin.ToString(), assignment.DecisionReference)));
     }
 }

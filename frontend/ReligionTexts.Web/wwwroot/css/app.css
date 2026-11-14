@@ -1197,6 +1197,31 @@ html:has(.rt-research-sheet[open]) {
     color: var(--mud-palette-text-secondary);
 }
 
+/* The collection tree (M07-B): nested collections are indented under their parent; no bullets. Each link is a target of
+   at least 44 px in height (UI_UX_GUIDELINES §14). */
+.rt-collection-tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rt-collection-tree .rt-collection-tree {
+    margin-top: 0.75rem;
+    padding-inline-start: 1.5rem;
+    border-inline-start: 1px solid var(--mud-palette-lines-default);
+}
+
+.rt-collection-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.125rem;
+}
+
+.rt-collection-note {
+    max-width: var(--rt-reading-measure);
+}
+
 #blazor-error-ui {
     display: none;
     position: fixed;

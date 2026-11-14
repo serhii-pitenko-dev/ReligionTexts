@@ -29,6 +29,18 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<WorkTraditionAssociation> WorkTraditionAssociations => Set<WorkTraditionAssociation>();
 
+    public DbSet<Collection> Collections => Set<Collection>();
+
+    public DbSet<CollectionMember> CollectionMembers => Set<CollectionMember>();
+
+    public DbSet<ReferenceScheme> ReferenceSchemes => Set<ReferenceScheme>();
+
+    public DbSet<WorkCanonicalScheme> WorkCanonicalSchemes => Set<WorkCanonicalScheme>();
+
+    public DbSet<SegmentLocatorSet> SegmentLocatorSets => Set<SegmentLocatorSet>();
+
+    public DbSet<SegmentLocator> SegmentLocators => Set<SegmentLocator>();
+
     public DbSet<Publication> Publications => Set<Publication>();
 
     public DbSet<TextVersion> TextVersions => Set<TextVersion>();

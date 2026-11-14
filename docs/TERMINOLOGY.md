@@ -139,6 +139,16 @@ Read from the resources by the M05 review (task 049, §3).
 | Rights uses (nine decisions, D-094) | Локальне зберігання, Приватне читання, Публічний показ, Поширення, Індексування для пошуку, Векторні представлення, ШІ-аналіз, Навчання моделей, Комерційне використання | Локальное хранение, Частное чтение, Публичный показ, Распространение, Индексирование для поиска, Векторные представления, ИИ-анализ, Обучение моделей, Коммерческое использование | Names of rights decisions, not features |
 | Rights classifications | Перевірено: придатне; Придатне за умов; Потребує з’ясування; Виключено; Непридатне; Недостатньо даних | Проверено: пригодно; Пригодно при условиях; Требует уточнения; Исключено; Непригодно; Недостаточно данных | See [T9](#t9) |
 
+**Added by M07-B and M07-C** (Bridge run 20261112-001, 2026-11-13; implemented and verified in isolation, not deployed; *later on 2026-11-13* deployed to the local stack, run 20261113-002). Provisional like every term here, and not reviewed.
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| Collections; collection | **Збірки**; збірка | **Собрания**; собрание | Navigation entry, page titles and the child-collection label (`ShellText`, `CollectionText`). A project's organisation of works, not a source or canon term |
+| Partial selection | Часткова добірка | Частичная подборка | A collection that lists only the works available in this library |
+| Contents (of a collection) | Склад | Состав | The members heading |
+| Also in the collections nested here; Listed in: | Також у вкладених збірках; Входить до: | Также во вложенных собраниях; Входит в: | Works reached through nested collections |
+| Book / Chapter / Verse (levels of the `nt-verse` reference scheme) | Книга / Розділ / Вірш | Книга / Глава / Стих | Catalogue data in `Curation/Library/reference-schemes.json`, not UI resources; chapter and verse match the reader's division labels above. No page shows them yet |
+
 ## 4. Dates and era labels in the UI
 
 The historical-date patterns are defined in [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) (L10N-10) and are not repeated here. Only BCE cases occur, in the timeline and witness demonstrations. Their renderings, as the M05 review §4 recorded them:

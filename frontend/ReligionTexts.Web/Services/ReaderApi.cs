@@ -45,6 +45,13 @@ public sealed class ReaderApi(HttpClient http)
     public Task<ApiResult<WorkDetailsDto>> GetWorkAsync(string key, string lang, CancellationToken cancellationToken) =>
         GetAsync($"api/works/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.WorkDetailsDto, cancellationToken);
 
+    // Collections (M07-B): the collection tree and single collections with their members.
+    public Task<ApiResult<IReadOnlyList<CollectionSummaryDto>>> GetCollectionsAsync(string lang, CancellationToken cancellationToken) =>
+        GetAsync($"api/collections?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.IReadOnlyListCollectionSummaryDto, cancellationToken);
+
+    public Task<ApiResult<CollectionDetailsDto>> GetCollectionAsync(string key, string lang, CancellationToken cancellationToken) =>
+        GetAsync($"api/collections/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.CollectionDetailsDto, cancellationToken);
+
     private async Task<ApiResult<T>> GetAsync<T>(string url, JsonTypeInfo<T> type, CancellationToken cancellationToken)
     {
         try
@@ -119,5 +126,7 @@ public sealed record ProblemInfo(string? Title, int? Status, string? TraceId);
 [JsonSerializable(typeof(IReadOnlyList<TraditionSummaryDto>))]
 [JsonSerializable(typeof(TraditionDetailsDto))]
 [JsonSerializable(typeof(WorkDetailsDto))]
+[JsonSerializable(typeof(IReadOnlyList<CollectionSummaryDto>))]
+[JsonSerializable(typeof(CollectionDetailsDto))]
 [JsonSerializable(typeof(ProblemInfo))]
 internal sealed partial class ApiJson : JsonSerializerContext;

@@ -116,6 +116,7 @@
                     }
                 </ul>
             </li>
+            <li>@NavLink("collections", T["Shell.Collections"], CollectionsCurrent, Icons.Material.Outlined.CollectionsBookmark)</li>
             <li>@NavLink("library", T["Shell.Library"], LibraryCurrent, Icons.Material.Outlined.LocalLibrary)</li>
             <li class="rt-nav-phone-only">@NavLink("settings", T["Shell.Settings"], SettingsCurrent, Icons.Material.Outlined.Settings)</li>
         </ul>
@@ -229,6 +230,9 @@
     private string? LibraryCurrent => CurrentPath == "library" ? "page" : IsReader ? "true" : null;
 
     private string? SettingsCurrent => CurrentPath == "settings" ? "page" : null;
+
+    private string? CollectionsCurrent =>
+        CurrentPath == "collections" ? "page" : CurrentPath.StartsWith("collections/", StringComparison.Ordinal) ? "true" : null;
 
     protected override void OnInitialized()
     {

@@ -34,6 +34,18 @@ public interface IAppDbContext
 
     DbSet<WorkTraditionAssociation> WorkTraditionAssociations { get; }
 
+    DbSet<Collection> Collections { get; }
+
+    DbSet<CollectionMember> CollectionMembers { get; }
+
+    DbSet<ReferenceScheme> ReferenceSchemes { get; }
+
+    DbSet<WorkCanonicalScheme> WorkCanonicalSchemes { get; }
+
+    DbSet<SegmentLocatorSet> SegmentLocatorSets { get; }
+
+    DbSet<SegmentLocator> SegmentLocators { get; }
+
     DbSet<Publication> Publications { get; }
 
     DbSet<TextVersion> TextVersions { get; }

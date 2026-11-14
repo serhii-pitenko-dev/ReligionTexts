@@ -1,0 +1,53 @@
+{
+  "schemes": [
+    {
+      "key": "nt-verse",
+      "syntax": "BookChapterVerse",
+      "levels": [
+        {
+          "key": "book",
+          "names": [
+            { "language": "en", "value": "Book" },
+            { "language": "uk", "value": "Книга" },
+            { "language": "ru", "value": "Книга" }
+          ]
+        },
+        {
+          "key": "chapter",
+          "names": [
+            { "language": "en", "value": "Chapter" },
+            { "language": "uk", "value": "Розділ" },
+            { "language": "ru", "value": "Глава" }
+          ]
+        },
+        {
+          "key": "verse",
+          "names": [
+            { "language": "en", "value": "Verse" },
+            { "language": "uk", "value": "Вірш" },
+            { "language": "ru", "value": "Стих" }
+          ]
+        }
+      ],
+      "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): New Testament book, chapter and verse as a reference scheme of this library (block M07-C)."
+    }
+  ],
+  "workSchemes": [
+    {
+      "work": "john",
+      "scheme": "nt-verse",
+      "locusPrefix": "John",
+      "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): the existing work john is cited in the nt-verse scheme with the book component John (block M07-C)."
+    }
+  ],
+  "locatorMappings": [
+    {
+      "textVersion": "synodal-john",
+      "scheme": "nt-verse",
+      "method": "UsfxBcv",
+      "methodVersion": 1,
+      "sourceBookCode": "JHN",
+      "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): derive the nt-verse locators of synodal-john deterministically from its USFX book, chapter and verse locators (block M07-C)."
+    }
+  ]
+}

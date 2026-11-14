@@ -82,7 +82,7 @@ internal static partial class CommandLine
     // password, ends up here. A wrong use is reported by the argument's name and the fixed list of uses.
     private static string? UsageProblem(string[] args) => args switch
     {
-        ["migrate"] or ["acquire", _] or ["import", _] or ["catalogue", "traditions" or "associations"] => null,
+        ["migrate"] or ["acquire", _] or ["import", _] or ["catalogue", "traditions" or "associations" or "collections" or "schemes" or "locators"] => null,
         ["rights", "revoke", _, var use, "--reason", _] => TryParseUse(use, out _)
             ? null
             : $"The <use> argument of 'rights revoke' is not a supported use. Uses: {string.Join(", ", Enum.GetNames<UsageType>())}.",
@@ -157,6 +157,12 @@ internal static partial class CommandLine
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedTraditions(), cancellationToken));
             case ["catalogue", "associations"]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedWorkAssociations(), cancellationToken));
+            case ["catalogue", "collections"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedCollections(), cancellationToken));
+            case ["catalogue", "schemes"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedReferenceSchemes(), cancellationToken));
+            case ["catalogue", "locators"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordSegmentLocators(), cancellationToken));
             case ["rights", "revoke", var dataset, var use, "--reason", var reason] when TryParseUse(use, out var usage):
                 var revoked = await provider.GetRequiredService<IMediator>()
                     .Send(new RevokeUsageAuthorization(dataset, usage, reason), cancellationToken);
@@ -179,6 +185,9 @@ internal static partial class CommandLine
         ["import", _] => "import",
         ["catalogue", "traditions"] => "catalogue traditions",
         ["catalogue", "associations"] => "catalogue associations",
+        ["catalogue", "collections"] => "catalogue collections",
+        ["catalogue", "schemes"] => "catalogue schemes",
+        ["catalogue", "locators"] => "catalogue locators",
         ["rights", "revoke", ..] => "rights revoke",
         _ => "(unknown)",
     };
@@ -243,6 +252,9 @@ internal static partial class CommandLine
           import <profile>                               import and publish one work (e.g. ebible-russyn-john); repeatable
           catalogue traditions                           record the curated traditions and their names; needs no work; repeatable
           catalogue associations                         record the curated work-tradition associations; every work must exist; repeatable
+          catalogue collections                          record the curated collections and their ordered members; every work must exist; repeatable
+          catalogue schemes                              record the curated reference schemes and the works' canonical schemes; every work must exist; repeatable
+          catalogue locators                             derive and record segment locators of published revisions (after schemes); repeatable
           rights revoke <dataset> <use> --reason <text>  revoke an owner authorization (e.g. PrivateReading)
           probe [url]                                    exit 0 when the URL answers 2xx (container health check)
           help                                           show this text

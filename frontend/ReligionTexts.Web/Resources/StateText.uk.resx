@@ -22,4 +22,5 @@
   <data name="State.GoFirstPage" xml:space="preserve"><value>Перейти на першу сторінку</value></data>
   <data name="State.TraditionNotFound" xml:space="preserve"><value>За цією адресою немає сторінки традиції.</value></data>
   <data name="State.GoHome" xml:space="preserve"><value>Перейти на головну сторінку</value></data>
+  <data name="State.CollectionNotFound" xml:space="preserve"><value>За цією адресою немає сторінки збірки.</value></data>
 </root>

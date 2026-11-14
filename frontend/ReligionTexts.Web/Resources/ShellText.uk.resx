@@ -25,4 +25,5 @@
   <data name="Shell.Traditions.Unavailable" xml:space="preserve"><value>Не вдалося завантажити традиції.</value></data>
   <data name="Shell.Navigation.Expand" xml:space="preserve"><value>Розгорнути навігацію</value></data>
   <data name="Shell.Navigation.Collapse" xml:space="preserve"><value>Згорнути навігацію</value></data>
+  <data name="Shell.Collections" xml:space="preserve"><value>Збірки</value></data>
 </root>

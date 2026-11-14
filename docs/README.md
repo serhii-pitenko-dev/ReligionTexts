@@ -1,8 +1,8 @@
 # Documentation map — ReligionTexts
 
-**Created:** 2026-11-06, in the documentation reorganization (Bridge run 20261106-002) · **Updated:** 2026-11-10 · Related: [Project README](../README.md) · [Status](STATUS.md) · [Decision register](DECISIONS.md)
+**Created:** 2026-11-06, in the documentation reorganization (Bridge run 20261106-002) · **Updated:** 2026-11-10; 2026-11-13 (§2.12) · Related: [Project README](../README.md) · [Status](STATUS.md) · [Decision register](DECISIONS.md)
 
-This page says where each kind of information is kept, what to read before a task, how to tell a document's lifecycle from the authority of what it says, and how local IDs are cited. It accounts for every Markdown file in the repository, 67 in all: the 60 existing files, the 4 added on 2026-11-06, the 1 added on 2026-11-08 (§2.8), the 1 added on 2026-11-09 (§2.9) and the 1 added on 2026-11-10 (§2.10). It makes no decision and changes no status.
+This page says where each kind of information is kept, what to read before a task, how to tell a document's lifecycle from the authority of what it says, and how local IDs are cited. It accounts for every Markdown file in the repository, 67 in all: the 60 existing files, the 4 added on 2026-11-06, the 1 added on 2026-11-08 (§2.8), the 1 added on 2026-11-09 (§2.9) and the 1 added on 2026-11-10 (§2.10). It makes no decision and changes no status. *2026-11-13:* §2.11 (run 20261112-001) and §2.12 (run 20261113-002) each add one file. The count above keeps its date and was not recounted.
 
 > **Reorganization note (2026-11-07).** The documentation was reorganized on 2026-11-06 and 2026-11-07 (Bridge run 20261106-002) so that each kind of information has one home (§1) and the other documents link to it. Historical records gained only dated navigation notes. The implementation was independently reviewed and accepted as complete within the approved documentation-only scope on 2026-11-07. Known disagreements between documents, and superseded historical wording, are listed in [STATUS §5](STATUS.md#5-known-discrepancies-between-documents), and the decision register's process entry is in its [change log](DECISIONS.md#3-change-log).
 
@@ -32,6 +32,8 @@ This page says where each kind of information is kept, what to read before a tas
 | What was done and checked in M05 | The M05 history in [§2.6](#26-m05-history-5-files) | Dated; not rewritten |
 | What M07's blocks built and how they were checked (from M07-A, 2026-11-09) | [M07_PROGRESS](M07_PROGRESS.md) | Written by the worker; accepts nothing. Each block is added with its own date |
 | How the accepted block M07-A would be deployed to the local stack (proposal of 2026-11-10) | [M07A_DEPLOYMENT_PLAN](M07A_DEPLOYMENT_PLAN.md) | For the owner's review; authorizes nothing. *2026-11-12:* executed in run 20261110-001 with its Windows erratum; now historical, and the results are in M07_PROGRESS |
+| How blocks M07-B (collections) and M07-C (reference schemes and segment locators) are designed and were checked (2026-11-13) | [M07BC_DESIGN_VERIFICATION](M07BC_DESIGN_VERIFICATION.md) | Written by the worker for the independent review; accepts nothing. Also holds the blocks' implementation defaults |
+| How the accepted blocks M07-B and M07-C were deployed to the local stack (2026-11-13) | [M07BC_DEPLOYMENT_RUNBOOK](M07BC_DEPLOYMENT_RUNBOOK.md) | Written and executed by the worker in run 20261113-002 under the owner's authorization; the results are in M07_PROGRESS §7 |
 | What M06 delivered and how it was checked, for its review | [M06_ACCEPTANCE_REPORT](M06_ACCEPTANCE_REPORT.md) | Written by the worker. Its §13 records the final independent review of 2026-11-08, which recommends acceptance. The owner's acceptance of 2026-11-09 is recorded in its dated opening note |
 | Stored source and evidence files | `docs/demo-samples/*/source/` and `data/verification/` | Byte-frozen |
 
@@ -173,6 +175,22 @@ Added on 2026-11-10 (Bridge run 20261109-004, task 003).
 | File | Responsibility | Lifecycle |
 |---|---|---|
 | [`docs/M07A_DEPLOYMENT_PLAN.md`](M07A_DEPLOYMENT_PLAN.md) | The runbook proposed for deploying the accepted block M07-A to the local stack. It covers the candidate image and its parity with the code, tags, backup and isolated restore check, applying only `CatalogueTraditions`, catalogue recording, the API switch, checks, failure gates and recovery, and the commit scope. It authorizes nothing | A proposal until the owner authorizes or declines it; after any execution, a historical plan whose results are recorded in M07_PROGRESS and STATUS |
+
+### 2.11 M07-B and M07-C design and verification record (1 file)
+
+Added on 2026-11-13 (Bridge run 20261112-001, task 001).
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`docs/M07BC_DESIGN_VERIFICATION.md`](M07BC_DESIGN_VERIFICATION.md) | Blocks M07-B and M07-C: scope, model, commands, APIs and UI, the implementation defaults (routine choices within the delegated scope), the isolated verification, the database deltas, the live comparison and the limits. It accepts and authorizes nothing | The record of its date for the independent review; later reviews, corrections or a deployment are added as dated notes or recorded in M07_PROGRESS and STATUS |
+
+### 2.12 M07-B/C deployment runbook (1 file)
+
+Added on 2026-11-13 (Bridge run 20261113-002, task 001).
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`docs/M07BC_DEPLOYMENT_RUNBOOK.md`](M07BC_DEPLOYMENT_RUNBOOK.md) | The runbook for deploying the accepted blocks M07-B and M07-C to the local stack: inputs and source-parity evidence, tags, expected deltas, backup and isolated restore check, the isolated upgrade and API-rollback rehearsal, applying only the two B/C migrations, the three catalogue commands, the API switch, checks, failure gates and recovery | Executed on 2026-11-13; now a historical runbook. The executed version is frozen with the run's evidence, and its results are in M07_PROGRESS §7 and STATUS |
 
 ## 3. Lifecycle and authority
 

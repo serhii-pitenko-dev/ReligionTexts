@@ -141,6 +141,9 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_segment");
 
+                    b.HasAlternateKey("Id", "RevisionId")
+                        .HasName("ak_segment_id_revision_id");
+
                     b.HasIndex("DivisionId", "Sequence")
                         .HasDatabaseName("ix_segment_division_id_seq");
 
@@ -155,6 +158,139 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.ToTable("segment", "public", t =>
                         {
                             t.HasCheckConstraint("ck_segment_seq", "seq >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Corpus.SegmentLocator", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("LocatorVerbatim")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("locator_verbatim");
+
+                    b.Property<string>("LocusPath")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("locus_path");
+
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.Property<long>("SegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("segment_id");
+
+                    b.Property<Guid>("SetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("set_id");
+
+                    b.Property<long>("SortKey")
+                        .HasColumnType("bigint")
+                        .HasColumnName("sort_key");
+
+                    b.Property<string>("SourceLabel")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source_label");
+
+                    b.HasKey("Id")
+                        .HasName("pk_segment_locator");
+
+                    b.HasIndex("SegmentId", "RevisionId")
+                        .HasDatabaseName("ix_segment_locator_segment_id_revision_id");
+
+                    b.HasIndex("SetId", "LocusPath")
+                        .IsUnique()
+                        .HasDatabaseName("ix_segment_locator_set_id_locus_path");
+
+                    b.HasIndex("SetId", "RevisionId")
+                        .HasDatabaseName("ix_segment_locator_set_id_revision_id");
+
+                    b.HasIndex("SetId", "SegmentId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_segment_locator_set_id_segment_id");
+
+                    b.HasIndex("SetId", "SortKey")
+                        .IsUnique()
+                        .HasDatabaseName("ix_segment_locator_set_id_sort_key");
+
+                    b.ToTable("segment_locator", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_segment_locator_sort_key", "sort_key >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Corpus.SegmentLocatorSet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Digest")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("digest");
+
+                    b.Property<int>("LocatorCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("locator_count");
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("method");
+
+                    b.Property<int>("MethodVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("method_version");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("scheme_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_segment_locator_set");
+
+                    b.HasAlternateKey("Id", "RevisionId")
+                        .HasName("ak_segment_locator_set_id_revision_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_segment_locator_set_scheme_id");
+
+                    b.HasIndex("RevisionId", "SchemeId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_segment_locator_set_revision_id_scheme_id");
+
+                    b.ToTable("segment_locator_set", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_segment_locator_set_digest", "digest ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_segment_locator_set_locator_count", "locator_count >= 1");
+
+                            t.HasCheckConstraint("ck_segment_locator_set_method", "method IN ('usfx_bcv')");
+
+                            t.HasCheckConstraint("ck_segment_locator_set_method_version", "method_version >= 1");
                         });
                 });
 
@@ -362,6 +498,190 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Library.Collection", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Contents")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("contents");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("key");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_collection");
+
+                    b.HasIndex("Key")
+                        .IsUnique()
+                        .HasDatabaseName("ix_collection_key");
+
+                    b.ToTable("collection", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_collection_contents", "contents IN ('partial_selection', 'complete')");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.CollectionMember", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid?>("ChildCollectionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("child_collection_id");
+
+                    b.Property<Guid>("CollectionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("collection_id");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Label")
+                        .HasColumnType("text")
+                        .HasColumnName("label");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("origin");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<Guid?>("WorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_collection_member");
+
+                    b.HasIndex("ChildCollectionId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_collection_member_child_collection_id")
+                        .HasFilter("child_collection_id IS NOT NULL");
+
+                    b.HasIndex("WorkId")
+                        .HasDatabaseName("ix_collection_member_work_id");
+
+                    b.HasIndex("CollectionId", "Position")
+                        .IsUnique()
+                        .HasDatabaseName("ix_collection_member_collection_id_position");
+
+                    b.HasIndex("CollectionId", "WorkId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_collection_member_collection_id_work_id")
+                        .HasFilter("work_id IS NOT NULL");
+
+                    b.ToTable("collection_member", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_collection_member_not_self", "child_collection_id IS DISTINCT FROM collection_id");
+
+                            t.HasCheckConstraint("ck_collection_member_one_target", "num_nonnulls(work_id, child_collection_id) = 1");
+
+                            t.HasCheckConstraint("ck_collection_member_origin", "origin IN ('editorial')");
+
+                            t.HasCheckConstraint("ck_collection_member_position", "position >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.ReferenceScheme", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("key");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<string>("Syntax")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("syntax");
+
+                    b.HasKey("Id")
+                        .HasName("pk_reference_scheme");
+
+                    b.HasIndex("Key")
+                        .IsUnique()
+                        .HasDatabaseName("ix_reference_scheme_key");
+
+                    b.ToTable("reference_scheme", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_reference_scheme_syntax", "syntax IN ('book_chapter_verse', 'number')");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.ReferenceSchemeLevel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("Depth")
+                        .HasColumnType("integer")
+                        .HasColumnName("depth");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("key");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("scheme_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_reference_scheme_level");
+
+                    b.HasIndex("SchemeId", "Depth")
+                        .IsUnique()
+                        .HasDatabaseName("ix_reference_scheme_level_scheme_id_depth");
+
+                    b.HasIndex("SchemeId", "Key")
+                        .IsUnique()
+                        .HasDatabaseName("ix_reference_scheme_level_scheme_id_key");
+
+                    b.ToTable("reference_scheme_level", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_reference_scheme_level_depth", "depth >= 1");
+                        });
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Library.Tradition", b =>
                 {
                     b.Property<Guid>("Id")
@@ -411,6 +731,46 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_work_key");
 
                     b.ToTable("work", "public");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.WorkCanonicalScheme", b =>
+                {
+                    b.Property<Guid>("WorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_id");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("LocusPrefix")
+                        .HasColumnType("text")
+                        .HasColumnName("locus_prefix");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("origin");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("scheme_id");
+
+                    b.HasKey("WorkId")
+                        .HasName("pk_work_canonical_scheme");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_work_canonical_scheme_scheme_id");
+
+                    b.ToTable("work_canonical_scheme", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_work_canonical_scheme_origin", "origin IN ('editorial')");
+                        });
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Library.WorkTraditionAssociation", b =>
@@ -832,6 +1192,42 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.Navigation("Division");
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Corpus.SegmentLocator", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Corpus.Segment", null)
+                        .WithMany()
+                        .HasForeignKey("SegmentId", "RevisionId")
+                        .HasPrincipalKey("Id", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_locator_segment_segment_id_revision_id");
+
+                    b.HasOne("ReligionTexts.Domain.Corpus.SegmentLocatorSet", null)
+                        .WithMany("Locators")
+                        .HasForeignKey("SetId", "RevisionId")
+                        .HasPrincipalKey("Id", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_locator_segment_locator_set_set_id_revision_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Corpus.SegmentLocatorSet", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
+                        .WithMany()
+                        .HasForeignKey("RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_locator_set_text_version_revision_revision_id");
+
+                    b.HasOne("ReligionTexts.Domain.Library.ReferenceScheme", null)
+                        .WithMany()
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_locator_set_reference_scheme_scheme_id");
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Corpus.TextVersion", b =>
                 {
                     b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
@@ -893,6 +1289,137 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasForeignKey("RevisionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_import_run_text_version_revision_revision_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.Collection", b =>
+                {
+                    b.OwnsMany("ReligionTexts.Domain.Common.LocalizedText", "Names", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint")
+                                .HasColumnName("id");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<long>("Id"));
+
+                            b1.Property<Guid>("CollectionId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("collection_id");
+
+                            b1.Property<string>("Language")
+                                .IsRequired()
+                                .HasMaxLength(64)
+                                .HasColumnType("character varying(64)")
+                                .HasColumnName("language");
+
+                            b1.Property<string>("Origin")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("origin");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("value");
+
+                            b1.HasKey("Id")
+                                .HasName("pk_collection_name");
+
+                            b1.HasIndex("CollectionId", "Language")
+                                .IsUnique()
+                                .HasDatabaseName("ix_collection_name_collection_id_language");
+
+                            b1.ToTable("collection_name", "public", t =>
+                                {
+                                    t.HasCheckConstraint("ck_collection_name_origin", "origin IN ('source_provided', 'editorial')");
+                                });
+
+                            b1.WithOwner()
+                                .HasForeignKey("CollectionId")
+                                .HasConstraintName("fk_collection_name_collection_collection_id");
+                        });
+
+                    b.Navigation("Names");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.CollectionMember", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Library.Collection", null)
+                        .WithMany()
+                        .HasForeignKey("ChildCollectionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_collection_member_collection_child_collection_id");
+
+                    b.HasOne("ReligionTexts.Domain.Library.Collection", null)
+                        .WithMany()
+                        .HasForeignKey("CollectionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_collection_member_collection_collection_id");
+
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithMany()
+                        .HasForeignKey("WorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_collection_member_works_work_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.ReferenceSchemeLevel", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Library.ReferenceScheme", null)
+                        .WithMany("Levels")
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reference_scheme_level_reference_scheme_scheme_id");
+
+                    b.OwnsMany("ReligionTexts.Domain.Common.LocalizedText", "Names", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint")
+                                .HasColumnName("id");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<long>("Id"));
+
+                            b1.Property<string>("Language")
+                                .IsRequired()
+                                .HasMaxLength(64)
+                                .HasColumnType("character varying(64)")
+                                .HasColumnName("language");
+
+                            b1.Property<Guid>("LevelId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("level_id");
+
+                            b1.Property<string>("Origin")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("origin");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("value");
+
+                            b1.HasKey("Id")
+                                .HasName("pk_reference_scheme_level_name");
+
+                            b1.HasIndex("LevelId", "Language")
+                                .IsUnique()
+                                .HasDatabaseName("ix_reference_scheme_level_name_level_id_language");
+
+                            b1.ToTable("reference_scheme_level_name", "public", t =>
+                                {
+                                    t.HasCheckConstraint("ck_reference_scheme_level_name_origin", "origin IN ('source_provided', 'editorial')");
+                                });
+
+                            b1.WithOwner()
+                                .HasForeignKey("LevelId")
+                                .HasConstraintName("fk_reference_scheme_level_name_reference_scheme_level_level_id");
+                        });
+
+                    b.Navigation("Names");
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Library.Tradition", b =>
@@ -995,6 +1522,23 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
 
                     b.Navigation("Titles");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.WorkCanonicalScheme", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Library.ReferenceScheme", null)
+                        .WithMany()
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_canonical_scheme_reference_scheme_scheme_id");
+
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithOne()
+                        .HasForeignKey("ReligionTexts.Domain.Library.WorkCanonicalScheme", "WorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_canonical_scheme_works_work_id");
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Library.WorkTraditionAssociation", b =>
@@ -1119,6 +1663,16 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasForeignKey("RightsEvaluationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_usage_verdict_rights_evaluation_rights_evaluation_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Corpus.SegmentLocatorSet", b =>
+                {
+                    b.Navigation("Locators");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.ReferenceScheme", b =>
+                {
+                    b.Navigation("Levels");
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Sources.Dataset", b =>

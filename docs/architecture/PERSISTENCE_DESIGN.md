@@ -5,6 +5,13 @@ Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE
 
 **Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx). Table lists are **logical** designs. Tables are created by reviewed migrations **only when a feature needs them** (D-093); the "First needed" column says when.
 
+*2026-11-13 (M07-B and M07-C, Bridge run 20261112-001; implemented and verified in isolation, not yet reviewed or deployed; later that day reviewed, accepted and deployed to the local stack, run 20261113-002):* the collection, reference-scheme and segment-locator tables were built with three departures from the logical lists below:
+- collections have no `parent_id`; membership rows are the only hierarchy;
+- a work's canonical scheme is the table `work_canonical_scheme`, not the column `work.canonical_scheme_id`;
+- `segment_locator` belongs to a versioned `segment_locator_set` per revision and scheme, and carries `set_id`, `revision_id` and `sort_key`.
+
+`scheme_level` is named `reference_scheme_level`. These are implementation defaults, with their reasons, in [M07BC_DESIGN_VERIFICATION §4](../M07BC_DESIGN_VERIFICATION.md#4-implementation-defaults).
+
 ## 1. Approved constraints
 
 A summary only: each row is a short reminder, and the linked record is canonical, with its full wording, qualifications and rationale ([ARCHITECTURE_DECISIONS](ARCHITECTURE_DECISIONS.md) for architectural decisions, [DECISIONS](../DECISIONS.md) for the others). The sections below explain how this design applies them.

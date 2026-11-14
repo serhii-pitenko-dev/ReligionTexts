@@ -25,4 +25,5 @@
   <data name="Shell.Traditions.Unavailable" xml:space="preserve"><value>Не удалось загрузить традиции.</value></data>
   <data name="Shell.Navigation.Expand" xml:space="preserve"><value>Развернуть навигацию</value></data>
   <data name="Shell.Navigation.Collapse" xml:space="preserve"><value>Свернуть навигацию</value></data>
+  <data name="Shell.Collections" xml:space="preserve"><value>Собрания</value></data>
 </root>
