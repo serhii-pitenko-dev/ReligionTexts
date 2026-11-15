@@ -23,6 +23,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<UsageVerdict> UsageVerdicts => Set<UsageVerdict>();
 
+    public DbSet<BibliographicReference> BibliographicReferences => Set<BibliographicReference>();
+
     public DbSet<Work> Works => Set<Work>();
 
     public DbSet<Tradition> Traditions => Set<Tradition>();
@@ -37,11 +39,16 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<WorkCanonicalScheme> WorkCanonicalSchemes => Set<WorkCanonicalScheme>();
 
+    public DbSet<DatingHypothesis> DatingHypotheses => Set<DatingHypothesis>();
+    public DbSet<EditorialText> EditorialTexts => Set<EditorialText>();
+
     public DbSet<SegmentLocatorSet> SegmentLocatorSets => Set<SegmentLocatorSet>();
 
     public DbSet<SegmentLocator> SegmentLocators => Set<SegmentLocator>();
 
     public DbSet<Publication> Publications => Set<Publication>();
+
+    public DbSet<PublicationDateClaim> PublicationDateClaims => Set<PublicationDateClaim>();
 
     public DbSet<TextVersion> TextVersions => Set<TextVersion>();
 

@@ -1,6 +1,6 @@
 # M07 progress — Database foundation
 
-**Created:** 2026-11-09 (Bridge run 20261109-004, task 001) · **Updated:** 2026-11-10 (task 002, correction R1; task 003, owner acceptance and deployment plan); 2026-11-12 (run 20261110-001, task 002, local deployment); 2026-11-13 (run 20261112-001, task 001: blocks M07-B and M07-C, and the publication correction; run 20261113-001, task 001: continuation after that run was superseded; run 20261113-002, task 001: the owner's acceptance of M07-B and M07-C and their local rollout) · Related: [Roadmap M07](ROADMAP.md#m07--database-foundation--p1) · [Status](STATUS.md) · [backend/README](../backend/README.md#catalogue-traditions-and-work-associations-m07-a) · [frontend/README](../frontend/README.md)
+**Created:** 2026-11-09 (Bridge run 20261109-004, task 001) · **Updated:** 2026-11-10 (task 002, correction R1; task 003, owner acceptance and deployment plan); 2026-11-12 (run 20261110-001, task 002, local deployment); 2026-11-13 (run 20261112-001, task 001: blocks M07-B and M07-C, and the publication correction; run 20261113-001, task 001: continuation after that run was superseded; run 20261113-002, task 001: the owner's acceptance of M07-B and M07-C and their local rollout); 2026-11-14 (run 20261114-001, task 001: block M07-D, §8); 2026-11-14 (run 20261114-002, task 001: block M07-E, §9); 2026-11-14 (run 20261114-003, task 001: block M07-F, §10, and the scope correction in §5); 2026-11-14 (run 20261114-004, task 001: final integrated verification, §11); 2026-11-15 (run 20261115-001, task 001: the remaining M07 work and the owner packet, §12); 2026-11-15 (run 20261115-002, task 001: the owner's acceptance and the approved descriptions, §13); 2026-11-15 (run 20261115-003, task 001: the release, §14) · Related: [Roadmap M07](ROADMAP.md#m07--database-foundation--p1) · [Status](STATUS.md) · [backend/README](../backend/README.md#catalogue-traditions-and-work-associations-m07-a) · [frontend/README](../frontend/README.md)
 
 This is the worker's record of M07's blocks: what each one built, how it was checked, and what remains. It accepts nothing and makes no decision. The current state of M07 is in [STATUS](STATUS.md).
 
@@ -315,6 +315,10 @@ M07-A does not complete M07. Still to do, each only when separately approved:
 
 *Later on 2026-11-13 (run 20261113-002):* M07-B and M07-C were independently reviewed, accepted by the owner and deployed to the local stack (§7). Their migrations were applied on top of `CatalogueTraditions` on the live database. They are not committed. M07 is still not complete: classification schemes, bibliography, datings, approved descriptions and the remaining DOMAIN_MODEL §5.8 tables remain, and M07-D onward are not started.
 
+*2026-11-14:* bibliography and citations (M07-D, §8) and work dating hypotheses (M07-E, §9) are implemented and verified in isolation, not accepted or deployed; M07-D was independently reviewed without blocking findings. Dating of collections, witnesses and publications, classification schemes, the remaining §5.8 tables and the editorial descriptions (M07-F) remain.
+
+*Correction of 2026-11-14 (run 20261114-003):* the note above overstated what remains. DOMAIN_MODEL §5.8 (D-093) gives M07 `DatingHypothesis` for works only; witnesses and hands are M08, and PERSISTENCE_DESIGN gives `dating_hypothesis` "M07–M08". "Classification schemes" entered this list from the M07-A goal's exclusion list (§1); neither ROADMAP M07's scope nor §5.8 names them, and classification is M12. The M07 tables §5.8 lists all exist in the working tree with M07-D and M07-E. The editorial descriptions (M07-F) are built (§10), but no wording is approved. The facts for M07's final verification, including the tables PERSISTENCE_DESIGN marks "M07" beyond §5.8 and acceptance 3, are in [M07F_DESIGN_VERIFICATION §6](M07F_DESIGN_VERIFICATION.md#6-limits-and-what-remains); the owner decides M07's acceptance.
+
 - tradition descriptions approved by the owner, seeded with *editorial* markers (acceptance 4, LIB-19);
 - collections, classification schemes, bibliography and datings;
 - references and the remaining DOMAIN_MODEL §5.8 tables, with the M03 sample records (acceptance 3);
@@ -466,3 +470,227 @@ The running API image is sha256:43f8ce6e0a44b7fc025b6cbb9d8d04299aeece59cef58eed
 The owner authorized commit and push on 2026-11-13 after the independent rollout review. Historical pending-publication wording above records the state before this closeout. M07 as a whole remains incomplete; M07-D onward have not started.
 
 The independent live browser rerun also passed 241/241 checks in en/uk/ru at desktop/light and narrow/dark layouts. No unexpected browser errors were reported. The publication commit contains the reviewed B/C implementation and this closeout record; ignored evidence, backups and local settings are excluded.
+
+## 8. Block M07-D: implemented and verified in isolation (2026-11-14)
+
+**Approved scope.** The owner-approved goal of Bridge run 20261114-001 (2026-11-14) covers M07-D: bibliographic records and citations to specific places in them, curated loading, read APIs, isolated verification and documentation, ready for independent review. It excludes M07-E/F, a universal claim engine, canon or classification systems, search, new UI, source acquisition and any live change. The goal records that M07-A/B/C are accepted, deployed and published, with `main` = `origin/main` = `8d33e2d4`.
+
+**State on 2026-11-14:** implemented in the working tree and verified in isolated Compose projects. Not reviewed, not accepted, not deployed, not committed; this run does not authorize deployment, commit or push. The live stack still runs the M07-B/C image, and its database was only read: the final read-only comparison equals the run's baseline. M07 is not complete: M07-E, M07-F and the full acceptance remain.
+
+**What was built.**
+
+| Part | Change |
+|---|---|
+| Model | `BibliographicReference` (verbatim metadata, ordered authors and links, DOI, verification level V, VA or RS with check date and basis, decision reference) and the `Citation` value object (reference, verbatim locator, optional quotation of at most 300 characters), in the Sources area |
+| Migration | `20261114152458_BibliographicReferences`: `bibliographic_reference`, `bibliographic_reference_author`, `bibliographic_reference_link`; additive only |
+| Citations | `CitationMapping.OwnsCitations` maps an owner's citations to its own table (reference foreign key `RESTRICT`); no owner exists yet, so no citation table is migrated. `CitationValues` resolves curated citations and builds their read contract |
+| Command | `bibliography record` with `Curation/Sources/bibliography.json`: five references from the M02 research, all V. It never overwrites a recorded reference or changes its level |
+| API | `GET /api/bibliography`, `GET /api/bibliography/{key}`; read-only, no rights fields |
+
+**Checks, in short.**
+- Build: 0 warnings, 0 errors; five projects; no package changed; no pending model changes.
+- The migration applies on an empty database and on a restored copy of the live M07-B/C database; the original tables' fingerprints and catalogue rows stay identical.
+- The M07-B/C API keeps working on the upgraded database (smoke 66/66). The candidate passed smoke 66/66 without `-Import`, API checks 30/30 and 70/70, and the browser 241/241; existing endpoints answer byte-identically.
+- 32 refusal fixtures left the database identical, including every level change (V→RS, RS→V, VA→V) and Unicode normalization differences. Concurrent runs were serialized by the lock.
+- A verification-only citation owner passed 38/38: research locators and quotations stored byte for byte, missing references refused, a cited reference cannot be deleted, saves are all or nothing.
+- Two harness expectations were wrong, not the code: the title language `english` is a well-formed tag under the existing syntax-only rule, and `ON DELETE RESTRICT` reports SQLSTATE 23001. The first runs are kept.
+
+The design, the implementation defaults, every result and the limits are in [M07D_DESIGN_VERIFICATION](M07D_DESIGN_VERIFICATION.md). The evidence is in `data/verification/20261114-001/` (gitignored).
+
+**Not done.** No deployment, live migration, record, import, rights change, live tag change, staging, commit, push or cleanup. The candidate image `religiontexts-api:verify-m07d-20261114` (`sha256:9cac3b60…`) and the five stopped isolated projects with their volumes are kept.
+
+## Independent review of M07-D (2026-11-14)
+
+The coordinator's independent review of block M07-D (run 20261114-001) found no blocking findings and called the working tree a suitable foundation for M07-E. It is not an acceptance, a deployment or a publication. It required a deterministic persisted citation order in the first real owner, and that the verification of bibliographic metadata stay distinct from the verification and display eligibility of date claims. Both are met by §9.
+
+## 9. Block M07-E: implemented and verified in isolation (2026-11-14)
+
+**Approved scope.** The owner-approved goal of Bridge run 20261114-002 (2026-11-14) covers M07-E: historical dates and work dating hypotheses with bibliographic evidence, on the reviewed, uncommitted M07-D working tree, with isolated verification and documentation.
+
+**State on 2026-11-14:** implemented in the working tree and verified in isolated Compose projects. Not reviewed, not accepted, not deployed, not committed; this run does not authorize deployment, commit or push. The live stack still runs the M07-B/C image, and it was only read.
+
+**What was built.**
+
+| Part | Change |
+|---|---|
+| Model | `HistoricalDate` (kind point, range, terminus post quem, terminus ante quem or unknown; astronomical years; precision; circa; the source's verbatim expression) with the BCE/CE rule (1 BCE = 0, no year 0). `DateClaim` (event, date, claim type, basis, status with its own citations, its own verification level, check date and basis, ordered citations) and the `DatingHypothesis` aggregate, for works only and only for composition and textual formation |
+| Citations | `Citation` gained a stored `Position`; `CitationMapping.OwnsCitations` maps it (from 1, unique per owner) and accepts owned-type owners. `Citation.Create` is unchanged |
+| Migration | `20261114174132_WorkDatingHypotheses`: `dating_hypothesis`, `dating_citation`, `dating_status_citation`; additive only |
+| Command | `dating record` with `Curation/Library/datings.json`, lock `dating`. The production record is empty: the research gives John's composition only at level RS from search results, without a recorded reference to cite. It never overwrites a recorded hypothesis or changes its status or level |
+| API | `GET /api/works/{key}/dates`, `GET /api/dating-hypotheses/{key}`; only V and VA claims, filtered in the database query; no list route |
+
+**Checks, in short.**
+- Build: 0 warnings, 0 errors; five projects; no package changed; no pending model changes.
+- The migration applies on an empty database and on a restored copy of the live M07-B/C database after M07-D; only `WorkDatingHypotheses` is added, and the existing tables, rows and catalogue stay identical.
+- The M07-D API keeps working on the M07-E database (smoke 66/66, bibliography 30/30). The candidate passed smoke 66/66 without `-Import`, bibliography 30/30, the browser 241/241, and 42 existing endpoint responses were byte-identical to the M07-D API's. John answers `undated: true`.
+- 54 refusal fixtures (year 0, malformed years, date shapes, bounds, events, status evidence, levels, check dates, strict format) and 10 conflicts with recorded hypotheses (status, RS→V, V→RS, citation order, locator, quotation, Unicode normalization, check date, status citations) left the database identical.
+- With 11 synthetic hypotheses (V, VA and one RS, competing claims for the same event, every kind and precision, BCE, across the era, 1 BCE and 1 CE): the dates API passed 75/75 before and after an API restart, the RS claim was never served, citations came back in stored order and byte for byte; a repeat and a subset file wrote nothing.
+- Concurrent runs were refused by the lock with nothing written; serial reruns completed. Of 52 direct database statements in one rolled-back transaction, 41 were refused by the expected check, foreign key, unique index or NOT NULL rule and 11 valid controls were accepted.
+- One run of the dates checks failed 42/46 because the check script read a property name that `/api/works` does not have; after correcting the script, the same stack passed 46/46. The first run is kept.
+
+The design, the implementation defaults, every result and the limits are in [M07E_DESIGN_VERIFICATION](M07E_DESIGN_VERIFICATION.md). The evidence is in `data/verification/20261114-002/` (gitignored).
+
+**Not done.** No deployment, live migration, record, import, rights change, live tag change, staging, commit, push or cleanup. No production dating. The candidate image `religiontexts-api:verify-m07e-20261114` (`sha256:8888ad9a…`) and the three stopped isolated projects with their volumes are kept. Still open for dating: collections, witnesses and hands (M08), translations of ancient versions, publications, persons, EDTF and the timeline UI. M07-F and the full M07 acceptance remain.
+
+## Independent review of M07-E (2026-11-14)
+
+The coordinator's independent review of block M07-E (run 20261114-002, REVIEW-001) found no blocking findings in the inspected code; it reports a build with 0 warnings and 0 errors, the dates API 80/80, smoke 66/66 and unchanged live fingerprints. It is not an acceptance, a deployment or a publication.
+
+## 10. Block M07-F: implemented and verified in isolation (2026-11-14)
+
+**Approved scope.** The owner-approved goal of Bridge run 20261114-003 (2026-11-14): implement the M07-F editorial tradition descriptions foundation and prepare descriptions for owner review, strictly within M07. The owner "approved implementation, NOT wording"; final M07 acceptance stays with the owner.
+
+**State on 2026-11-14:** implemented in the working tree on top of the uncommitted M07-D/E tree and verified in isolated Compose projects. Not reviewed, not accepted, not deployed, not committed. **No editorial text is approved:** the production record holds six drafts, and their review is prepared in [M07F_REVIEW_PACKET](M07F_REVIEW_PACKET.md). The live stack still runs the M07-B/C image, and it was only read.
+
+**What was built.**
+
+| Part | Change |
+|---|---|
+| Model | `EditorialText` (tradition, language, revision, verbatim body with paragraphs, basis, AI flag, origin *editorial*, ordered citations, state *draft* or *reviewed*, review evidence: reviewer, review date, approval reference distinct from the curation reference). A draft becomes reviewed only with byte-identical content; nothing recorded is rewritten |
+| Migration | `20261114191452_TraditionEditorialTexts`: `editorial_text`, `editorial_text_citation`; additive only. A check ties the review columns to the state |
+| Command | `editorial record` with `Curation/Library/editorial-texts.json`, lock `editorial`. The production record holds the six M05 introductions (Christianity and Buddhism in en, uk and ru) as AI-assisted drafts with basis D-059 and no citation |
+| API | `GET /api/traditions/{key}/description`: only reviewed texts, filtered in the database query; the latest revision in the requested language, else English, else the first by tag, with the actual language and `isFallback`; no list route |
+| UI | The tradition page shows a reviewed description with its review, approval, AI note, language badge and sources; otherwise the existing draft introduction with its draft label. The home page is unchanged |
+
+**Checks, in short.**
+- Build: 0 warnings, 0 errors; five projects; no package changed; no pending model changes.
+- The migration applies on an empty database and on a restored copy of the live M07-B/C database upgraded through M07-D and M07-E; only `TraditionEditorialTexts` is added, and the existing tables, rows and catalogue stay identical.
+- The M07-E API keeps working on the M07-F database (smoke 66/66, bibliography 30/30, dates 46/46). The candidate passed smoke 66/66 without `-Import`, bibliography 30/30, dates 46/46, descriptions 53/53 (no reviewed text, so none is served), the browser 241/241, the tradition pages 31/31 (drafts labelled as drafts in en, uk and ru), and 45 existing endpoint responses were byte-identical to the M07-E API's.
+- 36 refusal fixtures and 12 conflicts left the database identical. With synthetic reviewed texts and drafts in an isolated database only, the API passed 61/61 before and after the draft-to-reviewed transition and after an API restart (latest reviewed revision chosen, newer drafts never served, honest fallback, citations in order and byte for byte), and the browser 61/61. Concurrent runs were refused by the lock; of 36 direct database statements, 30 were refused by the expected rule and 6 valid controls accepted.
+- Two harness runs failed and are kept: the first fresh attempt could not create a network (Docker's address pools were exhausted by retained stacks; the projects now get their own subnets), and the first tradition-page check read the app bar's header (31/31 after the fix).
+
+The design, the implementation defaults, every result, the M07 scope facts and the limits are in [M07F_DESIGN_VERIFICATION](M07F_DESIGN_VERIFICATION.md). The evidence is in `data/verification/20261114-003/` (gitignored).
+
+**Not done.** No approval of any wording, deployment, live migration, record, import, rights change, live tag change, staging, commit, push or cleanup. The candidate image `religiontexts-api:verify-m07f-20261114` (`sha256:dff94839…`) and the three stopped isolated projects with their volumes and networks are kept. The owner's decisions on the drafts ([M07F_REVIEW_PACKET §1](M07F_REVIEW_PACKET.md#1-what-is-asked-of-the-owner)), M07's final integrated verification and the owner's M07 acceptance remain.
+
+## Independent review of M07-F (2026-11-14)
+
+The independent reviewer found no blocking findings in the inspected domain, command, mapping, API and UI of M07-F (review of run 20261114-003, REVIEW-001). It listed four limitations for the final M07 review: the drafts describe the collection scope and are unapproved; the home page keeps a separately labelled draft; a failed description request falls back to the labelled draft; and the command enforces unique positive revisions but not the documented "higher than the current" rule. That review is not an acceptance.
+
+## 11. Final integrated M07 verification (run 20261114-004, 2026-11-14)
+
+**Scope.** The coordinator's "M07-G": final integrated verification and the owner's acceptance packet, not a feature phase. The owner reserves M07's acceptance and any wording approval.
+
+**Result: ready for the owner's review; M07 is not accepted or complete** ([M07_ACCEPTANCE_REPORT](M07_ACCEPTANCE_REPORT.md)).
+- Acceptance 1 (migrations on an empty database and on the previous version) and 2 (`pg_trgm`, `btree_gist` available, not installed) pass.
+- Acceptance 4 (provenance or *editorial* markers) passes technically: 19 marker checks over 18 tables, none missing. The owner-approved descriptions of M07's scope are a separate obligation and pending: the six drafts are unapproved.
+- Acceptance 3 has one gap: the M03 sample date of the Synodal translation (1876, RS, "stored, not displayed") cannot be stored, because no table holds publication dates. Every other slice sample record that DOMAIN_MODEL §5.8 places in M07 is stored; the later-phase samples are listed with their basis.
+
+**Correction.** The documented rule "a new wording is a new key with a higher revision" was not enforced, while the read query serves the highest reviewed revision. `editorial record` now refuses a new key whose revision is not higher than the recorded texts of its tradition and language. New candidate: `religiontexts-api:verify-m07g-20261114` (`sha256:6e9b97c6de8d9f05ffb488b2dc3e58e906b0242458599816723274688260cba9`); the F image is kept.
+
+**Verification** (isolated projects `rtm07g-*`, subnets 10.207.81–84.0/24):
+- A read-only dump of live B/C was restored and verified. One `migrate` with the candidate applied the D, E and F migrations while the B/C API served. The B/C API kept working on the migrated and on the curated database (smoke 66/66; its 33 existing responses byte-identical).
+- Curation in order (bibliography, dating, editorial) and every verb repeated `Unchanged`. The candidate API: smoke 66/66, bibliography 30/30, dates 46/46, description 53/53, browser 241/241, tradition pages 31/31. The schema equals run 003's stepwise upgrade and the empty-database path; the original data is unchanged.
+- Empty database: 7 migrations, description 53/53, dates 21/21, bibliography 30/30.
+- Run 003's fixture suite on the candidate: all results as in run 003 (refusals 36/36, conflicts 12/12, API 61/61, browser 61/61, SQL rules identical). New revision-rule fixtures pass, and the F image reproduces the defect.
+- Two harness errors are kept and explained in the report (a wrong dataset key in the first sample query; a French request the API refuses).
+
+**Prepared, not executed.** A combined D/E/F rollout runbook ([M07DEF_ROLLOUT_RUNBOOK](M07DEF_ROLLOUT_RUNBOOK.md)) with its expected deltas and recovery boundaries. The evidence is in `data/verification/20261114-004/` (gitignored).
+
+**Not done.** No acceptance, wording approval, deployment, live migration or record, live restart or tag change, staging, commit, push, M08 work or cleanup. The live stack was only read and is unchanged.
+
+## 12. M07 remaining work and owner packet (run 20261115-001, 2026-11-15)
+
+**Scope.** The owner-approved goal: finish all remaining M07 implementation and verification work and prepare a concrete final owner approval packet. Strictly M07; the owner reserves every wording, M07's acceptance, the rollout and publication.
+
+**Result: ready for the owner's review; M07 is not accepted or complete** ([M07_ACCEPTANCE_REPORT](M07_ACCEPTANCE_REPORT.md)). Acceptance 1, 2 and 3 pass; 4 passes technically; no M07 technical gap is known to remain. The owner-approved descriptions of M07's scope are pending: the six drafts are unapproved.
+
+**Built.**
+- **Publication date claims** (acceptance 3): `PublicationDateClaim` with a `DateClaim` and evidence as citations and/or `SourceMetadataEvidence`; command `dating publications` with its own curated record and lock; migration `20261115114934_PublicationDateClaims` (four tables). The one production claim is the Synodal translation date, 1876, **RS**, with the eBible catalogue's `swordName` `russyn1876eb` as evidence. No read route: it is stored and never displayed. The work datings' "at least one citation" rule moved unchanged to `DatingHypothesis`. Defaults PD1–PD11 ([report §3.1](M07_ACCEPTANCE_REPORT.md#31-publication-date-claims-implementation-defaults-pd1pd11)).
+- **Editorial UI states** (run 004's §5.2): one component, `TraditionIntroduction`, on the home cards and the tradition page shows a loading placeholder, a reviewed description, the labelled draft only when the API says none is reviewed, or an error with *Retry* (never the draft) when the request fails. Defaults UI1–UI5 ([report §5.2](M07_ACCEPTANCE_REPORT.md#52-home-page-and-request-failure-resolved)).
+- New candidate `religiontexts-api:verify-m07h-20261115` (`sha256:dfab91a5…f408`).
+
+**Verification** (isolated projects `rtm07h-*`, subnets 10.207.91–96.0/24 except 93):
+- A read-only dump of live B/C was restored and verified; one `migrate` applied the four D/E/F and publication date migrations while the B/C API served (smoke 66/66, existing responses identical). Curation in order: bibliography, dating, dating publications, editorial; every verb repeated `Unchanged`.
+- The candidate API: smoke 66/66, bibliography 30/30, dates 46/46, description 53/53; its 45 responses byte-identical to run 004's; the publication date in none of them. Browser 241/241, introductions 202/202 (with provoked failures). Content of the curated records equal to the files.
+- Empty database: 8 migrations; `dating publications` refuses without the publication and writes nothing.
+- Publication date fixtures (synthetic): 42 refusals, 5 claims recorded and repeated, 9 conflicts (among them RS → V and RS → VA) refused, concurrency, 32 SQL rule statements. Run 002's work dating suite on H: refusals and conflicts byte-identical to run 002.
+- Editorial UI with synthetic reviewed texts, including the as-is path: reviewed texts shown on both pages, a newer draft never shown, no draft key served.
+- The live stack was only read; its identity, data, schema and source store equal the run's baseline at the end.
+
+**Prepared, not executed.** The rollout runbook, updated for candidate H ([M07DEF_ROLLOUT_RUNBOOK](M07DEF_ROLLOUT_RUNBOOK.md)), and the owner's Russian packet with the six texts and the exact decisions asked for (`data/verification/20261115-001/M07_OWNER_PACKET_RU.md`). The evidence is in `data/verification/20261115-001/` (gitignored).
+
+**Not done.** No acceptance, wording approval, level change, deployment, live migration or record, live restart, staging, commit, push, package change, M08 work or cleanup. Known and recorded: a cosmetic repetition in some refusal messages of `dating publications` (report §5.4).
+
+## 13. Owner acceptance and approved descriptions (run 20261115-002, 2026-11-15)
+
+**Scope.** The owner-approved goal: record the owner's explicit acceptance of M07 and approval of the six existing r1 descriptions, then prepare and verify the release candidate with the approved content. No change of wording, no deployment, live write, commit, push, M08 work or cleanup.
+
+**The owner's decision** ([D-104](DECISIONS.md#d-104)). After viewing the final candidate H in the preview at `http://localhost:18552`, the owner wrote on 2026-11-15: «Окей, я всё подтверждаю и утверждаю, что дальше?». The coordinator had proposed «Утверждаю M07 и все шесть описаний r1».
+- **M07 is accepted.**
+- **The six r1 descriptions are approved as written**, in en, uk and ru.
+- **Not approved:** the optional r2 suggestions of run 20261115-001's owner packet.
+- **Kind of review:** the owner's own review; it is not a separate professional or native-speaker review.
+
+**Recorded.**
+- **DECISIONS:** D-104 (source OA-M07), with the quoted statement. The register now indexes 104 D-IDs, 67 of them full records.
+- **Curated file:** `editorial-texts.json`: each of the six texts is now `Reviewed`, with reviewer "Serhii (project owner)", review date 2026-11-15 and approval reference "D-104 (docs/DECISIONS.md): the owner's approval of 2026-11-15". The change was made by a script that refuses any other input. Each body is byte-identical to the draft, to its UI resource and to the review packet (43/43 checks); the key, basis, AI flag, citations and curation reference are unchanged.
+- **Documents:** STATUS, ROADMAP, M07_ACCEPTANCE_REPORT (status, scope row, §4.1, §6), M07F_REVIEW_PACKET (dated notes), M07DEF_ROLLOUT_RUNBOOK (candidate I), and the backend and frontend READMEs (dated notes, written before the image build).
+
+**Candidate.** `religiontexts-api:verify-m07i-20261115` (`sha256:e2443647…098b`).
+- Only this tag was added; earlier tags are unchanged.
+- The build inputs equal H's except the curated file and the two READMEs.
+- In `/app`, only the curated file and the static web assets manifest's `Last-Modified` values differ from H, so H's evidence for unchanged code is reused explicitly ([report §4.1](M07_ACCEPTANCE_REPORT.md#41-approved-descriptions-candidate-i-run-20261115-002)).
+- `dotnet build -c Release` 0/0; no pending model changes.
+
+**Verification** (isolated projects `rtm07i-upgrade` and `rtm07i-review`, subnets 10.207.101–102.0/24, ports 18561–18562):
+- **Upgrade of a live copy** (run 001's read-only dump reused after checking that live is unchanged):
+  - one `migrate` with the same result as run 001;
+  - curation in order, with editorial recording the six texts directly as reviewed, and every repeat `Unchanged`;
+  - content including the review evidence equal to the files;
+  - B/C API on the curated database unchanged;
+  - candidate I: smoke 66/66, bibliography 30/30, dates 46/46, descriptions 61/61; the 45 endpoint responses are byte-identical to H's; the RS publication date appears in no response.
+- **Browser:** journeys 241/241; introductions 280/280. The six approved texts are shown as reviewed on the home cards and the tradition pages in en, uk and ru, with no draft label. Nine provoked failures show the error state, and *Retry* restores the reviewed text.
+- **Draft → Reviewed on the production texts** (run 001's curated database, the preview's state): only `state`, `reviewer`, `reviewed_on`, `approval_reference` and `review_recorded_at` change; IDs, bodies and record times are unchanged. The repeat is `Unchanged`. H's draft file is refused against the reviewed rows, with nothing written. Introductions 115/115.
+- **Original data:** 879 segments and locators, fingerprints equal to live.
+- **Live and the owner's preview** were only read. Their identity, snapshots and public answers are identical at the start and the end.
+
+**Prepared, not executed.** The rollout runbook for candidate I ([M07DEF_ROLLOUT_RUNBOOK](M07DEF_ROLLOUT_RUNBOOK.md)). The evidence is in `data/verification/20261115-002/` (gitignored), with `checkpoints.md` and `task001-report.md`. Run 20261115-001's evidence, including its owner packet, is unchanged.
+
+**Not done.** No rollout, deployment, live write, restart or tag change of existing tags, staging, commit, push, package change, import, rights change, M08 work or cleanup. The cosmetic refusal-message repetition of `dating publications` is still in the code (report §5.4). The approval reference is shown verbatim in English also in the uk and ru UI (report §4.1).
+
+## 14. Release: local rollout, commit and push (run 20261115-003, 2026-11-15)
+
+**Authorization.** On 2026-11-15 the owner wrote «Всё, отлично. Завершаем 07, выпускай, делай commit push и после этого переходим к M08.». This is the owner's release authorization, recorded as [D-105](DECISIONS.md#d-105) (source OR-M07).
+- **What it authorizes:** the runbook with candidate I, then commit and push.
+- **What it does not authorize:** a live database restore, recreating or restarting PostgreSQL, deletion, force push, or M08 work.
+- D-104 stays the approval of M07 and of the six descriptions.
+
+**Execution.** The blocks were adapted from the executed B/C blocks and frozen by hash. The block runner refuses to run if any of them changes. Every block ended with exit code 0, and no recovery block was needed. Record: [M07DEF_ROLLOUT_RUNBOOK §8](M07DEF_ROLLOUT_RUNBOOK.md#8-execution-record-2026-11-15-bridge-run-20261115-003). Evidence (gitignored): `data/verification/20261115-003/` and `backups/m07def-deployment/attempt-20261115t180041z/`.
+- **Pre-flight** (read-only), against the runbook's pins and run 002's baseline:
+  - the candidate's ID, creation time, 292 build inputs and 8 curated files;
+  - exactly four pending migrations;
+  - state `PRE` and the live snapshots;
+  - the 33 B/C answers;
+  - HEAD = remote `main` = `8d33e2d`.
+- **Backup:** 151,650 bytes, SHA-256 `767c8419…481c`, 28 tables. Live was unchanged during the dump.
+- **Isolated rehearsal** (`rtm07def-rh-20261115t180041z`, port 18572, subnet 10.207.112.0/24, so that the retained networks would not exhaust the default address pools):
+  - restore = live;
+  - the full rollout with the results of run 002, and the B/C API on the curated copy;
+  - candidate checks 66/30/46/61, browser 241 and 280;
+  - an API-only rollback to B/C, 66/66.
+- **Live:**
+  - tags: rollback `rollback-m07bc-20261115` and release `m07def-20261115` added; `local` → I;
+  - exactly the four migrations, schema +390/−0 (equal to the rehearsal);
+  - curation: bibliography `Recorded` [5], dating `Unchanged`, publications `Recorded` [1, RS], editorial `Recorded` [the six r1 keys, reviewed];
+  - only `api` recreated, with readiness unavailable for at most 2.54 s. PostgreSQL's container, volume, start time and version are unchanged.
+- **Live checks:**
+  - smoke 66/66, bibliography 30/30, dates 46/46, descriptions 61/61;
+  - 33 existing answers byte-identical, and the 45 answers equal to the rehearsal's;
+  - the publication date in none of 53 responses;
+  - journeys 241/241; introductions 280/280, with the approved r1 shown as reviewed in en, uk and ru;
+  - content 11/11 and 2/2; original fingerprints and the source store unchanged; 0 warnings or errors in the API log.
+- **The owner's preview** (`rtm07h-upgrade`, 18552) is unchanged and still running.
+
+**Publication.** The reviewed M07 changes were committed and pushed to `origin/main` normally. The commit hash is in the run's report and in [M08_HANDOFF](M08_HANDOFF.md). The deployed image was built before the commit, from the reviewed working tree, and its 292 build inputs are equal to the committed files in content: 262 of the 292 byte for byte, and 30 apart from line endings, which Git normalizes on commit (CRLF in the working tree, LF in the commit, as for files committed in earlier releases). So it matches the commit, but it was not rebuilt from it.
+
+**Not done.** No database restore, no PostgreSQL restart, no deletion or cleanup, no new package or feature, and no source text or rights change. The isolated rehearsal stack is stopped and kept. No M08 work: [M08_HANDOFF](M08_HANDOFF.md) prepares its discussion.
+
+**Kept limits:**
+- NU1903 (`Microsoft.AspNetCore.Components.WebAssembly.Server` 10.0.13);
+- the cosmetic repetition in some `dating publications` refusal messages;
+- the approval reference shown verbatim in English in the uk and ru UI;
+- no native-speaker review of uk and ru;
+- `Down` migrations not run.
+
+The README notes of the backend and frontend keep their dated wording (for example "not deployed" as of 2026-11-15, run 20261115-002). They were left unchanged so that every build input of the deployed image equals the committed file. The current state is in [STATUS](STATUS.md).

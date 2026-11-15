@@ -1,0 +1,53 @@
+@* A reviewed editorial text (M07-F; D-051, LIB-19): project-authored and approved, never styled like a primary text. It
+   always says that it is editorial, when it was reviewed and under which approval, whether AI assisted, its actual
+   language when that is not the UI language (L10N-09), and its sources in their recorded order. The API serves only
+   reviewed texts; this component is never given a draft. *@
+
+@inject IStringLocalizer<TraditionText> T
+
+@foreach (var paragraph in Text.Body.Split('\n'))
+{
+    <MudText Typo="Typo.body1" Class="rt-tradition-intro mt-3" lang="@Text.Language">@paragraph</MudText>
+}
+<div class="rt-work-entry mt-2">
+    @if (Text.Language != Preferences.CurrentCulture)
+    {
+        <div class="mb-1"><LanguageBadge Tag="@Text.Language" /></div>
+    }
+    <MudText Typo="Typo.caption" Class="rt-meta rt-editorial-label">
+        <MudIcon Icon="@Icons.Material.Outlined.FactCheck" Size="Size.Small" aria-hidden="true" />
+        <span>@T["Editorial.Reviewed", ReviewedOn]</span>
+    </MudText>
+    <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.Approval", Text.Review.ApprovalReference]</MudText>
+    @if (Text.AiAssisted)
+    {
+        <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.AiAssisted"]</MudText>
+    }
+    @if (Text.Citations.Count > 0)
+    {
+        <MudText Typo="Typo.caption" Class="rt-meta d-block mt-1">@T["Editorial.Sources"]</MudText>
+        <ol class="rt-meta">
+            @foreach (var citation in Text.Citations)
+            {
+                var reference = citation.Reference;
+                <li>
+                    @if (reference.Authors.Count > 0)
+                    {
+                        <span>@string.Join("; ", reference.Authors), </span>
+                    }
+                    <cite lang="@reference.TitleLanguage">@reference.Title</cite>@(reference.Year is { } year ? $" ({year})" : ""), @citation.Locator
+                </li>
+            }
+        </ol>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EditorialTextDto Text { get; set; } = null!;
+
+    // A modern date in the UI culture's format (L10N-10); the API gives it as yyyy-MM-dd.
+    private string ReviewedOn =>
+        DateOnly.TryParseExact(Text.Review.ReviewedOn, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date.ToString("d", CultureInfo.CurrentCulture)
+            : Text.Review.ReviewedOn;
+}

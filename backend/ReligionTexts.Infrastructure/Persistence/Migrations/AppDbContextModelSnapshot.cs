@@ -99,6 +99,71 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Corpus.PublicationDateClaim", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Event")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("event");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("key");
+
+                    b.Property<Guid>("PublicationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("publication_id");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_publication_date_claim");
+
+                    b.HasIndex("Key")
+                        .IsUnique()
+                        .HasDatabaseName("ix_publication_date_claim_key");
+
+                    b.HasIndex("PublicationId")
+                        .HasDatabaseName("ix_publication_date_claim_publication_id");
+
+                    b.ToTable("publication_date_claim", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_publication_date_claim_basis", "basis IN ('palaeographic', 'radiocarbon', 'colophon', 'internal_evidence', 'citation_by_later_authors', 'catalogue_statement', 'traditional_account', 'other')");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_claim_type", "claim_type IN ('traditional', 'scholarly', 'catalogue', 'bibliographic')");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_date_kind", "date_kind IN ('point', 'range', 'terminus_post_quem', 'terminus_ante_quem', 'unknown')");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_date_shape", "CASE date_kind WHEN 'point' THEN earliest_year IS NOT NULL AND latest_year IS NOT NULL AND precision IS NOT NULL AND (latest_year - earliest_year + 1) = CASE precision WHEN 'year' THEN 1 WHEN 'decade' THEN 10 WHEN 'century' THEN 100 WHEN 'millennium' THEN 1000 END WHEN 'range' THEN earliest_year IS NOT NULL AND latest_year IS NOT NULL AND precision IS NOT NULL AND (latest_year - earliest_year + 1) >= 2 AND (latest_year - earliest_year + 1) % CASE precision WHEN 'year' THEN 1 WHEN 'decade' THEN 10 WHEN 'century' THEN 100 WHEN 'millennium' THEN 1000 END = 0 AND (latest_year - earliest_year + 1) >= 2 * CASE precision WHEN 'year' THEN 1 WHEN 'decade' THEN 10 WHEN 'century' THEN 100 WHEN 'millennium' THEN 1000 END WHEN 'terminus_post_quem' THEN earliest_year IS NOT NULL AND latest_year IS NULL AND precision IS NOT NULL WHEN 'terminus_ante_quem' THEN earliest_year IS NULL AND latest_year IS NOT NULL AND precision IS NOT NULL WHEN 'unknown' THEN earliest_year IS NULL AND latest_year IS NULL AND precision IS NULL AND NOT circa ELSE false END");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_event", "\"event\" IN ('translation', 'publication', 'revision')");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_event_type", "(\"event\" = 'translation' AND event_type = 'translation') OR (\"event\" IN ('publication', 'revision') AND event_type = 'edition_or_digital_input')");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_precision", "precision IS NULL OR precision IN ('year', 'decade', 'century', 'millennium')");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_source_expression", "source_expression <> ''");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_status", "status IN ('unassessed', 'widely_held', 'minority_view', 'disputed')");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_verification_level", "verification_level IN ('verified', 'verified_from_archive', 'reported_not_confirmed')");
+
+                            t.HasCheckConstraint("ck_publication_date_claim_years", "(earliest_year IS NULL OR earliest_year BETWEEN -9999 AND 9999) AND (latest_year IS NULL OR latest_year BETWEEN -9999 AND 9999)");
+                        });
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Corpus.Segment", b =>
                 {
                     b.Property<long>("Id")
@@ -608,6 +673,169 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Library.DatingHypothesis", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("key");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<Guid>("WorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_dating_hypothesis");
+
+                    b.HasIndex("Key")
+                        .IsUnique()
+                        .HasDatabaseName("ix_dating_hypothesis_key");
+
+                    b.HasIndex("WorkId")
+                        .HasDatabaseName("ix_dating_hypothesis_work_id");
+
+                    b.ToTable("dating_hypothesis", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_dating_hypothesis_basis", "basis IN ('palaeographic', 'radiocarbon', 'colophon', 'internal_evidence', 'citation_by_later_authors', 'catalogue_statement', 'traditional_account', 'other')");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_claim_type", "claim_type IN ('traditional', 'scholarly', 'catalogue', 'bibliographic')");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_date_kind", "date_kind IN ('point', 'range', 'terminus_post_quem', 'terminus_ante_quem', 'unknown')");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_date_shape", "CASE date_kind WHEN 'point' THEN earliest_year IS NOT NULL AND latest_year IS NOT NULL AND precision IS NOT NULL AND (latest_year - earliest_year + 1) = CASE precision WHEN 'year' THEN 1 WHEN 'decade' THEN 10 WHEN 'century' THEN 100 WHEN 'millennium' THEN 1000 END WHEN 'range' THEN earliest_year IS NOT NULL AND latest_year IS NOT NULL AND precision IS NOT NULL AND (latest_year - earliest_year + 1) >= 2 AND (latest_year - earliest_year + 1) % CASE precision WHEN 'year' THEN 1 WHEN 'decade' THEN 10 WHEN 'century' THEN 100 WHEN 'millennium' THEN 1000 END = 0 AND (latest_year - earliest_year + 1) >= 2 * CASE precision WHEN 'year' THEN 1 WHEN 'decade' THEN 10 WHEN 'century' THEN 100 WHEN 'millennium' THEN 1000 END WHEN 'terminus_post_quem' THEN earliest_year IS NOT NULL AND latest_year IS NULL AND precision IS NOT NULL WHEN 'terminus_ante_quem' THEN earliest_year IS NULL AND latest_year IS NOT NULL AND precision IS NOT NULL WHEN 'unknown' THEN earliest_year IS NULL AND latest_year IS NULL AND precision IS NULL AND NOT circa ELSE false END");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_event_type", "event_type IN ('composition', 'textual_formation', 'witness_production', 'translation', 'edition_or_digital_input', 'canonization')");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_precision", "precision IS NULL OR precision IN ('year', 'decade', 'century', 'millennium')");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_source_expression", "source_expression <> ''");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_status", "status IN ('unassessed', 'widely_held', 'minority_view', 'disputed')");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_verification_level", "verification_level IN ('verified', 'verified_from_archive', 'reported_not_confirmed')");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_work_event", "event_type IN ('composition', 'textual_formation')");
+
+                            t.HasCheckConstraint("ck_dating_hypothesis_years", "(earliest_year IS NULL OR earliest_year BETWEEN -9999 AND 9999) AND (latest_year IS NULL OR latest_year BETWEEN -9999 AND 9999)");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.EditorialText", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("AiAssisted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("ai_assisted");
+
+                    b.Property<string>("ApprovalReference")
+                        .HasColumnType("text")
+                        .HasColumnName("approval_reference");
+
+                    b.Property<string>("Basis")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("basis");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("body");
+
+                    b.Property<string>("CurationReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("curation_reference");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("key");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("language");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("origin");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<DateTimeOffset?>("ReviewRecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("review_recorded_at");
+
+                    b.Property<DateOnly?>("ReviewedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("reviewed_on");
+
+                    b.Property<string>("Reviewer")
+                        .HasColumnType("text")
+                        .HasColumnName("reviewer");
+
+                    b.Property<int>("Revision")
+                        .HasColumnType("integer")
+                        .HasColumnName("revision");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.Property<Guid>("TraditionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tradition_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_editorial_text");
+
+                    b.HasIndex("Key")
+                        .IsUnique()
+                        .HasDatabaseName("ix_editorial_text_key");
+
+                    b.HasIndex("TraditionId", "Language", "Revision")
+                        .IsUnique()
+                        .HasDatabaseName("ix_editorial_text_tradition_id_language_revision");
+
+                    b.ToTable("editorial_text", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_editorial_text_basis", "basis <> ''");
+
+                            t.HasCheckConstraint("ck_editorial_text_body", "body <> '' AND char_length(body) <= 4000");
+
+                            t.HasCheckConstraint("ck_editorial_text_curation_reference", "curation_reference <> ''");
+
+                            t.HasCheckConstraint("ck_editorial_text_origin", "origin = 'editorial'");
+
+                            t.HasCheckConstraint("ck_editorial_text_review", "CASE state WHEN 'draft' THEN reviewer IS NULL AND reviewed_on IS NULL AND approval_reference IS NULL AND review_recorded_at IS NULL WHEN 'reviewed' THEN reviewer IS NOT NULL AND reviewer <> '' AND reviewed_on IS NOT NULL AND approval_reference IS NOT NULL AND approval_reference <> '' AND approval_reference <> curation_reference AND review_recorded_at IS NOT NULL ELSE false END");
+
+                            t.HasCheckConstraint("ck_editorial_text_revision", "revision >= 1");
+
+                            t.HasCheckConstraint("ck_editorial_text_state", "state IN ('draft', 'reviewed')");
+                        });
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Library.ReferenceScheme", b =>
                 {
                     b.Property<Guid>("Id")
@@ -806,6 +1034,96 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.ToTable("work_tradition_association", "public", t =>
                         {
                             t.HasCheckConstraint("ck_work_tradition_association_origin", "origin IN ('editorial')");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Sources.BibliographicReference", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateOnly>("CheckedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("checked_on");
+
+                    b.Property<string>("Container")
+                        .HasColumnType("text")
+                        .HasColumnName("container");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("Doi")
+                        .HasColumnType("text")
+                        .HasColumnName("doi");
+
+                    b.Property<string>("Edition")
+                        .HasColumnType("text")
+                        .HasColumnName("edition");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("key");
+
+                    b.Property<string>("PageEnd")
+                        .HasColumnType("text")
+                        .HasColumnName("page_end");
+
+                    b.Property<string>("PageStart")
+                        .HasColumnType("text")
+                        .HasColumnName("page_start");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("title");
+
+                    b.Property<string>("TitleLanguage")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("title_language");
+
+                    b.Property<string>("VerificationBasis")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("verification_basis");
+
+                    b.Property<string>("VerificationLevel")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("verification_level");
+
+                    b.Property<string>("Volume")
+                        .HasColumnType("text")
+                        .HasColumnName("volume");
+
+                    b.Property<string>("Year")
+                        .HasColumnType("text")
+                        .HasColumnName("year");
+
+                    b.HasKey("Id")
+                        .HasName("pk_bibliographic_reference");
+
+                    b.HasIndex("Key")
+                        .IsUnique()
+                        .HasDatabaseName("ix_bibliographic_reference_key");
+
+                    b.ToTable("bibliographic_reference", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_bibliographic_reference_doi", "doi IS NULL OR doi ~ '^10\\.[0-9]{4,9}(\\.[0-9]+)*/\\S+$'");
+
+                            t.HasCheckConstraint("ck_bibliographic_reference_page_end_needs_start", "page_end IS NULL OR page_start IS NOT NULL");
+
+                            t.HasCheckConstraint("ck_bibliographic_reference_verification_level", "verification_level IN ('verified', 'verified_from_archive', 'reported_not_confirmed')");
                         });
                 });
 
@@ -1173,6 +1491,319 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.Navigation("TranslationBasis");
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Corpus.PublicationDateClaim", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Corpus.Publication", null)
+                        .WithMany()
+                        .HasForeignKey("PublicationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_publication_date_claim_publication_publication_id");
+
+                    b.OwnsOne("ReligionTexts.Domain.Library.DateClaim", "Claim", b1 =>
+                        {
+                            b1.Property<Guid>("PublicationDateClaimId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("id");
+
+                            b1.Property<string>("Basis")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("basis");
+
+                            b1.Property<DateOnly>("CheckedOn")
+                                .HasColumnType("date")
+                                .HasColumnName("checked_on");
+
+                            b1.Property<string>("ClaimType")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("claim_type");
+
+                            b1.Property<string>("EventType")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("event_type");
+
+                            b1.Property<string>("Status")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("status");
+
+                            b1.Property<string>("VerificationBasis")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("verification_basis");
+
+                            b1.Property<string>("VerificationLevel")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("verification_level");
+
+                            b1.HasKey("PublicationDateClaimId");
+
+                            b1.ToTable("publication_date_claim", "public");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PublicationDateClaimId")
+                                .HasConstraintName("fk_publication_date_claim_publication_date_claim_id");
+
+                            b1.OwnsMany("ReligionTexts.Domain.Sources.Citation", "Citations", b2 =>
+                                {
+                                    b2.Property<long>("Id")
+                                        .ValueGeneratedOnAdd()
+                                        .HasColumnType("bigint")
+                                        .HasColumnName("id");
+
+                                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b2.Property<long>("Id"));
+
+                                    b2.Property<Guid>("BibliographicReferenceId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("bibliographic_reference_id");
+
+                                    b2.Property<string>("Locator")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("locator");
+
+                                    b2.Property<int>("Position")
+                                        .HasColumnType("integer")
+                                        .HasColumnName("position");
+
+                                    b2.Property<Guid>("PublicationDateClaimId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("publication_date_claim_id");
+
+                                    b2.Property<string>("Quotation")
+                                        .HasColumnType("text")
+                                        .HasColumnName("quotation");
+
+                                    b2.HasKey("Id")
+                                        .HasName("pk_publication_date_citation");
+
+                                    b2.HasIndex("BibliographicReferenceId")
+                                        .HasDatabaseName("ix_publication_date_citation_bibliographic_reference_id");
+
+                                    b2.HasIndex("PublicationDateClaimId", "Position")
+                                        .IsUnique()
+                                        .HasDatabaseName("ix_publication_date_citation_publication_date_claim_id_position");
+
+                                    b2.ToTable("publication_date_citation", "public", t =>
+                                        {
+                                            t.HasCheckConstraint("ck_publication_date_citation_locator", "locator <> ''");
+
+                                            t.HasCheckConstraint("ck_publication_date_citation_position", "position >= 1");
+
+                                            t.HasCheckConstraint("ck_publication_date_citation_quotation", "quotation IS NULL OR char_length(quotation) BETWEEN 1 AND 300");
+                                        });
+
+                                    b2.HasOne("ReligionTexts.Domain.Sources.BibliographicReference", null)
+                                        .WithMany()
+                                        .HasForeignKey("BibliographicReferenceId")
+                                        .OnDelete(DeleteBehavior.Restrict)
+                                        .IsRequired()
+                                        .HasConstraintName("fk_publication_date_citation_bibliographic_references_bibliogr");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("PublicationDateClaimId")
+                                        .HasConstraintName("fk_publication_date_citation_publication_date_claim_publicatio");
+                                });
+
+                            b1.OwnsOne("ReligionTexts.Domain.Common.HistoricalDate", "Date", b2 =>
+                                {
+                                    b2.Property<Guid>("PublicationDateClaimId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("id");
+
+                                    b2.Property<bool>("Circa")
+                                        .HasColumnType("boolean")
+                                        .HasColumnName("circa");
+
+                                    b2.Property<int?>("EarliestYear")
+                                        .HasColumnType("integer")
+                                        .HasColumnName("earliest_year");
+
+                                    b2.Property<string>("Kind")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("date_kind");
+
+                                    b2.Property<int?>("LatestYear")
+                                        .HasColumnType("integer")
+                                        .HasColumnName("latest_year");
+
+                                    b2.Property<string>("Precision")
+                                        .HasColumnType("text")
+                                        .HasColumnName("precision");
+
+                                    b2.Property<string>("SourceExpression")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("source_expression");
+
+                                    b2.HasKey("PublicationDateClaimId");
+
+                                    b2.ToTable("publication_date_claim", "public");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("PublicationDateClaimId")
+                                        .HasConstraintName("fk_publication_date_claim_publication_date_claim_id");
+                                });
+
+                            b1.OwnsMany("ReligionTexts.Domain.Sources.Citation", "StatusCitations", b2 =>
+                                {
+                                    b2.Property<long>("Id")
+                                        .ValueGeneratedOnAdd()
+                                        .HasColumnType("bigint")
+                                        .HasColumnName("id");
+
+                                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b2.Property<long>("Id"));
+
+                                    b2.Property<Guid>("BibliographicReferenceId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("bibliographic_reference_id");
+
+                                    b2.Property<string>("Locator")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("locator");
+
+                                    b2.Property<int>("Position")
+                                        .HasColumnType("integer")
+                                        .HasColumnName("position");
+
+                                    b2.Property<Guid>("PublicationDateClaimId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("publication_date_claim_id");
+
+                                    b2.Property<string>("Quotation")
+                                        .HasColumnType("text")
+                                        .HasColumnName("quotation");
+
+                                    b2.HasKey("Id")
+                                        .HasName("pk_publication_date_status_citation");
+
+                                    b2.HasIndex("BibliographicReferenceId")
+                                        .HasDatabaseName("ix_publication_date_status_citation_bibliographic_reference_id");
+
+                                    b2.HasIndex("PublicationDateClaimId", "Position")
+                                        .IsUnique()
+                                        .HasDatabaseName("ix_publication_date_status_citation_publication_date_claim_id_");
+
+                                    b2.ToTable("publication_date_status_citation", "public", t =>
+                                        {
+                                            t.HasCheckConstraint("ck_publication_date_status_citation_locator", "locator <> ''");
+
+                                            t.HasCheckConstraint("ck_publication_date_status_citation_position", "position >= 1");
+
+                                            t.HasCheckConstraint("ck_publication_date_status_citation_quotation", "quotation IS NULL OR char_length(quotation) BETWEEN 1 AND 300");
+                                        });
+
+                                    b2.HasOne("ReligionTexts.Domain.Sources.BibliographicReference", null)
+                                        .WithMany()
+                                        .HasForeignKey("BibliographicReferenceId")
+                                        .OnDelete(DeleteBehavior.Restrict)
+                                        .IsRequired()
+                                        .HasConstraintName("fk_publication_date_status_citation_bibliographic_references_b");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("PublicationDateClaimId")
+                                        .HasConstraintName("fk_publication_date_status_citation_publication_date_claim_pub");
+                                });
+
+                            b1.Navigation("Citations");
+
+                            b1.Navigation("Date")
+                                .IsRequired();
+
+                            b1.Navigation("StatusCitations");
+                        });
+
+                    b.OwnsMany("ReligionTexts.Domain.Sources.SourceMetadataEvidence", "SourceEvidence", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint")
+                                .HasColumnName("id");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<long>("Id"));
+
+                            b1.Property<Guid>("DatasetId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("dataset_id");
+
+                            b1.Property<string>("Locator")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("locator");
+
+                            b1.Property<int>("Position")
+                                .HasColumnType("integer")
+                                .HasColumnName("position");
+
+                            b1.Property<Guid>("PublicationDateClaimId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("publication_date_claim_id");
+
+                            b1.Property<DateTimeOffset>("RetrievedAt")
+                                .HasColumnType("timestamp with time zone")
+                                .HasColumnName("retrieved_at");
+
+                            b1.Property<string>("Sha256")
+                                .HasColumnType("text")
+                                .HasColumnName("sha256");
+
+                            b1.Property<string>("SourceUrl")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("source_url");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("value");
+
+                            b1.HasKey("Id")
+                                .HasName("pk_publication_date_source_evidence");
+
+                            b1.HasIndex("DatasetId")
+                                .HasDatabaseName("ix_publication_date_source_evidence_dataset_id");
+
+                            b1.HasIndex("PublicationDateClaimId", "Position")
+                                .IsUnique()
+                                .HasDatabaseName("ix_publication_date_source_evidence_publication_date_claim_id_");
+
+                            b1.ToTable("publication_date_source_evidence", "public", t =>
+                                {
+                                    t.HasCheckConstraint("ck_publication_date_source_evidence_locator", "locator <> ''");
+
+                                    t.HasCheckConstraint("ck_publication_date_source_evidence_position", "position >= 1");
+
+                                    t.HasCheckConstraint("ck_publication_date_source_evidence_sha256", "sha256 IS NULL OR sha256 ~ '^[0-9a-f]{64}$'");
+
+                                    t.HasCheckConstraint("ck_publication_date_source_evidence_source_url", "source_url ~ '^https?://'");
+
+                                    t.HasCheckConstraint("ck_publication_date_source_evidence_value", "char_length(\"value\") BETWEEN 1 AND 300");
+                                });
+
+                            b1.HasOne("ReligionTexts.Domain.Sources.Dataset", null)
+                                .WithMany()
+                                .HasForeignKey("DatasetId")
+                                .OnDelete(DeleteBehavior.Restrict)
+                                .IsRequired()
+                                .HasConstraintName("fk_publication_date_source_evidence_datasets_dataset_id");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PublicationDateClaimId")
+                                .HasConstraintName("fk_publication_date_source_evidence_publication_date_claim_pub");
+                        });
+
+                    b.Navigation("Claim")
+                        .IsRequired();
+
+                    b.Navigation("SourceEvidence");
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Corpus.Segment", b =>
                 {
                     b.HasOne("ReligionTexts.Domain.Corpus.Division", "Division")
@@ -1362,6 +1993,312 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasForeignKey("WorkId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_collection_member_works_work_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.DatingHypothesis", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithMany()
+                        .HasForeignKey("WorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_dating_hypothesis_works_work_id");
+
+                    b.OwnsOne("ReligionTexts.Domain.Library.DateClaim", "Claim", b1 =>
+                        {
+                            b1.Property<Guid>("DatingHypothesisId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("id");
+
+                            b1.Property<string>("Basis")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("basis");
+
+                            b1.Property<DateOnly>("CheckedOn")
+                                .HasColumnType("date")
+                                .HasColumnName("checked_on");
+
+                            b1.Property<string>("ClaimType")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("claim_type");
+
+                            b1.Property<string>("EventType")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("event_type");
+
+                            b1.Property<string>("Status")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("status");
+
+                            b1.Property<string>("VerificationBasis")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("verification_basis");
+
+                            b1.Property<string>("VerificationLevel")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("verification_level");
+
+                            b1.HasKey("DatingHypothesisId");
+
+                            b1.ToTable("dating_hypothesis", "public");
+
+                            b1.WithOwner()
+                                .HasForeignKey("DatingHypothesisId")
+                                .HasConstraintName("fk_dating_hypothesis_dating_hypothesis_id");
+
+                            b1.OwnsMany("ReligionTexts.Domain.Sources.Citation", "Citations", b2 =>
+                                {
+                                    b2.Property<long>("Id")
+                                        .ValueGeneratedOnAdd()
+                                        .HasColumnType("bigint")
+                                        .HasColumnName("id");
+
+                                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b2.Property<long>("Id"));
+
+                                    b2.Property<Guid>("BibliographicReferenceId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("bibliographic_reference_id");
+
+                                    b2.Property<Guid>("DatingHypothesisId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("dating_hypothesis_id");
+
+                                    b2.Property<string>("Locator")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("locator");
+
+                                    b2.Property<int>("Position")
+                                        .HasColumnType("integer")
+                                        .HasColumnName("position");
+
+                                    b2.Property<string>("Quotation")
+                                        .HasColumnType("text")
+                                        .HasColumnName("quotation");
+
+                                    b2.HasKey("Id")
+                                        .HasName("pk_dating_citation");
+
+                                    b2.HasIndex("BibliographicReferenceId")
+                                        .HasDatabaseName("ix_dating_citation_bibliographic_reference_id");
+
+                                    b2.HasIndex("DatingHypothesisId", "Position")
+                                        .IsUnique()
+                                        .HasDatabaseName("ix_dating_citation_dating_hypothesis_id_position");
+
+                                    b2.ToTable("dating_citation", "public", t =>
+                                        {
+                                            t.HasCheckConstraint("ck_dating_citation_locator", "locator <> ''");
+
+                                            t.HasCheckConstraint("ck_dating_citation_position", "position >= 1");
+
+                                            t.HasCheckConstraint("ck_dating_citation_quotation", "quotation IS NULL OR char_length(quotation) BETWEEN 1 AND 300");
+                                        });
+
+                                    b2.HasOne("ReligionTexts.Domain.Sources.BibliographicReference", null)
+                                        .WithMany()
+                                        .HasForeignKey("BibliographicReferenceId")
+                                        .OnDelete(DeleteBehavior.Restrict)
+                                        .IsRequired()
+                                        .HasConstraintName("fk_dating_citation_bibliographic_references_bibliographic_refe");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("DatingHypothesisId")
+                                        .HasConstraintName("fk_dating_citation_dating_hypothesis_dating_hypothesis_id");
+                                });
+
+                            b1.OwnsOne("ReligionTexts.Domain.Common.HistoricalDate", "Date", b2 =>
+                                {
+                                    b2.Property<Guid>("DatingHypothesisId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("id");
+
+                                    b2.Property<bool>("Circa")
+                                        .HasColumnType("boolean")
+                                        .HasColumnName("circa");
+
+                                    b2.Property<int?>("EarliestYear")
+                                        .HasColumnType("integer")
+                                        .HasColumnName("earliest_year");
+
+                                    b2.Property<string>("Kind")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("date_kind");
+
+                                    b2.Property<int?>("LatestYear")
+                                        .HasColumnType("integer")
+                                        .HasColumnName("latest_year");
+
+                                    b2.Property<string>("Precision")
+                                        .HasColumnType("text")
+                                        .HasColumnName("precision");
+
+                                    b2.Property<string>("SourceExpression")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("source_expression");
+
+                                    b2.HasKey("DatingHypothesisId")
+                                        .HasName("pk_dating_hypothesis");
+
+                                    b2.ToTable("dating_hypothesis", "public");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("DatingHypothesisId")
+                                        .HasConstraintName("fk_dating_hypothesis_dating_hypothesis_id");
+                                });
+
+                            b1.OwnsMany("ReligionTexts.Domain.Sources.Citation", "StatusCitations", b2 =>
+                                {
+                                    b2.Property<long>("Id")
+                                        .ValueGeneratedOnAdd()
+                                        .HasColumnType("bigint")
+                                        .HasColumnName("id");
+
+                                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b2.Property<long>("Id"));
+
+                                    b2.Property<Guid>("BibliographicReferenceId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("bibliographic_reference_id");
+
+                                    b2.Property<Guid>("DatingHypothesisId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("dating_hypothesis_id");
+
+                                    b2.Property<string>("Locator")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("locator");
+
+                                    b2.Property<int>("Position")
+                                        .HasColumnType("integer")
+                                        .HasColumnName("position");
+
+                                    b2.Property<string>("Quotation")
+                                        .HasColumnType("text")
+                                        .HasColumnName("quotation");
+
+                                    b2.HasKey("Id")
+                                        .HasName("pk_dating_status_citation");
+
+                                    b2.HasIndex("BibliographicReferenceId")
+                                        .HasDatabaseName("ix_dating_status_citation_bibliographic_reference_id");
+
+                                    b2.HasIndex("DatingHypothesisId", "Position")
+                                        .IsUnique()
+                                        .HasDatabaseName("ix_dating_status_citation_dating_hypothesis_id_position");
+
+                                    b2.ToTable("dating_status_citation", "public", t =>
+                                        {
+                                            t.HasCheckConstraint("ck_dating_status_citation_locator", "locator <> ''");
+
+                                            t.HasCheckConstraint("ck_dating_status_citation_position", "position >= 1");
+
+                                            t.HasCheckConstraint("ck_dating_status_citation_quotation", "quotation IS NULL OR char_length(quotation) BETWEEN 1 AND 300");
+                                        });
+
+                                    b2.HasOne("ReligionTexts.Domain.Sources.BibliographicReference", null)
+                                        .WithMany()
+                                        .HasForeignKey("BibliographicReferenceId")
+                                        .OnDelete(DeleteBehavior.Restrict)
+                                        .IsRequired()
+                                        .HasConstraintName("fk_dating_status_citation_bibliographic_references_bibliograph");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("DatingHypothesisId")
+                                        .HasConstraintName("fk_dating_status_citation_dating_hypothesis_dating_hypothesis_");
+                                });
+
+                            b1.Navigation("Citations");
+
+                            b1.Navigation("Date")
+                                .IsRequired();
+
+                            b1.Navigation("StatusCitations");
+                        });
+
+                    b.Navigation("Claim")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Library.EditorialText", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Library.Tradition", null)
+                        .WithMany()
+                        .HasForeignKey("TraditionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_editorial_text_traditions_tradition_id");
+
+                    b.OwnsMany("ReligionTexts.Domain.Sources.Citation", "Citations", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint")
+                                .HasColumnName("id");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<long>("Id"));
+
+                            b1.Property<Guid>("BibliographicReferenceId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("bibliographic_reference_id");
+
+                            b1.Property<Guid>("EditorialTextId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("editorial_text_id");
+
+                            b1.Property<string>("Locator")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("locator");
+
+                            b1.Property<int>("Position")
+                                .HasColumnType("integer")
+                                .HasColumnName("position");
+
+                            b1.Property<string>("Quotation")
+                                .HasColumnType("text")
+                                .HasColumnName("quotation");
+
+                            b1.HasKey("Id")
+                                .HasName("pk_editorial_text_citation");
+
+                            b1.HasIndex("BibliographicReferenceId")
+                                .HasDatabaseName("ix_editorial_text_citation_bibliographic_reference_id");
+
+                            b1.HasIndex("EditorialTextId", "Position")
+                                .IsUnique()
+                                .HasDatabaseName("ix_editorial_text_citation_editorial_text_id_position");
+
+                            b1.ToTable("editorial_text_citation", "public", t =>
+                                {
+                                    t.HasCheckConstraint("ck_editorial_text_citation_locator", "locator <> ''");
+
+                                    t.HasCheckConstraint("ck_editorial_text_citation_position", "position >= 1");
+
+                                    t.HasCheckConstraint("ck_editorial_text_citation_quotation", "quotation IS NULL OR char_length(quotation) BETWEEN 1 AND 300");
+                                });
+
+                            b1.HasOne("ReligionTexts.Domain.Sources.BibliographicReference", null)
+                                .WithMany()
+                                .HasForeignKey("BibliographicReferenceId")
+                                .OnDelete(DeleteBehavior.Restrict)
+                                .IsRequired()
+                                .HasConstraintName("fk_editorial_text_citation_bibliographic_references_bibliograp");
+
+                            b1.WithOwner()
+                                .HasForeignKey("EditorialTextId")
+                                .HasConstraintName("fk_editorial_text_citation_editorial_text_editorial_text_id");
+                        });
+
+                    b.Navigation("Citations");
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Library.ReferenceSchemeLevel", b =>
@@ -1556,6 +2493,99 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_work_tradition_association_work_work_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Sources.BibliographicReference", b =>
+                {
+                    b.OwnsMany("ReligionTexts.Domain.Sources.BibliographicAuthor", "Authors", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint")
+                                .HasColumnName("id");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<long>("Id"));
+
+                            b1.Property<Guid>("BibliographicReferenceId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("bibliographic_reference_id");
+
+                            b1.Property<string>("Name")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("name");
+
+                            b1.Property<int>("Position")
+                                .HasColumnType("integer")
+                                .HasColumnName("position");
+
+                            b1.HasKey("Id")
+                                .HasName("pk_bibliographic_reference_author");
+
+                            b1.HasIndex("BibliographicReferenceId", "Position")
+                                .IsUnique()
+                                .HasDatabaseName("ix_bibliographic_reference_author_bibliographic_reference_id_p");
+
+                            b1.ToTable("bibliographic_reference_author", "public", t =>
+                                {
+                                    t.HasCheckConstraint("ck_bibliographic_reference_author_position", "position >= 1");
+                                });
+
+                            b1.WithOwner()
+                                .HasForeignKey("BibliographicReferenceId")
+                                .HasConstraintName("fk_bibliographic_reference_author_bibliographic_reference_bibl");
+                        });
+
+                    b.OwnsMany("ReligionTexts.Domain.Sources.BibliographicLink", "Links", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint")
+                                .HasColumnName("id");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<long>("Id"));
+
+                            b1.Property<Guid>("BibliographicReferenceId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("bibliographic_reference_id");
+
+                            b1.Property<string>("Label")
+                                .HasColumnType("text")
+                                .HasColumnName("label");
+
+                            b1.Property<int>("Position")
+                                .HasColumnType("integer")
+                                .HasColumnName("position");
+
+                            b1.Property<string>("Url")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("url");
+
+                            b1.HasKey("Id")
+                                .HasName("pk_bibliographic_reference_link");
+
+                            b1.HasIndex("BibliographicReferenceId", "Position")
+                                .IsUnique()
+                                .HasDatabaseName("ix_bibliographic_reference_link_bibliographic_reference_id_pos");
+
+                            b1.HasIndex("BibliographicReferenceId", "Url")
+                                .IsUnique()
+                                .HasDatabaseName("ix_bibliographic_reference_link_bibliographic_reference_id_url");
+
+                            b1.ToTable("bibliographic_reference_link", "public", t =>
+                                {
+                                    t.HasCheckConstraint("ck_bibliographic_reference_link_position", "position >= 1");
+                                });
+
+                            b1.WithOwner()
+                                .HasForeignKey("BibliographicReferenceId")
+                                .HasConstraintName("fk_bibliographic_reference_link_bibliographic_reference_biblio");
+                        });
+
+                    b.Navigation("Authors");
+
+                    b.Navigation("Links");
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Sources.DatasetVersion", b =>

@@ -6,6 +6,7 @@ using Npgsql;
 using ReligionTexts.Application.Common.Files;
 using ReligionTexts.Application.Common.Locking;
 using ReligionTexts.Application.Common.Persistence;
+using ReligionTexts.Application.Corpus.Curation;
 using ReligionTexts.Application.Ingestion;
 using ReligionTexts.Application.Library.Curation;
 using ReligionTexts.Application.Sources.Acquisition;
@@ -35,13 +36,28 @@ namespace ReligionTexts.Infrastructure;
 /// <param name="CuratedReferenceSchemesFile">
 /// The version-controlled reference-scheme record (<c>Curation/Library/reference-schemes.json</c>, M07-C).
 /// </param>
+/// <param name="CuratedBibliographyFile">
+/// The version-controlled bibliography record (<c>Curation/Sources/bibliography.json</c>, M07-D). It is in a subfolder, so
+/// the source records' folder scan never reads it.
+/// </param>
+/// <param name="CuratedDatingsFile">The version-controlled dating record (<c>Curation/Library/datings.json</c>, M07-E).</param>
+/// <param name="CuratedEditorialTextsFile">
+/// The version-controlled editorial-text record (<c>Curation/Library/editorial-texts.json</c>, M07-F).
+/// </param>
+/// <param name="CuratedPublicationDatesFile">
+/// The version-controlled publication date record (<c>Curation/Corpus/publication-dates.json</c>, M07, Bridge run 20261115-001).
+/// </param>
 public sealed record InfrastructureOptions(
     string ConnectionString,
     string? SourceFilesRoot,
     string CuratedSourcesDirectory,
     string CuratedCatalogueFile,
     string CuratedCollectionsFile,
-    string CuratedReferenceSchemesFile);
+    string CuratedReferenceSchemesFile,
+    string CuratedBibliographyFile,
+    string CuratedDatingsFile,
+    string CuratedEditorialTextsFile,
+    string CuratedPublicationDatesFile);
 
 public static class DependencyInjection
 {
@@ -78,6 +94,10 @@ public static class DependencyInjection
         services.AddSingleton<ICuratedCatalogueSource>(_ => new JsonCuratedCatalogueSource(options.CuratedCatalogueFile));
         services.AddSingleton<ICuratedCollectionsSource>(_ => new JsonCuratedCollectionsSource(options.CuratedCollectionsFile));
         services.AddSingleton<ICuratedReferenceSchemesSource>(_ => new JsonCuratedReferenceSchemesSource(options.CuratedReferenceSchemesFile));
+        services.AddSingleton<ICuratedBibliographySource>(_ => new JsonCuratedBibliographySource(options.CuratedBibliographyFile));
+        services.AddSingleton<ICuratedDatingsSource>(_ => new JsonCuratedDatingsSource(options.CuratedDatingsFile));
+        services.AddSingleton<ICuratedEditorialTextsSource>(_ => new JsonCuratedEditorialTextsSource(options.CuratedEditorialTextsFile));
+        services.AddSingleton<ICuratedPublicationDatesSource>(_ => new JsonCuratedPublicationDatesSource(options.CuratedPublicationDatesFile));
         services.AddSingleton<IUsfxSourceAdapter, EbibleUsfxAdapter>();
         services.AddSingleton<ISourceDownloader>(provider => new HttpSourceDownloader(
             CreateHttpClient(), provider.GetRequiredService<IFileStore>(), provider.GetRequiredService<TimeProvider>()));

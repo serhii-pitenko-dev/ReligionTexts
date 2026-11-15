@@ -48,7 +48,11 @@ builder.Services.AddInfrastructure(new InfrastructureOptions(
     Path.Combine(AppContext.BaseDirectory, "Curation"),
     Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "catalogue.json"),
     Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "collections.json"),
-    Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "reference-schemes.json")));
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "reference-schemes.json"),
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Sources", "bibliography.json"),
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "datings.json"),
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "editorial-texts.json"),
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Corpus", "publication-dates.json")));
 
 // Logging (INF-11). The console format, scopes and UTC timestamps are set in the Logging section of appsettings.
 // ASP.NET Core's hosting diagnostics logger is off for every provider: its request scope carries the raw path into every
@@ -113,6 +117,7 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
 
 app.MapTextVersionEndpoints();
 app.MapCatalogueEndpoints();
+app.MapSourcesEndpoints();
 app.MapFallback("/api/{**path}", () => Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Not found."));
 
 // The Blazor WebAssembly app (ReligionTexts.Web); every other path falls back to it (M04 blueprint §5). Static-asset

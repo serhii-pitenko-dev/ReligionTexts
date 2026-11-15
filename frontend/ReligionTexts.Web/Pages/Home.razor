@@ -1,8 +1,8 @@
 @page "/"
 @implements IDisposable
 @inject IStringLocalizer<HomeText> T
-@inject IStringLocalizer<TraditionText> TraditionTexts
 @inject TraditionDirectory Traditions
+@inject ReaderApi Api
 
 <PageTitle>@T["Home.Title"] · ReligionTexts</PageTitle>
 
@@ -29,9 +29,6 @@
                 <ul class="rt-tradition-grid">
                     @foreach (var tradition in TraditionPresentation.InDisplayOrder(traditions))
                     {
-                        @* The introductions stay UI resources: unapproved editorial drafts (D-051), shown only for the keys
-                           that have one. The catalogue holds no description. *@
-                        var intro = TraditionTexts[$"Tradition.{tradition.Key}.Intro"];
                         <li class="rt-tradition-card">
                             @if (TraditionPresentation.SymbolFor(tradition.Key) is { } symbol)
                             {
@@ -44,11 +41,11 @@
                             {
                                 <LanguageBadge Tag="@tradition.Name.Language" />
                             }
-                            @if (!intro.ResourceNotFound)
-                            {
-                                <MudText Typo="Typo.body1" Class="rt-tradition-intro">@intro</MudText>
-                                <EditorialDraftLabel />
-                            }
+                            @* M07-F: the introduction comes from the reviewed-description API, exactly as on the tradition
+                               page (TraditionIntroduction): a reviewed description, the labelled draft of the UI resources only
+                               when the API confirms that none is reviewed, or an error state with a retry. *@
+                            <TraditionIntroduction TraditionKey="@tradition.Key" Description="DescriptionOf(tradition.Key)"
+                                                   OnRetry="() => LoadDescriptionAsync(tradition.Key)" />
                             <span class="rt-card-affordance" aria-hidden="true">
                                 @T["Home.OpenTradition"]
                                 <MudIcon Icon="@Icons.Material.Outlined.ArrowForward" Size="Size.Small" />
@@ -74,15 +71,76 @@
 </div>
 
 @code {
+    // The description request of each listed tradition; a key without an entry, or with a null entry, is loading.
+    private readonly Dictionary<string, ApiResult<TraditionDescriptionDto>?> _descriptions = new(StringComparer.Ordinal);
+    private CancellationTokenSource _cancellation = new();
+    private IReadOnlyList<TraditionSummaryDto>? _describedList;
+
     protected override void OnInitialized()
     {
         Traditions.Changed += OnTraditionsChanged;
         _ = Traditions.GetAsync();
+        StartDescriptions();
     }
 
     private Task RetryAsync() => Traditions.RetryAsync();
 
-    private void OnTraditionsChanged() => _ = InvokeAsync(StateHasChanged);
+    private void OnTraditionsChanged() => _ = InvokeAsync(() =>
+    {
+        StartDescriptions();
+        StateHasChanged();
+    });
 
-    public void Dispose() => Traditions.Changed -= OnTraditionsChanged;
+    private ApiResult<TraditionDescriptionDto>? DescriptionOf(string key) => _descriptions.GetValueOrDefault(key);
+
+    // Once per arrived tradition list: a newer list (after a retry) cancels the requests of the older one and starts its
+    // own, so a description never appears under a list it was not requested for.
+    private void StartDescriptions()
+    {
+        if (Traditions.Current is not { Outcome: ApiOutcome.Ok, Value: { } traditions } || ReferenceEquals(traditions, _describedList))
+        {
+            return;
+        }
+
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        _describedList = traditions;
+        _descriptions.Clear();
+        foreach (var tradition in traditions)
+        {
+            _ = LoadDescriptionAsync(tradition.Key);
+        }
+    }
+
+    // The description of one tradition, first or again after a failure. Leaving the page or a newer list cancels it.
+    private async Task LoadDescriptionAsync(string key)
+    {
+        var token = _cancellation.Token;
+        _descriptions[key] = null;
+        StateHasChanged();
+
+        ApiResult<TraditionDescriptionDto> description;
+        try
+        {
+            description = await Api.GetTraditionDescriptionAsync(key, Preferences.CurrentCulture, token);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (!token.IsCancellationRequested)
+        {
+            _descriptions[key] = description;
+            StateHasChanged();
+        }
+    }
+
+    public void Dispose()
+    {
+        Traditions.Changed -= OnTraditionsChanged;
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
 }

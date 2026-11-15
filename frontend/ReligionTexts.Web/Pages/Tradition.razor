@@ -35,7 +35,6 @@ else if (_result is not { Outcome: ApiOutcome.Ok, Value: { } tradition })
 else
 {
     var name = tradition.Name;
-    var intro = T[$"Tradition.{tradition.Key}.Intro"];
     <PageTitle>@name.Value · ReligionTexts</PageTitle>
 
     <nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
@@ -57,15 +56,11 @@ else
         {
             <div class="mt-2"><LanguageBadge Tag="@name.Language" /></div>
         }
-        @* The introductions stay UI resources: unapproved editorial drafts (D-051), shown only for the keys that have one. *@
-        @if (!intro.ResourceNotFound)
-        {
-            <MudText Typo="Typo.body1" Class="rt-tradition-intro mt-3">@intro</MudText>
-            <div class="rt-work-entry mt-2">
-                <EditorialDraftLabel />
-                <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.ScopeBasis"]</MudText>
-            </div>
-        }
+        @* M07-F: the introduction comes from the reviewed-description API, as on the home page: a reviewed description; the
+           labelled draft of the UI resources only when the API confirms that none is reviewed; an error state with a retry
+           when the request failed (TraditionIntroduction). A draft is never shown as reviewed, and nothing reviewed is
+           shown as a draft. *@
+        <TraditionIntroduction TraditionKey="@tradition.Key" Description="_description" OnRetry="RetryDescriptionAsync" Detailed="true" />
     </header>
 
     @* UI_UX_GUIDELINES §9, §10 (UX-07, TL-01). Neither the catalogue nor any other API holds dating data for any work,
@@ -137,8 +132,10 @@ else
 
 @code {
     private CancellationTokenSource _cancellation = new();
+    private CancellationTokenSource? _descriptionRetry;
     private string? _shownKey;
     private ApiResult<TraditionDetailsDto>? _result;
+    private ApiResult<TraditionDescriptionDto>? _description;
 
     [Parameter] public string Key { get; set; } = "";
 
@@ -159,16 +156,24 @@ else
 
     private async Task LoadAsync()
     {
+        CancelDescriptionRetry();
         _cancellation.Cancel();
         _cancellation.Dispose();
         _cancellation = new CancellationTokenSource();
         var token = _cancellation.Token;
         _result = null;
+        _description = null;
 
         ApiResult<TraditionDetailsDto> result;
+        ApiResult<TraditionDescriptionDto> description;
         try
         {
-            result = await Api.GetTraditionAsync(Key, Preferences.CurrentCulture, token);
+            // Both requests run together; the page waits for both, so no introduction flashes before the description's
+            // answer. A failed description request gets its own error state and retry, never the draft in its place.
+            var details = Api.GetTraditionAsync(Key, Preferences.CurrentCulture, token);
+            var reviewed = Api.GetTraditionDescriptionAsync(Key, Preferences.CurrentCulture, token);
+            result = await details;
+            description = await reviewed;
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
@@ -177,12 +182,46 @@ else
 
         if (!token.IsCancellationRequested)
         {
+            _description = description;
             _result = result;
         }
     }
 
+    // Requests only the description again after its failure. A newer retry, a changed route (LoadAsync) or a left page
+    // cancels it, so an older answer never replaces a newer one or appears under another tradition.
+    private async Task RetryDescriptionAsync()
+    {
+        CancelDescriptionRetry();
+        _descriptionRetry = CancellationTokenSource.CreateLinkedTokenSource(_cancellation.Token);
+        var token = _descriptionRetry.Token;
+        _description = null;
+
+        ApiResult<TraditionDescriptionDto> description;
+        try
+        {
+            description = await Api.GetTraditionDescriptionAsync(Key, Preferences.CurrentCulture, token);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (!token.IsCancellationRequested)
+        {
+            _description = description;
+        }
+    }
+
+    private void CancelDescriptionRetry()
+    {
+        _descriptionRetry?.Cancel();
+        _descriptionRetry?.Dispose();
+        _descriptionRetry = null;
+    }
+
     public void Dispose()
     {
+        CancelDescriptionRetry();
         _cancellation.Cancel();
         _cancellation.Dispose();
     }

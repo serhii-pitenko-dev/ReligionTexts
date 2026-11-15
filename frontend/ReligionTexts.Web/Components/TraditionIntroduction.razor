@@ -1,0 +1,73 @@
+@* The introduction of one tradition on the home page and on the tradition page (M07-F; D-051, LIB-19, I-17), always from
+   the reviewed-description API (GET /api/traditions/{key}/description):
+   - while the request runs: a loading state, never a text that could later be replaced;
+   - a reviewed description: shown as reviewed, with its actual language (L10N-09), review evidence and sources;
+   - the API confirms that no reviewed description exists in any language: the introduction of the UI resources, an
+     unapproved editorial draft, labelled as such (only for the keys that have one);
+   - the request failed: an error state with a retry. It is not "no reviewed description": whether one exists is not known,
+     so no draft is shown in its place, and an approved wording is never shown as unreviewed. *@
+@inject IStringLocalizer<TraditionText> T
+@inject IStringLocalizer<StateText> States
+
+@switch (Description)
+{
+    case null:
+        <div class="@($"rt-intro-loading {Spacing}")" aria-busy="true" role="status">
+            <span class="mud-sr-only">@States["State.Loading"]</span>
+            <MudSkeleton SkeletonType="SkeletonType.Text" Width="100%" Height="1.5rem" />
+            <MudSkeleton SkeletonType="SkeletonType.Text" Width="60%" Height="1.5rem" />
+        </div>
+        break;
+
+    case { Outcome: ApiOutcome.Ok, Value: { Available: true, Description: { } reviewed } } when reviewed.Review.State == "Reviewed":
+        <EditorialReviewedText Text="reviewed" />
+        break;
+
+    case { Outcome: ApiOutcome.Ok, Value: { Available: false, Description: null } }:
+        var intro = T[$"Tradition.{TraditionKey}.Intro"];
+        if (!intro.ResourceNotFound)
+        {
+            <MudText Typo="Typo.body1" Class="@($"rt-tradition-intro {Spacing}")">@intro</MudText>
+            <div class="@(Detailed ? "rt-work-entry mt-2" : "rt-work-entry")">
+                <EditorialDraftLabel />
+                @if (Detailed)
+                {
+                    <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.ScopeBasis"]</MudText>
+                }
+            </div>
+        }
+        break;
+
+    default:
+        <div class="@($"rt-work-entry {Spacing}")" role="alert">
+            <MudText Typo="Typo.body2">
+                @(Description is { Outcome: ApiOutcome.Unreachable } ? T["Editorial.Description.Unreachable"] : T["Editorial.Description.Failed"])
+            </MudText>
+            <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.Description.Unknown"]</MudText>
+            @if (OnRetry.HasDelegate)
+            {
+                <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Class="rt-card-control mt-1" OnClick="OnRetry">
+                    @States["State.Error.Retry"]
+                </MudButton>
+            }
+        </div>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string TraditionKey { get; set; } = "";
+
+    /// <summary>The description request's result; null while it runs.</summary>
+    [Parameter] public ApiResult<TraditionDescriptionDto>? Description { get; set; }
+
+    /// <summary>Requests the description again after a failure.</summary>
+    [Parameter] public EventCallback OnRetry { get; set; }
+
+    /// <summary>
+    /// The tradition page's form: spaced from the title, and the draft's basis (the approved collection scope) stated under
+    /// its label. The home page's cards use the compact form, spaced by the card itself.
+    /// </summary>
+    [Parameter] public bool Detailed { get; set; }
+
+    private string Spacing => Detailed ? "mt-3" : "";
+}

@@ -10,6 +10,13 @@
   <data name="Tradition.christianity.Intro" xml:space="preserve"><value>The planned collection covers the four canonical Gospels and available non-canonical Gospels, with their manuscript witnesses, editions and translations.</value></data>
   <data name="Editorial.Draft" xml:space="preserve"><value>Editorial draft, not yet reviewed</value></data>
   <data name="Editorial.ScopeBasis" xml:space="preserve"><value>Based on the collection scope approved for this project.</value></data>
+  <data name="Editorial.Reviewed" xml:space="preserve"><value>Editorial text, reviewed on {0}</value></data>
+  <data name="Editorial.Approval" xml:space="preserve"><value>Approval: {0}</value></data>
+  <data name="Editorial.AiAssisted" xml:space="preserve"><value>Drafted with AI assistance.</value></data>
+  <data name="Editorial.Sources" xml:space="preserve"><value>Sources</value></data>
+  <data name="Editorial.Description.Failed" xml:space="preserve"><value>The introduction could not be loaded.</value></data>
+  <data name="Editorial.Description.Unreachable" xml:space="preserve"><value>The introduction could not be loaded: the server did not answer.</value></data>
+  <data name="Editorial.Description.Unknown" xml:space="preserve"><value>Whether a reviewed introduction exists is not known, so no draft is shown in its place.</value></data>
   <data name="Tradition.Texts.Title" xml:space="preserve"><value>Texts in this collection</value></data>
   <data name="Tradition.Texts.Library" xml:space="preserve"><value>The library lists every text available for reading in this copy, including texts not assigned to any tradition.</value></data>
   <data name="Tradition.Texts.OpenLibrary" xml:space="preserve"><value>Open the library</value></data>

@@ -7,6 +7,7 @@ using ReligionTexts.Api.Configuration;
 using ReligionTexts.Api.Diagnostics;
 using ReligionTexts.Application.Common.Exceptions;
 using ReligionTexts.Application.Common.Mediator;
+using ReligionTexts.Application.Corpus.Commands;
 using ReligionTexts.Application.Ingestion;
 using ReligionTexts.Application.Ingestion.Commands;
 using ReligionTexts.Application.Library.Commands;
@@ -26,7 +27,7 @@ namespace ReligionTexts.Api.Tools;
 /// </summary>
 internal static partial class CommandLine
 {
-    private static readonly string[] Verbs = ["migrate", "acquire", "import", "catalogue", "rights", "probe", "help"];
+    private static readonly string[] Verbs = ["migrate", "acquire", "import", "catalogue", "bibliography", "dating", "editorial", "rights", "probe", "help"];
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
@@ -82,7 +83,8 @@ internal static partial class CommandLine
     // password, ends up here. A wrong use is reported by the argument's name and the fixed list of uses.
     private static string? UsageProblem(string[] args) => args switch
     {
-        ["migrate"] or ["acquire", _] or ["import", _] or ["catalogue", "traditions" or "associations" or "collections" or "schemes" or "locators"] => null,
+        ["migrate"] or ["acquire", _] or ["import", _] or ["catalogue", "traditions" or "associations" or "collections" or "schemes" or "locators"]
+            or ["bibliography", "record"] or ["dating", "record" or "publications"] or ["editorial", "record"] => null,
         ["rights", "revoke", _, var use, "--reason", _] => TryParseUse(use, out _)
             ? null
             : $"The <use> argument of 'rights revoke' is not a supported use. Uses: {string.Join(", ", Enum.GetNames<UsageType>())}.",
@@ -163,6 +165,14 @@ internal static partial class CommandLine
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedReferenceSchemes(), cancellationToken));
             case ["catalogue", "locators"]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordSegmentLocators(), cancellationToken));
+            case ["bibliography", "record"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedBibliography(), cancellationToken));
+            case ["dating", "publications"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedPublicationDates(), cancellationToken));
+            case ["dating", "record"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedDatings(), cancellationToken));
+            case ["editorial", "record"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedEditorialTexts(), cancellationToken));
             case ["rights", "revoke", var dataset, var use, "--reason", var reason] when TryParseUse(use, out var usage):
                 var revoked = await provider.GetRequiredService<IMediator>()
                     .Send(new RevokeUsageAuthorization(dataset, usage, reason), cancellationToken);
@@ -188,6 +198,10 @@ internal static partial class CommandLine
         ["catalogue", "collections"] => "catalogue collections",
         ["catalogue", "schemes"] => "catalogue schemes",
         ["catalogue", "locators"] => "catalogue locators",
+        ["bibliography", "record"] => "bibliography record",
+        ["dating", "record"] => "dating record",
+        ["dating", "publications"] => "dating publications",
+        ["editorial", "record"] => "editorial record",
         ["rights", "revoke", ..] => "rights revoke",
         _ => "(unknown)",
     };
@@ -255,6 +269,10 @@ internal static partial class CommandLine
           catalogue collections                          record the curated collections and their ordered members; every work must exist; repeatable
           catalogue schemes                              record the curated reference schemes and the works' canonical schemes; every work must exist; repeatable
           catalogue locators                             derive and record segment locators of published revisions (after schemes); repeatable
+          bibliography record                            record the curated bibliographic references; never overwrites a recorded one; repeatable
+          dating record                                  record the curated dating hypotheses of works; every work and cited reference must exist; never overwrites; repeatable
+          dating publications                            record the curated date claims of publications (translation, publication, revision dates); every publication, evidence dataset and cited reference must exist; never overwrites; repeatable
+          editorial record                               record the curated editorial texts of traditions (drafts, or reviewed with evidence); never rewrites a recorded text; repeatable
           rights revoke <dataset> <use> --reason <text>  revoke an owner authorization (e.g. PrivateReading)
           probe [url]                                    exit 0 when the URL answers 2xx (container health check)
           help                                           show this text

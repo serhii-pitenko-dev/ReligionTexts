@@ -20,7 +20,7 @@ The backend is four of the five production projects of the ReligionTexts modular
 | `ReligionTexts.Domain` | Entities, value objects, invariants | none | none |
 | `ReligionTexts.Application` | Commands, queries, handlers, custom Mediator, `IAppDbContext`, API contract records | Domain | `Microsoft.EntityFrameworkCore` (provider-independent), `Microsoft.Extensions.DependencyInjection.Abstractions` |
 | `ReligionTexts.Infrastructure` | `AppDbContext`, EF Core configurations and migrations, PostgreSQL-specific code | Application | `Npgsql.EntityFrameworkCore.PostgreSQL`, `EFCore.NamingConventions` |
-| `ReligionTexts.Api` | ASP.NET Core host and composition root: read-only endpoints, Problem Details, DI, configuration, health checks, the curated source records (`Curation/`), the curated catalogue record (`Curation/Library/catalogue.json`, M07-A) and the local CLI verbs `migrate`, `acquire`, `import`, `catalogue`, `rights revoke`, `probe` | Application, Infrastructure, Web (hosting only; `Aliases="web"` against CS0433) | `Microsoft.AspNetCore.OpenApi`, `Microsoft.AspNetCore.Components.WebAssembly.Server`, `Microsoft.EntityFrameworkCore.Design` (private, tooling) |
+| `ReligionTexts.Api` | ASP.NET Core host and composition root: read-only endpoints, Problem Details, DI, configuration, health checks, the curated source records (`Curation/`), the curated catalogue record (`Curation/Library/catalogue.json`, M07-A), the curated bibliography record (`Curation/Sources/bibliography.json`, M07-D), the curated dating record (`Curation/Library/datings.json`, M07-E), the curated editorial-text record (`Curation/Library/editorial-texts.json`, M07-F), the curated publication date record (`Curation/Corpus/publication-dates.json`, M07, run 20261115-001) and the local CLI verbs `migrate`, `acquire`, `import`, `catalogue`, `bibliography record`, `dating record`, `dating publications`, `editorial record`, `rights revoke`, `probe` | Application, Infrastructure, Web (hosting only; `Aliases="web"` against CS0433) | `Microsoft.AspNetCore.OpenApi`, `Microsoft.AspNetCore.Components.WebAssembly.Server`, `Microsoft.EntityFrameworkCore.Design` (private, tooling) |
 
 The Api references Web only so that it can serve Web's compiled static files (blueprint §5). Api code never uses Web types. Web references no backend project.
 
@@ -81,6 +81,10 @@ Compose project `religiontexts`. Run these commands in `backend/`. They need `ba
 | Record the curated collections (repeatable; after the import; M07-B) | `docker compose --profile tools run --rm cli catalogue collections` |
 | Record the curated reference schemes and canonical schemes (repeatable; after the import; M07-C) | `docker compose --profile tools run --rm cli catalogue schemes` |
 | Derive and record the segment locators (repeatable; after `catalogue schemes`; M07-C) | `docker compose --profile tools run --rm cli catalogue locators` |
+| Record the curated bibliographic references (repeatable; needs no work; M07-D) | `docker compose --profile tools run --rm cli bibliography record` |
+| Record the curated dating hypotheses of works (repeatable; every work and cited reference must exist; M07-E) | `docker compose --profile tools run --rm cli dating record` |
+| Record the curated publication date claims (repeatable; every publication, cited reference and evidence dataset must exist; stored, never displayed; M07, run 20261115-001) | `docker compose --profile tools run --rm cli dating publications` |
+| Record the curated editorial texts of traditions (repeatable; every tradition and cited reference must exist; drafts until the owner approves a wording; M07-F) | `docker compose --profile tools run --rm cli editorial record` |
 | Revoke an owner authorization | `docker compose --profile tools run --rm cli rights revoke ebible-russyn PrivateReading --reason "…"` |
 | Smoke and fidelity checks | `./scripts/smoke.ps1` from the repository root (`-Import` adds a repeat import) |
 
@@ -98,7 +102,7 @@ Before anything is composed, `ReligionTexts.Api/Configuration/StartupConfigurati
 | Mode | Settings it needs | Checks |
 |---|---|---|
 | API (no verb) | `ConnectionStrings:Main` | Set, not empty, and accepted by Npgsql: syntax, keywords, value types and required parts such as `Host`. The check uses Npgsql's own parser and data-source validation and adds no rules |
-| `migrate`, `rights revoke`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators` | `ConnectionStrings:Main` | As for the API |
+| `migrate`, `rights revoke`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators`, `bibliography record`, `dating record`, `dating publications`, `editorial record` | `ConnectionStrings:Main` | As for the API |
 | `acquire <source>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for the API. `SourceFiles:Root` is set, not empty, a valid path and not a file. A folder that does not exist yet is allowed: the store creates it when it saves a file |
 | `import <profile>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for `acquire`, and the folder must exist |
 | `probe [url]`, `help` | None | None |
@@ -156,9 +160,9 @@ Never logged: the path or route values, the query string, headers, cookies and t
 Outgoing HTTP requests are not affected. Problem Details' `traceId` stays the `RequestId`, with or without an Activity. Ignoring incoming trace context is the current local implementation choice (see **Trace continuation** under **Remaining limits**).
 
 **Local commands:**
-- **Output streams.** Every log entry goes to standard error. Standard output carries only the command's result: JSON for `acquire`, `import`, `catalogue` and `rights revoke`, text for `migrate`, the usage text for `help`.
+- **Output streams.** Every log entry goes to standard error. Standard output carries only the command's result: JSON for `acquire`, `import`, `catalogue`, `bibliography record`, `dating record`, `dating publications`, `editorial record` and `rights revoke`, text for `migrate`, the usage text for `help`.
 - **Scopes.** Each command that builds the host gets two scopes, on every entry including EF Core's:
-  - `Command`: the fixed name `migrate`, `acquire`, `import`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators` or `rights revoke`;
+  - `Command`: the fixed name `migrate`, `acquire`, `import`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators`, `bibliography record`, `dating record`, `dating publications`, `editorial record` or `rights revoke`;
   - `ExecutionId`: a new GUID of 32 hex digits.
 
   Arguments are never logged.
@@ -355,6 +359,102 @@ Approved with M07-B; same state: **implemented and verified in isolation on 2026
 - synthetic fixtures, an isolated revocation, `scripts/smoke.ps1 -Import` (70/70) and the browser.
 
 The live stack was only read. Results: [M07BC_DESIGN_VERIFICATION §5](../docs/M07BC_DESIGN_VERIFICATION.md#5-verification-2026-11-12-to-2026-11-13). *2026-11-13 (run 20261113-002):* the live stack now runs this image. The live database has both migrations and the curated collection, scheme and 879 locators. The checks after the rollout (smoke without `-Import` 66/66, browser 241/241) are in [M07_PROGRESS §7](../docs/M07_PROGRESS.md#7-m07-bc-local-rollout-run-20261113-002).
+
+### Bibliography and citations (M07-D)
+
+Approved by the owner on 2026-11-14 (Bridge run 20261114-001). **Implemented and verified in isolation on 2026-11-14; not reviewed, deployed or committed.** The design, the implementation defaults and the checks are in [M07D_DESIGN_VERIFICATION](../docs/M07D_DESIGN_VERIFICATION.md).
+
+**Model.** Migration `20261114152458_BibliographicReferences` adds three tables and changes no existing one.
+- `bibliographic_reference`: `key` (unique), `title`, `title_language`, optional `container`, `volume`, `edition`, `year`, `page_start`, `page_end` and `doi`, `verification_level` (`verified`, `verified_from_archive` or `reported_not_confirmed`: the research codes V, VA and RS), `checked_on`, `verification_basis`, `decision_reference`, `recorded_at`. Checks: the level, `page_end` needs `page_start`, and the DOI form `10.<registrant>/<suffix>`.
+- `bibliographic_reference_author` and `bibliographic_reference_link`: ordered from position 1; a link's URL once per reference.
+
+Every value is stored exactly as the curated file gives it: no trimming and no Unicode normalization. A citation is a value of the record that owns it (a dating hypothesis or an editorial text, later): the reference, the locator exactly as given and an optional quotation of at most 300 characters. `CitationMapping.OwnsCitations` maps it to the owner's own table, with `ON DELETE RESTRICT` towards the reference. No owner exists yet, so no citation table is migrated.
+
+**Curated record and command.** The record is `Curation/Sources/bibliography.json`, read strictly; a format problem ends with `CuratedSourceRecordsException`. Today it holds five references from the M02 research, all level V. `bibliography record`:
+- checks the whole file before it writes, under its own non-waiting lock `bibliography`, in one save;
+- records what is missing and reports `Recorded` or `Unchanged`, with `recorded`, `unchanged` and `notInCuratedFile` (never deleted);
+- never changes a recorded reference: any difference, including a different verification level, refuses the whole run with `DomainRuleException`, and nothing is written;
+- never fetches a URL or resolves an identifier. It needs no work or import.
+
+**API** (read-only; `?lang=en|uk|ru` is validated, but the metadata is never localized):
+
+| Route | Answer |
+|---|---|
+| `GET /api/bibliography` | Every reference, ordered by key: authors in order, title and its language, container, volume, edition, year, pages, DOI, links, `verification` (`level` V, VA or RS, `checkedOn`, `basis`) and `decisionReference` |
+| `GET /api/bibliography/{key}` | One reference; an unknown key answers 404, a blank or overlong key 400 |
+
+References are metadata, not corpus: they are not filtered by rights, and a link grants no access to any text.
+
+**Checked on 2026-11-14** on `religiontexts-api:verify-m07d-20261114`, in isolated Compose projects only: an empty database, a restored copy of the live M07-B/C database (smoke without `-Import` 66/66, browser 241/241), synthetic fixtures and a verification-only citation owner. The live stack was only read. Results: [M07D_DESIGN_VERIFICATION §5](../docs/M07D_DESIGN_VERIFICATION.md#5-verification-2026-11-14).
+
+*2026-11-14 (M07-E):* every citation table now stores the citation's `position` (from 1, unique per owner), and `OwnsCitations` also maps owners that are owned types. The first owners are the dating tables below.
+
+### Dating hypotheses (M07-E)
+
+Approved by the owner on 2026-11-14 (Bridge run 20261114-002), on top of the uncommitted M07-D tree. **Implemented and verified in isolation on 2026-11-14; not reviewed, deployed or committed.** The design, the implementation defaults and the checks are in [M07E_DESIGN_VERIFICATION](../docs/M07E_DESIGN_VERIFICATION.md).
+
+**Model.** Migration `20261114174132_WorkDatingHypotheses` adds three tables and changes no existing one.
+- `dating_hypothesis`: `key` (unique), `work_id` (`RESTRICT`), `event_type` (`composition` or `textual_formation` for a work), the date as `date_kind`, `earliest_year` and `latest_year` (**astronomical** `integer` years: 1 BCE = 0, 100 BCE = −99), `precision`, `circa` and `source_expression` (verbatim), then `claim_type`, `basis`, `status`, the claim's own `verification_level`, `checked_on` and `verification_basis`, `decision_reference`, `recorded_at`. Checks cover every enum, the events a work may date, the shape and span of each date kind, and the year bounds −9999..9999.
+- `dating_citation` (the date's citations) and `dating_status_citation` (the evidence for a status other than `unassessed`): ordered by `position`, deleted with their hypothesis, `RESTRICT` towards the reference.
+
+**Curated record and command.** The record is `Curation/Library/datings.json`, read strictly (`CuratedCatalogueRecordsException`). Years are written `100 BCE` or `90 CE`; there is no year 0. **It is empty today:** the only work, `john`, has only an RS composition date in the research, without a recorded reference to cite, so nothing is recorded and the work is undated. `dating record`:
+- checks the whole file first, then, under its own non-waiting lock `dating`, requires every work and every cited reference to exist, and writes in one save;
+- records what is missing and reports `Recorded` or `Unchanged`, with `recorded`, `unchanged` and `notInCuratedFile` (never deleted);
+- never changes a recorded hypothesis: any difference, including its status, verification level or citation order, refuses the whole run, and nothing is written.
+
+**API** (read-only; `?lang=en|uk|ru` is validated; only the work title is localized). Only V and VA claims are served; RS claims are filtered out in the database query.
+
+| Route | Answer |
+|---|---|
+| `GET /api/works/{key}/dates` | `workKey`, `workTitle`, `undated` and the displayable `hypotheses` (date with astronomical and BCE/CE years, claim type, basis, status with its citations, verification, citations in order). A work without a readable text version answers 404 like an unknown one |
+| `GET /api/dating-hypotheses/{key}` | One displayable hypothesis; RS, unknown and unreadable-work keys answer the same 404. There is no list route |
+
+**Checked on 2026-11-14** on `religiontexts-api:verify-m07e-20261114`, in isolated Compose projects only: an empty database, a restored copy of the live M07-B/C database upgraded through M07-D to M07-E (smoke without `-Import` 66/66, browser 241/241), and synthetic fixtures. The live stack was only read. Results: [M07E_DESIGN_VERIFICATION §5](../docs/M07E_DESIGN_VERIFICATION.md#5-verification-2026-11-14).
+
+### Editorial texts of traditions (M07-F)
+
+Approved by the owner on 2026-11-14 (Bridge run 20261114-003) as an implementation, **not as a wording**, on top of the uncommitted M07-D/E tree. **Implemented and verified in isolation on 2026-11-14; not reviewed, deployed or committed.** No editorial text is approved: the production record holds six drafts for the owner's review ([M07F_REVIEW_PACKET](../docs/M07F_REVIEW_PACKET.md)). Design and checks: [M07F_DESIGN_VERIFICATION](../docs/M07F_DESIGN_VERIFICATION.md).
+
+*2026-11-15 (Bridge run 20261115-002):* the owner accepted M07 and approved the six r1 texts as written ([D-104](../docs/DECISIONS.md#d-104)). The production record now lists them as `Reviewed`, with the reviewer, the review date 2026-11-15 and the approval reference D-104; their wording and every other value are unchanged. This record is in the candidate `religiontexts-api:verify-m07i-20261115`; it is not deployed or committed, and the live database has no editorial text yet ([M07DEF_ROLLOUT_RUNBOOK](../docs/M07DEF_ROLLOUT_RUNBOOK.md)).
+
+**Model.** Migration `20261114191452_TraditionEditorialTexts` adds two tables and changes no existing one.
+- `editorial_text`: `key` (unique), `tradition_id` (`RESTRICT`), `language`, `revision` (≥ 1; unique per tradition and language), `body` (verbatim; line feeds separate paragraphs; at most 4,000 characters), `basis`, `ai_assisted`, `origin` (always `editorial`), `state` (`draft` or `reviewed`), the review evidence `reviewer`, `reviewed_on`, `approval_reference` and `review_recorded_at`, `curation_reference`, `recorded_at`. A check requires all four review columns to be null for a draft and set for a reviewed text, with an approval reference that differs from the curation reference.
+- `editorial_text_citation`: ordered by `position`, deleted with its text, `RESTRICT` towards the reference.
+
+**Curated record and command.** The record is `Curation/Library/editorial-texts.json`, read strictly (`CuratedCatalogueRecordsException`). A text's `state` is `Draft` or `Reviewed`; `Reviewed` needs `review` (`reviewer`, `reviewedOn` as `yyyy-MM-dd`, `approvalReference`), and `Draft` must not have one. `editorial record`:
+- checks the whole file through the domain first, then, under its own non-waiting lock `editorial`, requires every tradition and every cited reference to exist, and writes in one save;
+- records new texts; leaves identical ones (`unchanged`); marks a recorded **draft** as reviewed when the file lists the same text, byte for byte, as `Reviewed` with its review (`reviewed`); reports recorded texts the file omits (`notInCuratedFile`, never deleted);
+- refuses the whole file, writing nothing, for any other difference: a changed wording, language, revision, basis, AI flag, citation or curation reference; a reviewed text listed as a draft; other review evidence for a reviewed text. A new wording is a new key with a higher revision: a new key whose revision is not higher than every recorded text of its tradition and language (drafts included) also refuses the whole file (run 20261114-004; gaps are allowed).
+
+**API** (read-only; `?lang=en|uk|ru` is validated).
+
+| Route | Answer |
+|---|---|
+| `GET /api/traditions/{key}/description` | `traditionKey`, `traditionName`, `available` and the chosen **reviewed** `description` (key, revision, actual `language`, `isFallback`, `body`, `origin`, `aiAssisted`, `basis`, `review`, `citations` in order), or `available: false` and `description: null`. Drafts are filtered out in the database query. Choice: the latest reviewed revision in the requested language, else in English, else the first language by tag. Unknown tradition: 404. There is no list or key route |
+
+The home page's cards and the tradition page both request this route for every tradition (run 20261115-001). They show a reviewed description with its labels; the unapproved UI introduction, labelled as a draft, only when the route answers `available: false`; and, when the request fails, an error with a retry instead of either text, because whether a reviewed text exists is then unknown.
+
+**Checked on 2026-11-14** on `religiontexts-api:verify-m07f-20261114`, in isolated Compose projects only: an empty database, a restored copy of the live M07-B/C database upgraded through M07-D and M07-E to M07-F (smoke without `-Import` 66/66, browser 241/241), and synthetic fixtures. The live stack was only read. Results: [M07F_DESIGN_VERIFICATION §5](../docs/M07F_DESIGN_VERIFICATION.md#5-verification-2026-11-14).
+
+### Publication dates (M07, Bridge run 20261115-001)
+
+Authorized by the owner-approved goal of Bridge run 20261115-001 (2026-11-15) to close the M07 gap of the M03 sample records ([M07_ACCEPTANCE_REPORT §3](../docs/M07_ACCEPTANCE_REPORT.md#3-m03-sample-records-of-the-first-vertical-slice-acceptance-3)), on top of the uncommitted M07-D/E/F tree. **Implemented and verified in isolation on 2026-11-15; not reviewed, deployed or committed.** There is no read route: the one production claim is RS and is stored, never displayed (I-04).
+
+**Model.** Migration `20261115114934_PublicationDateClaims` adds four tables and changes no existing one.
+- `publication_date_claim`: `key` (unique), `publication_id` (`RESTRICT`), `event` (`translation`, `publication` or `revision`) with the matching `event_type` (`translation`, or `edition_or_digital_input` for the other two; a check), then the same date and claim columns as `dating_hypothesis`, with the same checks, and `decision_reference`, `recorded_at`.
+- `publication_date_citation` and `publication_date_status_citation`: as for dating hypotheses.
+- `publication_date_source_evidence`: a value read in a dataset's own metadata, for facts that no bibliographic reference states: `dataset_id` (`RESTRICT`), `source_url` (http or https), `locator`, `value` (verbatim, at most 300 characters), `retrieved_at`, an optional `sha256` of the file read, ordered by `position`, deleted with its claim.
+
+**Rules (domain and command).** A translation date only for a translation edition. At least one citation or one source metadata value (INT-02); the "at least one citation" rule of work datings (I-04) is unchanged and now lives in `DatingHypothesis`. Evidence only from a dataset that is a source of the publication's text (a revision of one of its text versions comes from a version of that dataset). The check date and the retrieval time are not later than the recording time.
+
+**Curated record and command.** The record is `Curation/Corpus/publication-dates.json`, read strictly (`CuratedCatalogueRecordsException`); years as in the dating record. It holds one claim: `ebible-russyn-translation-1876`, the Synodal translation of the complete Bible, `Translation`, point 1876 at year precision, `Catalogue`, `Other`, `Unassessed`, level **RS**, with one source metadata value: the eBible catalogue row of `russyn` (`https://ebible.org/Scriptures/translations.csv`, column `swordName`, value `russyn1876eb`, retrieved 2026-10-26T08:53:36Z, with its SHA-256). No citation: no recorded reference states the date. `dating publications`:
+- checks the whole file first, then, under its own non-waiting lock `publication-dates`, requires every publication, cited reference and evidence dataset to exist, and writes in one save;
+- records new claims and reports `Recorded` or `Unchanged`, with `recorded`, `unchanged` and `notInCuratedFile` (never deleted);
+- never changes a recorded claim: any difference, including its verification level, refuses the whole run, and nothing is written. An RS claim is therefore never promoted to V or VA by this command.
+
+Rollout order: after `bibliography record` (citations need recorded references) and on a database that holds the publication. On an empty database without the imported corpus the command refuses and writes nothing.
+
+**Checked on 2026-11-15** on `religiontexts-api:verify-m07h-20261115`, in isolated Compose projects only: an empty database, a restored copy of the live M07-B/C database upgraded with the D, E, F and publication date migrations together, and synthetic fixtures. The live stack was only read. Results: [M07_ACCEPTANCE_REPORT §4](../docs/M07_ACCEPTANCE_REPORT.md#4-integrated-verification-this-run).
 
 ### Rights limits
 

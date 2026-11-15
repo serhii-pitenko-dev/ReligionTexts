@@ -10,6 +10,13 @@
   <data name="Tradition.christianity.Intro" xml:space="preserve"><value>Запланированная коллекция охватывает четыре канонических Евангелия и доступные неканонические евангелия вместе с рукописными свидетелями текста, изданиями и переводами.</value></data>
   <data name="Editorial.Draft" xml:space="preserve"><value>Редакционный черновик, ещё не проверен</value></data>
   <data name="Editorial.ScopeBasis" xml:space="preserve"><value>Составлено на основе утверждённого объёма коллекции проекта.</value></data>
+  <data name="Editorial.Reviewed" xml:space="preserve"><value>Редакционный текст, проверен {0}</value></data>
+  <data name="Editorial.Approval" xml:space="preserve"><value>Утверждение: {0}</value></data>
+  <data name="Editorial.AiAssisted" xml:space="preserve"><value>Подготовлено с помощью ИИ.</value></data>
+  <data name="Editorial.Sources" xml:space="preserve"><value>Источники</value></data>
+  <data name="Editorial.Description.Failed" xml:space="preserve"><value>Не удалось загрузить вступление.</value></data>
+  <data name="Editorial.Description.Unreachable" xml:space="preserve"><value>Не удалось загрузить вступление: сервер не ответил.</value></data>
+  <data name="Editorial.Description.Unknown" xml:space="preserve"><value>Неизвестно, есть ли проверенное вступление, поэтому черновик вместо него не показывается.</value></data>
   <data name="Tradition.Texts.Title" xml:space="preserve"><value>Тексты этой коллекции</value></data>
   <data name="Tradition.Texts.Library" xml:space="preserve"><value>В библиотеке собраны все тексты, доступные для чтения в этой копии, в том числе тексты, не отнесённые ни к одной традиции.</value></data>
   <data name="Tradition.Texts.OpenLibrary" xml:space="preserve"><value>Открыть библиотеку</value></data>

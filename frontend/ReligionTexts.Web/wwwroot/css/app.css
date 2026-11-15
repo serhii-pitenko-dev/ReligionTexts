@@ -1137,6 +1137,14 @@ html:has(.rt-research-sheet[open]) {
     font-weight: 600;
 }
 
+/* A control inside a linked card (the retry of a failed introduction) sits above the card link's overlay, so that it
+   receives its own clicks and keyboard focus instead of opening the tradition. */
+.rt-tradition-card .rt-card-control {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+}
+
 /* Editorial text is UI text, never styled like a primary text (LIB-19). */
 .rt-tradition-intro {
     max-width: var(--rt-reading-measure);

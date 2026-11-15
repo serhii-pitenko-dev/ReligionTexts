@@ -1,0 +1,106 @@
+{
+  "texts": [
+    {
+      "key": "buddhism-description-en-r1",
+      "tradition": "buddhism",
+      "language": "en",
+      "revision": 1,
+      "body": "The planned collection covers the Pali Sutta Piṭaka, the parallel Chinese Āgamas, Sanskrit and Gāndhārī witnesses and selected Mahāyāna sūtras.",
+      "basis": "Restates the Phase 1 collection scope approved by the owner in decision D-059 (docs/DECISIONS.md); first written as the M05 prototype introduction (docs/M05_PROGRESS.md §3). No bibliographic citation: the text makes no claim beyond that decision.",
+      "aiAssisted": true,
+      "citations": [],
+      "state": "Reviewed",
+      "curationReference": "Bridge run 20261114-003 (owner-approved goal of 2026-11-14): M07-F drafts prepared for owner review. This authorizes recording the drafts, not their wording.",
+      "review": {
+        "reviewer": "Serhii (project owner)",
+        "reviewedOn": "2026-11-15",
+        "approvalReference": "D-104 (docs/DECISIONS.md): the owner's approval of 2026-11-15"
+      }
+    },
+    {
+      "key": "buddhism-description-ru-r1",
+      "tradition": "buddhism",
+      "language": "ru",
+      "revision": 1,
+      "body": "Запланированная коллекция охватывает палийскую Сутта-питаку, параллельные китайские Агамы, санскритских и гандхарских свидетелей текста и избранные сутры махаяны.",
+      "basis": "Restates the Phase 1 collection scope approved by the owner in decision D-059 (docs/DECISIONS.md); first written as the M05 prototype introduction (docs/M05_PROGRESS.md §3). No bibliographic citation: the text makes no claim beyond that decision.",
+      "aiAssisted": true,
+      "citations": [],
+      "state": "Reviewed",
+      "curationReference": "Bridge run 20261114-003 (owner-approved goal of 2026-11-14): M07-F drafts prepared for owner review. This authorizes recording the drafts, not their wording.",
+      "review": {
+        "reviewer": "Serhii (project owner)",
+        "reviewedOn": "2026-11-15",
+        "approvalReference": "D-104 (docs/DECISIONS.md): the owner's approval of 2026-11-15"
+      }
+    },
+    {
+      "key": "buddhism-description-uk-r1",
+      "tradition": "buddhism",
+      "language": "uk",
+      "revision": 1,
+      "body": "Запланована колекція охоплює палійську Сутта-пітаку, паралельні китайські Агами, санскритських і гандхарських свідків тексту та вибрані сутри махаяни.",
+      "basis": "Restates the Phase 1 collection scope approved by the owner in decision D-059 (docs/DECISIONS.md); first written as the M05 prototype introduction (docs/M05_PROGRESS.md §3). No bibliographic citation: the text makes no claim beyond that decision.",
+      "aiAssisted": true,
+      "citations": [],
+      "state": "Reviewed",
+      "curationReference": "Bridge run 20261114-003 (owner-approved goal of 2026-11-14): M07-F drafts prepared for owner review. This authorizes recording the drafts, not their wording.",
+      "review": {
+        "reviewer": "Serhii (project owner)",
+        "reviewedOn": "2026-11-15",
+        "approvalReference": "D-104 (docs/DECISIONS.md): the owner's approval of 2026-11-15"
+      }
+    },
+    {
+      "key": "christianity-description-en-r1",
+      "tradition": "christianity",
+      "language": "en",
+      "revision": 1,
+      "body": "The planned collection covers the four canonical Gospels and available non-canonical Gospels, with their manuscript witnesses, editions and translations.",
+      "basis": "Restates the Phase 1 collection scope approved by the owner in decision D-059 (docs/DECISIONS.md); first written as the M05 prototype introduction (docs/M05_PROGRESS.md §3). No bibliographic citation: the text makes no claim beyond that decision.",
+      "aiAssisted": true,
+      "citations": [],
+      "state": "Reviewed",
+      "curationReference": "Bridge run 20261114-003 (owner-approved goal of 2026-11-14): M07-F drafts prepared for owner review. This authorizes recording the drafts, not their wording.",
+      "review": {
+        "reviewer": "Serhii (project owner)",
+        "reviewedOn": "2026-11-15",
+        "approvalReference": "D-104 (docs/DECISIONS.md): the owner's approval of 2026-11-15"
+      }
+    },
+    {
+      "key": "christianity-description-ru-r1",
+      "tradition": "christianity",
+      "language": "ru",
+      "revision": 1,
+      "body": "Запланированная коллекция охватывает четыре канонических Евангелия и доступные неканонические евангелия вместе с рукописными свидетелями текста, изданиями и переводами.",
+      "basis": "Restates the Phase 1 collection scope approved by the owner in decision D-059 (docs/DECISIONS.md); first written as the M05 prototype introduction (docs/M05_PROGRESS.md §3). No bibliographic citation: the text makes no claim beyond that decision.",
+      "aiAssisted": true,
+      "citations": [],
+      "state": "Reviewed",
+      "curationReference": "Bridge run 20261114-003 (owner-approved goal of 2026-11-14): M07-F drafts prepared for owner review. This authorizes recording the drafts, not their wording.",
+      "review": {
+        "reviewer": "Serhii (project owner)",
+        "reviewedOn": "2026-11-15",
+        "approvalReference": "D-104 (docs/DECISIONS.md): the owner's approval of 2026-11-15"
+      }
+    },
+    {
+      "key": "christianity-description-uk-r1",
+      "tradition": "christianity",
+      "language": "uk",
+      "revision": 1,
+      "body": "Запланована колекція охоплює чотири канонічні Євангелія та доступні неканонічні євангелія разом із рукописними свідками тексту, виданнями й перекладами.",
+      "basis": "Restates the Phase 1 collection scope approved by the owner in decision D-059 (docs/DECISIONS.md); first written as the M05 prototype introduction (docs/M05_PROGRESS.md §3). No bibliographic citation: the text makes no claim beyond that decision.",
+      "aiAssisted": true,
+      "citations": [],
+      "state": "Reviewed",
+      "curationReference": "Bridge run 20261114-003 (owner-approved goal of 2026-11-14): M07-F drafts prepared for owner review. This authorizes recording the drafts, not their wording.",
+      "review": {
+        "reviewer": "Serhii (project owner)",
+        "reviewedOn": "2026-11-15",
+        "approvalReference": "D-104 (docs/DECISIONS.md): the owner's approval of 2026-11-15"
+      }
+    }
+  ]
+}

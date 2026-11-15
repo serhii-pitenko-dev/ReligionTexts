@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using ReligionTexts.Application.Corpus.Curation;
 using ReligionTexts.Application.Library.Curation;
 
 namespace ReligionTexts.Infrastructure.Library;
@@ -20,6 +21,15 @@ internal static class CuratedJsonFile
     };
 
     public static T Load<T>(string path, string what)
+        where T : class =>
+        Load<T>(path, what, (message, inner) => new CuratedCatalogueRecordsException(message, inner));
+
+    /// <summary>
+    /// The same strict reading for a record outside the catalogue (the bibliography record of M07-D), which reports its
+    /// failures with its own area's exception type, built by <paramref name="failure"/> from the controlled message and
+    /// the original exception (null when there is none).
+    /// </summary>
+    public static T Load<T>(string path, string what, Func<string, Exception?, Exception> failure)
         where T : class
     {
         byte[] content;
@@ -29,11 +39,11 @@ internal static class CuratedJsonFile
         }
         catch (Exception exception) when (exception is FileNotFoundException or DirectoryNotFoundException)
         {
-            throw new CuratedCatalogueRecordsException($"{what} does not exist.", exception);
+            throw failure($"{what} does not exist.", exception);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            throw new CuratedCatalogueRecordsException($"{what} cannot be read ({exception.GetType().Name}).", exception);
+            throw failure($"{what} cannot be read ({exception.GetType().Name}).", exception);
         }
 
         try
@@ -42,17 +52,17 @@ internal static class CuratedJsonFile
         }
         catch (JsonException exception)
         {
-            throw new CuratedCatalogueRecordsException($"{what} is not well-formed JSON{Position(exception)}.", exception);
+            throw failure($"{what} is not well-formed JSON{Position(exception)}.", exception);
         }
 
         try
         {
             return JsonSerializer.Deserialize<T>(new MemoryStream(content), Options)
-                ?? throw new CuratedCatalogueRecordsException($"{what} is empty (JSON null).");
+                ?? throw failure($"{what} is empty (JSON null).", null);
         }
         catch (JsonException exception)
         {
-            throw new CuratedCatalogueRecordsException(
+            throw failure(
                 $"{what} does not match its format: a property is unknown, missing, null or of the wrong type{Position(exception)}.",
                 exception);
         }
@@ -77,4 +87,25 @@ internal sealed class JsonCuratedReferenceSchemesSource(string path) : ICuratedR
 {
     public CuratedReferenceSchemes Load() => CuratedJsonFile.Load<CuratedReferenceSchemes>(
         path, "The curated reference-scheme record (Curation/Library/reference-schemes.json, next to the application)");
+}
+
+/// <summary>Reads the curated dating record (<c>Curation/Library/datings.json</c>, M07-E).</summary>
+internal sealed class JsonCuratedDatingsSource(string path) : ICuratedDatingsSource
+{
+    public CuratedDatings Load() => CuratedJsonFile.Load<CuratedDatings>(
+        path, "The curated dating record (Curation/Library/datings.json, next to the application)");
+}
+
+/// <summary>Reads the curated editorial-text record (<c>Curation/Library/editorial-texts.json</c>, M07-F).</summary>
+internal sealed class JsonCuratedEditorialTextsSource(string path) : ICuratedEditorialTextsSource
+{
+    public CuratedEditorialTexts Load() => CuratedJsonFile.Load<CuratedEditorialTexts>(
+        path, "The curated editorial-text record (Curation/Library/editorial-texts.json, next to the application)");
+}
+
+/// <summary>Reads the curated publication date record (<c>Curation/Corpus/publication-dates.json</c>, M07, run 20261115-001).</summary>
+internal sealed class JsonCuratedPublicationDatesSource(string path) : ICuratedPublicationDatesSource
+{
+    public CuratedPublicationDates Load() => CuratedJsonFile.Load<CuratedPublicationDates>(
+        path, "The curated publication date record (Curation/Corpus/publication-dates.json, next to the application)");
 }

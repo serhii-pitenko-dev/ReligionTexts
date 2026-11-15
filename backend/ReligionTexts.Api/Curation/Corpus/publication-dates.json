@@ -1,0 +1,37 @@
+{
+  "claims": [
+    {
+      "key": "ebible-russyn-translation-1876",
+      "publication": "ebible-russyn",
+      "event": "Translation",
+      "date": {
+        "kind": "Point",
+        "sourceExpression": "1876",
+        "circa": false,
+        "earliest": "1876 CE",
+        "latest": "1876 CE",
+        "precision": "Year"
+      },
+      "claimType": "Catalogue",
+      "basis": "Other",
+      "status": "Unassessed",
+      "verification": {
+        "level": "RS",
+        "checkedOn": "2026-11-15",
+        "basis": "Research record HISTORICAL_CHRONOLOGY §2.3 T-X3 (M02, 2026-10-23) gives \"1876 (complete Bible; per the eBible SWORD module name)\" at level RS; LANGUAGE_COVERAGE §3.1 says \"Commonly dated 1876 (eBible SWORD name russyn1876eb, RS)\". Re-read on 2026-11-15 in the retained copy of the eBible catalogue (translations.csv, retrieved 2026-10-26): the row with translationId russyn has swordName russyn1876eb and no field that states a date; the package's own metadata (russynmetadata.xml) has an empty dateCompleted. The year is read only inside a module name and is not confirmed from a reference work, so the claim stays RS: stored, never displayed. As the research record reads it, 1876 dates the Synodal translation of the complete Bible; the module name does not say whether completion or the first complete printing is meant. It is not a date of the composition of John, of this eBible edition (catalogue UpdateDate 2022-11-25) or of its digital package (source files dated 12 Dec 2025)."
+      },
+      "citations": [],
+      "sourceEvidence": [
+        {
+          "dataset": "ebible-russyn",
+          "sourceUrl": "https://ebible.org/Scriptures/translations.csv",
+          "locator": "row translationId=russyn, column swordName",
+          "value": "russyn1876eb",
+          "retrievedAt": "2026-10-26T08:53:36Z",
+          "sha256": "8951955e72e50696003932463e353699f8730c1333a8dc848c1ff4ca2feb3061"
+        }
+      ],
+      "decisionReference": "Owner-approved goal of Bridge run 20261115-001 (2026-11-15): close the M07 gap of the M03 sample records by storing the Synodal translation date 1876 (DOMAIN_MODEL §6.3, §9 Scenario C) at its research level RS, stored and not displayed."
+    }
+  ]
+}

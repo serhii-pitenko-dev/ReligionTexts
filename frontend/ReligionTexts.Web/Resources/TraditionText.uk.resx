@@ -10,6 +10,13 @@
   <data name="Tradition.christianity.Intro" xml:space="preserve"><value>Запланована колекція охоплює чотири канонічні Євангелія та доступні неканонічні євангелія разом із рукописними свідками тексту, виданнями й перекладами.</value></data>
   <data name="Editorial.Draft" xml:space="preserve"><value>Редакційна чернетка, ще не перевірена</value></data>
   <data name="Editorial.ScopeBasis" xml:space="preserve"><value>Складено на основі затвердженого обсягу колекції проєкту.</value></data>
+  <data name="Editorial.Reviewed" xml:space="preserve"><value>Редакційний текст, перевірено {0}</value></data>
+  <data name="Editorial.Approval" xml:space="preserve"><value>Затвердження: {0}</value></data>
+  <data name="Editorial.AiAssisted" xml:space="preserve"><value>Підготовлено за допомогою ШІ.</value></data>
+  <data name="Editorial.Sources" xml:space="preserve"><value>Джерела</value></data>
+  <data name="Editorial.Description.Failed" xml:space="preserve"><value>Не вдалося завантажити вступ.</value></data>
+  <data name="Editorial.Description.Unreachable" xml:space="preserve"><value>Не вдалося завантажити вступ: сервер не відповів.</value></data>
+  <data name="Editorial.Description.Unknown" xml:space="preserve"><value>Невідомо, чи є перевірений вступ, тому чернетка замість нього не показується.</value></data>
   <data name="Tradition.Texts.Title" xml:space="preserve"><value>Тексти цієї колекції</value></data>
   <data name="Tradition.Texts.Library" xml:space="preserve"><value>Бібліотека містить усі тексти, доступні для читання в цій копії, зокрема тексти, не віднесені до жодної традиції.</value></data>
   <data name="Tradition.Texts.OpenLibrary" xml:space="preserve"><value>Відкрити бібліотеку</value></data>

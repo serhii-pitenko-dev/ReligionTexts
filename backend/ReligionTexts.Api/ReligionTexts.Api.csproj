@@ -20,13 +20,19 @@
   </ItemGroup>
 
   <!-- Curated source records (rights evaluations, owner authorizations, import profiles): data in Git, never migrations (D-082).
-       The catalogue records (traditions and work associations, M07-A; collections, M07-B; reference schemes, M07-C) are in
-       Curation\Library, outside the source records' folder scan. -->
+       The catalogue records (traditions and work associations, M07-A; collections, M07-B; reference schemes, M07-C; work
+       dating hypotheses, M07-E; tradition editorial texts, M07-F) are in Curation\Library, the bibliography record
+       (M07-D) is in Curation\Sources, and the publication date record (M07, run 20261115-001) is in Curation\Corpus; all
+       three folders are outside the source records' folder scan. -->
   <ItemGroup>
     <None Include="Curation\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="Curation\Library\catalogue.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="Curation\Library\collections.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="Curation\Library\reference-schemes.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Curation\Library\datings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Curation\Library\editorial-texts.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Curation\Sources\bibliography.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Curation\Corpus\publication-dates.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

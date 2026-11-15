@@ -42,6 +42,10 @@ public sealed class ReaderApi(HttpClient http)
     public Task<ApiResult<TraditionDetailsDto>> GetTraditionAsync(string key, string lang, CancellationToken cancellationToken) =>
         GetAsync($"api/traditions/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.TraditionDetailsDto, cancellationToken);
 
+    // The reviewed description of a tradition (M07-F); drafts are never served by the API.
+    public Task<ApiResult<TraditionDescriptionDto>> GetTraditionDescriptionAsync(string key, string lang, CancellationToken cancellationToken) =>
+        GetAsync($"api/traditions/{Uri.EscapeDataString(key)}/description?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.TraditionDescriptionDto, cancellationToken);
+
     public Task<ApiResult<WorkDetailsDto>> GetWorkAsync(string key, string lang, CancellationToken cancellationToken) =>
         GetAsync($"api/works/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.WorkDetailsDto, cancellationToken);
 
@@ -125,6 +129,7 @@ public sealed record ProblemInfo(string? Title, int? Status, string? TraceId);
 [JsonSerializable(typeof(ReaderPageDto))]
 [JsonSerializable(typeof(IReadOnlyList<TraditionSummaryDto>))]
 [JsonSerializable(typeof(TraditionDetailsDto))]
+[JsonSerializable(typeof(TraditionDescriptionDto))]
 [JsonSerializable(typeof(WorkDetailsDto))]
 [JsonSerializable(typeof(IReadOnlyList<CollectionSummaryDto>))]
 [JsonSerializable(typeof(CollectionDetailsDto))]

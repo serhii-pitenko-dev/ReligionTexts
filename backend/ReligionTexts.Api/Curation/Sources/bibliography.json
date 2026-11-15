@@ -1,0 +1,92 @@
+{
+  "references": [
+    {
+      "key": "analayo-2011-comparative-study-majjhima-nikaya",
+      "authors": ["Anālayo"],
+      "title": "A Comparative Study of the Majjhima-nikāya",
+      "titleLanguage": "en",
+      "year": "2011",
+      "links": [
+        { "url": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/compstudyvol1.pdf", "label": "vol. 1" },
+        { "url": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/compstudyvol2.pdf", "label": "vol. 2" }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-23",
+        "basis": "M02 research, 2026-10-23: BUDDHIST_SOURCES BS-18 (Reference, V) and BUDDHIST_PARALLELS §2-§6 and its source list. The author's PDF copies of volumes 1 and 2 at the links were read for the cited pages, notes and tables. Values are copied from those records; no publisher is recorded."
+      },
+      "decisionReference": "M07-D scope approved by the owner on 2026-11-14 (Bridge run 20261114-001). Selected by the worker from the M02 research records as an implementation default, pending independent review."
+    },
+    {
+      "key": "analayo-bucknell-correspondence-table-majjhima-nikaya",
+      "authors": ["Anālayo", "Roderick S. Bucknell"],
+      "title": "Correspondence Table for Parallels to the Discourses of Majjhima Nikāya: Toward a Revision of Akanuma's Comparative Catalogue",
+      "titleLanguage": "en",
+      "container": "Journal of the Centre for Buddhist Studies, Sri Lanka",
+      "volume": "IV",
+      "pageStart": "215",
+      "links": [
+        { "url": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/correspondence-table.pdf" }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-23",
+        "basis": "M02 research, 2026-10-23: BUDDHIST_SOURCES BS-27. The author PDF at the link (434,500 bytes) was read; its citation gives the journal, volume IV and 'from p. 215'. The research states that the year is not verified, so no year is recorded; no last page is recorded."
+      },
+      "decisionReference": "M07-D scope approved by the owner on 2026-11-14 (Bridge run 20261114-001). Selected by the worker from the M02 research records as an implementation default, pending independent review."
+    },
+    {
+      "key": "analayo-2012-chinese-parallels-dhammacakkappavattana-sutta-1",
+      "authors": ["Anālayo"],
+      "title": "The Chinese Parallels to the Dhammacakkappavattana-sutta (1)",
+      "titleLanguage": "en",
+      "container": "JOCBS",
+      "volume": "3",
+      "year": "2012",
+      "pageStart": "12",
+      "pageEnd": "46",
+      "links": [
+        { "url": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/dhammacakka1.pdf" }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-23",
+        "basis": "M02 research, 2026-10-23: BUDDHIST_PARALLELS §5 and its source list, LANGUAGE_COVERAGE (JOCBS 3: 12-46). The article PDF at the link was read and its 'Study' section quoted (V). The research names the journal only by the abbreviation JOCBS, so the container is recorded as that abbreviation."
+      },
+      "decisionReference": "M07-D scope approved by the owner on 2026-11-14 (Bridge run 20261114-001). Selected by the worker from the M02 research records as an implementation default, pending independent review."
+    },
+    {
+      "key": "bingenheimer-digital-comparative-catalog-agama-literature-v3",
+      "authors": ["Bingenheimer"],
+      "title": "A Digital Comparative Catalog of Āgama Literature",
+      "titleLanguage": "en",
+      "edition": "Version 3",
+      "links": [
+        { "url": "https://mbingenheimer.net/tools/comcat/indexComcat.html" }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-23",
+        "basis": "M02 research, 2026-10-23: BUDDHIST_SOURCES BS-26. The page and the TEI header of comcatV3.xml were read (V). The page says Version 3 (2006) and the XML title says 'Version 3.0 (2003)'; they disagree, so no year is recorded. The author is recorded in the form the research gives. This reference is not the dataset: recording it acquires nothing and says nothing about the catalogue's licence."
+      },
+      "decisionReference": "M07-D scope approved by the owner on 2026-11-14 (Bridge run 20261114-001). Selected by the worker from the M02 research records as an implementation default, pending independent review."
+    },
+    {
+      "key": "nasscal-e-clavis-gospel-of-thomas",
+      "authors": [],
+      "title": "Gospel of Thomas",
+      "titleLanguage": "en",
+      "container": "NASSCAL e-Clavis",
+      "year": "2019",
+      "links": [
+        { "url": "https://www.nasscal.com/e-clavis-christian-apocrypha/gospel-of-thomas/" }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research: HISTORICAL_CHRONOLOGY C-X3 (V) and CHRISTIAN_WITNESSES §6 (NASSCAL pages fetched on 2026-10-22). The page was read and quoted; the research records it as created October 2019. No author is recorded for the entry in the research, so none is recorded here."
+      },
+      "decisionReference": "M07-D scope approved by the owner on 2026-11-14 (Bridge run 20261114-001). Selected by the worker from the M02 research records as an implementation default, pending independent review."
+    }
+  ]
+}

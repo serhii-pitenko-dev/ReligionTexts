@@ -28,6 +28,8 @@ public interface IAppDbContext
 
     DbSet<UsageVerdict> UsageVerdicts { get; }
 
+    DbSet<BibliographicReference> BibliographicReferences { get; }
+
     DbSet<Work> Works { get; }
 
     DbSet<Tradition> Traditions { get; }
@@ -42,11 +44,17 @@ public interface IAppDbContext
 
     DbSet<WorkCanonicalScheme> WorkCanonicalSchemes { get; }
 
+    DbSet<DatingHypothesis> DatingHypotheses { get; }
+
+    DbSet<EditorialText> EditorialTexts { get; }
+
     DbSet<SegmentLocatorSet> SegmentLocatorSets { get; }
 
     DbSet<SegmentLocator> SegmentLocators { get; }
 
     DbSet<Publication> Publications { get; }
+
+    DbSet<PublicationDateClaim> PublicationDateClaims { get; }
 
     DbSet<TextVersion> TextVersions { get; }
 
