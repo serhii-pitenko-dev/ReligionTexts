@@ -2,15 +2,19 @@ using System.Net;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Npgsql;
 using ReligionTexts.Application.Common.Files;
 using ReligionTexts.Application.Common.Locking;
 using ReligionTexts.Application.Common.Persistence;
 using ReligionTexts.Application.Corpus.Curation;
 using ReligionTexts.Application.Ingestion;
+using ReligionTexts.Application.Ingestion.Batch;
+using ReligionTexts.Application.Ingestion.Jobs;
 using ReligionTexts.Application.Library.Curation;
 using ReligionTexts.Application.Sources.Acquisition;
 using ReligionTexts.Application.Sources.Curation;
+using ReligionTexts.Application.TextualHistory.Curation;
 using ReligionTexts.Infrastructure.Files;
 using ReligionTexts.Infrastructure.Ingestion;
 using ReligionTexts.Infrastructure.Library;
@@ -44,6 +48,11 @@ namespace ReligionTexts.Infrastructure;
 /// <param name="CuratedEditorialTextsFile">
 /// The version-controlled editorial-text record (<c>Curation/Library/editorial-texts.json</c>, M07-F).
 /// </param>
+/// <param name="CuratedWitnessRecordsFile">
+/// The version-controlled manuscript record (<c>Curation/Library/witnesses.json</c>, M08, Bridge run 20261120-004): holdings
+/// and production date claims of recorded witnesses.
+/// </param>
+/// <param name="CuratedFirstBatchFile">The version-controlled first corpus batch manifest (<c>Curation/Corpus/first-batch.json</c>, M08).</param>
 /// <param name="CuratedPublicationDatesFile">
 /// The version-controlled publication date record (<c>Curation/Corpus/publication-dates.json</c>, M07, Bridge run 20261115-001).
 /// </param>
@@ -57,7 +66,9 @@ public sealed record InfrastructureOptions(
     string CuratedBibliographyFile,
     string CuratedDatingsFile,
     string CuratedEditorialTextsFile,
-    string CuratedPublicationDatesFile);
+    string CuratedPublicationDatesFile,
+    string CuratedFirstBatchFile,
+    string CuratedWitnessRecordsFile);
 
 public static class DependencyInjection
 {
@@ -98,9 +109,16 @@ public static class DependencyInjection
         services.AddSingleton<ICuratedDatingsSource>(_ => new JsonCuratedDatingsSource(options.CuratedDatingsFile));
         services.AddSingleton<ICuratedEditorialTextsSource>(_ => new JsonCuratedEditorialTextsSource(options.CuratedEditorialTextsFile));
         services.AddSingleton<ICuratedPublicationDatesSource>(_ => new JsonCuratedPublicationDatesSource(options.CuratedPublicationDatesFile));
+        services.AddSingleton<ICuratedWitnessRecordsSource>(_ => new JsonCuratedWitnessRecordsSource(options.CuratedWitnessRecordsFile));
+        services.AddSingleton<ICuratedBatchManifest>(_ => new JsonCuratedBatchManifest(options.CuratedFirstBatchFile));
         services.AddSingleton<IUsfxSourceAdapter, EbibleUsfxAdapter>();
+        services.AddSingleton<IUsfxSourceAdapter, VriCstAdapter>();
+        services.AddSingleton<IUsfxSourceAdapter, GutenbergTextAdapter>();
+        services.AddSingleton<IUsfxSourceAdapter, CntrMesAdapter>();
+        services.AddScoped<IImportJobLeases, ImportJobLeases>();
         services.AddSingleton<ISourceDownloader>(provider => new HttpSourceDownloader(
-            CreateHttpClient(), provider.GetRequiredService<IFileStore>(), provider.GetRequiredService<TimeProvider>()));
+            CreateHttpClient(), provider.GetRequiredService<IFileStore>(), provider.GetRequiredService<TimeProvider>(),
+            provider.GetRequiredService<ILogger<HttpSourceDownloader>>()));
 
         return services;
     }

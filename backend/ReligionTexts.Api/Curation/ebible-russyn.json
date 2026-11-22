@@ -41,12 +41,20 @@
       "basis": "OwnerDecision",
       "decisionReference": "Owner-approved goal of Bridge run 20261026-001: read the imported Gospel of John privately in the local application. Time is when the task was claimed.",
       "decidedAt": "2026-10-26T08:52:20Z"
+    },
+    {
+      "use": "PrivateReading",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002), restating the private-reading basis of this dataset: private reading of the books imported from this package under their import scopes, the Gospel of John (D-102, D-103) and the Gospels of Luke, Mark and Matthew (D-106). It restates the PrivateReading authorization of Bridge run 20261026-001, whose text names only the Gospel of John; it is not a new permission and changes no verdict. Recorded in Bridge run 20261120-004 after review REVIEW-001 of run 20261120-003. Time is when the D-106 task was claimed.",
+      "decidedAt": "2026-11-16T16:45:46Z",
+      "restates": "2026-10-26T08:52:20Z"
     }
   ],
   "imports": [
     {
       "key": "ebible-russyn-john",
       "adapterId": "ebible-usfx",
+      "adapterVersion": "1",
       "bookCode": "JHN",
       "sourceBookTitle": "Евангелие от Иоанна",
       "workKey": "john",
@@ -60,7 +68,92 @@
       "translationBasisEvidence": "Not stated by the source: the eBible copyright page, catalogue entry and package metadata (rechecked 2026-10-26) name no source text or edition. No basis is inferred.",
       "textVersionKey": "synodal-john",
       "language": "ru",
-      "segmentKeyPrefix": "John"
+      "segmentKeyPrefix": "John",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-102 and D-103 (owner decision OD-RT, Bridge run 20261026-001): only the Gospel of John is extracted and imported from this package; LocalStorage and PrivateReading are authorized."
+      },
+      "expectedCoverage": {
+        "chapters": 21,
+        "verses": 879
+      }
+    },
+    {
+      "key": "ebible-russyn-luke",
+      "adapterId": "ebible-usfx",
+      "adapterVersion": "1",
+      "bookCode": "LUK",
+      "sourceBookTitle": "Евангелие от Луки",
+      "workKey": "luke",
+      "workTitles": [
+        { "language": "ru", "value": "Евангелие от Луки", "origin": "SourceProvided" }
+      ],
+      "publicationKey": "ebible-russyn",
+      "publicationTitle": "Синодальный перевод",
+      "translationBasisEvidence": "Not stated by the source: the eBible copyright page, catalogue entry and package metadata (rechecked 2026-10-26) name no source text or edition. No basis is inferred.",
+      "textVersionKey": "synodal-luke",
+      "language": "ru",
+      "segmentKeyPrefix": "Luke",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): this book is imported from the stored package for local storage and private reading, widening D-102's John-only import scope; D-103 covers the dataset. Prepared in Bridge run 20261116-001. Markup profile of the stored package: one paragraph per chapter, so adapter ebible-usfx 1 can read it."
+      },
+      "expectedCoverage": {
+        "chapters": 24,
+        "verses": 1151
+      }
+    },
+    {
+      "key": "ebible-russyn-mark",
+      "adapterId": "ebible-usfx",
+      "adapterVersion": "2",
+      "bookCode": "MRK",
+      "sourceBookTitle": "Евангелие от Марка",
+      "workKey": "mark",
+      "workTitles": [
+        { "language": "ru", "value": "Евангелие от Марка", "origin": "SourceProvided" }
+      ],
+      "publicationKey": "ebible-russyn",
+      "publicationTitle": "Синодальный перевод",
+      "translationBasisEvidence": "Not stated by the source: the eBible copyright page, catalogue entry and package metadata (rechecked 2026-10-26) name no source text or edition. No basis is inferred.",
+      "textVersionKey": "synodal-mark",
+      "language": "ru",
+      "segmentKeyPrefix": "Mark",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): this book is imported from the stored package for local storage and private reading, widening D-102's John-only import scope; D-103 covers the dataset. Prepared in Bridge run 20261116-001. Adapter ebible-usfx 2 keeps the source's paragraph starts as markup (Bridge run 20261116-001, task 002). A markup-only recount of the stored package (version 32b2f254…) found 16 chapters, 678 verses and 17 paragraph starts (one inside verse 7:4), all of a structure adapter version 2 supports; the book's text was not extracted, because D-102 limits extraction to John."
+      },
+      "expectedCoverage": {
+        "chapters": 16,
+        "verses": 678,
+        "paragraphs": 17
+      }
+    },
+    {
+      "key": "ebible-russyn-matthew",
+      "adapterId": "ebible-usfx",
+      "adapterVersion": "2",
+      "bookCode": "MAT",
+      "sourceBookTitle": "Евангелие от Матфея",
+      "workKey": "matthew",
+      "workTitles": [
+        { "language": "ru", "value": "Евангелие от Матфея", "origin": "SourceProvided" }
+      ],
+      "publicationKey": "ebible-russyn",
+      "publicationTitle": "Синодальный перевод",
+      "translationBasisEvidence": "Not stated by the source: the eBible copyright page, catalogue entry and package metadata (rechecked 2026-10-26) name no source text or edition. No basis is inferred.",
+      "textVersionKey": "synodal-matthew",
+      "language": "ru",
+      "segmentKeyPrefix": "Matt",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): this book is imported from the stored package for local storage and private reading, widening D-102's John-only import scope; D-103 covers the dataset. Prepared in Bridge run 20261116-001. Adapter ebible-usfx 2 keeps the source's paragraph starts as markup (Bridge run 20261116-001, task 002). A markup-only recount of the stored package (version 32b2f254…) found 28 chapters, 1071 verses and 2643 paragraph starts (2615 of them inside verses), all of a structure adapter version 2 supports; the book's text was not extracted, because D-102 limits extraction to John."
+      },
+      "expectedCoverage": {
+        "chapters": 28,
+        "verses": 1071,
+        "paragraphs": 2643
+      }
     }
   ]
 }

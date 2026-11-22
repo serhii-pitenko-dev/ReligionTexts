@@ -5,6 +5,7 @@ using ReligionTexts.Domain.Corpus;
 using ReligionTexts.Domain.Ingestion;
 using ReligionTexts.Domain.Library;
 using ReligionTexts.Domain.Sources;
+using ReligionTexts.Domain.TextualHistory;
 
 namespace ReligionTexts.Infrastructure.Persistence.Configurations.Corpus;
 
@@ -47,7 +48,12 @@ internal sealed class TextVersionConfiguration : IEntityTypeConfiguration<TextVe
     {
         // The composite foreign key (current_revision_id, id) → text_version_revision (id, text_version_id) and the
         // deferred check that the current revision is published are added in SQL by the migration.
-        builder.ToTable("text_version", t => t.HasCheckConstraint("ck_text_version_kind", EnumText.Check<TextVersionKind>("kind")));
+        builder.ToTable("text_version", t =>
+        {
+            t.HasCheckConstraint("ck_text_version_kind", EnumText.Check<TextVersionKind>("kind"));
+            // I-05 (M08): a transcription has exactly one witness; other kinds have none.
+            t.HasCheckConstraint("ck_text_version_witness", "(kind = 'transcription') = (witness_id IS NOT NULL)");
+        });
         builder.HasKey(t => t.Id);
         builder.Property(t => t.Id).ValueGeneratedNever();
         builder.Property(t => t.Key).IsRequired();
@@ -61,6 +67,7 @@ internal sealed class TextVersionConfiguration : IEntityTypeConfiguration<TextVe
         builder.HasOne<Work>().WithMany().HasForeignKey(t => t.WorkId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Publication>().WithMany().HasForeignKey(t => t.PublicationId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<TextVersionRevision>().WithMany().HasForeignKey(t => t.CurrentRevisionId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<Witness>().WithMany().HasForeignKey(t => t.WitnessId).OnDelete(DeleteBehavior.Restrict);
     }
 }
 
@@ -71,10 +78,24 @@ internal sealed class TextVersionRevisionConfiguration : IEntityTypeConfiguratio
         builder.ToTable("text_version_revision", t =>
         {
             t.HasCheckConstraint("ck_text_version_revision_status", EnumText.Check<TextVersionRevisionStatus>("status"));
-            t.HasCheckConstraint("ck_text_version_revision_published_at", "(status = 'published') = (published_at IS NOT NULL)");
+            // M08: a superseded revision keeps its publication time; only it has a superseded time.
+            t.HasCheckConstraint(
+                "ck_text_version_revision_published_at",
+                "(status IN ('published', 'superseded')) = (published_at IS NOT NULL) AND (status = 'superseded') = (superseded_at IS NOT NULL)");
+            // An importing revision has no digest; a validated, published or superseded one has; a discarded one may have
+            // (a rejected held revision keeps it, an interrupted import never had one).
             t.HasCheckConstraint(
                 "ck_text_version_revision_content_digest",
-                "(status = 'importing') = (content_digest IS NULL) AND (content_digest IS NULL OR content_digest ~ '^[0-9a-f]{64}$')");
+                "(status <> 'importing' OR content_digest IS NULL) " +
+                "AND (status NOT IN ('validated', 'published', 'superseded') OR content_digest IS NOT NULL) " +
+                "AND (content_digest IS NULL OR content_digest ~ '^[0-9a-f]{64}$')");
+            // The revision replaced and the owner decision come together, only on a published or superseded revision.
+            t.HasCheckConstraint(
+                "ck_text_version_revision_supersedes",
+                "(supersedes_revision_id IS NULL) = (publication_decision IS NULL) " +
+                "AND (supersedes_revision_id IS NULL OR status IN ('published', 'superseded')) " +
+                "AND (supersedes_revision_id IS NULL OR supersedes_revision_id <> id)");
+            t.HasCheckConstraint("ck_text_version_revision_discard_reason", "(status = 'discarded') = (discard_reason IS NOT NULL)");
         });
         builder.HasKey(r => r.Id);
         builder.Property(r => r.Id).ValueGeneratedNever();
@@ -82,6 +103,8 @@ internal sealed class TextVersionRevisionConfiguration : IEntityTypeConfiguratio
         builder.HasOne<TextVersion>().WithMany().HasForeignKey(r => r.TextVersionId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<DatasetVersion>().WithMany().HasForeignKey(r => r.DatasetVersionId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<ImportRun>().WithMany().HasForeignKey(r => r.ImportRunId).OnDelete(DeleteBehavior.Restrict);
+        // supersedes_revision_id has a composite foreign key (supersedes_revision_id, text_version_id) → (id,
+        // text_version_id), added in SQL by the migration ImportJobs, so a revision only replaces one of its own text version.
 
         // Target of the composite foreign key from text_version (current revision of the same text version).
         builder.HasIndex(r => new { r.Id, r.TextVersionId }, "ux_text_version_revision_id_text_version").HasDatabaseName("ux_text_version_revision_id_text_version").IsUnique();
@@ -114,12 +137,20 @@ internal sealed class SegmentConfiguration : IEntityTypeConfiguration<Segment>
     public void Configure(EntityTypeBuilder<Segment> builder)
     {
         // The composite foreign key (division_id, revision_id) → division (id, revision_id) is added in SQL by the migration.
-        builder.ToTable("segment", t => t.HasCheckConstraint("ck_segment_seq", "seq >= 1"));
+        builder.ToTable("segment", t =>
+        {
+            t.HasCheckConstraint("ck_segment_seq", "seq >= 1");
+            t.HasCheckConstraint("ck_segment_markup", "markup IS NULL OR jsonb_typeof(markup) = 'object'");
+        });
         builder.HasKey(s => s.Id);
         builder.Property(s => s.Id).UseIdentityByDefaultColumn();
         builder.Property(s => s.Sequence).HasColumnName("seq");
         builder.Property(s => s.Key).HasColumnName("segment_key").IsRequired();
         builder.Property(s => s.Text).HasColumnType("text").IsRequired();
+
+        // Structured segments only (M08); plain segments have null. The text stays the authoritative full text.
+        builder.Property(s => s.Markup).HasColumnType("jsonb")
+            .HasConversion(new SegmentMarkupConverter(), SegmentMarkupConverter.Comparer);
         builder.HasOne<TextVersionRevision>().WithMany().HasForeignKey(s => s.RevisionId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne(s => s.Division).WithMany().HasForeignKey(s => s.DivisionId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(s => new { s.RevisionId, s.Sequence }).IsUnique();

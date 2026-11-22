@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using ReligionTexts.Application.Common.Exceptions;
 using ReligionTexts.Application.Common.Locking;
@@ -28,11 +29,18 @@ public sealed record RecordCuratedWorkAssociations : ICommand<CatalogueCurationR
 /// <param name="Recorded">The records written by this run, by key (<c>christianity</c>, or <c>john → christianity</c>).</param>
 /// <param name="Unchanged">The curated records that were already recorded identically.</param>
 /// <param name="NotInCuratedFile">Records in the database that the curated file does not list. They are reported and left unchanged.</param>
+/// <param name="NotImportedHere">
+/// <c>catalogue locators</c> only (M08): curated mappings of witness transcriptions (<c>MesReference</c>) whose text version
+/// is not in this database. A transcription is imported only by its own profile under an owner decision, never by the
+/// batch, and its locators are recorded with its publication; so its absence here is reported, not refused. Null for
+/// the other commands.
+/// </param>
 public sealed record CatalogueCurationResult(
     string Outcome,
     IReadOnlyList<string> Recorded,
     IReadOnlyList<string> Unchanged,
-    IReadOnlyList<string> NotInCuratedFile);
+    IReadOnlyList<string> NotInCuratedFile,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? NotImportedHere = null);
 
 internal static class CatalogueCuration
 {

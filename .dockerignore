@@ -1,0 +1,17 @@
+# Fallback build-context allowlist for the repository root (run 20261120-001). BuildKit uses the Dockerfile-specific
+# backend/Dockerfile.dockerignore and ignores this file for backend/Dockerfile; this copy of the same rules covers a
+# builder that reads only <context>/.dockerignore (the legacy builder, other tools), which without it would send the whole
+# repository: data/ (source corpora, dumps, evidence, backups), .git and backend/.env. Keep the two files in step.
+*
+!nuget.config
+!Directory.Build.props
+!Directory.Packages.props
+!backend/
+!frontend/
+
+**/bin/
+**/obj/
+**/*.user
+**/.env
+**/.env.*
+**/secrets/

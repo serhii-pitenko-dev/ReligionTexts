@@ -97,7 +97,8 @@ internal static class DatingReads
 
     private static List<Citation> Ordered(IReadOnlyList<Citation> citations) => citations.OrderBy(c => c.Position).ToList();
 
-    private static HistoricalDateDto Date(HistoricalDate date) => new(
+    /// <summary>The read contract of a date (shared with the witness date claims, M08).</summary>
+    internal static HistoricalDateDto Date(HistoricalDate date) => new(
         date.Kind.ToString(),
         Year(date.EarliestYear),
         Year(date.LatestYear),

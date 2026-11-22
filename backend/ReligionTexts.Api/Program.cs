@@ -33,12 +33,26 @@ catch (InvalidDataException exception)
     return StartupConfiguration.Fail(what, [exception.Message]);
 }
 
-// Each mode is checked for what it needs before anything is composed (INF-09); see StartupConfiguration.
+// Each mode is checked for what it needs before anything is composed (INF-09); see StartupConfiguration. The import job
+// settings (M08) come first: the hosted import worker, when switched on, reads the original-file store.
+var (jobOptions, workerEnabled, jobProblems) = ImportJobSettings.Read(builder.Configuration);
+if (jobOptions is null)
+{
+    return StartupConfiguration.Fail(what, jobProblems);
+}
+
+var runsWorker = !isCommand && workerEnabled;
 var (settings, problems) = StartupConfiguration.Check(builder.Configuration, builder.Environment.ContentRootPath,
-    isCommand ? CommandLine.SourceFilesUseOf(args) : SourceFilesUse.None);
+    isCommand ? CommandLine.SourceFilesUseOf(args) : runsWorker ? SourceFilesUse.Read : SourceFilesUse.None);
 if (settings is null)
 {
     return StartupConfiguration.Fail(what, problems);
+}
+
+builder.Services.AddSingleton(jobOptions);
+if (runsWorker)
+{
+    builder.Services.AddHostedService<ReligionTexts.Api.Background.ImportJobWorker>();
 }
 
 builder.Services.AddApplication();
@@ -52,7 +66,9 @@ builder.Services.AddInfrastructure(new InfrastructureOptions(
     Path.Combine(AppContext.BaseDirectory, "Curation", "Sources", "bibliography.json"),
     Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "datings.json"),
     Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "editorial-texts.json"),
-    Path.Combine(AppContext.BaseDirectory, "Curation", "Corpus", "publication-dates.json")));
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Corpus", "publication-dates.json"),
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Corpus", "first-batch.json"),
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "witnesses.json")));
 
 // Logging (INF-11). The console format, scopes and UTC timestamps are set in the Logging section of appsettings.
 // ASP.NET Core's hosting diagnostics logger is off for every provider: its request scope carries the raw path into every

@@ -13,6 +13,18 @@
         {
           "work": "john",
           "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): the existing work john listed in the New Testament collection as an editorial organisation of this library."
+        },
+        {
+          "work": "matthew",
+          "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): the work matthew listed in the New Testament collection as an editorial organisation of this library. Appended after john because recorded member positions are never moved; a canonical order would need an owner decision."
+        },
+        {
+          "work": "mark",
+          "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): the work mark listed in the New Testament collection as an editorial organisation of this library. Appended after john because recorded member positions are never moved; a canonical order would need an owner decision."
+        },
+        {
+          "work": "luke",
+          "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): the work luke listed in the New Testament collection as an editorial organisation of this library. Appended after john because recorded member positions are never moved; a canonical order would need an owner decision."
         }
       ]
     }

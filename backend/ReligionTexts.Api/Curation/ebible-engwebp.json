@@ -1,0 +1,115 @@
+{
+  "key": "ebible-engwebp",
+  "title": "eBible.org engwebp: World English Bible (USFX package)",
+  "distributor": "eBible.org",
+  "package": {
+    "url": "https://ebible.org/Scriptures/engwebp_usfx.zip",
+    "fileName": "engwebp_usfx.zip",
+    "mediaType": "application/zip",
+    "termsUrl": "https://ebible.org/engwebp/copyright.htm",
+    "termsStatement": "The World English Bible is in the Public Domain."
+  },
+  "rightsEvaluation": {
+    "classification": "VerifiedSuitable",
+    "licence": "Public domain; \"World English Bible\" is a trademark of eBible.org",
+    "termsUrl": "https://ebible.org/engwebp/copyright.htm",
+    "termsVerbatim": "The World English Bible is in the Public Domain. That means that it is not copyrighted. However, \"World English Bible\" is a Trademark of eBible.org. You may copy, publish, proclaim, distribute, redistribute, sell, give away, quote, memorize, read publicly, broadcast, transmit, share, back up, post on the Internet, print, reproduce, preach, teach from, and use the World English Bible as much as you want, and others may also do so. All we ask is that if you CHANGE the actual text of the World English Bible in any way, you not call the result the World English Bible any more.",
+    "evaluatedOn": "2026-11-16",
+    "evaluator": "Claude Code, Bridge run 20261116-001, task 002 (recheck of LICENSING_ASSESSMENT C6, 2026-10-22/23)",
+    "notes": "Read-only checks on 2026-11-16 at 11:12Z and 15:19Z (generic client identity; evidence in data/verification/20261116-001/sources and task002/sources, gitignored): the copyright page (Last-Modified Fri, 13 Nov 2026 03:59:06 GMT; page SHA-256 c2ccda9a2f488ebf9c024410ba34b186cf81ef48d6231f01b0423dbb01ba65e2) states the terms quoted above and \"2020 stable text edition\". The eBible catalogue (translations.csv) lists engwebp as \"World English Bible\", Redistributable=True, Copyright=\"public domain\", Certified=True, UpdateDate 2026-10-30, sourceDate 2026-11-13, 27 NT books, 260 NT chapters, 7958 NT verses (whole-NT totals; no per-book counts). The package HEAD (not downloaded) gave Last-Modified Fri, 13 Nov 2026 03:59:06 GMT and 3,315,699 bytes. robots.txt restricts only Baiduspider. Condition: the text is shown unchanged and its name is used only for the unchanged text; a changed text must not be called the World English Bible. The assessments below are the rights evaluation only; no use is authorized by them: every use needs its own owner authorization (D-084, D-094), and none was recorded then. The owner's authorizations are recorded separately below (D-106). Rechecked before acquisition on 2026-11-16T16:52:39Z (Bridge run 20261116-002; evidence in data/verification/20261116-002/sources/terms, gitignored): the copyright page is byte-identical to the 15:19Z copy (same SHA-256); the package HEAD gives the same Last-Modified and size; the catalogue row is unchanged.",
+    "decisions": {
+      "LocalStorage": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue; copying and backing up are named."
+      },
+      "PrivateReading": {
+        "assessment": "Allowed",
+        "reason": "Public domain; private reading starts from the storage assessment (R-39)."
+      },
+      "PublicDisplay": {
+        "assessment": "Allowed",
+        "reason": "Public domain; \"post on the Internet\" and \"read publicly\" are named. Shown unchanged under its name; a changed text must not be called the World English Bible (trademark)."
+      },
+      "Redistribution": {
+        "assessment": "Allowed",
+        "reason": "Public domain; \"distribute, redistribute\" are named; catalogue Redistributable=True. The trademark condition applies to changed text."
+      },
+      "LexicalIndexing": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "Embeddings": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "LlmInference": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "ModelTraining": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "CommercialUse": {
+        "assessment": "Allowed",
+        "reason": "Public domain; \"sell\" is named."
+      }
+    }
+  },
+  "authorizations": [
+    {
+      "use": "LocalStorage",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): local storage of the eBible engwebp USFX package for the M08 first real batch; only the Gospel of John is imported from it. Not public display, redistribution, AI or commercial use. Time is when the task was claimed.",
+      "decidedAt": "2026-11-16T16:45:46Z"
+    },
+    {
+      "use": "PrivateReading",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): private reading of the eBible engwebp USFX package for the M08 first real batch; only the Gospel of John is imported from it. Not public display, redistribution, AI or commercial use. Time is when the task was claimed.",
+      "decidedAt": "2026-11-16T16:45:46Z"
+    }
+  ],
+  "imports": [
+    {
+      "key": "ebible-engwebp-john",
+      "adapterId": "ebible-usfx",
+      "adapterVersion": "3",
+      "bookCode": "JHN",
+      "sourceBookTitle": "John",
+      "workKey": "john",
+      "workTitles": [
+        {
+          "language": "ru",
+          "value": "Евангелие от Иоанна",
+          "origin": "SourceProvided"
+        },
+        {
+          "language": "en",
+          "value": "Gospel of John",
+          "origin": "Editorial"
+        },
+        {
+          "language": "uk",
+          "value": "Євангеліє від Івана",
+          "origin": "Editorial"
+        }
+      ],
+      "publicationKey": "ebible-engwebp",
+      "publicationTitle": "World English Bible",
+      "translationBasisEvidence": "Not stated by the source pages read on 2026-11-16 (copyright page, catalogue entry): they name no source text or edition. No basis is inferred.",
+      "textVersionKey": "engwebp-john",
+      "language": "en",
+      "segmentKeyPrefix": "John",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): the Gospel of John is imported from this package for local storage and private reading only. Profile established on 2026-11-16 from the acquired package (SHA-256 cb45e610f5e3d337987c7ae8820fbfffc7e3a16b827c13ec1eebd2611fc51aff, 3,315,699 bytes, Last-Modified Fri, 13 Nov 2026 03:59:06 GMT; run 20261116-002) by an independent markup recount and reference extraction (data/verification/20261116-002/reference): 21 chapters, 879 verses, 381 paragraph starts. John in this package has paragraphs (p, m, nb) and poetic lines (q1, q2) that start inside verses, words with Strong's numbers (w s), words of Jesus (wj), 46 footnotes (f: fr, ft, ref) and 33 cross-references (x: xo, xt, ref); adapter ebible-usfx 3 keeps all of it as segment markup schema 2, with note content outside the verse text. Book metadata: h \"John\", toc \"The Good News According to John\", mt2 + mt1 title lines; the package metadata gives dateCompleted 2023 while the copyright page says \"2020 stable text edition\"; neither is resolved here. The work titles repeat the curated titles of the existing work john; they are used only where that work does not exist yet."
+      },
+      "expectedCoverage": {
+        "chapters": 21,
+        "verses": 879,
+        "paragraphs": 381
+      }
+    }
+  ]
+}

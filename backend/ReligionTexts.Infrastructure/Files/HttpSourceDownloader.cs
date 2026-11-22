@@ -1,20 +1,59 @@
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.Extensions.Logging;
 using ReligionTexts.Application.Common.Files;
 using ReligionTexts.Application.Sources.Acquisition;
 
 namespace ReligionTexts.Infrastructure.Files;
 
 /// <summary>
-/// Plain HTTPS GET of one published file or terms page at a time: no crawling, no retries in a loop, a size cap and an
-/// identifying User-Agent. The bytes are hashed while they are written, so the stored file is exactly what was sent.
+/// Plain HTTPS GET of one published file or terms page at a time: no crawling, a size cap and an identifying User-Agent.
+/// A transient failure (no response, 408, 429 or 5xx, a timeout or a broken transfer) is retried at most twice, after 2 s
+/// and 8 s (M08); anything else fails at once. The bytes are hashed while they are written, so the stored file is exactly what was sent.
 /// </summary>
-internal sealed class HttpSourceDownloader(HttpClient http, IFileStore files, TimeProvider clock) : ISourceDownloader
+internal sealed class HttpSourceDownloader(HttpClient http, IFileStore files, TimeProvider clock, ILogger<HttpSourceDownloader> logger)
+    : ISourceDownloader
 {
     public const long MaxPackageBytes = 200L * 1024 * 1024;
     private const int MaxTermsBytes = 1024 * 1024;
 
-    public async Task<string> GetTextAsync(string url, CancellationToken cancellationToken)
+    private static readonly TimeSpan[] RetryDelays = [TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(8)];
+
+    public Task<string> GetTextAsync(string url, CancellationToken cancellationToken) =>
+        WithRetriesAsync(url, () => GetTextOnceAsync(url, cancellationToken), cancellationToken);
+
+    public Task<StagedFile> DownloadAsync(string url, CancellationToken cancellationToken) =>
+        WithRetriesAsync(url, () => DownloadOnceAsync(url, cancellationToken), cancellationToken);
+
+    private async Task<T> WithRetriesAsync<T>(string url, Func<Task<T>> operation, CancellationToken cancellationToken)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                return await operation();
+            }
+            catch (Exception exception) when (attempt < RetryDelays.Length && IsTransient(exception, cancellationToken))
+            {
+                // The curated public URL and the exception type only (no message, no response body).
+                logger.LogWarning(
+                    "Transient failure fetching {Url} (try {Try} of {Tries}, {ExceptionType}); retrying in {DelaySeconds} s.",
+                    url, attempt + 1, RetryDelays.Length + 1, exception.GetType().Name, RetryDelays[attempt].TotalSeconds);
+                await Task.Delay(RetryDelays[attempt], cancellationToken);
+            }
+        }
+    }
+
+    private static bool IsTransient(Exception exception, CancellationToken cancellationToken) => exception switch
+    {
+        HttpRequestException { StatusCode: null } => true,
+        HttpRequestException { StatusCode: { } status } => (int)status is 408 or 429 or >= 500,
+        IOException => true,
+        TaskCanceledException => !cancellationToken.IsCancellationRequested,
+        _ => false,
+    };
+
+    private async Task<string> GetTextOnceAsync(string url, CancellationToken cancellationToken)
     {
         using var response = await http.GetAsync(RequireHttps(url), HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         response.EnsureSuccessStatusCode();
@@ -31,7 +70,7 @@ internal sealed class HttpSourceDownloader(HttpClient http, IFileStore files, Ti
         return encoding.GetString(buffer.GetBuffer(), 0, (int)buffer.Length);
     }
 
-    public async Task<StagedFile> DownloadAsync(string url, CancellationToken cancellationToken)
+    private async Task<StagedFile> DownloadOnceAsync(string url, CancellationToken cancellationToken)
     {
         using var response = await http.GetAsync(RequireHttps(url), HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         response.EnsureSuccessStatusCode();

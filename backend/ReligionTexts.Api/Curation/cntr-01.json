@@ -1,0 +1,149 @@
+{
+  "key": "cntr-01",
+  "title": "Center for New Testament Restoration (CNTR), Electronic Transcriptions (MES), Class 1: 01 (class 1/01.txt)",
+  "distributor": "Center for New Testament Restoration, Alan Bunning (GitHub Center-for-New-Testament-Restoration/transcriptions)",
+  "package": {
+    "url": "https://raw.githubusercontent.com/Center-for-New-Testament-Restoration/transcriptions/4e743a41a4b2ca010ece53229cd272aa59b1efe6/class%201/01.txt",
+    "fileName": "01.txt",
+    "mediaType": "text/plain",
+    "termsUrl": "https://raw.githubusercontent.com/Center-for-New-Testament-Restoration/transcriptions/4e743a41a4b2ca010ece53229cd272aa59b1efe6/README.md",
+    "termsStatement": "Released under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).",
+    "commitSha": "4e743a41a4b2ca010ece53229cd272aa59b1efe6"
+  },
+  "rightsEvaluation": {
+    "classification": "ConditionallySuitable",
+    "licence": "CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International); credit to Alan Bunning and the Center for New Testament Restoration (CNTR)",
+    "termsUrl": "https://raw.githubusercontent.com/Center-for-New-Testament-Restoration/transcriptions/4e743a41a4b2ca010ece53229cd272aa59b1efe6/README.md",
+    "termsVerbatim": "Copyright © 2020-2026 by Alan Bunning. All rights reserved. Released under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0). / Attribution — You must give credit to Alan Bunning and the Center for New Testament Restoration, and any derivative work must likewise require that this attribution be included. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. / ShareAlike - If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.",
+    "evaluatedOn": "2026-11-20",
+    "evaluator": "Claude Code, Bridge run 20261120-001, task 001",
+    "notes": "Read-only checks on 2026-11-20 at 11:28–11:30Z (generic client identity; evidence in data/verification/20261120-001/sources, gitignored). Repository Center-for-New-Testament-Restoration/transcriptions at commit 4e743a41a4b2ca010ece53229cd272aa59b1efe6 (2026-10-01T14:19:25Z, «Add files via upload»): README.md (SHA-256 1ea953d7…) gives the statement quoted above and a summary of the licence; LICENSE.md (SHA-256 701a9a80…) is the CC BY-SA 4.0 legal code; MES.g4 (SHA-256 49cb6a7b…) is the MES grammar; class 1/README.txt says «Generated on 10/1/2026». The file class 1/01.txt: 1595386 bytes, SHA-256 5d558b284e38c4f896f2d2198c1831066490a61e1e997287a8701aa208ae6c5a, git blob 7427b298ce1ce4e0cdaaa7fc1e74c0793594a143; 7959 verse lines, in 27 books, John (book 43) 879 lines. The README's licence heading says «Creative Commons Attribution 4.0 International (CC BY-SA 4.0)» and README.txt «Creative Commons Attribution 4.0 International License (CC BY-SA 4.0)», while the statement, the abbreviation and LICENSE.md say Attribution-ShareAlike 4.0; the licence is taken as CC BY-SA 4.0, and the difference is recorded, not resolved. «All rights reserved» stands beside the licence grant; the grant governs the uses it permits. The CNTR Technical Reference (technical.pdf, 1,320,327 bytes, SHA-256 2f371963…, from greekcntr.org, linked by the README) documents the MES codes. Changes made by ReligionTexts: the stored file is kept unchanged; the import takes John 7:52–8:12 only and converts the MES codes of those lines into structured markup (adapter cntr-mes 1) with every code kept; no text is added, normalized or corrected. The assessments below are the rights evaluation only. The owner's authorizations are recorded separately below (D-108); they cover local storage and private reading of this file only.",
+    "decisions": {
+      "LocalStorage": {
+        "assessment": "Allowed",
+        "reason": "CC BY-SA 4.0 permits copying for any purpose; attribution to Alan Bunning and the CNTR is kept with the stored file."
+      },
+      "PrivateReading": {
+        "assessment": "Allowed",
+        "reason": "CC BY-SA 4.0 permits use for any purpose; reading starts from the storage assessment (R-39) and shows the attribution."
+      },
+      "PublicDisplay": {
+        "assessment": "AllowedShareAlike",
+        "reason": "Sharing is allowed with attribution; adapted material (the converted markup) is shared under CC BY-SA 4.0. Not authorized."
+      },
+      "Redistribution": {
+        "assessment": "AllowedShareAlike",
+        "reason": "Sharing is allowed with attribution and the same licence for adapted material. Not authorized."
+      },
+      "LexicalIndexing": {
+        "assessment": "AllowedShareAlike",
+        "reason": "Adaptation is allowed; a shared index derived from the text would be under CC BY-SA 4.0. Not authorized."
+      },
+      "Embeddings": {
+        "assessment": "Unknown",
+        "reason": "AI processing is not addressed by the CNTR terms (OQ-42); not authorized."
+      },
+      "LlmInference": {
+        "assessment": "Unknown",
+        "reason": "AI processing is not addressed by the CNTR terms (OQ-42); not authorized."
+      },
+      "ModelTraining": {
+        "assessment": "Unknown",
+        "reason": "AI processing is not addressed by the CNTR terms (OQ-42); not authorized."
+      },
+      "CommercialUse": {
+        "assessment": "AllowedShareAlike",
+        "reason": "The licence allows commercial use with attribution and share-alike. Not authorized."
+      }
+    }
+  },
+  "authorizations": [
+    {
+      "use": "LocalStorage",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-108 (owner authorization OA-M08-C, Bridge run 20261120-001, task 001, 2026-11-20): local storage of the CNTR Class 1 file class 1/01.txt for this pilot; not public display, redistribution, indexing, AI or commercial use; not other CNTR files or other datasets. The owner-approved task prompt states: «Считать поручение разрешением LocalStorage/PrivateReading именно четырёх файлов-транскрипций для этого пилота с соблюдением проверенных CC BY-SA условий». Time is when the task was claimed.",
+      "decidedAt": "2026-11-20T11:20:44Z"
+    },
+    {
+      "use": "PrivateReading",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-108 (owner authorization OA-M08-C, Bridge run 20261120-001, task 001, 2026-11-20): private reading of the CNTR Class 1 file class 1/01.txt for this pilot; not public display, redistribution, indexing, AI or commercial use; not other CNTR files or other datasets. The owner-approved task prompt states: «Считать поручение разрешением LocalStorage/PrivateReading именно четырёх файлов-транскрипций для этого пилота с соблюдением проверенных CC BY-SA условий». Time is when the task was claimed.",
+      "decidedAt": "2026-11-20T11:20:44Z"
+    }
+  ],
+  "imports": [
+    {
+      "key": "cntr-01-john-pilot",
+      "adapterId": "cntr-mes",
+      "adapterVersion": "1",
+      "bookCode": "43",
+      "sourceBookTitle": null,
+      "workKey": "john",
+      "workTitles": [
+        {
+          "language": "en",
+          "value": "Gospel of John",
+          "origin": "Editorial"
+        },
+        {
+          "language": "uk",
+          "value": "Євангеліє від Івана",
+          "origin": "Editorial"
+        },
+        {
+          "language": "ru",
+          "value": "Евангелие от Иоанна",
+          "origin": "Editorial"
+        }
+      ],
+      "publicationKey": "cntr-transcriptions",
+      "publicationTitle": "Center for New Testament Restoration (CNTR), Electronic Transcriptions (MES), commit 4e743a41a4b2",
+      "translationBasisEvidence": "Not applicable: a transcription set (publication kind TranscriptionSet); no translation basis is recorded.",
+      "textVersionKey": "cntr-01-john",
+      "language": "grc",
+      "segmentKeyPrefix": "John",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-109 (owner authorization OA-M08-D, Bridge run 20261120-002, task 001, 2026-11-20): the pilot of D-108 extended from John 7:52–8:12 to all of John in this file, for local storage and private reading only; no public display or other use. Profile established on 2026-11-20 from the file (SHA-256 5d558b28…, 1595386 bytes, commit 4e743a41a4b2ca010ece53229cd272aa59b1efe6) by an independent extraction (data/verification/20261120-002/reference): the 879 lines of John (book 43) of the file's 7959 lines in 27 books, all parsing as MES and none using a construction that adapter cntr-mes 1 refuses; of John's 879 loci, 863 have text, 16 are coded '-' (whole verse absent) and 0 have no line in the file (no evidence either way). Other books of the file are not imported; the file's coverage is recorded with the revision. Changes made by ReligionTexts: the stored file is kept unchanged; the MES codes of the imported lines are converted into structured markup with every code kept; no text is added, normalized or corrected."
+      },
+      "expectedCoverage": {
+        "chapters": 21,
+        "verses": 879
+      },
+      "publicationKind": "TranscriptionSet",
+      "transcription": {
+        "witness": {
+          "key": "ga-01",
+          "siglum": "01",
+          "siglumSystem": "Gregory-Aland",
+          "designation": "Codex Sinaiticus",
+          "identityBasis": "The siglum is the CNTR Class 1 file name class 1/01.txt at commit 4e743a41a4b2; CNTR Class 1 identifiers are Gregory-Aland numbers (CNTR Technical Reference §1.1.2). The designation is as the owner's task names the witness (Bridge run 20261120-001). The CNTR Technical Reference (p. 30) also names «Codex Sinaiticus (01)». No date, holding institution or extant coverage is recorded."
+        },
+        "passage": [
+          "1.1-51",
+          "2.1-25",
+          "3.1-36",
+          "4.1-54",
+          "5.1-47",
+          "6.1-71",
+          "7.1-53",
+          "8.1-59",
+          "9.1-41",
+          "10.1-42",
+          "11.1-57",
+          "12.1-50",
+          "13.1-38",
+          "14.1-31",
+          "15.1-27",
+          "16.1-33",
+          "17.1-26",
+          "18.1-40",
+          "19.1-42",
+          "20.1-31",
+          "21.1-25"
+        ],
+        "passageBasis": "All 879 loci of John in the nt-verse reference scheme: chapters 1–21 ending at verses 51, 25, 36, 54, 47, 71, 53, 59, 41, 42, 57, 50, 38, 31, 27, 33, 26, 40, 42, 31, 25, as the published John versions engwebp, synodal and ukr1871 number them and as the CNTR files 01 and 03 have them (checked in run 20261120-002). The passage of the M08 pilot (John 7:52–8:12, run 20261120-001) is part of it."
+      }
+    }
+  ]
+}

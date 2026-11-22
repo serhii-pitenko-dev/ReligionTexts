@@ -46,6 +46,10 @@ public sealed class ReaderApi(HttpClient http)
     public Task<ApiResult<TraditionDescriptionDto>> GetTraditionDescriptionAsync(string key, string lang, CancellationToken cancellationToken) =>
         GetAsync($"api/traditions/{Uri.EscapeDataString(key)}/description?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.TraditionDescriptionDto, cancellationToken);
 
+    // The reference-based alignment of the work's readable versions (M08, IMP-10), in the work's canonical scheme.
+    public Task<ApiResult<ReferenceAlignmentDto>> GetAlignmentAsync(string workKey, CancellationToken cancellationToken) =>
+        GetAsync($"api/works/{Uri.EscapeDataString(workKey)}/alignment", ApiJson.Default.ReferenceAlignmentDto, cancellationToken);
+
     public Task<ApiResult<WorkDetailsDto>> GetWorkAsync(string key, string lang, CancellationToken cancellationToken) =>
         GetAsync($"api/works/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.WorkDetailsDto, cancellationToken);
 
@@ -131,6 +135,7 @@ public sealed record ProblemInfo(string? Title, int? Status, string? TraceId);
 [JsonSerializable(typeof(TraditionDetailsDto))]
 [JsonSerializable(typeof(TraditionDescriptionDto))]
 [JsonSerializable(typeof(WorkDetailsDto))]
+[JsonSerializable(typeof(ReferenceAlignmentDto))]
 [JsonSerializable(typeof(IReadOnlyList<CollectionSummaryDto>))]
 [JsonSerializable(typeof(CollectionDetailsDto))]
 [JsonSerializable(typeof(ProblemInfo))]

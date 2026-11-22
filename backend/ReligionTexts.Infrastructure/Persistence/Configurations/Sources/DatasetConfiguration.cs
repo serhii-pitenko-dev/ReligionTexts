@@ -105,6 +105,7 @@ internal sealed class UsageAuthorizationConfiguration : IEntityTypeConfiguration
             t.HasCheckConstraint(
                 "ck_usage_authorization_revocation",
                 "(status = 'revoked') = (revoked_at IS NOT NULL AND revocation_reason IS NOT NULL)");
+            t.HasCheckConstraint("ck_usage_authorization_superseded", "(status = 'superseded') = (superseded_at IS NOT NULL)");
         });
         builder.HasKey(a => a.Id);
         builder.Property(a => a.Id).ValueGeneratedNever();
@@ -113,6 +114,9 @@ internal sealed class UsageAuthorizationConfiguration : IEntityTypeConfiguration
         builder.Property(a => a.Basis).HasEnumText();
         builder.Property(a => a.DecisionReference).IsRequired();
         builder.HasOne<RightsEvaluation>().WithMany().HasForeignKey(a => a.RightsEvaluationId).OnDelete(DeleteBehavior.Restrict);
+
+        // A restatement names the approval it restates (M08, run 20261120-004); an approval is restated at most once.
+        builder.HasOne<UsageAuthorization>().WithOne().HasForeignKey<UsageAuthorization>(a => a.RestatesId).OnDelete(DeleteBehavior.Restrict);
 
         // At most one approval in force per use and evaluation.
         builder.HasIndex(a => new { a.DatasetId, a.RightsEvaluationId, a.Use }, "ux_usage_authorization_approved").HasDatabaseName("ux_usage_authorization_approved")

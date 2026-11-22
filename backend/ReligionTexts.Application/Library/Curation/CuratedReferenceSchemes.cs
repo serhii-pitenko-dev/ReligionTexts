@@ -23,9 +23,12 @@ public sealed record CuratedWorkScheme(string Work, string Scheme, string Decisi
 /// <summary>Derive the locators of a text version's current published revision in a scheme.</summary>
 /// <param name="Method">A <c>LocatorMethod</c> name, such as <c>UsfxBcv</c>.</param>
 /// <param name="MethodVersion">The rule version of the method, such as 1.</param>
-/// <param name="SourceBookCode">The book code every source locator must have, such as <c>JHN</c>.</param>
+/// <param name="SourceBookCode">
+/// The book code every source locator must have, such as <c>JHN</c>: required by <c>UsfxBcv</c>; left out for
+/// <c>VerseNumber</c>, whose rule reads the segment labels.
+/// </param>
 public sealed record CuratedLocatorMapping(
-    string TextVersion, string Scheme, string Method, int MethodVersion, string SourceBookCode, string DecisionReference);
+    string TextVersion, string Scheme, string Method, int MethodVersion, string DecisionReference, string? SourceBookCode = null);
 
 /// <summary>
 /// Reads the reference-scheme record. When it cannot be used, <see cref="Load"/> throws

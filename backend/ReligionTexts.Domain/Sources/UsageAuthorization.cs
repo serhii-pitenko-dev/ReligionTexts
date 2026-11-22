@@ -11,6 +11,13 @@ public enum UsageAuthorizationStatus
 
     /// <summary>Was approved and has been withdrawn. A revoked use is denied from the moment it is revoked.</summary>
     Revoked = 3,
+
+    /// <summary>
+    /// Was approved and has been restated by a later approval of the same use under the same evaluation, which names it
+    /// (<see cref="UsageAuthorization.RestatesId"/>). The use stays allowed throughout; only the recorded basis is replaced.
+    /// The superseded record is otherwise kept unchanged (M08, Bridge run 20261120-004).
+    /// </summary>
+    Superseded = 4,
 }
 
 /// <summary>Why an authorization was given (PROVENANCE_AND_RIGHTS §4.3).</summary>
@@ -53,6 +60,15 @@ public sealed class UsageAuthorization
 
     public string? RevocationReason { get; private set; }
 
+    /// <summary>When a later restatement superseded this approval; null unless <see cref="Status"/> is Superseded.</summary>
+    public DateTimeOffset? SupersededAt { get; private set; }
+
+    /// <summary>
+    /// The approval this one restates, or null. A restatement records a clearer or corrected basis for a use that the
+    /// owner had already approved; it never widens or narrows the use (see <see cref="Dataset.Restate"/>).
+    /// </summary>
+    public Guid? RestatesId { get; private set; }
+
     internal static UsageAuthorization Approve(
         Guid datasetId, Guid rightsEvaluationId, UsageType use, AuthorizationBasis basis, string decisionReference,
         DateTimeOffset decidedAt) => new()
@@ -66,6 +82,25 @@ public sealed class UsageAuthorization
         DecisionReference = Guard.NotBlank(decisionReference, "The decision reference"),
         DecidedAt = Guard.Timestamp(decidedAt, "The decision time"),
     };
+
+    internal static UsageAuthorization Restatement(
+        UsageAuthorization restated, AuthorizationBasis basis, string decisionReference, DateTimeOffset decidedAt)
+    {
+        var authorization = Approve(restated.DatasetId, restated.RightsEvaluationId, restated.Use, basis, decisionReference, decidedAt);
+        authorization.RestatesId = restated.Id;
+        return authorization;
+    }
+
+    internal void Supersede(DateTimeOffset at)
+    {
+        if (Status != UsageAuthorizationStatus.Approved)
+        {
+            throw new DomainInvariantException($"The {Use} authorization is {Status}; only an approved authorization can be restated.");
+        }
+
+        SupersededAt = Guard.Timestamp(at, "The time an authorization is superseded");
+        Status = UsageAuthorizationStatus.Superseded;
+    }
 
     internal void Revoke(string reason, DateTimeOffset at)
     {

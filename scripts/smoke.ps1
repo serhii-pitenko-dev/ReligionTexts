@@ -154,16 +154,21 @@ $expectedCollectionNames = @{
     uk = [regex]::Unescape('\u041d\u043e\u0432\u0438\u0439 \u0417\u0430\u043f\u043e\u0432\u0456\u0442')
     ru = [regex]::Unescape('\u041d\u043e\u0432\u044b\u0439 \u0417\u0430\u0432\u0435\u0442')
 }
+# Since M08 (run 20261116-002) the collection can list more works than John (Matthew, Mark, Luke): the checks hold for the
+# live state (John only) and for the first batch alike. The readable-work count must equal the members with a readable version.
+$collection = Get-Api "/api/collections/${CollectionKey}?lang=uk"
+$members = @($collection.Json.members)
+$readableMembers = @($members | Where-Object { $_.kind -eq 'Work' -and @($_.work.versions).Count -gt 0 }).Count
 foreach ($lang in 'en', 'uk', 'ru') {
     $c = Get-Api "/api/collections?lang=$lang"
     $entry = @($c.Json | Where-Object { $_.key -eq $CollectionKey })
-    Check "collections ($lang): lists $CollectionKey at the top, name in $lang, partial selection, 1 readable work" ($c.Status -eq 200 -and $entry.Count -eq 1 -and $entry[0].name.value -ceq $expectedCollectionNames[$lang] -and $entry[0].name.language -eq $lang -and $entry[0].name.origin -eq 'Editorial' -and $null -eq $entry[0].parentKey -and $entry[0].contents -eq 'PartialSelection' -and $entry[0].readableWorkCount -eq 1) "$($c.Status), $(@($c.Json).Count) collection(s)"
+    Check "collections ($lang): lists $CollectionKey at the top, name in $lang, partial selection, readable works = members with a readable version ($readableMembers)" ($c.Status -eq 200 -and $entry.Count -eq 1 -and $entry[0].name.value -ceq $expectedCollectionNames[$lang] -and $entry[0].name.language -eq $lang -and $entry[0].name.origin -eq 'Editorial' -and $null -eq $entry[0].parentKey -and $entry[0].contents -eq 'PartialSelection' -and $readableMembers -ge 1 -and $entry[0].readableWorkCount -eq $readableMembers) "$($c.Status), $(@($c.Json).Count) collection(s), readable works $($entry[0].readableWorkCount)"
 }
 $c = Get-Api '/api/collections'
 Check 'collections: without lang the names fall back to en' ($c.Status -eq 200 -and @($c.Json | Where-Object { $_.name.language -eq 'en' }).Count -eq @($c.Json).Count -and @($c.Json).Count -gt 0) $c.Status
-$collection = Get-Api "/api/collections/${CollectionKey}?lang=uk"
-$members = @($collection.Json.members)
-Check "collection ${CollectionKey}: one direct member, the work $WorkKey at position 1 with $TextVersion, membership Editorial, no ancestors or nested works" ($collection.Status -eq 200 -and $members.Count -eq 1 -and $members[0].kind -eq 'Work' -and $members[0].position -eq 1 -and $members[0].work.workKey -eq $WorkKey -and @($members[0].work.versions | Where-Object { $_.key -eq $TextVersion }).Count -eq 1 -and $members[0].membership.origin -eq 'Editorial' -and $null -eq $members[0].collection -and @($collection.Json.ancestors).Count -eq 0 -and @($collection.Json.nestedWorks).Count -eq 0 -and $collection.Json.contents -eq 'PartialSelection' -and $collection.Json.name.language -eq 'uk') "$($collection.Status), $($members.Count) member(s)"
+$positionsInOrder = (@($members | ForEach-Object { $_.position }) -join ',') -eq ((1..$members.Count) -join ',')
+$allWorksEditorial = @($members | Where-Object { $_.kind -eq 'Work' -and $_.membership.origin -eq 'Editorial' -and $null -eq $_.collection }).Count -eq $members.Count
+Check "collection ${CollectionKey}: direct work members only, positions 1..n, the work $WorkKey at position 1 with $TextVersion, membership Editorial, no ancestors or nested works" ($collection.Status -eq 200 -and $members.Count -ge 1 -and $positionsInOrder -and $allWorksEditorial -and $members[0].kind -eq 'Work' -and $members[0].position -eq 1 -and $members[0].work.workKey -eq $WorkKey -and @($members[0].work.versions | Where-Object { $_.key -eq $TextVersion }).Count -eq 1 -and $members[0].membership.origin -eq 'Editorial' -and $null -eq $members[0].collection -and @($collection.Json.ancestors).Count -eq 0 -and @($collection.Json.nestedWorks).Count -eq 0 -and $collection.Json.contents -eq 'PartialSelection' -and $collection.Json.name.language -eq 'uk') "$($collection.Status), $($members.Count) member(s): $(@($members | ForEach-Object { $_.work.workKey }) -join ',')"
 $wc = Get-Api "/api/works/${WorkKey}?lang=en"
 Check "work ${WorkKey}: direct member of $CollectionKey at position 1, membership Editorial" ($wc.Status -eq 200 -and (@($wc.Json.collections | ForEach-Object { $_.key }) -join ',') -eq $CollectionKey -and $wc.Json.collections[0].position -eq 1 -and $wc.Json.collections[0].membership.origin -eq 'Editorial') "$($wc.Status) [$(@($wc.Json.collections | ForEach-Object { $_.key }) -join ',')]"
 $deepCollection = Get-Api "/collections/$CollectionKey"

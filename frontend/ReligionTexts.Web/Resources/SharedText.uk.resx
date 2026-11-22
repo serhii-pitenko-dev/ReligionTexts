@@ -18,6 +18,10 @@
   <data name="Verses.One" xml:space="preserve"><value>{0} вірш</value></data>
   <data name="Verses.Few" xml:space="preserve"><value>{0} вірші</value></data>
   <data name="Verses.Many" xml:space="preserve"><value>{0} віршів</value></data>
+  <data name="Characters.One" xml:space="preserve"><value>{0} знак</value></data>
+  <data name="Characters.Few" xml:space="preserve"><value>{0} знаки</value></data>
+  <data name="Characters.Many" xml:space="preserve"><value>{0} знаків</value></data>
+  <data name="CharacterLayer.base" xml:space="preserve"><value>основний шар</value></data>
   <data name="Use.LocalStorage" xml:space="preserve"><value>Локальне зберігання</value></data>
   <data name="Use.PrivateReading" xml:space="preserve"><value>Приватне читання</value></data>
   <data name="Use.PublicDisplay" xml:space="preserve"><value>Публічний показ</value></data>

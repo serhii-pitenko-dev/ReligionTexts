@@ -131,6 +131,21 @@ public enum LocatorMethod
     /// <see cref="LocusSyntax.BookChapterVerse"/> locus <c>{prefix}.{chapter}.{verse}</c>.
     /// </summary>
     UsfxBcv = 1,
+
+    /// <summary>
+    /// A verse number of the whole work: a segment labelled <c>{n}</c> or, when the source numbers one passage with
+    /// several consecutive verses, <c>{first}-{last}</c>, gets the <see cref="LocusSyntax.Number"/> locus of every number
+    /// it covers (M08, the Dhammapada). One segment may so stand at several loci; a locus never has two segments of one
+    /// revision.
+    /// </summary>
+    VerseNumber = 2,
+
+    /// <summary>
+    /// A CNTR MES reference (M08, witness transcriptions): the source locator <c>BBCCCVVV</c> (book, chapter and verse as
+    /// 2, 3 and 3 digits) of every segment becomes the <see cref="LocusSyntax.BookChapterVerse"/> locus
+    /// <c>{prefix}.{chapter}.{verse}</c>, with the numbers written without leading zeros.
+    /// </summary>
+    MesReference = 3,
 }
 
 /// <summary>The segment facts a mapping reads. Nothing here is changed by the mapping.</summary>
@@ -149,10 +164,18 @@ public sealed partial class SegmentLocatorMapping
     public static readonly IReadOnlyDictionary<LocatorMethod, int[]> SupportedVersions = new Dictionary<LocatorMethod, int[]>
     {
         [LocatorMethod.UsfxBcv] = [1],
+        [LocatorMethod.VerseNumber] = [1],
+        [LocatorMethod.MesReference] = [1],
     };
 
     /// <summary>The source label recorded by <see cref="LocatorMethod.UsfxBcv"/>.</summary>
     public const string UsfxBcvSourceLabel = "usfx-bcv";
+
+    /// <summary>The source label recorded by <see cref="LocatorMethod.VerseNumber"/>.</summary>
+    public const string VerseNumberSourceLabel = "verse-number";
+
+    /// <summary>The source label recorded by <see cref="LocatorMethod.MesReference"/>.</summary>
+    public const string MesReferenceSourceLabel = "mes-reference";
 
     private const long ChapterFactor = 1_000_000;
     private const long VerseFactor = 1_000;
@@ -204,6 +227,11 @@ public sealed partial class SegmentLocatorMapping
         if (scheme.Syntax != LocusSyntax.BookChapterVerse)
         {
             problems.Add($"method UsfxBcv produces {LocusSyntax.BookChapterVerse} loci, but scheme '{scheme.Key}' has the syntax {scheme.Syntax}");
+        }
+
+        if (string.IsNullOrWhiteSpace(sourceBookCode))
+        {
+            problems.Add("method UsfxBcv needs the source book code, and the curated mapping gives none");
         }
 
         if (segments.Count == 0)
@@ -270,6 +298,177 @@ public sealed partial class SegmentLocatorMapping
             : new SegmentLocatorMapping(LocatorMethod.UsfxBcv, version, locators.OrderBy(l => l.SortKey).ToList(), problems);
     }
 
+    /// <summary>
+    /// <see cref="LocatorMethod.MesReference"/> version 1. For every segment: the source locator matches
+    /// <c>^[0-9]{2}[0-9]{3}[0-9]{3}$</c>; its first two digits are <paramref name="sourceBookCode"/>; its chapter and verse
+    /// are at least 1 and, written without leading zeros, equal the segment's division label and label; the segment key is
+    /// <c>{prefix}.{chapter}.{verse}</c>. The locus is <c>{prefix}.{chapter}.{verse}</c> and the sort key is
+    /// <c>chapter × 1,000,000 + verse × 1,000</c>, as for <see cref="LocatorMethod.UsfxBcv"/>. Loci are unique. Nothing is
+    /// guessed: any other input is a problem.
+    /// </summary>
+    public static SegmentLocatorMapping MesReference(
+        int version, ReferenceScheme scheme, string locusPrefix, string sourceBookCode, IReadOnlyList<LocatorSource> segments)
+    {
+        ArgumentNullException.ThrowIfNull(scheme);
+        ArgumentNullException.ThrowIfNull(segments);
+        var problems = new List<string>();
+        if (!SupportedVersions[LocatorMethod.MesReference].Contains(version))
+        {
+            problems.Add($"method MesReference has no rule version {version} (supported: {string.Join(", ", SupportedVersions[LocatorMethod.MesReference])})");
+        }
+
+        if (scheme.Syntax != LocusSyntax.BookChapterVerse)
+        {
+            problems.Add($"method MesReference produces {LocusSyntax.BookChapterVerse} loci, but scheme '{scheme.Key}' has the syntax {scheme.Syntax}");
+        }
+
+        if (sourceBookCode is not { Length: 2 } || !sourceBookCode.All(char.IsAsciiDigit))
+        {
+            problems.Add("method MesReference needs the two-digit source book code, and the curated mapping gives none");
+        }
+
+        if (segments.Count == 0)
+        {
+            problems.Add("the revision has no segments");
+        }
+
+        if (problems.Count > 0)
+        {
+            return new SegmentLocatorMapping(LocatorMethod.MesReference, version, [], problems);
+        }
+
+        var locators = new List<MappedLocator>(segments.Count);
+        foreach (var segment in segments.OrderBy(s => s.Sequence))
+        {
+            var at = $"segment {segment.SegmentKey}";
+            if (segment.SourceLocator is not { } verbatim || MesReferencePattern().Match(verbatim) is not { Success: true } match)
+            {
+                problems.Add($"{at}: the source locator {Show(segment.SourceLocator)} is not a MES reference BBCCCVVV");
+                continue;
+            }
+
+            if (!string.Equals(match.Groups[1].Value, sourceBookCode, StringComparison.Ordinal))
+            {
+                problems.Add($"{at}: the source locator {verbatim} is not in book {sourceBookCode}");
+                continue;
+            }
+
+            var chapter = long.Parse(match.Groups[2].Value, NumberStyles.None, CultureInfo.InvariantCulture);
+            var verse = long.Parse(match.Groups[3].Value, NumberStyles.None, CultureInfo.InvariantCulture);
+            var chapterText = chapter.ToString(CultureInfo.InvariantCulture);
+            var verseText = verse.ToString(CultureInfo.InvariantCulture);
+            if (chapter < 1 || verse < 1)
+            {
+                problems.Add($"{at}: the chapter or verse of {verbatim} is 0");
+                continue;
+            }
+
+            if (!string.Equals(segment.DivisionLabel, chapterText, StringComparison.Ordinal)
+                || !string.Equals(segment.SegmentLabel, verseText, StringComparison.Ordinal))
+            {
+                problems.Add($"{at}: the source locator {verbatim} disagrees with the chapter label {Show(segment.DivisionLabel)} " +
+                    $"or the verse label {Show(segment.SegmentLabel)}");
+                continue;
+            }
+
+            var locus = $"{locusPrefix}.{chapterText}.{verseText}";
+            if (!string.Equals(segment.SegmentKey, locus, StringComparison.Ordinal))
+            {
+                problems.Add($"{at}: the segment key is not the locus {locus}");
+                continue;
+            }
+
+            locators.Add(new MappedLocator(segment.SegmentId, segment.SegmentKey, MesReferenceSourceLabel, verbatim, locus, chapter * ChapterFactor + verse * VerseFactor));
+        }
+
+        foreach (var duplicate in locators.GroupBy(l => l.LocusPath, StringComparer.Ordinal).Where(g => g.Count() > 1))
+        {
+            problems.Add($"the locus {duplicate.Key} is given to {duplicate.Count()} segments ({string.Join(", ", duplicate.Select(l => l.SegmentKey))})");
+        }
+
+        return problems.Count > 0
+            ? new SegmentLocatorMapping(LocatorMethod.MesReference, version, [], problems)
+            : new SegmentLocatorMapping(LocatorMethod.MesReference, version, locators.OrderBy(l => l.SortKey).ToList(), problems);
+    }
+
+    /// <summary>
+    /// <see cref="LocatorMethod.VerseNumber"/> version 1. For every segment in sequence order: the label is
+    /// <c>{n}</c> or <c>{first}-{last}</c> with whole numbers from 1 below 1000 (no leading zero) and first below last; the
+    /// source locator is present and is recorded verbatim. The segment stands at the locus <c>{n}</c> of every number it
+    /// covers, with the sort key <c>n × 1,000</c>. The loci rise strictly with the segment order, so no locus is given twice
+    /// and none is out of order. Gaps are not filled: a number no segment covers has no locus (the alignment reports it as
+    /// missing). Nothing is guessed: any other input is a problem.
+    /// </summary>
+    public static SegmentLocatorMapping VerseNumber(int version, ReferenceScheme scheme, IReadOnlyList<LocatorSource> segments)
+    {
+        ArgumentNullException.ThrowIfNull(scheme);
+        ArgumentNullException.ThrowIfNull(segments);
+        var problems = new List<string>();
+        if (!SupportedVersions[LocatorMethod.VerseNumber].Contains(version))
+        {
+            problems.Add($"method VerseNumber has no rule version {version} (supported: {string.Join(", ", SupportedVersions[LocatorMethod.VerseNumber])})");
+        }
+
+        if (scheme.Syntax != LocusSyntax.Number)
+        {
+            problems.Add($"method VerseNumber produces {LocusSyntax.Number} loci, but scheme '{scheme.Key}' has the syntax {scheme.Syntax}");
+        }
+
+        if (segments.Count == 0)
+        {
+            problems.Add("the revision has no segments");
+        }
+
+        if (problems.Count > 0)
+        {
+            return new SegmentLocatorMapping(LocatorMethod.VerseNumber, version, [], problems);
+        }
+
+        var locators = new List<MappedLocator>(segments.Count);
+        var previous = 0L;
+        foreach (var segment in segments.OrderBy(s => s.Sequence))
+        {
+            var at = $"segment {segment.SegmentKey}";
+            if (segment.SegmentLabel is not { } label || VerseNumberPattern().Match(label) is not { Success: true } match)
+            {
+                problems.Add($"{at}: the label {Show(segment.SegmentLabel)} is not a verse number or a range first-last");
+                continue;
+            }
+
+            if (string.IsNullOrWhiteSpace(segment.SourceLocator))
+            {
+                problems.Add($"{at}: the segment has no source locator");
+                continue;
+            }
+
+            var first = long.Parse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture);
+            var last = match.Groups[2].Success ? long.Parse(match.Groups[2].Value, NumberStyles.None, CultureInfo.InvariantCulture) : first;
+            if (last <= first && match.Groups[2].Success)
+            {
+                problems.Add($"{at}: the range {label} does not rise");
+                continue;
+            }
+
+            if (first <= previous)
+            {
+                problems.Add($"{at}: the verse {first} does not follow verse {previous} of the previous segment");
+                continue;
+            }
+
+            for (var n = first; n <= last; n++)
+            {
+                locators.Add(new MappedLocator(segment.SegmentId, segment.SegmentKey, VerseNumberSourceLabel, segment.SourceLocator,
+                    n.ToString(CultureInfo.InvariantCulture), n * VerseFactor));
+            }
+
+            previous = last;
+        }
+
+        return problems.Count > 0
+            ? new SegmentLocatorMapping(LocatorMethod.VerseNumber, version, [], problems)
+            : new SegmentLocatorMapping(LocatorMethod.VerseNumber, version, locators, problems);
+    }
+
     private static string ComputeDigest(IEnumerable<MappedLocator> locators)
     {
         var listing = new StringBuilder();
@@ -286,4 +485,10 @@ public sealed partial class SegmentLocatorMapping
 
     [GeneratedRegex(@"^([A-Z0-9]{3})\.([1-9][0-9]*)\.([1-9][0-9]*)$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex UsfxBcvPattern();
+
+    [GeneratedRegex(@"^([1-9][0-9]{0,2})(?:-([1-9][0-9]{0,2}))?$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex VerseNumberPattern();
+
+    [GeneratedRegex(@"^([0-9]{2})([0-9]{3})([0-9]{3})$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex MesReferencePattern();
 }

@@ -4,6 +4,7 @@ using ReligionTexts.Domain.Corpus;
 using ReligionTexts.Domain.Ingestion;
 using ReligionTexts.Domain.Library;
 using ReligionTexts.Domain.Sources;
+using ReligionTexts.Domain.TextualHistory;
 
 namespace ReligionTexts.Infrastructure.Persistence;
 
@@ -44,6 +45,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<SegmentLocatorSet> SegmentLocatorSets => Set<SegmentLocatorSet>();
 
+    public DbSet<RevisionCharacterCount> RevisionCharacterCounts => Set<RevisionCharacterCount>();
+
     public DbSet<SegmentLocator> SegmentLocators => Set<SegmentLocator>();
 
     public DbSet<Publication> Publications => Set<Publication>();
@@ -59,6 +62,20 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Segment> Segments => Set<Segment>();
 
     public DbSet<ImportRun> ImportRuns => Set<ImportRun>();
+
+    public DbSet<ImportJob> ImportJobs => Set<ImportJob>();
+
+    public DbSet<ImportJobEvent> ImportJobEvents => Set<ImportJobEvent>();
+
+    public DbSet<Witness> Witnesses => Set<Witness>();
+
+    public DbSet<WitnessAttestation> WitnessAttestations => Set<WitnessAttestation>();
+
+    public DbSet<WitnessHolding> WitnessHoldings => Set<WitnessHolding>();
+
+    public DbSet<WitnessDateClaim> WitnessDateClaims => Set<WitnessDateClaim>();
+
+    public DbSet<RevisionCoverage> RevisionCoverages => Set<RevisionCoverage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

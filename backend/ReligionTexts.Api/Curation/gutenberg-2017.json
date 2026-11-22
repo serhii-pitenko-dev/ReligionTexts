@@ -1,0 +1,121 @@
+{
+  "key": "gutenberg-2017",
+  "title": "Project Gutenberg eBook #2017: Dhammapada, a Collection of Verses, translated by F. Max Müller (plain text UTF-8)",
+  "distributor": "Project Gutenberg (official mirror gutenberg.pglaf.org)",
+  "package": {
+    "url": "https://gutenberg.pglaf.org/cache/epub/2017/pg2017.txt",
+    "fileName": "pg2017.txt",
+    "mediaType": "text/plain",
+    "termsUrl": "https://gutenberg.pglaf.org/cache/epub/2017/pg2017.txt",
+    "termsStatement": "This eBook is for the use of anyone anywhere in the United States and\r\nmost other parts of the world at no cost and with almost no restrictions\r\nwhatsoever. You may copy it, give it away or re-use it under the terms\r\nof the Project Gutenberg License included with this eBook or online\r\nat www.gutenberg.org. If you are not located in the United States,\r\nyou will have to check the laws of the country where you are located\r\nbefore using this eBook."
+  },
+  "rightsEvaluation": {
+    "classification": "ConditionallySuitable",
+    "licence": "Project Gutenberg License (included in the eBook file); local law governs outside the United States",
+    "termsUrl": "https://gutenberg.pglaf.org/cache/epub/2017/pg2017.txt",
+    "termsVerbatim": "This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. / §1.D: \"The copyright laws of the place where you are located also govern what you can do with this work. … If you are outside the United States, check the laws of your country in addition to the terms of this agreement before downloading, copying, displaying, performing, distributing or creating derivative works based on this work or any other Project Gutenberg work. The Foundation makes no representations concerning the copyright status of any work in any country other than the United States.\"",
+    "evaluatedOn": "2026-11-17",
+    "evaluator": "Claude Code, Bridge run 20261116-002, task 002",
+    "notes": "Read-only checks on 2026-11-17 (generic client identity source-check/1.0; evidence in data/verification/20261116-002/task002/sources/pg, gitignored). www.gutenberg.org answered 503 (maintenance) at 10:41Z and 10:53Z (two tries each for the eBook page, the licence page and the permissions page), so the official PGLAF mirror was used. pg2017.txt (88,619 bytes, SHA-256 f2d09ebf28af0bf87ae7be7635d485b142e6526cb2cc164ba01c74586ff547bb, Last-Modified 2026-10-01): header Title \"Dhammapada, a Collection of Verses; Being One of the Canonical Books of the Buddhists\", Translator \"F. Max Müller\", \"Release date: December 1, 1999 [eBook #2017]\", \"Most recently updated: December 11, 2024\", Language English, Credits \"Tom Weiss, and David Widger\"; the full Project Gutenberg License follows the END marker. Its body is byte-identical to files/2017/2017-0.txt (68,652 bytes, 5cc41919…, Last-Modified 2024-12-11) except for two more blank lines. The body names its source as \"The Sacred Books of the East … Edited by F. Max Muller, Volume X, Part I\" without a year, and notes \"[Note: The introduction, notes and index have been omitted.]\"; whether it follows the 1881 edition or a later revision is not stated, so no date is recorded. The translator's dates 1823–1900 (Wikipedia REST summary, fetched 2026-11-17) are context only, not a legal determination. Project Gutenberg's terms govern the eBook file and its trademark; they are not a statement about the copyright of the historical translation outside the United States (§1.D), and nothing here claims free use of any digital edition because of the work's age. The stored file keeps the full licence. The assessments below are the rights evaluation only. The owner's authorizations are recorded separately below (D-107); they cover local storage and private reading of this eBook only.",
+    "decisions": {
+      "LocalStorage": {
+        "assessment": "Allowed",
+        "reason": "The eBook may be copied and re-used at no cost under the Project Gutenberg License, which the stored file keeps; outside the United States local law also governs (§1.D)."
+      },
+      "PrivateReading": {
+        "assessment": "Allowed",
+        "reason": "Use under the Project Gutenberg License with the licence kept; reading starts from the storage assessment (R-39)."
+      },
+      "PublicDisplay": {
+        "assessment": "Unknown",
+        "reason": "Not evaluated for this library: the licence's conditions (§1.C, §1.E) and the law of the place of display would apply."
+      },
+      "Redistribution": {
+        "assessment": "Unknown",
+        "reason": "Not evaluated: the licence's redistribution conditions (§1.E) and local law would apply."
+      },
+      "LexicalIndexing": {
+        "assessment": "Unknown",
+        "reason": "Not evaluated for this use."
+      },
+      "Embeddings": {
+        "assessment": "Unknown",
+        "reason": "Not evaluated for this use."
+      },
+      "LlmInference": {
+        "assessment": "Unknown",
+        "reason": "Not evaluated for this use."
+      },
+      "ModelTraining": {
+        "assessment": "Unknown",
+        "reason": "Not evaluated for this use."
+      },
+      "CommercialUse": {
+        "assessment": "Unknown",
+        "reason": "Not evaluated: the licence sets conditions for charging (§1.E.8) and local law would apply."
+      }
+    }
+  },
+  "authorizations": [
+    {
+      "use": "LocalStorage",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-107 (owner authorization OA-M08-B, Bridge run 20261116-002, task 002, 2026-11-17): local storage of Project Gutenberg eBook #2017 (Müller's English Dhammapada), with its licence only. Not public display, redistribution, indexing, AI or commercial use; not other texts of the distributor. Time is when the task was claimed.",
+      "decidedAt": "2026-11-17T10:39:15Z"
+    },
+    {
+      "use": "PrivateReading",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-107 (owner authorization OA-M08-B, Bridge run 20261116-002, task 002, 2026-11-17): private reading of Project Gutenberg eBook #2017 (Müller's English Dhammapada) only. Not public display, redistribution, indexing, AI or commercial use; not other texts of the distributor. Time is when the task was claimed.",
+      "decidedAt": "2026-11-17T10:39:15Z"
+    }
+  ],
+  "imports": [
+    {
+      "key": "gutenberg-2017-dhammapada",
+      "adapterId": "gutenberg-text",
+      "adapterVersion": "1",
+      "bookCode": "2017",
+      "sourceBookTitle": "THE DHAMMAPADA",
+      "workKey": "dhammapada",
+      "workTitles": [
+        {
+          "language": "pi-Latn",
+          "value": "Dhammapadapāḷi",
+          "origin": "SourceProvided"
+        },
+        {
+          "language": "en",
+          "value": "Dhammapada",
+          "origin": "Editorial"
+        },
+        {
+          "language": "uk",
+          "value": "Дхаммапада",
+          "origin": "Editorial"
+        },
+        {
+          "language": "ru",
+          "value": "Дхаммапада",
+          "origin": "Editorial"
+        }
+      ],
+      "publicationKey": "gutenberg-2017",
+      "publicationTitle": "Dhammapada, a Collection of Verses; Being One of the Canonical Books of the Buddhists",
+      "translationBasisEvidence": "Not stated by the eBook (checked 2026-11-17): it says \"Translated from Pali by F. Max Muller\" and names the Sacred Books of the East, Volume X, Part I, but no Pali edition or manuscript. No basis is inferred.",
+      "textVersionKey": "muller-dhammapada",
+      "language": "en",
+      "segmentKeyPrefix": "Dhp",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-107 (owner authorization OA-M08-B, Bridge run 20261116-002, task 002): the Dhammapada is imported from this eBook for local storage and private reading only. Profile established on 2026-11-17 from the file (SHA-256 f2d09ebf…, 88,619 bytes) by an independent extraction (data/verification/20261116-002/task002/reference): 26 chapters, 414 numbered paragraphs covering verses 1–423 without a gap; nine paragraphs carry two verse numbers (58–59, 87–88, 104–105, 153–154, 195–196, 229–230, 256–257, 268–269, 271–272) and stay single segments. Not imported, recorded by the adapter: the Project Gutenberg header, the front matter (title block, source note, contents) and the licence after the END marker."
+      },
+      "expectedCoverage": {
+        "chapters": 26,
+        "verses": 414,
+        "verseNumbers": 423
+      },
+      "verseNumbering": "Continuous"
+    }
+  ]
+}

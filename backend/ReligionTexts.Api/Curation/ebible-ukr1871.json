@@ -1,0 +1,115 @@
+{
+  "key": "ebible-ukr1871",
+  "title": "eBible.org ukr1871: Біблія в пер. П.Куліша та І.Пулюя, 1905 (USFX package)",
+  "distributor": "eBible.org",
+  "package": {
+    "url": "https://ebible.org/Scriptures/ukr1871_usfx.zip",
+    "fileName": "ukr1871_usfx.zip",
+    "mediaType": "application/zip",
+    "termsUrl": "https://ebible.org/ukr1871/copyright.htm",
+    "termsStatement": "Public Domain"
+  },
+  "rightsEvaluation": {
+    "classification": "VerifiedSuitable",
+    "licence": "Public domain",
+    "termsUrl": "https://ebible.org/ukr1871/copyright.htm",
+    "termsVerbatim": "Біблія в пер. П.Куліша та І.Пулюя, 1905 / The Holy Bible in Ukrainian, translated by P. Kulish and I. Pulyu in 1905 / Public Domain / Language: Українська (Ukrainian) / Translation by: Panteleimon Kulish / Contributor: Ivan Semenovych Nechui-Levytsky, Ivan Pavlovych Puluj",
+    "evaluatedOn": "2026-11-16",
+    "evaluator": "Claude Code, Bridge run 20261116-001, task 002 (recheck of LICENSING_ASSESSMENT C8, 2026-10-22/23)",
+    "notes": "Read-only checks on 2026-11-16 at 11:12Z and 15:19Z (generic client identity; evidence in data/verification/20261116-001/sources and task002/sources, gitignored): the copyright page (Last-Modified Fri, 30 Oct 2026 06:24:06 GMT; page dated 2025-01-31; page SHA-256 51c018bc81d7bc39e8b2555a460014059287e4b197826d197e8698445faaf893) gives the lines quoted above, separated here by \" / \". The eBible catalogue (translations.csv) lists ukr1871 as \"Біблія в пер. П.Куліша та І.Пулюя, 1905\", Redistributable=True, Copyright=\"public domain\", Certified=False, UpdateDate 2025-01-31, sourceDate 2026-09-02, 27 NT books, 260 NT chapters, 7955 NT verses (whole-NT totals; no per-book counts). The package HEAD (not downloaded) gave Last-Modified Fri, 30 Oct 2026 06:24:04 GMT and 1,818,137 bytes. robots.txt restricts only Baiduspider. Unresolved source metadata: the dataset id says 1871 while the title and the description say 1905; the catalogue gives script \"Latin\" for a Cyrillic text (as for russyn). Nothing is inferred from either. The assessments below are the rights evaluation only; no use is authorized by them: every use needs its own owner authorization (D-084, D-094), and none was recorded then. The owner's authorizations are recorded separately below (D-106). Rechecked before acquisition on 2026-11-16T16:52:39Z (Bridge run 20261116-002; evidence in data/verification/20261116-002/sources/terms, gitignored): the copyright page is byte-identical to the 15:19Z copy (same SHA-256); the package HEAD gives the same Last-Modified and size; the catalogue row is unchanged. The copyright page also names \"Translation by: Panteleimon Kulish\" and \"Contributor: Ivan Semenovych Nechui-Levytsky, Ivan Pavlovych Puluj\"; nothing is inferred from it.",
+    "decisions": {
+      "LocalStorage": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "PrivateReading": {
+        "assessment": "Allowed",
+        "reason": "Public domain; private reading starts from the storage assessment (R-39)."
+      },
+      "PublicDisplay": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "Redistribution": {
+        "assessment": "Allowed",
+        "reason": "Public domain; catalogue Redistributable=True."
+      },
+      "LexicalIndexing": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "Embeddings": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "LlmInference": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "ModelTraining": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      },
+      "CommercialUse": {
+        "assessment": "Allowed",
+        "reason": "Public domain per the eBible copyright page and catalogue."
+      }
+    }
+  },
+  "authorizations": [
+    {
+      "use": "LocalStorage",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): local storage of the eBible ukr1871 USFX package for the M08 first real batch; only the Gospel of John is imported from it. Not public display, redistribution, AI or commercial use. Time is when the task was claimed.",
+      "decidedAt": "2026-11-16T16:45:46Z"
+    },
+    {
+      "use": "PrivateReading",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): private reading of the eBible ukr1871 USFX package for the M08 first real batch; only the Gospel of John is imported from it. Not public display, redistribution, AI or commercial use. Time is when the task was claimed.",
+      "decidedAt": "2026-11-16T16:45:46Z"
+    }
+  ],
+  "imports": [
+    {
+      "key": "ebible-ukr1871-john",
+      "adapterId": "ebible-usfx",
+      "adapterVersion": "3",
+      "bookCode": "JHN",
+      "sourceBookTitle": "ЄВАНГЕЛИЯ ВІД СЬВ. ЙОАНА",
+      "workKey": "john",
+      "workTitles": [
+        {
+          "language": "ru",
+          "value": "Евангелие от Иоанна",
+          "origin": "SourceProvided"
+        },
+        {
+          "language": "en",
+          "value": "Gospel of John",
+          "origin": "Editorial"
+        },
+        {
+          "language": "uk",
+          "value": "Євангеліє від Івана",
+          "origin": "Editorial"
+        }
+      ],
+      "publicationKey": "ebible-ukr1871",
+      "publicationTitle": "Біблія в пер. П.Куліша та І.Пулюя, 1905",
+      "translationBasisEvidence": "Not stated by the source pages read on 2026-11-16 (copyright page, catalogue entry): they name the translators and 1905, but no source text or edition. No basis is inferred.",
+      "textVersionKey": "ukr1871-john",
+      "language": "uk",
+      "segmentKeyPrefix": "John",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): the Gospel of John is imported from this package for local storage and private reading only. Profile established on 2026-11-16 from the acquired package (SHA-256 638572215e8410f32df85d3c814dccac84525ea71dd23f142b08c9606ff44cad, 1,818,137 bytes, Last-Modified Fri, 30 Oct 2026 06:24:04 GMT; run 20261116-002) by an independent markup recount and reference extraction (data/verification/20261116-002/reference): 21 chapters, 879 verses, 21 paragraph starts. John in this package has one paragraph per chapter, words of Jesus (wj, 442 spans) and 5 footnotes (f: ft); adapter ebible-usfx 3 keeps them as segment markup schema 2, with note content outside the verse text. Book metadata: h \"ЄВАНГЕЛИЯ ВІД СЬВ. ЙОАНА\", toc \"Євангелия від сьв. Йоана\", mt1 title line. The dataset id says 1871 while the title, description and package metadata (dateCompleted 1905) say 1905; this is recorded, not resolved. The work titles repeat the curated titles of the existing work john; they are used only where that work does not exist yet."
+      },
+      "expectedCoverage": {
+        "chapters": 21,
+        "verses": 879,
+        "paragraphs": 21
+      }
+    }
+  ]
+}

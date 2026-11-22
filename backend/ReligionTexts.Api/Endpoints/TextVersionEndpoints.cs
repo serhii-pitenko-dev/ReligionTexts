@@ -26,6 +26,10 @@ internal static class TextVersionEndpoints
         group.MapGet("/{key}/locators", (string key, string? scheme, int? division, IMediator mediator, CancellationToken ct) =>
             mediator.Send(new GetSegmentLocators(key, scheme, division), ct));
 
+        // M08 (D-096, LIB-14): the stored character counts of the published revision, with layer and method.
+        group.MapGet("/{key}/character-counts", (string key, IMediator mediator, CancellationToken ct) =>
+            mediator.Send(new GetCharacterCounts(key), ct));
+
         return app;
     }
 }

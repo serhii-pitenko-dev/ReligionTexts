@@ -212,6 +212,8 @@ The model can hold token-level morphological annotations and lexical entries fro
 
 #### LIB-17 · Source-attested cross-references and parallels
 `F` · Must · P1 · Approved (Must confirmed by D-068)
+**Scheduling update (D-111, 2026-11-20):** implementation/import of published relationships is assigned to the dedicated M11–M12 Text relationships block; not required for M08 acceptance. M08 retains source integrity and stable passage references. The requirement remains in Phase 1 and is not marked implemented.
+
 Cross-references and **academically supported** parallel-passage lists from sourced datasets are imported as textual relationships with provenance. In Phase 1 this covers parallels between Pali discourses and Chinese Āgamas (and Sanskrit or Gāndhārī witnesses), and parallels between Gospels, wherever sourced data exists. Corresponding discourses keep their distinct witnesses and textual traditions. Whether they share a Work identity is not assumed in either direction; it is settled in M03 from the actual source formats (D-071).
 **Acceptance:** (1) Imported relationships show their source. (2) They can be told apart from AI-generated relationships. (3) They appear in the research panel's *Parallels* section (RDR-25).
 
@@ -677,14 +679,15 @@ The research panel lists the manuscript witnesses relevant to the selected passa
 Lacunae, damaged or uncertain letters and editorial supplements in transcriptions are visibly and accessibly marked, and never silently filled.
 **Acceptance:** Each kind of marking has its own visual treatment plus a text alternative for screen readers. Supplied text can be told apart from what the witness actually shows.
 
-#### RDR-25 · Parallels section (source-attested)
-`F` · Must · P1 · Approved (D-059, LIB-17)
-Shows the source-attested parallels of the selected passage, such as a Pali discourse's Chinese Āgama parallels or parallel Gospel passages. They are kept apart from AI-generated *Similar passages*.
+#### RDR-25 · Parallels section and visible relationship provenance
+`F` · Must · P1 · Approved (D-059, LIB-17; refined by D-110 on 2026-11-20)
+Shows relationships of the selected passage with their origin explicit: published-research parallels and AI-proposed candidates remain distinguishable even when presented within a shared Parallels area. AI similarity alone is not an established textual relationship. Exact layout and wording await the owner's UI review; D-110 is not design acceptance.
 **Acceptance:**
-1. Each parallel shows the work, reference, language, tradition and the source that attests the parallel.
-2. Parallels never carry the AI label, because they are source-attested.
-3. AI-proposed candidates appear only under *Similar passages* (RDR-10).
-
+1. Each item shows the work, reference, language and tradition, with a visible origin label.
+2. Research-based items name the supporting author/publication and provide an accessible precise citation/link. If several studies support an item, preserve each attribution rather than a generic “research says”.
+3. AI-proposed items carry an explicit AI label and accessible generation provenance (model/version, method and source passages under existing CAI requirements). Never present an AI proposal as a published scholarly conclusion.
+4. Research support and AI discovery are separate provenance facts; an item supported by both retains both. Other origins, if introduced, must also be explicit, never silently classified as research or AI.
+5. Under D-111, M09 reviews only placement/navigation and unavailable states. The dedicated M11–M12 block reviews the complete concept and UI mockup before implementation, including grouping relative to RDR-10 and en/uk/ru wording. No AI runtime or new import is authorized by this UI requirement.
 ## 11. Comparative AI — `CAI`
 
 #### CAI-01 · Local AI

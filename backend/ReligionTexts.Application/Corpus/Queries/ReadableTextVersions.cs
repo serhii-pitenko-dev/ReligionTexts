@@ -24,6 +24,11 @@ internal sealed class ReadableTextVersion
 /// readable only when its current revision is published and the stored verdict of its dataset allows reading in the
 /// deployment profile. A missing verdict counts as denied, and a denied version is reported exactly like an unknown one.
 /// </summary>
+/// <remarks>
+/// Witness transcriptions (M08) are not readable text versions of a work: they are evidence about manuscripts, read only
+/// through the witness passage query, so the reader, the library and the reference alignment never mix a witness with
+/// editions and translations.
+/// </remarks>
 internal static class ReadableTextVersions
 {
     /// <summary>
@@ -39,7 +44,7 @@ internal static class ReadableTextVersions
     private static readonly string[] UiLanguages = ["en", "uk", "ru"];
 
     public static IQueryable<ReadableTextVersion> Query(IAppDbContext db) =>
-        from textVersion in db.TextVersions.AsNoTracking()
+        from textVersion in db.TextVersions.AsNoTracking().Where(t => t.Kind != TextVersionKind.Transcription)
         from revision in db.Revisions.AsNoTracking()
             .Where(r => r.Id == textVersion.CurrentRevisionId && r.Status == TextVersionRevisionStatus.Published)
         from datasetVersion in db.DatasetVersions.AsNoTracking().Where(v => v.Id == revision.DatasetVersionId)
@@ -97,6 +102,7 @@ internal static class ReadableTextVersions
         var evaluations = await db.RightsEvaluations.AsNoTracking()
             .Where(e => datasetIds.Contains(e.DatasetId) && e.SupersededAt == null)
             .ToDictionaryAsync(e => e.DatasetId, cancellationToken);
+        var characterCounts = await CharacterCountsAsync(db, revisionIds, cancellationToken);
 
         return rows.Select(row =>
         {
@@ -116,9 +122,22 @@ internal static class ReadableTextVersions
                 segmentCounts.GetValueOrDefault(row.Revision.Id),
                 dataset.Kind == DatasetKind.Demonstration,
                 new SourceSummaryDto(
-                    dataset.Key, dataset.Title, dataset.Distributor, evaluation.Licence, evaluation.TermsVerbatim, evaluation.TermsUrl));
+                    dataset.Key, dataset.Title, dataset.Distributor, evaluation.Licence, evaluation.TermsVerbatim, evaluation.TermsUrl),
+                characterCounts.GetValueOrDefault(row.Revision.Id));
         }).ToList();
     }
+
+    /// <summary>
+    /// The base-layer count of each revision by the current counting method version (D-096, LIB-14); a revision without
+    /// one is absent. A count by another method version is never shown as this one.
+    /// </summary>
+    public static async Task<Dictionary<Guid, CharacterCountDto>> CharacterCountsAsync(
+        IAppDbContext db, IReadOnlyCollection<Guid> revisionIds, CancellationToken cancellationToken) =>
+        await db.RevisionCharacterCounts.AsNoTracking()
+            .Where(c => revisionIds.Contains(c.RevisionId) && c.ReadingLayer == CharacterCounting.BaseLayer
+                && c.Method == CharacterCounting.Method && c.MethodVersion == CharacterCounting.MethodVersion)
+            .Select(c => new CharacterCountDto(c.RevisionId, c.ReadingLayer, c.Method, c.MethodVersion, c.CharacterCount, c.SegmentCount, c.ComputedAt))
+            .ToDictionaryAsync(c => c.RevisionId, cancellationToken);
 
     /// <summary>
     /// The title in the requested UI language, otherwise English, otherwise the first by language tag (L10N-09). The
@@ -143,7 +162,7 @@ internal static class ReadableTextVersions
         var divisions = await db.Divisions.AsNoTracking()
             .Where(d => d.RevisionId == revisionId && (ordinal == null || d.Ordinal == ordinal))
             .OrderBy(d => d.Ordinal)
-            .Select(d => new { d.Id, d.Ordinal, d.Label })
+            .Select(d => new { d.Id, d.Ordinal, d.Label, d.Title, d.Closing })
             .ToListAsync(cancellationToken);
         var divisionIds = divisions.Select(d => d.Id).ToList();
         var ranges = await db.Segments
@@ -154,8 +173,8 @@ internal static class ReadableTextVersions
 
         return divisions
             .Select(d => ranges.TryGetValue(d.Id, out var r)
-                ? new DivisionDto(d.Ordinal, d.Label, r.Count, r.First, r.Last)
-                : new DivisionDto(d.Ordinal, d.Label, 0, 0, 0))
+                ? new DivisionDto(d.Ordinal, d.Label, r.Count, r.First, r.Last, d.Title, d.Closing)
+                : new DivisionDto(d.Ordinal, d.Label, 0, 0, 0, d.Title, d.Closing))
             .ToList();
     }
 }

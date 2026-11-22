@@ -140,7 +140,7 @@ else
                        AnchorOrigin="Origin.BottomLeft" TransformOrigin="Origin.TopLeft" SelectionOnEnter="true">
                 @foreach (var d in _details.Divisions)
                 {
-                    <MudSelectItem T="int" Value="d.Ordinal">@T["Reader.Chapter", d.Label ?? d.Ordinal.ToString(CultureInfo.CurrentCulture)]</MudSelectItem>
+                    <MudSelectItem T="int" Value="d.Ordinal">@T["Reader.Chapter", d.Label ?? d.Ordinal.ToString(CultureInfo.CurrentCulture)]@(d.Title is { } t ? $" · {t}" : "")</MudSelectItem>
                 }
             </MudSelect>
             <MudButton Variant="Variant.Outlined" Color="Color.Primary" EndIcon="@Icons.Material.Outlined.ChevronRight"
@@ -152,7 +152,8 @@ else
         </nav>
 
         <section aria-labelledby="chapter-heading">
-            <MudText Typo="Typo.h2" id="chapter-heading" Class="rt-heading mb-1">@T["Reader.Chapter", division.Label ?? division.Ordinal.ToString(CultureInfo.CurrentCulture)]</MudText>
+            <MudText Typo="Typo.h2" id="chapter-heading" Class="rt-heading mb-1">@T["Reader.Chapter", division.Label ?? division.Ordinal.ToString(CultureInfo.CurrentCulture)]@if (division.Title is { } chapterTitle)
+                {<span class="rt-visually-hidden">: </span><span class="rt-chapter-title" lang="@_details.Summary.Language">@chapterTitle</span>}</MudText>
 
             @* A linked passage that is not in this chapter, also when the page asked for does not exist. *@
             @if (_missingPassage is { } missing)
@@ -212,6 +213,11 @@ else
                             </p>
                         }
                     </div>
+                    @* The source's closing line of the chapter (for example a Pali vagga's end formula), after its last verse. *@
+                    @if (division.Closing is { } closingLine && PageNumber >= PageCount(division))
+                    {
+                        <p class="rt-chapter-closing" lang="@_page.Language" dir="@TextDirection(_page.Language)">@closingLine</p>
+                    }
                 }
 
                 @if (PageCount(division) > 1)
@@ -249,6 +255,7 @@ else
                        VersionLanguage="@summary.Language" KindText="@KindLabel(summary.Kind)" TextLanguage="@(_page?.Language ?? summary.Language)"
                        TextDirection="@TextDirection(_page?.Language ?? summary.Language)" VersionKind="@summary.Kind"
                        CatalogueOutcome="CatalogueOutcome" OtherVersions="OtherVersions" OnRetryCatalogue="RetryCatalogueAsync"
+                       AlignmentOutcome="AlignmentOutcome" Alignment="Alignment" ShownVersionKey="@VersionKey"
                        ClosedSections="_closedSections" OnToggle="ToggleSection" IdPrefix="research-panel" />
     </aside>
     </div>
@@ -275,6 +282,7 @@ else
                            VersionLanguage="@summary.Language" KindText="@KindLabel(summary.Kind)" TextLanguage="@(_page?.Language ?? summary.Language)"
                            TextDirection="@TextDirection(_page?.Language ?? summary.Language)" VersionKind="@summary.Kind"
                            CatalogueOutcome="CatalogueOutcome" OtherVersions="OtherVersions" OnRetryCatalogue="RetryCatalogueAsync"
+                           AlignmentOutcome="AlignmentOutcome" Alignment="Alignment" ShownVersionKey="@VersionKey"
                            ClosedSections="_closedSections" OnToggle="ToggleSection" IdPrefix="research-sheet" />
         </div>
     </dialog>
@@ -315,6 +323,9 @@ else
     // This version's work in the catalogue (GET /api/works/{work}), for the breadcrumb's tradition item. Requested once
     // per version and not cancelled: a result for another version is ignored.
     private (string Key, ApiResult<WorkDetailsDto> Result)? _work;
+    // The reference alignment of this version's work (GET /api/works/{work}/alignment, M08), for the research panel.
+    // Requested once per version and not cancelled: a result for another version is ignored.
+    private (string Key, ApiResult<ReferenceAlignmentDto> Result)? _alignment;
 
     // The research panel's closed sections; all are open by default. Held here, so the panel and the sheet agree; kept for
     // the visit across passages, pages and chapters, and not stored.
@@ -367,9 +378,15 @@ else
     /// <summary>The outcome of the catalogue request for this version's work, or null while it runs.</summary>
     private ApiOutcome? CatalogueOutcome => _otherVersions is { } other && other.Key == VersionKey ? other.Result.Outcome : null;
 
+    /// <summary>The outcome of the alignment request for this version's work, or null while it runs.</summary>
+    private ApiOutcome? AlignmentOutcome => _alignment is { } alignment && alignment.Key == VersionKey ? alignment.Result.Outcome : null;
+
+    private ReferenceAlignmentDto? Alignment =>
+        _alignment is { Result: { Outcome: ApiOutcome.Ok, Value: { } value } } alignment && alignment.Key == VersionKey ? value : null;
+
     /// <summary>
-    /// The other versions of this work in the rights-filtered catalogue, in the §12.2 order. None of them is aligned with
-    /// this version: the API has no alignment, so the panel names them but shows no passage of theirs.
+    /// The other versions of this work in the rights-filtered catalogue, in the §12.2 order. The panel names them and, from
+    /// the reference alignment, the keys of their passages at this passage's reference; it shows no text of theirs.
     /// </summary>
     private IReadOnlyList<TextVersionSummaryDto> OtherVersions =>
         _otherVersions is { Result: { Outcome: ApiOutcome.Ok, Value: { } catalogue } } other && other.Key == VersionKey && _details is not null
@@ -465,6 +482,13 @@ else
             StateHasChanged();
             await LoadOtherVersionsAsync();
         }
+
+        // The alignment by reference has its own loading state too (M08).
+        if (_alignment?.Key != VersionKey && _details is { } aligned && !token.IsCancellationRequested)
+        {
+            StateHasChanged();
+            await LoadAlignmentAsync(aligned.Summary.WorkKey);
+        }
     }
 
     /// <summary>
@@ -496,6 +520,16 @@ else
         }
     }
 
+    private async Task LoadAlignmentAsync(string workKey)
+    {
+        var key = VersionKey;
+        var result = await Api.GetAlignmentAsync(workKey, CancellationToken.None);
+        if (key == VersionKey)
+        {
+            _alignment = (key, result);
+        }
+    }
+
     private async Task LoadOtherVersionsAsync()
     {
         var key = VersionKey;
@@ -506,12 +540,17 @@ else
         }
     }
 
-    // The section's own retry: only the catalogue is requested again; the text and the selection stay.
+    // The section's own retry: only the catalogue (and a failed alignment) is requested again; the text and the selection stay.
     private async Task RetryCatalogueAsync()
     {
         _catalogue = null;
         _otherVersions = null;
         await LoadOtherVersionsAsync();
+        if (_alignment is { Result.Outcome: ApiOutcome.Failed or ApiOutcome.Unreachable } && _details is { } loaded)
+        {
+            _alignment = null;
+            await LoadAlignmentAsync(loaded.Summary.WorkKey);
+        }
     }
 
     private void ToggleSection(ResearchPanel.Section section)
@@ -790,6 +829,7 @@ else
         _catalogue = null;
         _otherVersions = null;
         _work = null;
+        _alignment = null;
         await OnParametersSetAsync();
     }
 

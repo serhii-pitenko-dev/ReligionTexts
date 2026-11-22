@@ -16,6 +16,9 @@
   <data name="Chapters.Other" xml:space="preserve"><value>{0} chapters</value></data>
   <data name="Verses.One" xml:space="preserve"><value>{0} verse</value></data>
   <data name="Verses.Other" xml:space="preserve"><value>{0} verses</value></data>
+  <data name="Characters.One" xml:space="preserve"><value>{0} character</value></data>
+  <data name="Characters.Other" xml:space="preserve"><value>{0} characters</value></data>
+  <data name="CharacterLayer.base" xml:space="preserve"><value>base layer</value></data>
   <data name="Use.LocalStorage" xml:space="preserve"><value>Local storage</value></data>
   <data name="Use.PrivateReading" xml:space="preserve"><value>Private reading</value></data>
   <data name="Use.PublicDisplay" xml:space="preserve"><value>Public display</value></data>

@@ -34,15 +34,37 @@ public sealed class TextVersion
     /// <summary>The published revision, or null while no revision has been published.</summary>
     public Guid? CurrentRevisionId { get; private set; }
 
+    /// <summary>The manuscript witness a transcription transcribes (I-05): set for every transcription, null otherwise.</summary>
+    public Guid? WitnessId { get; private set; }
+
     /// <summary>Creates an edition: the text of <paramref name="work"/> in <paramref name="publication"/>, an edition.</summary>
     public static TextVersion CreateEdition(string key, Work work, Publication publication, LanguageTag language)
     {
         ArgumentNullException.ThrowIfNull(publication);
 
-        return publication.Kind == PublicationKind.TranslationEdition
+        return publication.Kind is PublicationKind.TranslationEdition or PublicationKind.TranscriptionSet
             ? throw new DomainInvariantException(
-                $"Publication '{publication.Key}' is a translation edition; its text versions are translations.")
+                $"Publication '{publication.Key}' is a {publication.Kind}; its text versions are not editions.")
             : Create(key, work, publication, language, TextVersionKind.Edition);
+    }
+
+    /// <summary>
+    /// Creates a transcription: the text of <paramref name="work"/> in one manuscript <paramref name="witness"/>, as the
+    /// transcription set <paramref name="publication"/> transcribes it (M08, I-05: exactly one witness).
+    /// </summary>
+    public static TextVersion CreateTranscription(string key, Work work, Publication publication, LanguageTag language, TextualHistory.Witness witness)
+    {
+        ArgumentNullException.ThrowIfNull(publication);
+        ArgumentNullException.ThrowIfNull(witness);
+
+        if (publication.Kind != PublicationKind.TranscriptionSet)
+        {
+            throw new DomainInvariantException($"Publication '{publication.Key}' is not a transcription set; a transcription needs one.");
+        }
+
+        var version = Create(key, work, publication, language, TextVersionKind.Transcription);
+        version.WitnessId = witness.Id;
+        return version;
     }
 
     /// <summary>
@@ -79,12 +101,64 @@ public sealed class TextVersion
     /// <summary>Publishes a validated revision of this text version and makes it the current revision.</summary>
     /// <remarks>
     /// The checks cover this object and the given revision only. That no other revision of the text version is
-    /// published, also under concurrent requests, is guaranteed by the database (step 4). Publishing a further
-    /// revision, which would supersede the current one, is not implemented in the slice and is rejected.
+    /// published, also under concurrent requests, is guaranteed by the database (step 4). A text version that already has
+    /// a published revision changes it only through <see cref="Supersede"/>, with an owner decision.
     /// </remarks>
     /// <param name="revision">A validated revision of this text version.</param>
     /// <param name="publishedAt">When the revision is published; stored in UTC.</param>
     public void Publish(TextVersionRevision revision, DateTimeOffset publishedAt)
+    {
+        EnsureOwn(revision);
+
+        if (CurrentRevisionId is not null)
+        {
+            throw new DomainInvariantException(
+                $"Text version '{Key}' already has a published revision; replacing it needs an owner decision (Supersede).");
+        }
+
+        revision.MarkPublished(publishedAt);
+        CurrentRevisionId = revision.Id;
+    }
+
+    // The revision withdrawn by WithdrawForReplacement, until PublishReplacement publishes its successor. Not stored.
+    private Guid? _withdrawnRevisionId;
+
+    /// <summary>
+    /// Step 1 of replacing the published revision by an explicit owner decision (M08): the current revision becomes
+    /// superseded (its content is kept) and the text version has no current revision. The caller saves this, then calls
+    /// <see cref="PublishReplacement"/> and saves again, in one transaction: at commit the database requires a published
+    /// current revision again, and at most one revision is published at any moment, row by row.
+    /// </summary>
+    public void WithdrawForReplacement(TextVersionRevision current, DateTimeOffset at)
+    {
+        EnsureOwn(current);
+
+        if (CurrentRevisionId != current.Id)
+        {
+            throw new DomainInvariantException($"Revision {current.Id} is not the current revision of '{Key}'.");
+        }
+
+        current.MarkSuperseded(at);
+        CurrentRevisionId = null;
+        _withdrawnRevisionId = current.Id;
+    }
+
+    /// <summary>Step 2: publishes the validated replacement, recording the revision it replaces and the owner decision.</summary>
+    public void PublishReplacement(TextVersionRevision replacement, DateTimeOffset at, string decision)
+    {
+        EnsureOwn(replacement);
+
+        if (CurrentRevisionId is not null || _withdrawnRevisionId is not { } withdrawn)
+        {
+            throw new DomainInvariantException($"Text version '{Key}' has no withdrawn revision to replace (WithdrawForReplacement first).");
+        }
+
+        replacement.MarkPublished(at, withdrawn, decision);
+        CurrentRevisionId = replacement.Id;
+        _withdrawnRevisionId = null;
+    }
+
+    private void EnsureOwn(TextVersionRevision revision)
     {
         ArgumentNullException.ThrowIfNull(revision);
 
@@ -93,14 +167,5 @@ public sealed class TextVersion
             throw new DomainInvariantException(
                 $"Revision {revision.Id} belongs to another text version, not to '{Key}'.");
         }
-
-        if (CurrentRevisionId is not null)
-        {
-            throw new DomainInvariantException(
-                $"Text version '{Key}' already has a published revision. Superseding it is not implemented yet.");
-        }
-
-        revision.MarkPublished(publishedAt);
-        CurrentRevisionId = revision.Id;
     }
 }

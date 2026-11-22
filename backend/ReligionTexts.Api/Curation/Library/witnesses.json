@@ -1,0 +1,453 @@
+{
+  "decisionReference": "D-112 (owner instruction to complete M08, Bridge run 20261120-004): the run's owner-approved goal authorizes source-attributed factual manuscript curation. Values copied by the worker from the cited catalogue records; pending Codex review and owner acceptance.",
+  "holdings": [
+    {
+      "key": "ga-p66-cologny-bibliotheca-bodmeriana-p-bodmer-ii",
+      "witness": "ga-p66",
+      "extent": "Part",
+      "institution": "Bibliotheca Bodmeriana",
+      "place": "Cologny",
+      "shelfmark": "P. Bodmer II",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research, 2026-10-22: the INTF catalogue as read live through the NTVMR metadata API (docID 10066, detail=3) and recorded in CHRISTIAN_WITNESSES §2 (S-02); values are as recorded there. Not re-read in Bridge run 20261120-004 (NTVMR access stays restricted)."
+      },
+      "citations": [
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 10066, holding institutions and shelfmarks (CHRISTIAN_WITNESSES §2)",
+          "quotation": "Cologny, Bibliotheca Bodmeriana, P. Bodmer II"
+        }
+      ]
+    },
+    {
+      "key": "ga-p66-dublin-chester-beatty-library-bp-xix",
+      "witness": "ga-p66",
+      "extent": "Part",
+      "institution": "Chester Beatty Library",
+      "place": "Dublin",
+      "shelfmark": "CBL BP XIX",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research, 2026-10-22: the INTF catalogue as read live through the NTVMR metadata API (docID 10066, detail=3) and recorded in CHRISTIAN_WITNESSES §2 (S-02); values are as recorded there. Not re-read in Bridge run 20261120-004 (NTVMR access stays restricted). The P66 entry abbreviates the institution as CBL; the same catalogue's P45 entry (docID 10045) names it in full, as the second citation shows."
+      },
+      "citations": [
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 10066, holding institutions and shelfmarks (CHRISTIAN_WITNESSES §2)",
+          "quotation": "Dublin, CBL BP XIX"
+        },
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 10045 (P45), holding institutions and shelfmarks (CHRISTIAN_WITNESSES §2)",
+          "quotation": "Dublin, Chester Beatty Library, CBL BP I"
+        }
+      ]
+    },
+    {
+      "key": "ga-p66-koln-institut-fur-altertumskunde-inv-4274-4298",
+      "witness": "ga-p66",
+      "extent": "Part",
+      "institution": "Inst. f. Altertumskunde",
+      "place": "Köln",
+      "shelfmark": "Inv. 4274/4298",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research, 2026-10-22: the INTF catalogue as read live through the NTVMR metadata API (docID 10066, detail=3) and recorded in CHRISTIAN_WITNESSES §2 (S-02); values are as recorded there. Not re-read in Bridge run 20261120-004 (NTVMR access stays restricted)."
+      },
+      "citations": [
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 10066, holding institutions and shelfmarks (CHRISTIAN_WITNESSES §2)",
+          "quotation": "Köln, Inst. f. Altertumskunde, Inv. 4274/4298"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-london-british-library-add-ms-43725",
+      "witness": "ga-01",
+      "extent": "Part",
+      "institution": "British Library",
+      "place": "London",
+      "shelfmark": "Add MS 43725",
+      "contents": "2 parchment codices",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: British Library catalogue records 032-002169711, 040-002169730 and 041-002481772, retrieved as JSON and kept; the reference, extent and the part that contains John are copied from them. The place is the INTF's (second citation, as recorded on 2026-10-22)."
+      },
+      "citations": [
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 032-002169711: reference and extent",
+          "quotation": "Add MS 43725"
+        },
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 20001, holding institution and shelfmark (CHRISTIAN_WITNESSES §2; the INTF lists 148 leaves for this shelf instance)",
+          "quotation": "London, British Library, Add. 43725"
+        },
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 041-002481772 (John): reference; extent «14 folios»",
+          "quotation": "Add MS 43725, ff 247r-260r"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-leipzig-universitats-bibliothek-ms-gr-1",
+      "witness": "ga-01",
+      "extent": "Part",
+      "institution": "Universitäts-Bibliothek",
+      "place": "Leipzig",
+      "shelfmark": "MS gr. 1",
+      "contents": "43 noncontinuous folios",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: British Library catalogue record 032-002169711 (Add MS 43725), retrieved as JSON and kept; the values are copied from its scope and content and related material fields."
+      },
+      "citations": [
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 032-002169711: scope and content",
+          "quotation": "the 43 noncontinuous folios of the Codex Friderico-Augustanus (Leipzig, Universitäts-Bibliothek, MS gr. 1)"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-st-petersburg-national-library-of-russia-ms-gr-2",
+      "witness": "ga-01",
+      "extent": "Fragment",
+      "institution": "National Library of Russia",
+      "place": "St Petersburg",
+      "shelfmark": "MS gr. 2",
+      "contents": "Fragment of Genesis xxiv",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: British Library catalogue record 032-002169711 (Add MS 43725), retrieved as JSON and kept; the values are copied from its scope and content and related material fields."
+      },
+      "citations": [
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 032-002169711: related material (3)",
+          "quotation": "Now MS gr. 2 in the National Library of Russia, St Petersburg"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-st-petersburg-national-library-of-russia-ms-gr-259",
+      "witness": "ga-01",
+      "extent": "Fragment",
+      "institution": "National Library of Russia",
+      "place": "St Petersburg",
+      "shelfmark": "MS gr. 259",
+      "contents": "a few verses from Genesis xxiii-xxiv and Numbers v-vii respectively",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: British Library catalogue record 032-002169711 (Add MS 43725), retrieved as JSON and kept; the values are copied from its scope and content and related material fields."
+      },
+      "citations": [
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 032-002169711: related material (2)",
+          "quotation": "Now MS gr. 259 in the National Library of Russia, St Petersburg"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-st-petersburg-national-library-of-russia-ms-oldp-o-156",
+      "witness": "ga-01",
+      "extent": "Fragment",
+      "institution": "National Library of Russia",
+      "place": "St Petersburg",
+      "shelfmark": "MS OLDP O 156",
+      "contents": "the leaf of Judith (Judith xi.13-xiii.9) missing from the Codex Sinaiticus (between ff. 13 and 14)",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: British Library catalogue record 032-002169711 (Add MS 43725), retrieved as JSON and kept; the values are copied from its scope and content and related material fields."
+      },
+      "citations": [
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 032-002169711: related material (4)",
+          "quotation": "Now MS OLDP O 156 in the National Library of Russia, St Petersburg"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-st-petersburg-national-library-of-russia-ms-gr-843",
+      "witness": "ga-01",
+      "extent": "Fragment",
+      "institution": "National Library of Russia",
+      "place": "St Petersburg",
+      "shelfmark": "MS gr. 843",
+      "contents": "Fragment of the last (mutilated) leaf of the Codex Sinaiticus",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: British Library catalogue record 032-002169711 (Add MS 43725), retrieved as JSON and kept; the values are copied from its scope and content and related material fields."
+      },
+      "citations": [
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 032-002169711: related material (5)",
+          "quotation": "is still preserved, as MS gr. 843, in the National Library of Russia, St Petersburg"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-mount-sinai-monastery-of-st-catherine-new-finds",
+      "witness": "ga-01",
+      "extent": "Part",
+      "institution": "Monastery of St Catherine",
+      "place": "Mt Sinai",
+      "contents": "At least eighteen leaves in their entirety or in fragments",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: British Library catalogue record 032-002169711 (Add MS 43725), retrieved as JSON and kept; the values are copied from its scope and content and related material fields. The record gives no shelfmark for these leaves, so none is recorded (unknown)."
+      },
+      "citations": [
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 032-002169711: related material (6)",
+          "quotation": "remain at the Monastery of St Catherine at Mt Sinai, having been discovered in 1975 (the \"New Finds\")"
+        }
+      ]
+    },
+    {
+      "key": "ga-03-vatican-city-vatican-library-vat-gr-1209",
+      "witness": "ga-03",
+      "extent": "Whole",
+      "institution": "Vatican Library",
+      "place": "Vatican City",
+      "shelfmark": "Vat.gr.1209",
+      "contents": "pp. 1235–1518 (142 leaves)",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:22:10Z: the DigiVatLib viewer page, retrieved and kept, gives the shelfmark and the library with its place. The contents and the single holding are the INTF's (third citation, as recorded on 2026-10-22): it lists this one holding for 03."
+      },
+      "citations": [
+        {
+          "reference": "bav-digivatlib-vat-gr-1209",
+          "locator": "viewer page heading",
+          "quotation": "Manuscript - Vat.gr.1209"
+        },
+        {
+          "reference": "bav-digivatlib-vat-gr-1209",
+          "locator": "page footer",
+          "quotation": "Vatican Library, 00120, Vatican City"
+        },
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 20003, holding institution, shelfmark and size (CHRISTIAN_WITNESSES §2)",
+          "quotation": "Vatican, Vat. gr. 1209, pp. 1235–1518 (142 leaves)"
+        }
+      ]
+    },
+    {
+      "key": "ga-05-cambridge-cambridge-university-library-ms-nn-2-41",
+      "witness": "ga-05",
+      "extent": "Whole",
+      "institution": "Cambridge University Library",
+      "place": "Cambridge",
+      "shelfmark": "MS Nn.2.41",
+      "contents": "415 leaves",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-004, 2026-11-20T19:54:39Z: the Biblissima record of the Cambridge Digital Library item, retrieved and kept, gives the library with its place and the shelfmark. The size and the single holding are the INTF's (third citation, as recorded on 2026-10-22): it lists this one holding for 05."
+      },
+      "citations": [
+        {
+          "reference": "biblissima-iiif-cul-ms-nn-2-41",
+          "locator": "Library",
+          "quotation": "Cambridge. Cambridge University Library"
+        },
+        {
+          "reference": "biblissima-iiif-cul-ms-nn-2-41",
+          "locator": "Shelfmark",
+          "quotation": "MS Nn.2.41"
+        },
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 20005, holding institution, shelfmark and size (CHRISTIAN_WITNESSES §2)",
+          "quotation": "Cambridge University Library, Nn. 2.41 (415 leaves)"
+        }
+      ]
+    }
+  ],
+  "dateClaims": [
+    {
+      "key": "ga-p66-production-intf",
+      "witness": "ga-p66",
+      "date": {
+        "kind": "Range",
+        "sourceExpression": "III (A)",
+        "circa": false,
+        "earliest": "200 CE",
+        "latest": "225 CE",
+        "precision": "Year"
+      },
+      "claimType": "Catalogue",
+      "basis": "CatalogueStatement",
+      "status": "Unassessed",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research, 2026-10-22: the INTF catalogue as read live through the NTVMR metadata API (docID 10066, detail=3) and recorded in CHRISTIAN_WITNESSES §2 (S-02); values are as recorded there. Not re-read in Bridge run 20261120-004 (NTVMR access stays restricted). The INTF gives the century label with its early and late years."
+      },
+      "citations": [
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 10066, date: label «III (A)», early 200, late 225 (CHRISTIAN_WITNESSES §2)"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-production-intf",
+      "witness": "ga-01",
+      "date": {
+        "kind": "Point",
+        "sourceExpression": "IV",
+        "circa": false,
+        "earliest": "300 CE",
+        "latest": "399 CE",
+        "precision": "Century"
+      },
+      "claimType": "Catalogue",
+      "basis": "CatalogueStatement",
+      "status": "Unassessed",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research, 2026-10-22: the INTF catalogue as read live through the NTVMR metadata API (docID 20001, detail=3) and recorded in CHRISTIAN_WITNESSES §2 (S-02); values are as recorded there. Not re-read in Bridge run 20261120-004 (NTVMR access stays restricted). The INTF gives the century label with its early and late years."
+      },
+      "citations": [
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 20001, date: label «IV», early 300, late 399 (CHRISTIAN_WITNESSES §2)"
+        }
+      ]
+    },
+    {
+      "key": "ga-01-production-british-library",
+      "witness": "ga-01",
+      "date": {
+        "kind": "Range",
+        "sourceExpression": "2nd quarter of the 4th century-3rd quarter of the 4th century",
+        "circa": false,
+        "earliest": "325 CE",
+        "latest": "374 CE",
+        "precision": "Year"
+      },
+      "claimType": "Catalogue",
+      "basis": "CatalogueStatement",
+      "status": "Unassessed",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: British Library catalogue record 032-002169711, retrieved as JSON and kept; its date range with start date 0325 and end date 0374."
+      },
+      "citations": [
+        {
+          "reference": "bl-catalogue-add-ms-43725",
+          "locator": "record 032-002169711: date range; start date «0325», end date «0374»",
+          "quotation": "2nd quarter of the 4th century-3rd quarter of the 4th century"
+        }
+      ]
+    },
+    {
+      "key": "ga-03-production-intf",
+      "witness": "ga-03",
+      "date": {
+        "kind": "Point",
+        "sourceExpression": "IV",
+        "circa": false,
+        "earliest": "300 CE",
+        "latest": "399 CE",
+        "precision": "Century"
+      },
+      "claimType": "Catalogue",
+      "basis": "CatalogueStatement",
+      "status": "Unassessed",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research, 2026-10-22: the INTF catalogue as read live through the NTVMR metadata API (docID 20003, detail=3) and recorded in CHRISTIAN_WITNESSES §2 (S-02); values are as recorded there. Not re-read in Bridge run 20261120-004 (NTVMR access stays restricted). The INTF gives the century label with its early and late years."
+      },
+      "citations": [
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 20003, date: label «IV», early 300, late 399 (CHRISTIAN_WITNESSES §2)"
+        }
+      ]
+    },
+    {
+      "key": "ga-05-production-intf",
+      "witness": "ga-05",
+      "date": {
+        "kind": "Point",
+        "sourceExpression": "V",
+        "circa": false,
+        "earliest": "400 CE",
+        "latest": "499 CE",
+        "precision": "Century"
+      },
+      "claimType": "Catalogue",
+      "basis": "CatalogueStatement",
+      "status": "Unassessed",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research, 2026-10-22: the INTF catalogue as read live through the NTVMR metadata API (docID 20005, detail=3) and recorded in CHRISTIAN_WITNESSES §2 (S-02); values are as recorded there. Not re-read in Bridge run 20261120-004 (NTVMR access stays restricted). The INTF gives the century label with its early and late years."
+      },
+      "citations": [
+        {
+          "reference": "intf-kurzgefasste-liste-ntvmr",
+          "locator": "docID 20005, date: label «V», early 400, late 499 (CHRISTIAN_WITNESSES §2)"
+        }
+      ]
+    },
+    {
+      "key": "ga-05-production-cambridge-digital-library",
+      "witness": "ga-05",
+      "date": {
+        "kind": "Range",
+        "sourceExpression": "Late 4th/early 5th Century C.E.",
+        "circa": false,
+        "earliest": "300 CE",
+        "latest": "499 CE",
+        "precision": "Century"
+      },
+      "claimType": "Catalogue",
+      "basis": "CatalogueStatement",
+      "status": "Unassessed",
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-004, 2026-11-20T19:54:39Z: the Biblissima record of the Cambridge Digital Library item, retrieved and kept. The expression spans two centuries; it is recorded as a range of the 4th and 5th centuries at century precision (300–499, the INTF's convention for centuries), and the expression is kept exactly, so «late» and «early» are not lost and no narrower year is invented."
+      },
+      "citations": [
+        {
+          "reference": "biblissima-iiif-cul-ms-nn-2-41",
+          "locator": "Date",
+          "quotation": "Late 4th/early 5th Century C.E."
+        },
+        {
+          "reference": "biblissima-iiif-cul-ms-nn-2-41",
+          "locator": "description",
+          "quotation": "The manuscript is best dated to the end of the fourth or the beginning of the fifth century."
+        }
+      ]
+    }
+  ]
+}

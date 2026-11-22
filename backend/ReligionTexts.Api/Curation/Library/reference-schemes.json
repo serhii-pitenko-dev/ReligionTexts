@@ -30,6 +30,21 @@
         }
       ],
       "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): New Testament book, chapter and verse as a reference scheme of this library (block M07-C)."
+    },
+    {
+      "key": "dhp-verse",
+      "syntax": "Number",
+      "levels": [
+        {
+          "key": "verse",
+          "names": [
+            { "language": "en", "value": "Verse" },
+            { "language": "uk", "value": "Вірш" },
+            { "language": "ru", "value": "Стих" }
+          ]
+        }
+      ],
+      "decisionReference": "D-106 and D-107 (Bridge run 20261116-002, task 002, 2026-11-17): the Dhammapada is cited by its verse number 1–423 across the vaggas; both authorized sources number the verses that way (VRI hangnum n=\"1\"…\"423\"; Project Gutenberg #2017 \"1.\" … \"423.\"), so the vagga is a division of the text, not a component of the locus."
     }
   ],
   "workSchemes": [
@@ -38,6 +53,29 @@
       "scheme": "nt-verse",
       "locusPrefix": "John",
       "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): the existing work john is cited in the nt-verse scheme with the book component John (block M07-C)."
+    },
+    {
+      "work": "matthew",
+      "scheme": "nt-verse",
+      "locusPrefix": "Matt",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): the work matthew is cited in the nt-verse scheme with the OSIS book component Matt, as for john (block M07-C)."
+    },
+    {
+      "work": "mark",
+      "scheme": "nt-verse",
+      "locusPrefix": "Mark",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): the work mark is cited in the nt-verse scheme with the OSIS book component Mark, as for john (block M07-C)."
+    },
+    {
+      "work": "luke",
+      "scheme": "nt-verse",
+      "locusPrefix": "Luke",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): the work luke is cited in the nt-verse scheme with the OSIS book component Luke, as for john (block M07-C)."
+    },
+    {
+      "work": "dhammapada",
+      "scheme": "dhp-verse",
+      "decisionReference": "D-106 and D-107 (Bridge run 20261116-002, task 002, 2026-11-17): the work dhammapada is cited in the dhp-verse scheme (a verse number, no book component)."
     }
   ],
   "locatorMappings": [
@@ -48,6 +86,92 @@
       "methodVersion": 1,
       "sourceBookCode": "JHN",
       "decisionReference": "Owner-approved goal of Bridge run 20261112-001 (2026-11-12): derive the nt-verse locators of synodal-john deterministically from its USFX book, chapter and verse locators (block M07-C)."
+    },
+    {
+      "textVersion": "synodal-matthew",
+      "scheme": "nt-verse",
+      "method": "UsfxBcv",
+      "methodVersion": 1,
+      "sourceBookCode": "MAT",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): derive the nt-verse locators of synodal-matthew deterministically from the USFX book, chapter and verse locators (bcv) of synodal-matthew from the stored eBible russyn package, by the rule of synodal-john (block M07-C). A shared locus is a reference correspondence, not evidence that two versions cover the same text."
+    },
+    {
+      "textVersion": "synodal-mark",
+      "scheme": "nt-verse",
+      "method": "UsfxBcv",
+      "methodVersion": 1,
+      "sourceBookCode": "MRK",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): derive the nt-verse locators of synodal-mark deterministically from the USFX book, chapter and verse locators (bcv) of synodal-mark from the stored eBible russyn package, by the rule of synodal-john (block M07-C). A shared locus is a reference correspondence, not evidence that two versions cover the same text."
+    },
+    {
+      "textVersion": "synodal-luke",
+      "scheme": "nt-verse",
+      "method": "UsfxBcv",
+      "methodVersion": 1,
+      "sourceBookCode": "LUK",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): derive the nt-verse locators of synodal-luke deterministically from the USFX book, chapter and verse locators (bcv) of synodal-luke from the stored eBible russyn package, by the rule of synodal-john (block M07-C). A shared locus is a reference correspondence, not evidence that two versions cover the same text."
+    },
+    {
+      "textVersion": "engwebp-john",
+      "scheme": "nt-verse",
+      "method": "UsfxBcv",
+      "methodVersion": 1,
+      "sourceBookCode": "JHN",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): derive the nt-verse locators of engwebp-john deterministically from the USFX book, chapter and verse locators (bcv) of engwebp-john from the eBible engwebp package, by the rule of synodal-john (block M07-C). A shared locus is a reference correspondence, not evidence that two versions cover the same text."
+    },
+    {
+      "textVersion": "ukr1871-john",
+      "scheme": "nt-verse",
+      "method": "UsfxBcv",
+      "methodVersion": 1,
+      "sourceBookCode": "JHN",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): derive the nt-verse locators of ukr1871-john deterministically from the USFX book, chapter and verse locators (bcv) of ukr1871-john from the eBible ukr1871 package, by the rule of synodal-john (block M07-C). A shared locus is a reference correspondence, not evidence that two versions cover the same text."
+    },
+    {
+      "textVersion": "vri-dhammapada",
+      "scheme": "dhp-verse",
+      "method": "VerseNumber",
+      "methodVersion": 1,
+      "decisionReference": "D-106 and D-107 (Bridge run 20261116-002, task 002, 2026-11-17): derive the dhp-verse locators of vri-dhammapada deterministically from its verse labels (VRI hangnum n)."
+    },
+    {
+      "textVersion": "muller-dhammapada",
+      "scheme": "dhp-verse",
+      "method": "VerseNumber",
+      "methodVersion": 1,
+      "decisionReference": "D-106 and D-107 (Bridge run 20261116-002, task 002, 2026-11-17): derive the dhp-verse locators of muller-dhammapada deterministically from its verse labels; a paragraph the source numbers with two verses (\"58, 59.\") stands at both loci and is not split."
+    },
+    {
+      "textVersion": "cntr-p66-john",
+      "scheme": "nt-verse",
+      "method": "MesReference",
+      "methodVersion": 1,
+      "sourceBookCode": "43",
+      "decisionReference": "D-108 (owner authorization OA-M08-C, Bridge run 20261120-001, task 001, 2026-11-20): derive the nt-verse locators of the witness transcription cntr-p66-john deterministically from its CNTR MES references (BBCCCVVV). A shared locus is a reference correspondence, not evidence that a witness and a version have the same text."
+    },
+    {
+      "textVersion": "cntr-01-john",
+      "scheme": "nt-verse",
+      "method": "MesReference",
+      "methodVersion": 1,
+      "sourceBookCode": "43",
+      "decisionReference": "D-108 (owner authorization OA-M08-C, Bridge run 20261120-001, task 001, 2026-11-20): derive the nt-verse locators of the witness transcription cntr-01-john deterministically from its CNTR MES references (BBCCCVVV). A shared locus is a reference correspondence, not evidence that a witness and a version have the same text."
+    },
+    {
+      "textVersion": "cntr-03-john",
+      "scheme": "nt-verse",
+      "method": "MesReference",
+      "methodVersion": 1,
+      "sourceBookCode": "43",
+      "decisionReference": "D-108 (owner authorization OA-M08-C, Bridge run 20261120-001, task 001, 2026-11-20): derive the nt-verse locators of the witness transcription cntr-03-john deterministically from its CNTR MES references (BBCCCVVV). A shared locus is a reference correspondence, not evidence that a witness and a version have the same text."
+    },
+    {
+      "textVersion": "cntr-05-john",
+      "scheme": "nt-verse",
+      "method": "MesReference",
+      "methodVersion": 1,
+      "sourceBookCode": "43",
+      "decisionReference": "D-108 (owner authorization OA-M08-C, Bridge run 20261120-001, task 001, 2026-11-20): derive the nt-verse locators of the witness transcription cntr-05-john deterministically from its CNTR MES references (BBCCCVVV). A shared locus is a reference correspondence, not evidence that a witness and a version have the same text."
     }
   ]
 }

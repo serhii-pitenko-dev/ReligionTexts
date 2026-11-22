@@ -20,7 +20,7 @@ The backend is four of the five production projects of the ReligionTexts modular
 | `ReligionTexts.Domain` | Entities, value objects, invariants | none | none |
 | `ReligionTexts.Application` | Commands, queries, handlers, custom Mediator, `IAppDbContext`, API contract records | Domain | `Microsoft.EntityFrameworkCore` (provider-independent), `Microsoft.Extensions.DependencyInjection.Abstractions` |
 | `ReligionTexts.Infrastructure` | `AppDbContext`, EF Core configurations and migrations, PostgreSQL-specific code | Application | `Npgsql.EntityFrameworkCore.PostgreSQL`, `EFCore.NamingConventions` |
-| `ReligionTexts.Api` | ASP.NET Core host and composition root: read-only endpoints, Problem Details, DI, configuration, health checks, the curated source records (`Curation/`), the curated catalogue record (`Curation/Library/catalogue.json`, M07-A), the curated bibliography record (`Curation/Sources/bibliography.json`, M07-D), the curated dating record (`Curation/Library/datings.json`, M07-E), the curated editorial-text record (`Curation/Library/editorial-texts.json`, M07-F), the curated publication date record (`Curation/Corpus/publication-dates.json`, M07, run 20261115-001) and the local CLI verbs `migrate`, `acquire`, `import`, `catalogue`, `bibliography record`, `dating record`, `dating publications`, `editorial record`, `rights revoke`, `probe` | Application, Infrastructure, Web (hosting only; `Aliases="web"` against CS0433) | `Microsoft.AspNetCore.OpenApi`, `Microsoft.AspNetCore.Components.WebAssembly.Server`, `Microsoft.EntityFrameworkCore.Design` (private, tooling) |
+| `ReligionTexts.Api` | ASP.NET Core host and composition root: read-only endpoints, Problem Details, DI, configuration, health checks, the curated source records (`Curation/`), the curated catalogue record (`Curation/Library/catalogue.json`, M07-A), the curated bibliography record (`Curation/Sources/bibliography.json`, M07-D), the curated dating record (`Curation/Library/datings.json`, M07-E), the curated editorial-text record (`Curation/Library/editorial-texts.json`, M07-F), the curated publication date record (`Curation/Corpus/publication-dates.json`, M07, run 20261115-001) the first corpus batch manifest (`Curation/Corpus/first-batch.json`, M08), the optional hosted import worker (`Background/ImportJobWorker.cs`, off by default) and the local CLI verbs `migrate`, `acquire`, `import` (with `validate`, `publish`, `reject`), `jobs`, `batch`, `catalogue`, `bibliography record`, `dating record`, `dating publications`, `editorial record`, `rights revoke`, `probe` | Application, Infrastructure, Web (hosting only; `Aliases="web"` against CS0433) | `Microsoft.AspNetCore.OpenApi`, `Microsoft.AspNetCore.Components.WebAssembly.Server`, `Microsoft.EntityFrameworkCore.Design` (private, tooling) |
 
 The Api references Web only so that it can serve Web's compiled static files (blueprint §5). Api code never uses Web types. Web references no backend project.
 
@@ -75,7 +75,8 @@ Compose project `religiontexts`. Run these commands in `backend/`. They need `ba
 | Build after code changes | `docker compose build api`, then `docker compose up -d` |
 | Apply migrations (never automatic) | `docker compose --profile tools run --rm migrate` |
 | Acquire the eBible `russyn` package | `docker compose --profile tools run --rm cli acquire ebible-russyn` |
-| Import John (repeatable; unchanged input imports nothing) | `docker compose --profile tools run --rm cli import ebible-russyn-john` |
+| Import John (repeatable; unchanged input imports nothing; a new input is held for an owner decision, M08) | `docker compose --profile tools run --rm cli import ebible-russyn-john` |
+| Import jobs and the first batch (M08) | `cli jobs status`, `cli batch readiness`: see [Durable imports and the first corpus batch](#durable-imports-and-the-first-corpus-batch-m08-run-20261116-001) |
 | Record the curated traditions (repeatable; needs no work) | `docker compose --profile tools run --rm cli catalogue traditions` |
 | Record the curated work associations (repeatable; after the import) | `docker compose --profile tools run --rm cli catalogue associations` |
 | Record the curated collections (repeatable; after the import; M07-B) | `docker compose --profile tools run --rm cli catalogue collections` |
@@ -85,6 +86,8 @@ Compose project `religiontexts`. Run these commands in `backend/`. They need `ba
 | Record the curated dating hypotheses of works (repeatable; every work and cited reference must exist; M07-E) | `docker compose --profile tools run --rm cli dating record` |
 | Record the curated publication date claims (repeatable; every publication, cited reference and evidence dataset must exist; stored, never displayed; M07, run 20261115-001) | `docker compose --profile tools run --rm cli dating publications` |
 | Record the curated editorial texts of traditions (repeatable; every tradition and cited reference must exist; drafts until the owner approves a wording; M07-F) | `docker compose --profile tools run --rm cli editorial record` |
+| Store the base-layer character count of every complete revision that has none (repeatable; never replaces a count; M08, run 20261116-002) | `docker compose --profile tools run --rm cli counts record` |
+| The reference-based alignment of a work's readable versions (read-only; `--scheme <key>`, `--revision <id>` repeatable; M08) | `docker compose --profile tools run --rm cli align john` |
 | Revoke an owner authorization | `docker compose --profile tools run --rm cli rights revoke ebible-russyn PrivateReading --reason "…"` |
 | Smoke and fidelity checks | `./scripts/smoke.ps1` from the repository root (`-Import` adds a repeat import) |
 
@@ -102,9 +105,11 @@ Before anything is composed, `ReligionTexts.Api/Configuration/StartupConfigurati
 | Mode | Settings it needs | Checks |
 |---|---|---|
 | API (no verb) | `ConnectionStrings:Main` | Set, not empty, and accepted by Npgsql: syntax, keywords, value types and required parts such as `Host`. The check uses Npgsql's own parser and data-source validation and adds no rules |
-| `migrate`, `rights revoke`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators`, `bibliography record`, `dating record`, `dating publications`, `editorial record` | `ConnectionStrings:Main` | As for the API |
+| `migrate`, `rights revoke`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators`, `bibliography record`, `dating record`, `dating publications`, `editorial record`, `counts record`, `align` | `ConnectionStrings:Main` | As for the API |
 | `acquire <source>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for the API. `SourceFiles:Root` is set, not empty, a valid path and not a file. A folder that does not exist yet is allowed: the store creates it when it saves a file |
-| `import <profile>` | `ConnectionStrings:Main`, `SourceFiles:Root` | As for `acquire`, and the folder must exist |
+| `import <profile>`, `import validate <profile>`, `jobs work`, `batch readiness`, `batch run` (M08) | `ConnectionStrings:Main`, `SourceFiles:Root` | As for `acquire`, and the folder must exist |
+| `import publish`, `import reject`, `jobs enqueue`, `jobs status`, `jobs cancel` (M08) | `ConnectionStrings:Main` | As for the API |
+| Every mode (M08) | `ImportJobs:*` (optional) | Seconds from 0 to 86400 and integers where set; the lease at least 5 s and at least twice the heartbeat; an attempt time limit above zero; 1–10 attempts; a batch of 1–10,000; the retry maximum not below its base; `Worker:Enabled` true or false. Problems are listed by setting name |
 | `probe [url]`, `help` | None | None |
 
 - **On a problem:** exit code 1. Standard error lists every problem by setting name, never by value: `Configuration error: the API cannot start. Nothing was changed.` (or `the 'import' command cannot run`), then one line per problem. An `appsettings` file that is not valid JSON is reported the same way, by the file's path, without the parser's details.
@@ -160,9 +165,9 @@ Never logged: the path or route values, the query string, headers, cookies and t
 Outgoing HTTP requests are not affected. Problem Details' `traceId` stays the `RequestId`, with or without an Activity. Ignoring incoming trace context is the current local implementation choice (see **Trace continuation** under **Remaining limits**).
 
 **Local commands:**
-- **Output streams.** Every log entry goes to standard error. Standard output carries only the command's result: JSON for `acquire`, `import`, `catalogue`, `bibliography record`, `dating record`, `dating publications`, `editorial record` and `rights revoke`, text for `migrate`, the usage text for `help`.
+- **Output streams.** Every log entry goes to standard error. Standard output carries only the command's result: JSON for `acquire`, `import` (and `import validate`, `import publish`, `import reject`), `jobs`, `batch`, `catalogue`, `bibliography record`, `dating record`, `dating publications`, `editorial record`, `counts record`, `align`, `witnesses`, `witnesses record`, `witnesses show`, `rights record` and `rights revoke`, text for `migrate`, the usage text for `help`.
 - **Scopes.** Each command that builds the host gets two scopes, on every entry including EF Core's:
-  - `Command`: the fixed name `migrate`, `acquire`, `import`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators`, `bibliography record`, `dating record`, `dating publications`, `editorial record` or `rights revoke`;
+  - `Command`: the fixed name `migrate`, `acquire`, `import`, `import validate`, `import publish`, `import reject`, `jobs enqueue`, `jobs work`, `jobs status`, `jobs cancel`, `batch readiness`, `batch run`, `catalogue traditions`, `catalogue associations`, `catalogue collections`, `catalogue schemes`, `catalogue locators`, `bibliography record`, `dating record`, `dating publications`, `editorial record`, `counts record`, `align`, `witnesses`, `witnesses record`, `witnesses show`, `rights record` or `rights revoke`;
   - `ExecutionId`: a new GUID of 32 hex digits.
 
   Arguments are never logged.
@@ -340,9 +345,9 @@ Approved with M07-B; same state: **implemented and verified in isolation on 2026
 
 **Commands,** both under the catalogue lock, in one transaction, all or nothing, and repeatable (`Unchanged`):
 - `catalogue schemes` records the schemes and the canonical-scheme assignments. Every work must exist. A recorded scheme or assignment that differs from the file refuses the run.
-- `catalogue locators` derives the locators of each mapped version's current published revision. Every source locator must be `{BOOK}.{chapter}.{verse}` in the mapping's book and agree with the division and segment labels. The locus is `{prefix}.{chapter}.{verse}`, and the sort key is `chapter × 1,000,000 + verse × 1,000`. Any segment the rule cannot address, an unknown method or rule version, or a recorded set with another digest or decision refuses the run. A recorded set is never recalculated in place.
+- `catalogue locators` derives the locators of each mapped version's current published revision. Every source locator must be `{BOOK}.{chapter}.{verse}` in the mapping's book and agree with the division and segment labels. The locus is `{prefix}.{chapter}.{verse}`, and the sort key is `chapter × 1,000,000 + verse × 1,000`. Any segment the rule cannot address, an unknown method or rule version, or a recorded set with another digest or decision refuses the run. A recorded set is never recalculated in place. A `MesReference` mapping (a witness transcription, M08) whose text version is not in the database is not a refusal: a transcription is imported only by its own profile under an owner decision, never by the batch, and its locators are recorded with its publication; the result lists it under `notImportedHere` (run 20261120-001, task 001).
 
-**Order.** After the import: `catalogue schemes`, then `catalogue locators`. Locators belong to a revision: after an import that publishes a new revision, run `catalogue locators` again.
+**Order.** After the import: `catalogue schemes`, then `catalogue locators`. Locators belong to a revision. Since M08 (run 20261116-001, task 002) `import publish` and a first publication record them with the publication when the mapping's scheme is already the work's canonical scheme; `catalogue locators` remains for revisions published before that, and reports recorded sets as unchanged.
 
 **API:**
 
@@ -455,6 +460,137 @@ Authorized by the owner-approved goal of Bridge run 20261115-001 (2026-11-15) to
 Rollout order: after `bibliography record` (citations need recorded references) and on a database that holds the publication. On an empty database without the imported corpus the command refuses and writes nothing.
 
 **Checked on 2026-11-15** on `religiontexts-api:verify-m07h-20261115`, in isolated Compose projects only: an empty database, a restored copy of the live M07-B/C database upgraded with the D, E, F and publication date migrations together, and synthetic fixtures. The live stack was only read. Results: [M07_ACCEPTANCE_REPORT §4](../docs/M07_ACCEPTANCE_REPORT.md#4-integrated-verification-this-run).
+
+### Durable imports and the first corpus batch (M08, run 20261116-001)
+
+**Status (2026-11-16):** implemented and tested in isolation (task 001), reworked after the independent review REVIEW-001 (task 002); awaiting independent review. Not deployed to the local stack, not committed. Design and checks: [M08_DESIGN_VERIFICATION](../docs/M08_DESIGN_VERIFICATION.md) (rework: §5); the batch: [M08_FIRST_BATCH](../docs/M08_FIRST_BATCH.md).
+
+**Migration.** `20261116113613_ImportJobs`:
+- adds `import_job` and `import_job_event`;
+- links `import_run` to its job and attempt;
+- adds the revision statuses `superseded` and `discarded`, with `superseded_at`, `supersedes_revision_id` (same text version), `publication_decision` and `discard_reason`;
+- replaces the immutability trigger function: only published → superseded is allowed, with only `status` and `superseded_at` changing.
+
+`Down` is valid only before any job, superseded or discarded revision exists; otherwise restore the pre-upgrade backup.
+
+**Migration.** `20261116151720_SegmentMarkup` (task 002) adds the nullable column `segment.markup` (`jsonb`, check `ck_segment_markup`: null or a JSON object). Existing rows stay null; segments are still written only while their revision is `importing`. Its `Down` drops the column with any markup stored in it; it was not run.
+
+**Import as a job.** `import <profile>` enqueues a job and runs it in the foreground:
+- it joins an active job with the same input, and refuses an active job with a different input;
+- one active job per profile;
+- the input (profile, adapter version, dataset version and file hash) is the job's idempotency key.
+
+An attempt:
+1. checks the profile's scope, the adapter and the LocalStorage verdict;
+2. settles interrupted earlier attempts and removes their partial revision;
+3. verifies the stored file, then parses and validates it against the expected coverage;
+4. writes in fenced, checkpointed batches of whole chapters;
+5. publishes or holds in one transaction: the stored content's digest is read back, and rights are checked again. A first publication also records the segment locators (below).
+
+**Outcomes:** `Succeeded` (published), `Unchanged`, or `Held`. Held means a new input was validated while another revision is published; nothing served changes until the owner decides:
+
+| Task | Command (from `backend/`, with `docker compose --profile tools run --rm`) |
+|---|---|
+| Dry run: verify, parse and validate the newest dataset version; writes nothing | `cli import validate ebible-russyn-john` |
+| Publish a held revision (the current one becomes `superseded`, kept unchanged); its segment locators are recorded in the same transaction | `cli import publish ebible-russyn-john <revision-id> --decision "<owner decision>"` |
+| Reject a held revision (`discarded`; the same input is then refused) | `cli import reject ebible-russyn-john <revision-id> --decision "<owner decision>"` |
+| Queue a job without running it | `cli jobs enqueue <profile>` |
+| Run queued jobs until none is active (or `--until-stopped`) | `cli jobs work` |
+| Jobs with progress, attempts, events and runs | `cli jobs status [<job-id>]` |
+| Cancel a queued job, or stop a running one at its next heartbeat | `cli jobs cancel <job-id> --reason "<text>"` |
+| The first batch: each entry's state; read-only | `cli batch readiness` |
+| Import the batch's authorized entries; skips the others with their reasons | `cli batch run` |
+
+**Recovery.**
+- **A crashed or frozen worker:** its lease expires (`ImportJobs:LeaseSeconds`, default 60 s). The next `import`, `jobs work` or the hosted worker takes the job over as the next attempt.
+- **A stale worker:** it cannot write. Every write transaction re-checks the lease token under `FOR UPDATE`, and an idle transaction ends after the lease.
+- **Retries:** transient errors and time limits are retried (3 attempts, 10 s doubling to at most 5 min); rule, format and data errors are not.
+- **The last attempt failed:** the job's partial revision is removed.
+- **A lost commit response:** when the commit reaches the server but its reply does not reach the worker, the worker reads the stored job; when it is `succeeded`, the attempt reports the stored result and says that the commit reported an error.
+
+**Locators at publication (task 002).** `import publish` and the first publication of a text version derive the segment locators of the revision for every curated mapping (`Curation/Library/reference-schemes.json`) whose scheme is already recorded as the work's canonical scheme, check them (one per segment, unique loci and sort keys, a known method and rule version), and store them in the same transaction as the publication. When they cannot be derived, or the current revision has locators in a scheme the new revision would not get, nothing is published and the current revision and its locators stay as they are. A mapping whose scheme is not yet the work's canonical scheme is skipped and named in the message; `catalogue schemes`, then `catalogue locators`, record those later (repeatable; sets already recorded are reported unchanged).
+
+**Adapter versions (task 002).** `ebible-usfx` has two versions; each curated profile pins one in `adapterVersion`:
+- **1** (John, Luke): the M04 rules, unchanged: exactly one paragraph per chapter, directly after the chapter milestone; content digest `rt-content-v1`.
+- **2** (Mark, Matthew): paragraph starts (`p style="p"` and `p style="m"`) anywhere after a chapter milestone, also inside a verse, are kept as `segment.markup`: `{"schema":1,"nodes":[{"t":"text","v":…},{"t":"milestone","kind":"paragraph","style":"p"}]}`. A start between verses is placed at the next verse's start. The text nodes concatenate to the segment text exactly; whitespace between paragraphs inside a verse stays in the text. Refused as findings: text between paragraphs inside a verse, a verse that ends outside a paragraph, a paragraph start after a chapter's last verse. Content digest `rt-content-v2` covers the markup.
+
+The reader endpoint does not return the markup yet; it shows the text as before.
+
+**Settings** (`ImportJobs:*`, environment `ImportJobs__*`):
+
+| Setting | Default |
+|---|---|
+| `LeaseSeconds` | 60 |
+| `HeartbeatSeconds` | 15 |
+| `AttemptTimeoutSeconds` | 1800 |
+| `MaxAttempts` | 3 |
+| `RetryBaseSeconds` | 10 |
+| `RetryMaxSeconds` | 300 |
+| `BatchSize` | 250 |
+| `PollMilliseconds` | 1000 |
+| `Worker:Enabled` | `false`: the API runs no background work unless it is switched on |
+
+**Acquisition.**
+- **Changed bytes at the curated URL:** a new dataset version; earlier versions and files are kept.
+- **Different bytes under the same `Last-Modified`:** refused.
+- **Transient download failures:** retried twice (2 s, 8 s) and logged with the URL and the exception type only.
+
+**First batch.** `Curation/Corpus/first-batch.json` lists 20 entries. Since run 20261116-002 eight are `Authorized`: `russyn-john` (D-102, D-103); by the owner authorization D-106, Luke, Mark and Matthew of the stored `russyn` package and John of `engwebp` and `ukr1871`; by D-107 (task 002), `vri-dhammapada` and `muller-dhammapada` (all for local storage and private reading only). Curated import profiles carry:
+- a `scope` (`Authorized` or `Pending`, with its reference): a pending profile is refused before anything is read;
+- the `adapterVersion` and the `sourceBookTitle`; `null` means not yet established, and such a profile is refused;
+- an `expectedCoverage` (chapters, verses, and for adapter version 2 the paragraph starts), checked at validation.
+
+`Curation/ebible-engwebp.json` and `Curation/ebible-ukr1871.json` (task 002) hold the rights evaluations of 2026-11-16 and **no authorization**: `acquire` refuses them before any request. `batch readiness` lists per entry the owner decisions still needed (`ownerDecisionsNeeded`) apart from the technical steps (`technicalStepsNeeded`).
+
+**Adapter version 3 (run 20261116-002).** `ebible-usfx` 3 reads the USFX of `engwebp` and `ukr1871` John: paragraphs `p`/`m`/`nb`, poetic lines `q1`/`q2`, spans `w` (attribute `s`) and `wj`, footnotes `f` (`fr`, `ft`) and cross references `x` (`xo`, `xt`) with `ref tgt`. They are kept in segment markup schema 2 (spans with the source's element name and attributes; notes of kind `footnote` or `crossref` whose text is not verse text); the segment `text` is the verse text without the notes, as the parser reports it. Anything else is a finding and refuses the import. Content digest `rt-content-v3`; versions 1 and 2 and their digests are unchanged.
+
+**Adapters `vri-cst` 1 and `gutenberg-text` 1 (run 20261116-002, task 002).** A profile names its adapter (`adapterId`); the registry `SourceAdapters` selects it.
+- `vri-cst` 1 reads one book of VRI's Tipiṭaka XML (UTF-16, safe XML) whose book is a verse collection in vaggas: here `Curation/vri-dhammapada.json`, the file pinned to a commit (`package.commitSha`; the URL must contain it, and the dataset version is anchored on the commit).
+- `gutenberg-text` 1 reads a Project Gutenberg plain-text eBook (UTF-8, CR LF) with numbered chapters and numbered verse paragraphs: here `Curation/gutenberg-2017.json`.
+- Both keep chapter titles and closing lines on the division, and both use content digest `rt-content-v4`. They record what they do not import (service header and licence, front matter, homage line, closing section) and refuse anything else.
+- Profiles add `publicationKind` and `verseNumbering`. Locators use method `VerseNumber` v1 (migration `DivisionTextVerseLocators`; a passage numbered «58, 59.» stands at both loci) in the scheme `dhp-verse`.
+- Since task 002, an import that loses a race to create a new work (SQLSTATE 23505) is retried rather than failed.
+
+### Character counts and reference alignment (M08, run 20261116-002)
+
+**Character counts (D-096, R-08, LIB-14).** Table `revision_character_count` (migration `CharacterCounts`): one derived row per revision, reading layer, method and method version, unique, never edited. Method `rt-chars` v1, layer `base` (the segment `text`): each segment as the reader displays it (CSS `white-space: normal`: a run of space, tab, LF, CR or FF is one space; none at the segment's edges; every other character, including no-break spaces, as stored), counted in extended grapheme clusters (`StringInfo`); verse numbers, titles, notes and markup are not counted; nothing is normalized. Bytes, UTF-16 units and code points are never reported as this count. A publication (first publication, or a held revision when validated) stores its count in the same transaction; `counts record` stores the counts of revisions validated before the table existed, recomputes the stored ones and refuses the whole run on any difference.
+
+**Alignment (IMP-10).** Rule `rt-align-ref` v1, computed on request and never stored (DOMAIN_MODEL §6.9): the readable versions of a work are joined on the normalized loci of their revisions' recorded locator sets in the work's canonical scheme (or `scheme`). The result names the rule, version, scheme, basis, each version's revision and locator set (method, version, count, digest), the not-aligned versions with the reason (no locators, or the only version with them), a summary (loci, shared by all, partial, 1:1, several segments at one locus) and the rows with each version's segment keys, plus a SHA-256 digest. A shared locus is a reference correspondence only; no versification mapping is applied (none is recorded); a missing locus is reported, never filled. `--revision` / `revision=` pins published or superseded revisions: locator sets are never replaced, so an earlier alignment is reproduced exactly after a version gets a new revision. The segment text is never read.
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/works/{key}/alignment?scheme=&revision=` | The alignment above; 404 for an unknown work, scheme or pinned revision; only readable versions take part |
+| `GET /api/text-versions/{key}/character-counts` | The stored counts of the published revision, with layer, method and version; 404 when the version is not readable |
+
+`GET /api/text-versions` and the version summaries also carry `characterCount` (layer `base`, `rt-chars` v1, or null), and the library card shows it next to the verse count with its layer (en/uk/ru).
+
+**Hosted worker in Compose.** The shipped compose file mounts the source store read-only into `api`, so that `ImportJobs__Worker__Enabled=true` on the `api` service can run jobs; the API itself never opens the store.
+
+### Witness transcriptions and manuscript records (M08, runs 20261120-001, 20261120-002 and 20261120-004)
+
+**Transcriptions.** A text version of kind `Transcription` belongs to exactly one recorded witness (adapter `cntr-mes` 1; profiles `cntr-*-john-pilot`). The witness passage answers only from transcriptions whose current revision is published and whose dataset's PrivateReading verdict is Allowed (D-094). `GET /api/text-versions` and the other reader lists exclude transcriptions by design.
+
+**Manuscript records (LIB-11).** `Curation/Library/witnesses.json` holds the holdings and production date claims of recorded witnesses, each copied from a cited catalogue record (DOMAIN_MODEL, note of 2026-11-21). `cli witnesses record` records them in one transaction:
+- every witness and every cited reference must already be recorded (run `bibliography record` first);
+- a recorded value is never changed: a curated value that differs, a whole holding next to a part holding of the same witness, or an unknown reference refuses the whole file, and nothing is written;
+- a repeat is `Unchanged`, and a recorded record missing from the file is reported in `notInCuratedFile`, never deleted.
+
+A production date is the witness's, never the date of the work it carries. RS records are stored and never served.
+
+| Command | What it does |
+|---|---|
+| `cli witnesses <work> --from <locus> --to <locus>` | The passage in the work's witnesses (read-only) |
+| `cli witnesses record` | Records the curated holdings and date claims (JSON: `recordedHoldings`, `unchangedHoldings`, `recordedDateClaims`, `unchangedDateClaims`, `notInCuratedFile`) |
+| `cli witnesses show [<witness>]` | The recorded witnesses with their displayable holdings and date claims (read-only) |
+| `cli rights record <dataset>` | Applies the curated rights record of a registered dataset without downloading. Used for the auditable restatement of the `russyn` PrivateReading basis under D-106: the old authorization becomes `superseded`, the restatement is `approved`, and a revoked use is never re-approved |
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/works/{key}/witnesses?from=&to=` | Per locus and witness: attestation status, evidence and first-hand text. Each witness column also carries `identityBasis` (`{asOf, text}`, see below), `extantCoverage` (`NotRecorded`) and, from the witness records, `holdingsUnknown` and `undated` |
+| `GET /api/witnesses` | `witnesses`: key, siglum, designation, `identityBasis` (`{asOf, text}`), readable `transcriptions`, `holdingsUnknown`, `holdings` (institution, place, shelfmark, extent, contents, verification, citations), `undated`, `dateClaims` (date with its source expression, claim type, basis, status, verification, citations) and `extantCoverage` (`NotRecorded`) |
+| `GET /api/witnesses/{key}` | The same for one witness, as a one-element `witnesses` list; 404 when it is not recorded |
+
+**Identity basis: a record of the registration (run 20261121-001).** Each witness's identity basis was recorded at its first import (run 20261120-001). It is part of the immutable witness identity (`Witness.HasIdentity`): changing the curated text would make every re-import refuse. Its text still says that no date or holding is recorded, which was true at registration. The read contracts therefore serve it as `identityBasis: { "asOf": "Registration", "text": "…" }`, the stored text verbatim, and never as a current statement. The current state comes only from the records: `holdingsUnknown`, `holdings`, `undated`, `dateClaims` and `extantCoverage` in the witness records, and `holdingsUnknown` and `undated` in each passage column (the same V/VA display rule). This was a breaking change of the two read contracts; until run 20261120-004 `identityBasis` was a bare string, which contradicted the records (Codex REVIEW-001, finding 2). No schema or data changed.
 
 ### Rights limits
 

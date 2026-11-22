@@ -1974,3 +1974,19 @@ a.rt-demo-link {
     padding-inline-start: 1em;
     text-indent: -1em;
 }
+
+/* M08: a division's heading text from the source (a vagga's name, a translator's chapter title) and its closing line. */
+.rt-chapter-title {
+    display: block;
+    font-size: 0.6em;
+    font-weight: 400;
+    margin-top: 0.15em;
+}
+
+.rt-chapter-closing {
+    max-width: var(--rt-reading-measure);
+    font-family: var(--rt-font-reading);
+    font-style: italic;
+    text-align: center;
+    margin: 1.2em 0 0 0;
+}

@@ -2,6 +2,8 @@
 
 **Written:** 2026-11-15 by the worker (Claude Code), Bridge run 20261115-003, task 001, after the M07 release · Related: [STATUS](STATUS.md) · [ROADMAP M08](ROADMAP.md#m08--text-import-pipeline-and-initial-corpus--p1) · [M07_ACCEPTANCE_REPORT](M07_ACCEPTANCE_REPORT.md) · [M07DEF_ROLLOUT_RUNBOOK §8](M07DEF_ROLLOUT_RUNBOOK.md#8-execution-record-2026-11-15-bridge-run-20261115-003) · [D-104](DECISIONS.md#d-104), [D-105](DECISIONS.md#d-105)
 
+*2026-11-21:* this is the M07 → M08 handoff as written on 2026-11-15, kept unchanged below. M08's current state is in [M08_ACCEPTANCE_REPORT](M08_ACCEPTANCE_REPORT.md) (final acceptance candidate; reworked in run 20261121-001, §7; first prepared in run 20261120-004) and [STATUS](STATUS.md).
+
 **Status: M07 is complete; M08 work has not started.**
 - **M07:** accepted by the owner ([D-104](DECISIONS.md#d-104)), deployed to the local stack, and committed and pushed ([D-105](DECISIONS.md#d-105)).
 - **M08:** the owner asked to discuss it first, in separate Codex and Claude sessions. This page prepares that discussion. It decides nothing, authorizes nothing and starts no session.

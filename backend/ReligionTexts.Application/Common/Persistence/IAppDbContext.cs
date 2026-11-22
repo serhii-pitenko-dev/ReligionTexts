@@ -5,6 +5,7 @@ using ReligionTexts.Domain.Corpus;
 using ReligionTexts.Domain.Ingestion;
 using ReligionTexts.Domain.Library;
 using ReligionTexts.Domain.Sources;
+using ReligionTexts.Domain.TextualHistory;
 
 namespace ReligionTexts.Application.Common.Persistence;
 
@@ -50,6 +51,8 @@ public interface IAppDbContext
 
     DbSet<SegmentLocatorSet> SegmentLocatorSets { get; }
 
+    DbSet<RevisionCharacterCount> RevisionCharacterCounts { get; }
+
     DbSet<SegmentLocator> SegmentLocators { get; }
 
     DbSet<Publication> Publications { get; }
@@ -65,6 +68,20 @@ public interface IAppDbContext
     DbSet<Segment> Segments { get; }
 
     DbSet<ImportRun> ImportRuns { get; }
+
+    DbSet<ImportJob> ImportJobs { get; }
+
+    DbSet<ImportJobEvent> ImportJobEvents { get; }
+
+    DbSet<Witness> Witnesses { get; }
+
+    DbSet<WitnessAttestation> WitnessAttestations { get; }
+
+    DbSet<WitnessHolding> WitnessHoldings { get; }
+
+    DbSet<WitnessDateClaim> WitnessDateClaims { get; }
+
+    DbSet<RevisionCoverage> RevisionCoverages { get; }
 
     DatabaseFacade Database { get; }
 

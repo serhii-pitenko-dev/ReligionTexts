@@ -87,6 +87,109 @@
         "basis": "M02 research: HISTORICAL_CHRONOLOGY C-X3 (V) and CHRISTIAN_WITNESSES §6 (NASSCAL pages fetched on 2026-10-22). The page was read and quoted; the research records it as created October 2019. No author is recorded for the entry in the research, so none is recorded here."
       },
       "decisionReference": "M07-D scope approved by the owner on 2026-11-14 (Bridge run 20261114-001). Selected by the worker from the M02 research records as an implementation default, pending independent review."
+    },
+    {
+      "key": "intf-kurzgefasste-liste-ntvmr",
+      "authors": [],
+      "title": "Kurzgefasste Liste",
+      "titleLanguage": "de",
+      "container": "New Testament Virtual Manuscript Room (NTVMR), metadata API",
+      "links": [
+        {
+          "url": "https://ntvmr.uni-muenster.de/community/vmr/api/metadata/manuscript/get/?docID=10066&format=json&detail=3",
+          "label": "P66 (docID 10066)"
+        },
+        {
+          "url": "https://ntvmr.uni-muenster.de/community/vmr/api/metadata/manuscript/get/?docID=20001&format=json&detail=3",
+          "label": "01 (docID 20001)"
+        },
+        {
+          "url": "https://ntvmr.uni-muenster.de/community/vmr/api/metadata/manuscript/get/?docID=20003&format=json&detail=3",
+          "label": "03 (docID 20003)"
+        },
+        {
+          "url": "https://ntvmr.uni-muenster.de/community/vmr/api/metadata/manuscript/get/?docID=20005&format=json&detail=3",
+          "label": "05 (docID 20005)"
+        },
+        {
+          "url": "https://ntvmr.uni-muenster.de/community/vmr/api/metadata/manuscript/get/?docID=10045&format=json&detail=3",
+          "label": "P45 (docID 10045)"
+        }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-10-22",
+        "basis": "M02 research, 2026-10-22: CHRISTIAN_WITNESSES §1, §2 and §6 (S-02). The INTF catalogue was read live through the NTVMR metadata API (detail=3) for the docIDs at the links. The research names the catalogue only as the INTF catalogue (Kurzgefasste Liste), so that short title is recorded and no edition, year or author is. The API responses were not kept; NTVMR was not re-read in Bridge run 20261120-004, whose goal keeps the restrictions on INTF/NTVMR access."
+      },
+      "decisionReference": "D-112 (owner instruction to complete M08, Bridge run 20261120-004): the run's owner-approved goal authorizes source-attributed factual manuscript curation. Values copied by the worker from the cited catalogue records; pending Codex review and owner acceptance."
+    },
+    {
+      "key": "bl-catalogue-add-ms-43725",
+      "authors": [],
+      "title": "Codex Sinaiticus (Gregory-Aland 01 or א; von Soden δ 2; Scrivener א): Bible in two volumes",
+      "titleLanguage": "en",
+      "container": "British Library catalogue of archives and manuscripts (searcharchives.bl.uk), Add MS 43725",
+      "links": [
+        {
+          "url": "https://searcharchives.bl.uk/catalog/032-002169711.json",
+          "label": "Add MS 43725"
+        },
+        {
+          "url": "https://searcharchives.bl.uk/catalog/040-002169730.json",
+          "label": "Add MS 43725, ff 200r-347v"
+        },
+        {
+          "url": "https://searcharchives.bl.uk/catalog/041-002481772.json",
+          "label": "Add MS 43725, ff 247r-260r"
+        }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:20Z: the three catalogue records at the links were retrieved as JSON after robots.txt was read, and kept in data/verification/20261120-003/research/sources (gitignored). The title is the record's title field; values were copied from the kept records in Bridge run 20261120-004."
+      },
+      "decisionReference": "D-112 (owner instruction to complete M08, Bridge run 20261120-004): the run's owner-approved goal authorizes source-attributed factual manuscript curation. Values copied by the worker from the cited catalogue records; pending Codex review and owner acceptance."
+    },
+    {
+      "key": "bav-digivatlib-vat-gr-1209",
+      "authors": [],
+      "title": "Manuscript - Vat.gr.1209",
+      "titleLanguage": "en",
+      "container": "DigiVatLib, Vatican Library",
+      "links": [
+        {
+          "url": "https://digi.vatlib.it/view/MSS_Vat.gr.1209"
+        }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-003, 2026-11-20T18:22:10Z: the viewer page at the link was retrieved after robots.txt was read (its /*/detail/* pages are disallowed there, and a detail page fetched in the same batch is not used). It gives «Manuscript - Vat.gr.1209» and «Vatican Library, 00120, Vatican City». Kept in data/verification/20261120-003/research/sources (gitignored)."
+      },
+      "decisionReference": "D-112 (owner instruction to complete M08, Bridge run 20261120-004): the run's owner-approved goal authorizes source-attributed factual manuscript curation. Values copied by the worker from the cited catalogue records; pending Codex review and owner acceptance."
+    },
+    {
+      "key": "biblissima-iiif-cul-ms-nn-2-41",
+      "authors": [],
+      "title": "Cambridge. Cambridge University Library, MS Nn.2.41",
+      "titleLanguage": "en",
+      "container": "Biblissima IIIF Collections",
+      "links": [
+        {
+          "url": "https://iiif.biblissima.fr/collections/manifest/c1bed556153d5e320842b2933d4d6b630d9d15b6",
+          "label": "Biblissima record"
+        },
+        {
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-NN-00002-00041",
+          "label": "Cambridge Digital Library IIIF manifest named by the record (not read)"
+        }
+      ],
+      "verification": {
+        "level": "V",
+        "checkedOn": "2026-11-20",
+        "basis": "Bridge run 20261120-004, 2026-11-20T19:54:39Z: the Biblissima record page was retrieved (its robots.txt answered 404) and kept in data/verification/20261120-004/research/sources (gitignored). It names its source «Cambridge Digital Library» and gives the library, shelfmark, date and title. Cambridge Digital Library itself answered 403 to robots.txt in Bridge run 20261120-003 and was not read."
+      },
+      "decisionReference": "D-112 (owner instruction to complete M08, Bridge run 20261120-004): the run's owner-approved goal authorizes source-attributed factual manuscript curation. Values copied by the worker from the cited catalogue records; pending Codex review and owner acceptance."
     }
   ]
 }

@@ -18,6 +18,10 @@
   <data name="Verses.One" xml:space="preserve"><value>{0} стих</value></data>
   <data name="Verses.Few" xml:space="preserve"><value>{0} стиха</value></data>
   <data name="Verses.Many" xml:space="preserve"><value>{0} стихов</value></data>
+  <data name="Characters.One" xml:space="preserve"><value>{0} знак</value></data>
+  <data name="Characters.Few" xml:space="preserve"><value>{0} знака</value></data>
+  <data name="Characters.Many" xml:space="preserve"><value>{0} знаков</value></data>
+  <data name="CharacterLayer.base" xml:space="preserve"><value>основной слой</value></data>
   <data name="Use.LocalStorage" xml:space="preserve"><value>Локальное хранение</value></data>
   <data name="Use.PrivateReading" xml:space="preserve"><value>Частное чтение</value></data>
   <data name="Use.PublicDisplay" xml:space="preserve"><value>Публичный показ</value></data>

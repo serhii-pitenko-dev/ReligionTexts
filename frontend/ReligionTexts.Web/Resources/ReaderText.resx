@@ -72,10 +72,9 @@
   <data name="Research.Status.Unavailable" xml:space="preserve"><value>Not available in this copy</value></data>
   <data name="Research.Status.Checking" xml:space="preserve"><value>Checking…</value></data>
   <data name="Research.Status.CheckFailed" xml:space="preserve"><value>Could not be checked</value></data>
-  <data name="Research.Status.NotAligned" xml:space="preserve"><value>Not aligned</value></data>
   <data name="Research.Original.Title" xml:space="preserve"><value>Original text</value></data>
   <data name="Research.Original.Unavailable" xml:space="preserve"><value>No original-language text aligned with this passage is available in this local copy.</value></data>
-  <data name="Research.Original.Reason" xml:space="preserve"><value>This local copy has no alignment of passages between versions. This describes only what this copy holds: it does not mean that no original-language text exists or that none has survived.</value></data>
+  <data name="Research.Original.Reason" xml:space="preserve"><value>This describes only what this copy holds: it does not mean that no original-language text exists or that none has survived.</value></data>
   <data name="Research.Original.ShownIsTranslation" xml:space="preserve"><value>The version shown is a translation, not an original-language text. Language of the translation: {0}.</value></data>
   <data name="Research.Translations.Title" xml:space="preserve"><value>Translations</value></data>
   <data name="Research.Translations.Checking" xml:space="preserve"><value>Checking which other versions of this work are in this local copy…</value></data>
@@ -84,14 +83,35 @@
   <data name="Research.Translations.Retry" xml:space="preserve"><value>Check again</value></data>
   <data name="Research.Translations.None" xml:space="preserve"><value>This local copy has no other version of this work, so this passage cannot be shown in another translation.</value></data>
   <data name="Research.Translations.NotAClaim" xml:space="preserve"><value>This describes only what this copy holds, not whether other translations exist.</value></data>
-  <data name="Research.Translations.NotAligned.One" xml:space="preserve"><value>This local copy has {0} other version of this work, but passages are not aligned between versions here, so this passage cannot be shown in it.</value></data>
-  <data name="Research.Translations.NotAligned.Other" xml:space="preserve"><value>This local copy has {0} other versions of this work, but passages are not aligned between versions here, so this passage cannot be shown in them.</value></data>
+  <data name="Research.Status.ByReference" xml:space="preserve"><value>By reference</value></data>
+  <data name="Research.Status.NoAlignmentData" xml:space="preserve"><value>No alignment data</value></data>
+  <data name="Research.Status.NoMatch" xml:space="preserve"><value>No match here</value></data>
+  <data name="Research.Original.ByReference" xml:space="preserve"><value>An original-language edition in this local copy has a passage at the same reference. It is named here by its key only; this panel does not show its text.</value></data>
+  <data name="Research.Original.NotAClaim" xml:space="preserve"><value>A shared reference is a correspondence of numbering only. It does not say that the texts are equivalent or that the shown version was made from this edition.</value></data>
+  <data name="Research.Original.NoEdition" xml:space="preserve"><value>This local copy has no original-language edition of this work.</value></data>
+  <data name="Research.Original.ShownIsEdition" xml:space="preserve"><value>The version shown is an edition, not a translation. No other edition of this work is matched to this passage in this local copy.</value></data>
+  <data name="Research.Original.ListLabel" xml:space="preserve"><value>Original-language editions of this work in this local copy</value></data>
+  <data name="Research.Translations.Count.One" xml:space="preserve"><value>This local copy has {0} other version of this work.</value></data>
+  <data name="Research.Translations.Count.Other" xml:space="preserve"><value>This local copy has {0} other versions of this work.</value></data>
+  <data name="Research.Translations.ByReferenceNote" xml:space="preserve"><value>Passages are matched only by their shared reference number (reference scheme {0}). That does not mean that the texts are equivalent. Only the keys of the matching passages are named here; this panel does not show their text.</value></data>
+  <data name="Research.Alignment.Checking" xml:space="preserve"><value>Checking the alignment by reference…</value></data>
+  <data name="Research.Alignment.NoData" xml:space="preserve"><value>No alignment by reference is recorded for this work in this local copy, so no passage of another version is matched to this one.</value></data>
+  <data name="Research.Alignment.Failed" xml:space="preserve"><value>The alignment by reference could not be checked.</value></data>
+  <data name="Research.Alignment.ShownNotAligned" xml:space="preserve"><value>No reference locators are recorded for the version shown, so no passage of another version is matched to it.</value></data>
+  <data name="Research.Alignment.VersionNotAligned" xml:space="preserve"><value>Not matched: no reference locators are recorded for this version.</value></data>
+  <data name="Research.Alignment.Missing" xml:space="preserve"><value>No passage of this version stands at reference {0}.</value></data>
+  <data name="Research.Alignment.At" xml:space="preserve"><value>At reference {0}:</value></data>
+  <data name="Research.Alignment.Spans" xml:space="preserve"><value>(covers references {0} as one passage)</value></data>
+  <data name="Research.Alignment.PassageSpans" xml:space="preserve"><value>This passage covers references {0} as one passage.</value></data>
+  <data name="Research.Original.NoOtherEdition" xml:space="preserve"><value>This local copy has no other original-language edition of this work.</value></data>
+  <data name="Research.Status.ShownHere" xml:space="preserve"><value>Shown here</value></data>
   <data name="Research.Translations.ListLabel" xml:space="preserve"><value>Other versions of this work in this local copy</value></data>
   <data name="Research.Translations.ReadFromStart" xml:space="preserve"><value>Read from the beginning</value></data>
   <data name="Research.Translations.ReadFromStartNamed" xml:space="preserve"><value>Read from the beginning: {0}</value></data>
+  <data name="Research.Status.NotShownHere" xml:space="preserve"><value>Not shown in this panel</value></data>
   <data name="Research.Witnesses.Title" xml:space="preserve"><value>Witnesses</value></data>
-  <data name="Research.Witnesses.Unavailable" xml:space="preserve"><value>This local copy holds no data on manuscript witnesses or on how passages are attested in them, so no witness can be shown for this passage.</value></data>
-  <data name="Research.Witnesses.NotAClaim" xml:space="preserve"><value>This describes only this copy. It does not mean that no manuscript attests this passage, and it says nothing about whether the passage is present, absent, damaged or outside a manuscript’s coverage.</value></data>
+  <data name="Research.Witnesses.NotShown" xml:space="preserve"><value>This panel does not show manuscript witnesses. Witness transcriptions that this copy may hold are evidence about manuscripts: they are read separately, by reference, and are never shown here or mixed with this version.</value></data>
+  <data name="Research.Witnesses.NotAClaim" xml:space="preserve"><value>This describes only this panel. It does not mean that no manuscript attests this passage, and it says nothing about whether the passage is present, absent, damaged or outside a manuscript’s coverage.</value></data>
   <data name="Research.Parallels.Title" xml:space="preserve"><value>Parallels</value></data>
   <data name="Research.Parallels.Unavailable" xml:space="preserve"><value>This local copy holds no data on parallels attested by a cited source, so no parallel can be shown for this passage.</value></data>
   <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>This describes only this copy. It does not mean that this passage has no parallels.</value></data>

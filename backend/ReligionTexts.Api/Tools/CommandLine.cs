@@ -9,11 +9,15 @@ using ReligionTexts.Application.Common.Exceptions;
 using ReligionTexts.Application.Common.Mediator;
 using ReligionTexts.Application.Corpus.Commands;
 using ReligionTexts.Application.Ingestion;
+using ReligionTexts.Application.Ingestion.Batch;
 using ReligionTexts.Application.Ingestion.Commands;
 using ReligionTexts.Application.Library.Commands;
 using ReligionTexts.Application.Library.Curation;
+using ReligionTexts.Application.Library.Queries;
 using ReligionTexts.Application.Sources.Commands;
 using ReligionTexts.Application.Sources.Curation;
+using ReligionTexts.Application.TextualHistory.Commands;
+using ReligionTexts.Application.TextualHistory.Queries;
 using ReligionTexts.Domain.Common;
 using ReligionTexts.Domain.Sources;
 using ReligionTexts.Infrastructure.Persistence;
@@ -27,7 +31,7 @@ namespace ReligionTexts.Api.Tools;
 /// </summary>
 internal static partial class CommandLine
 {
-    private static readonly string[] Verbs = ["migrate", "acquire", "import", "catalogue", "bibliography", "dating", "editorial", "rights", "probe", "help"];
+    private static readonly string[] Verbs = ["migrate", "acquire", "import", "jobs", "batch", "catalogue", "bibliography", "dating", "editorial", "counts", "align", "witnesses", "rights", "probe", "help"];
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
@@ -74,7 +78,9 @@ internal static partial class CommandLine
     public static SourceFilesUse SourceFilesUseOf(string[] args) => args switch
     {
         ["acquire", _] => SourceFilesUse.Write,
-        ["import", _] => SourceFilesUse.Read,
+        ["import", "publish" or "reject", ..] => SourceFilesUse.None,
+        ["import", "validate", _] or ["import", _] => SourceFilesUse.Read,
+        ["jobs", "work", ..] or ["batch", "readiness" or "run"] => SourceFilesUse.Read,
         _ => SourceFilesUse.None,
     };
 
@@ -83,13 +89,54 @@ internal static partial class CommandLine
     // password, ends up here. A wrong use is reported by the argument's name and the fixed list of uses.
     private static string? UsageProblem(string[] args) => args switch
     {
+        ["import", "publish" or "reject", _, var revision, "--decision", _] when !Guid.TryParse(revision, out _) =>
+            "The <revision-id> argument of 'import publish|reject' is not a GUID.",
+        ["jobs", "status" or "cancel", var job, ..] when !Guid.TryParse(job, out _) =>
+            "The <job-id> argument of 'jobs status|cancel' is not a GUID.",
+        ["jobs", "status", _] or ["jobs", "cancel", _, "--reason", _] => null,
         ["migrate"] or ["acquire", _] or ["import", _] or ["catalogue", "traditions" or "associations" or "collections" or "schemes" or "locators"]
-            or ["bibliography", "record"] or ["dating", "record" or "publications"] or ["editorial", "record"] => null,
+            or ["bibliography", "record"] or ["dating", "record" or "publications"] or ["editorial", "record"]
+            or ["import", "validate", _] or ["import", "publish" or "reject", _, _, "--decision", _]
+            or ["jobs", "enqueue", _] or ["jobs", "work"] or ["jobs", "work", "--until-stopped"] or ["jobs", "status"]
+            or ["batch", "readiness" or "run"] or ["counts", "record"] => null,
+        ["align", _, .. var options] => AlignOptions(options, out _, out _),
+        ["witnesses", _, "--from", _, "--to", _] or ["witnesses", "record"] or ["witnesses", "show"] or ["witnesses", "show", _] => null,
+        ["rights", "record", _] => null,
         ["rights", "revoke", _, var use, "--reason", _] => TryParseUse(use, out _)
             ? null
             : $"The <use> argument of 'rights revoke' is not a supported use. Uses: {string.Join(", ", Enum.GetNames<UsageType>())}.",
         _ => $"Unknown command or wrong arguments for '{args[0]}'.",
     };
+
+    // align <work> [--scheme <key>] [--revision <id>]...: returns the problem, or null when the options are well formed.
+    private static string? AlignOptions(string[] options, out string? scheme, out List<Guid> revisions)
+    {
+        scheme = null;
+        revisions = [];
+        for (var i = 0; i < options.Length; i += 2)
+        {
+            if (i + 1 >= options.Length)
+            {
+                return "An option of 'align' has no value. Use: align <work> [--scheme <key>] [--revision <id>]...";
+            }
+
+            switch (options[i])
+            {
+                case "--scheme" when scheme is null:
+                    scheme = options[i + 1];
+                    break;
+                case "--revision" when Guid.TryParse(options[i + 1], out var revision):
+                    revisions.Add(revision);
+                    break;
+                case "--revision":
+                    return "The <id> argument of 'align --revision' is not a GUID.";
+                default:
+                    return "Unknown or repeated option of 'align'. Use: align <work> [--scheme <key>] [--revision <id>]...";
+            }
+        }
+
+        return null;
+    }
 
     private static bool TryParseUse(string use, out UsageType usage) =>
         Enum.TryParse(use, ignoreCase: false, out usage) && Enum.IsDefined(usage) && !int.TryParse(use, out _);
@@ -153,8 +200,28 @@ internal static partial class CommandLine
                 return await MigrateAsync(provider.GetRequiredService<AppDbContext>(), cancellationToken);
             case ["acquire", var source]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new AcquireSourcePackage(source), cancellationToken));
+            case ["import", "validate", var profile]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new ValidateImportProfile(profile), cancellationToken));
+            case ["import", "publish" or "reject", var profile, var revision, "--decision", var decision]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(
+                    new DecideHeldRevision(profile, Guid.Parse(revision), args[1] == "publish" ? HeldRevisionDecision.Publish : HeldRevisionDecision.Reject, decision),
+                    cancellationToken));
             case ["import", var profile]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new ImportTextVersion(profile), cancellationToken));
+            case ["jobs", "enqueue", var profile]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new EnqueueImportJob(profile), cancellationToken));
+            case ["jobs", "work", ..]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new ProcessImportJobs(UntilIdle: args.Length == 2), cancellationToken));
+            case ["jobs", "status"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new GetImportJobs(null), cancellationToken));
+            case ["jobs", "status", var job]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new GetImportJobs(Guid.Parse(job)), cancellationToken));
+            case ["jobs", "cancel", var job, "--reason", var reason]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new CancelImportJob(Guid.Parse(job), reason), cancellationToken));
+            case ["batch", "readiness"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new GetBatchReadiness(), cancellationToken));
+            case ["batch", "run"]:
+                return await RunBatchAsync(provider.GetRequiredService<IMediator>(), cancellationToken);
             case ["catalogue", "traditions"]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedTraditions(), cancellationToken));
             case ["catalogue", "associations"]:
@@ -173,6 +240,27 @@ internal static partial class CommandLine
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedDatings(), cancellationToken));
             case ["editorial", "record"]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedEditorialTexts(), cancellationToken));
+            case ["counts", "record"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCharacterCounts(), cancellationToken));
+            case ["align", var work, .. var options] when AlignOptions(options, out var scheme, out var revisions) is null:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new GetReferenceAlignment(work, scheme, revisions), cancellationToken));
+            case ["witnesses", "record"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedWitnessRecords(), cancellationToken));
+            case ["witnesses", "show"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new GetWitnessRecords(null), cancellationToken));
+            case ["witnesses", "show", var witness]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new GetWitnessRecords(witness), cancellationToken));
+            case ["rights", "record", var source]:
+                var rights = await provider.GetRequiredService<IMediator>().Send(new RecordSourceRights(source), cancellationToken);
+                return Print(new
+                {
+                    rights.DatasetKey,
+                    rights.Outcome,
+                    rights.Messages,
+                    Verdicts = rights.Verdicts.Select(v => new { v.Use, v.Allowed, v.Reason }),
+                });
+            case ["witnesses", var work, "--from", var from, "--to", var to]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new GetWitnessPassage(work, from, to), cancellationToken));
             case ["rights", "revoke", var dataset, var use, "--reason", var reason] when TryParseUse(use, out var usage):
                 var revoked = await provider.GetRequiredService<IMediator>()
                     .Send(new RevokeUsageAuthorization(dataset, usage, reason), cancellationToken);
@@ -192,7 +280,16 @@ internal static partial class CommandLine
     {
         ["migrate"] => "migrate",
         ["acquire", _] => "acquire",
+        ["import", "validate", _] => "import validate",
+        ["import", "publish", ..] => "import publish",
+        ["import", "reject", ..] => "import reject",
         ["import", _] => "import",
+        ["jobs", "enqueue", _] => "jobs enqueue",
+        ["jobs", "work", ..] => "jobs work",
+        ["jobs", "status", ..] => "jobs status",
+        ["jobs", "cancel", ..] => "jobs cancel",
+        ["batch", "readiness"] => "batch readiness",
+        ["batch", "run"] => "batch run",
         ["catalogue", "traditions"] => "catalogue traditions",
         ["catalogue", "associations"] => "catalogue associations",
         ["catalogue", "collections"] => "catalogue collections",
@@ -202,6 +299,12 @@ internal static partial class CommandLine
         ["dating", "record"] => "dating record",
         ["dating", "publications"] => "dating publications",
         ["editorial", "record"] => "editorial record",
+        ["counts", "record"] => "counts record",
+        ["align", ..] => "align",
+        ["witnesses", "record"] => "witnesses record",
+        ["witnesses", "show", ..] => "witnesses show",
+        ["witnesses", ..] => "witnesses",
+        ["rights", "record", _] => "rights record",
         ["rights", "revoke", ..] => "rights revoke",
         _ => "(unknown)",
     };
@@ -246,6 +349,47 @@ internal static partial class CommandLine
         return 0;
     }
 
+    /// <summary>
+    /// Imports every entry of the first batch that is authorized and has a curated profile, one after another, each as a
+    /// foreground job. Entries that are pending, deferred, blocked or excluded are listed and skipped; nothing of them is
+    /// read. Exit 0 when every authorized entry ended Succeeded, Unchanged or Held.
+    /// </summary>
+    private static async Task<int> RunBatchAsync(IMediator mediator, CancellationToken cancellationToken)
+    {
+        var readiness = await mediator.Send(new GetBatchReadiness(), cancellationToken);
+        var results = new List<object>();
+        var failed = 0;
+        foreach (var entry in readiness.Entries)
+        {
+            if (entry.Status != nameof(BatchEntryStatus.Authorized) || entry.Profile is null)
+            {
+                results.Add(new { entry.Key, Skipped = $"{entry.Status}: {entry.Reference}" });
+                continue;
+            }
+
+            if (entry.State == "rejected")
+            {
+                // The owner rejected a revision of exactly this input; importing it again is refused until the input changes.
+                results.Add(new { entry.Key, Skipped = "rejected: the owner rejected a revision of the newest input; a new input is needed" });
+                continue;
+            }
+
+            try
+            {
+                var imported = await mediator.Send(new ImportTextVersion(entry.Profile, "batch run"), cancellationToken);
+                results.Add(new { entry.Key, imported.Outcome, imported.JobId, imported.RevisionId, imported.ContentDigest, imported.Message });
+            }
+            catch (Exception exception) when (exception is NotFoundException or DomainRuleException or DomainInvariantException or SourceFormatException)
+            {
+                failed++;
+                results.Add(new { entry.Key, Failed = $"{exception.GetType().Name}: {exception.Message}" });
+            }
+        }
+
+        Print(new { readiness.Batch, Entries = results });
+        return failed == 0 ? 0 : 1;
+    }
+
     private static int Print<T>(T result)
     {
         Console.Out.WriteLine(JsonSerializer.Serialize(result, Json));
@@ -263,7 +407,19 @@ internal static partial class CommandLine
         Usage (local administration only; never exposed over HTTP):
           migrate                                        apply pending EF Core migrations
           acquire <source>                               register a curated source and download its package (e.g. ebible-russyn)
-          import <profile>                               import and publish one work (e.g. ebible-russyn-john); repeatable
+          import <profile>                               import one work as a durable job, in the foreground (e.g. ebible-russyn-john);
+                                                         repeatable: Succeeded (published), Unchanged, or Held (a new input waits for a decision)
+          import validate <profile>                      dry run: verify, parse and validate the newest dataset version; writes nothing
+          import publish <profile> <revision-id> --decision <text>
+                                                         publish a held revision by an owner decision; the published one becomes superseded
+          import reject <profile> <revision-id> --decision <text>
+                                                         reject a held revision (marked discarded, never published)
+          jobs enqueue <profile>                         queue an import job (or join the active job with the same input)
+          jobs work [--until-stopped]                    run queued import jobs in this process until none is active (or until stopped)
+          jobs status [<job-id>]                         import jobs with status, progress, attempts and history
+          jobs cancel <job-id> --reason <text>           cancel a queued job, or stop a running one at its next heartbeat
+          batch readiness                                the state of every entry of the first corpus batch; read-only
+          batch run                                      import the authorized entries of the first corpus batch; skips the others
           catalogue traditions                           record the curated traditions and their names; needs no work; repeatable
           catalogue associations                         record the curated work-tradition associations; every work must exist; repeatable
           catalogue collections                          record the curated collections and their ordered members; every work must exist; repeatable
@@ -273,6 +429,18 @@ internal static partial class CommandLine
           dating record                                  record the curated dating hypotheses of works; every work and cited reference must exist; never overwrites; repeatable
           dating publications                            record the curated date claims of publications (translation, publication, revision dates); every publication, evidence dataset and cited reference must exist; never overwrites; repeatable
           editorial record                               record the curated editorial texts of traditions (drafts, or reviewed with evidence); never rewrites a recorded text; repeatable
+          counts record                                  store the base-layer character count of every complete revision that has none (D-096); never replaces one; repeatable
+          align <work> [--scheme <key>] [--revision <id>]...
+                                                         the reference-based alignment of the work's readable versions (IMP-10), of their
+                                                         current revisions or of pinned published/superseded ones; read-only
+          witnesses <work> --from <locus> --to <locus>   a passage in the work's manuscript witnesses (published transcriptions, M08):
+                                                         per locus and witness the attestation status, evidence and first-hand text; read-only
+          witnesses record                               record the curated manuscript facts of recorded witnesses (holdings, production date
+                                                         claims, Curation/Library/witnesses.json); every witness and cited reference must
+                                                         exist; never overwrites; repeatable
+          witnesses show [<witness>]                     the recorded witnesses with their displayable holdings and date claims; read-only
+          rights record <dataset>                        apply the curated rights record of a registered dataset without downloading
+                                                         (evaluation, authorizations, restatements); never re-approves; repeatable
           rights revoke <dataset> <use> --reason <text>  revoke an owner authorization (e.g. PrivateReading)
           probe [url]                                    exit 0 when the URL answers 2xx (container health check)
           help                                           show this text

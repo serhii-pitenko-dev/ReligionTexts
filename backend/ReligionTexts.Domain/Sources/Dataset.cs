@@ -102,6 +102,50 @@ public sealed class Dataset
         return authorization;
     }
 
+    /// <summary>
+    /// Restates the approved authorization of one use under the current evaluation (M08, Bridge run 20261120-004): the
+    /// approval decided at <paramref name="restatedDecidedAt"/> is marked superseded and kept, and a new approval with the
+    /// clearer <paramref name="decisionReference"/> names it. A restatement records the basis of a use the owner has already
+    /// approved; it is never a new permission, so the use's verdict must be allowed before and after, and it can neither
+    /// revive a refused or revoked use nor approve one that is pending.
+    /// </summary>
+    /// <exception cref="DomainInvariantException">No such approval is in force, the new decision is not later, or the verdict would change.</exception>
+    public UsageAuthorization Restate(
+        UsageType use, DateTimeOffset restatedDecidedAt, AuthorizationBasis basis, string decisionReference, DateTimeOffset decidedAt)
+    {
+        var evaluation = CurrentRightsEvaluation
+            ?? throw new DomainInvariantException($"Dataset '{Key}' has no rights evaluation; there is no authorization to restate.");
+        var restated = _authorizations.SingleOrDefault(
+                a => a.Use == use && a.RightsEvaluationId == evaluation.Id && a.Status == UsageAuthorizationStatus.Approved)
+            ?? throw new DomainInvariantException(
+                $"Dataset '{Key}' has no approved {use} authorization in force; a restatement never approves a use that is not approved.");
+        if (restated.DecidedAt != restatedDecidedAt)
+        {
+            throw new DomainInvariantException(
+                $"The approved {use} authorization of dataset '{Key}' was decided at {restated.DecidedAt:O}, not at {restatedDecidedAt:O}; " +
+                "a restatement names exactly the approval it restates.");
+        }
+
+        if (decidedAt <= restated.DecidedAt)
+        {
+            throw new DomainInvariantException(
+                $"A restatement of the {use} authorization of dataset '{Key}' is decided after the approval it restates.");
+        }
+
+        var before = UsagePolicy.Evaluate(this, use).Outcome;
+        var authorization = UsageAuthorization.Restatement(restated, basis, decisionReference, decidedAt);
+        restated.Supersede(decidedAt);
+        _authorizations.Add(authorization);
+        if (before != UsageVerdictOutcome.Allowed || UsagePolicy.Evaluate(this, use).Outcome != UsageVerdictOutcome.Allowed)
+        {
+            throw new DomainInvariantException(
+                $"Restating the {use} authorization of dataset '{Key}' would change its verdict; a restatement is never a new permission.");
+        }
+
+        RecomputeVerdicts(decidedAt);
+        return authorization;
+    }
+
     /// <summary>Revokes the approved authorization of one use under the current evaluation and recomputes the verdicts.</summary>
     public void Revoke(UsageType use, string reason, DateTimeOffset at)
     {

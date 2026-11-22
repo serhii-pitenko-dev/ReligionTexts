@@ -795,3 +795,12 @@ After display, the chosen version key is written to the URL, which fixes the rea
 - The alignment model supports n:m mappings.
 - Preferences and workspace state are designed to move from local storage to the account (D-042).
 - Panes show text, witnesses, relationships and notes. There are **no image panes in Phases 1–3** (D-066).
+
+## Owner clarification: origin of parallels (2026-11-20, D-110)
+
+The future Parallels experience must visibly distinguish research-based relationships from AI-proposed candidates and any other origin. For research, show the named study/author and an accessible precise citation/link, preserving multiple attributions. For AI, show an explicit AI label and access to generation provenance. If both apply, preserve both without implying that AI similarity proves a scholarly claim. Use text labels, not color alone, localized in en/uk/ru.
+
+The owner has approved this provenance requirement, **not the UI layout or wording**. A common area with distinguishable groups/labels is permitted; the exact relationship with Similar passages will be reviewed when the relevant UI is designed. See REQUIREMENTS RDR-25 and DECISIONS D-110. No implementation, import, AI execution or release is triggered by this note.
+## Planning update after run 20261120-003: D-111 (2026-11-20)
+
+The owner approved a dedicated Text relationships block spanning M11–M12. Source-attested parallels are moved out of M08 acceptance into that block and remain **not implemented**. Earlier dated gap/acceptance tables and pending alternatives concerning parallels are superseded only on this scheduling point. M09 reviews placement/navigation and honest unavailable states, not the full relationship UI. Concept, scenarios, provisional types, evaluation and UI mockup require owner review before the block is implemented. This does not accept M08, approve its entire proposed corpus, waive manuscript metadata/physical locator decisions, authorize sources/AI use, or trigger deployment. See ROADMAP and DECISIONS D-110/D-111.

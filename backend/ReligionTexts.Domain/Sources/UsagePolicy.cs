@@ -51,6 +51,8 @@ public static class UsagePolicy
             null => Denied("No owner authorization is recorded for this use under the current evaluation."),
             UsageAuthorizationStatus.Refused => Denied($"The owner refused this use ({authorization.DecisionReference})."),
             UsageAuthorizationStatus.Revoked => Denied($"The owner authorization was revoked: {authorization.RevocationReason}"),
+            // A superseded approval is never the latest while its restatement exists; if it were, nothing would approve the use.
+            UsageAuthorizationStatus.Superseded => Denied("The owner authorization was superseded and no restatement of it is recorded."),
             _ => (UsageVerdictOutcome.Allowed,
                 $"Assessed {assessment} under the evaluation of {evaluation.EvaluatedOn:yyyy-MM-dd}; authorized by {authorization.DecisionReference.TrimEnd('.')}."),
         };

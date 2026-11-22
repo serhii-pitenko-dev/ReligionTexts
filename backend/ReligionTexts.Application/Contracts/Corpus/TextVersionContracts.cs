@@ -11,6 +11,8 @@ public sealed record LocalizedValueDto(string Value, string Language, string Ori
 /// <param name="WorkTitle">The work title in the requested UI language when one exists, otherwise a fallback with its own language.</param>
 /// <param name="PublicationTitle">The publication's title exactly as published.</param>
 /// <param name="PublicationKind">For example <c>TranslationEdition</c>.</param>
+/// <param name="CharacterCount">The stored base-layer character count of the published revision (D-096, LIB-14), or null
+/// when none is stored yet.</param>
 public sealed record TextVersionSummaryDto(
     string Key,
     string Kind,
@@ -22,7 +24,21 @@ public sealed record TextVersionSummaryDto(
     int DivisionCount,
     int SegmentCount,
     bool IsDemonstration,
-    SourceSummaryDto Source);
+    SourceSummaryDto Source,
+    CharacterCountDto? CharacterCount = null);
+
+/// <summary>
+/// A stored character count (D-096, R-08, LIB-14): always with the revision, reading layer and counting method it describes.
+/// </summary>
+/// <param name="ReadingLayer"><c>base</c>: the segment text of the revision's default layer.</param>
+/// <param name="Method">The counting method (<c>rt-chars</c>: extended grapheme clusters of the displayed text).</param>
+/// <param name="Characters">The count in user-perceived characters, including displayed whitespace and punctuation.</param>
+/// <param name="Segments">The number of segments counted.</param>
+public sealed record CharacterCountDto(
+    Guid RevisionId, string ReadingLayer, string Method, int MethodVersion, long Characters, int Segments, DateTimeOffset ComputedAt);
+
+/// <summary>The stored character counts of a readable text version's published revision, one per layer and method version.</summary>
+public sealed record TextVersionCharacterCountsDto(string TextVersionKey, Guid RevisionId, IReadOnlyList<CharacterCountDto> Counts);
 
 /// <summary>The dataset a version comes from and its terms as evaluated.</summary>
 public sealed record SourceSummaryDto(
@@ -40,7 +56,10 @@ public sealed record TextVersionDetailsDto(
 public sealed record TranslationBasisDto(string Kind, string Evidence);
 
 /// <summary>A division of the published revision, such as a chapter, with the range of its segment sequence numbers.</summary>
-public sealed record DivisionDto(int Ordinal, string? Label, int SegmentCount, int FirstSequence, int LastSequence);
+/// <param name="Title">The source's heading text of the division after its number (for example a vagga's name), or null.</param>
+/// <param name="Closing">The source's closing line of the division (for example a vagga's end formula), or null.</param>
+public sealed record DivisionDto(
+    int Ordinal, string? Label, int SegmentCount, int FirstSequence, int LastSequence, string? Title = null, string? Closing = null);
 
 /// <summary>Where the text comes from and under which recorded rights it is shown.</summary>
 public sealed record ProvenanceDto(

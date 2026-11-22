@@ -24,6 +24,26 @@
       "workKey": "john",
       "traditionKey": "christianity",
       "decisionReference": "Owner approval of the M07-A catalogue block on 2026-11-09 (Bridge run 20261109-004): association of the existing work john with christianity"
+    },
+    {
+      "workKey": "matthew",
+      "traditionKey": "christianity",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): association of the work matthew (imported in M08's first real batch from eBible russyn) with christianity, as the prompt asks («Подготовить точные связи с Christianity/NewTestament»)"
+    },
+    {
+      "workKey": "mark",
+      "traditionKey": "christianity",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): association of the work mark (imported in M08's first real batch from eBible russyn) with christianity, as the prompt asks («Подготовить точные связи с Christianity/NewTestament»)"
+    },
+    {
+      "workKey": "luke",
+      "traditionKey": "christianity",
+      "decisionReference": "Owner-approved goal of Bridge run 20261116-002 (2026-11-16; D-106): association of the work luke (imported in M08's first real batch from eBible russyn) with christianity, as the prompt asks («Подготовить точные связи с Christianity/NewTestament»)"
+    },
+    {
+      "workKey": "dhammapada",
+      "traditionKey": "buddhism",
+      "decisionReference": "D-106 and D-107 (Bridge run 20261116-002, task 002, 2026-11-17): the work dhammapada, created by the import of the two authorized Dhammapada sources (VRI Pali, Project Gutenberg #2017), is associated with buddhism; D-106 includes choosing and implementing a small Buddhist corpus, and D-107 authorizes these two sources."
     }
   ]
 }

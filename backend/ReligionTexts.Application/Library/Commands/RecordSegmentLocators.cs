@@ -18,6 +18,8 @@ namespace ReligionTexts.Application.Library.Commands;
 /// All or nothing: a segment the method cannot address, an unsupported method or version, or a recorded set that differs
 /// from the derivation refuses the whole run and nothing is written. A recorded set with the same method, version,
 /// count, digest and decision is unchanged; it is never recalculated in place.
+/// Since M08 a publication records the locators of the newly published revision itself (<see cref="PublicationLocators"/>),
+/// so this command finds them unchanged; it still derives the locators of revisions published before a scheme existed.
 /// </remarks>
 public sealed record RecordSegmentLocators : ICommand<CatalogueCurationResult>;
 
@@ -38,18 +40,27 @@ internal sealed class RecordSegmentLocatorsHandler(
         var recorded = new List<string>();
         var unchanged = new List<string>();
         var problems = new List<string>();
+        var notImported = new List<string>();
         var newSets = new List<SegmentLocatorSet>();
         var covered = new HashSet<(Guid Revision, Guid Scheme)>();
         foreach (var mapping in mappings)
         {
             var name = $"{mapping.TextVersion} → {mapping.Scheme}";
-            if (!Enum.TryParse<LocatorMethod>(mapping.Method, ignoreCase: false, out var method) || !Enum.IsDefined(method) || int.TryParse(mapping.Method, out _))
+            if (!PublicationLocators.TryParseMethod(mapping.Method, out var method))
             {
                 problems.Add($"'{name}': unsupported method; use {string.Join(" or ", Enum.GetNames<LocatorMethod>())}");
                 continue;
             }
 
             var textVersion = await db.TextVersions.AsNoTracking().SingleOrDefaultAsync(t => t.Key == mapping.TextVersion, cancellationToken);
+            if (textVersion is null && method == LocatorMethod.MesReference)
+            {
+                // A witness transcription is imported only by its own profile (owner decision, never the batch) and its
+                // locators are recorded with its publication; where it is not imported, there is nothing to derive.
+                notImported.Add($"{name}: the witness transcription is not imported in this database");
+                continue;
+            }
+
             var revision = textVersion?.CurrentRevisionId is { } revisionId
                 ? await db.Revisions.AsNoTracking().SingleOrDefaultAsync(r => r.Id == revisionId, cancellationToken)
                 : null;
@@ -69,17 +80,7 @@ internal sealed class RecordSegmentLocatorsHandler(
                 continue;
             }
 
-
-            var segments = await (
-                    from segment in db.Segments.AsNoTracking().Where(s => s.RevisionId == revision.Id)
-                    join division in db.Divisions.AsNoTracking() on segment.DivisionId equals division.Id
-                    select new LocatorSource(segment.Id, segment.Key, segment.Sequence, division.Label, segment.Label, segment.SourceLocator))
-                .ToListAsync(cancellationToken);
-            var derived = method switch
-            {
-                LocatorMethod.UsfxBcv => SegmentLocatorMapping.UsfxBcv(mapping.MethodVersion, scheme, assignment.LocusPrefix ?? "", mapping.SourceBookCode, segments),
-                _ => throw new InvalidOperationException($"No mapping for method {method}."),
-            };
+            var derived = await PublicationLocators.DeriveAsync(db, method, mapping, scheme, assignment, revision.Id, cancellationToken);
             if (derived.Problems.Count > 0)
             {
                 problems.Add($"'{name}': {derived.Problems.Count} problem(s): {string.Join("; ", derived.Problems.Take(ProblemsShown))}" +
@@ -128,6 +129,6 @@ internal sealed class RecordSegmentLocatorsHandler(
         var notInFile = allSets
             .Where(s => !covered.Contains((s.RevisionId, s.SchemeId)))
             .Select(s => $"{s.TextVersionKey} → {s.SchemeKey} (revision {s.RevisionId})");
-        return CatalogueCuration.Result(recorded, unchanged, notInFile);
+        return CatalogueCuration.Result(recorded, unchanged, notInFile) with { NotImportedHere = notImported };
     }
 }

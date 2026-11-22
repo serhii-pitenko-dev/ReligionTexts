@@ -18,6 +18,8 @@ internal sealed class ImportRunConfiguration : IEntityTypeConfiguration<ImportRu
                 "ck_import_run_result",
                 "(status IN ('succeeded', 'unchanged')) = (revision_id IS NOT NULL) " +
                 "AND (status = 'succeeded') = (division_count IS NOT NULL AND segment_count IS NOT NULL)");
+            // M08: an attempt of a job has its job and attempt number together.
+            t.HasCheckConstraint("ck_import_run_job_attempt", "(import_job_id IS NULL) = (attempt IS NULL) AND (attempt IS NULL OR attempt >= 1)");
         });
         builder.HasKey(r => r.Id);
         builder.Property(r => r.Id).ValueGeneratedNever();
@@ -34,5 +36,10 @@ internal sealed class ImportRunConfiguration : IEntityTypeConfiguration<ImportRu
 
         // One running import per import profile; the advisory lock is the first line, this index the last.
         builder.HasIndex(r => r.ConfigurationKey, "ux_import_run_running").HasDatabaseName("ux_import_run_running").IsUnique().HasFilter("status = 'running'");
+
+        // M08: each attempt of a job once.
+        builder.HasOne<ImportJob>().WithMany().HasForeignKey(r => r.ImportJobId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(r => new { r.ImportJobId, r.Attempt }, "ux_import_run_job_attempt").HasDatabaseName("ux_import_run_job_attempt")
+            .IsUnique().HasFilter("import_job_id IS NOT NULL");
     }
 }

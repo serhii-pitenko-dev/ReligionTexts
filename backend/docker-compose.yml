@@ -42,6 +42,10 @@ services:
     environment: *backend-environment
     ports:
       - "127.0.0.1:${API_PORT:-8080}:8080"
+    # Read-only: only the optional import worker (ImportJobs:Worker:Enabled, off by default) reads stored source files;
+    # the API itself never opens them, and only the cli writes them.
+    volumes:
+      - ${SOURCE_FILES_DIR:-../data/source-files}:/data/source-files:ro
     depends_on:
       postgres:
         condition: service_healthy

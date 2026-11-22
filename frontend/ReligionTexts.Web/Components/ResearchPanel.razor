@@ -3,9 +3,11 @@
    (§12.1, §12.2, §12.7, §12.8). The reader shows it beside the text from 1280 px and in a sheet below that, always from
    Reader.SelectedPassage. The text is the segment the reader already shows on this private page: nothing more is
    requested, stored or offered for export (PrivateReading only).
-   The sections say only what this local copy holds. The API has no alignment of passages between versions, so no
-   aligned original or translation is ever shown or inferred, not from verse numbers either; the catalogue says which
-   other versions of the work exist here, and each is named with its own language and kind. This copy holds no witness,
+   The sections say only what this local copy holds. The catalogue says which other versions of the work exist here,
+   each named with its own language and kind; the reference alignment (M08, GET /api/works/{work}/alignment, rule
+   rt-align-ref) says which of their passages stand at this passage's reference, and the panel names those passages by
+   their keys only: it shows no text of another version (that is the parallel reader of M09) and infers no match itself.
+   "No alignment data" (no canonical scheme, no locators) is told apart from "not shown in this panel". This copy holds no witness,
    attestation or source-attested parallel data, and no API serves any, so those two sections state that and request
    nothing. *@
 @inject IStringLocalizer<ReaderText> T
@@ -31,21 +33,58 @@
         <blockquote class="rt-research-excerpt" lang="@TextLanguage" dir="@TextDirection" aria-labelledby="@($"{IdPrefix}-text")">@Passage.Text</blockquote>
         <MudText Typo="Typo.body2" Class="rt-meta">@T["Research.Scope"]</MudText>
 
-        @* §12.1. Nothing can be aligned here, so this is the "not available" state for every passage. It never presents
-           the shown version as the original. *@
-        <ResearchSection Id="@($"{IdPrefix}-original")" Title="@T["Research.Original.Title"]" Status="@T["Research.Status.Unavailable"]"
-                         Open="IsOpen(Section.Original)" OnToggle="() => OnToggle.InvokeAsync(Section.Original)">
-            <p>@T["Research.Original.Unavailable"]</p>
-            <p class="rt-meta">@T["Research.Original.Reason"]</p>
-            @if (VersionKind == "Translation")
+        @* §12.1 (M08). An original-language edition of this work that the reference alignment (rt-align-ref) matches to
+           this passage is named with the key of its passage: never its text, and never the shown version presented as
+           the original. Without such a match the section says why: no edition here, no alignment data, or no passage of
+           the edition at this reference. *@
+        <ResearchSection Id="@($"{IdPrefix}-original")" Title="@T["Research.Original.Title"]" Status="@OriginalStatus"
+                         Open="IsOpen(Section.Original)" Busy="OriginalStatusChecking" OnToggle="() => OnToggle.InvokeAsync(Section.Original)">
+            @if (OriginalMatches.Any(m => m.Kind == MatchKind.Matched))
             {
-                <p class="rt-meta">@T["Research.Original.ShownIsTranslation", LanguageBadge.LanguageLabel(S, VersionLanguage)]</p>
+                <p>@T["Research.Original.ByReference"]</p>
+                @PassageSpansNote
+                @MatchList(OriginalMatches.Where(m => m.Kind == MatchKind.Matched).ToList(), T["Research.Original.ListLabel"])
+                <p class="rt-meta">@T["Research.Original.NotAClaim"]</p>
+            }
+            else
+            {
+                <p>@T[VersionKind == "Edition" ? "Research.Original.ShownIsEdition" : "Research.Original.Unavailable"]</p>
+                @if (CatalogueOutcome is null)
+                {
+                    <p class="rt-meta">@T["Research.Translations.Checking"]</p>
+                }
+                else if (CatalogueOutcome != ApiOutcome.Ok)
+                {
+                    <p class="rt-meta">@T[CatalogueOutcome == ApiOutcome.Unreachable ? "Research.Translations.Unreachable" : "Research.Translations.Failed"]</p>
+                }
+                else if (OriginalMatches.Count == 0)
+                {
+                    @* When the shown version is itself an edition, only "no other edition" is true. *@
+                    <p class="rt-meta">@T[VersionKind == "Edition" ? "Research.Original.NoOtherEdition" : "Research.Original.NoEdition"]</p>
+                }
+                else if (GlobalAlignmentState is { } state)
+                {
+                    <p class="rt-meta">@AlignmentStateText(state)</p>
+                }
+                else
+                {
+                    @MatchList(OriginalMatches, T["Research.Original.ListLabel"])
+                }
+
+                <p class="rt-meta">@T["Research.Original.Reason"]</p>
+                @if (VersionKind == "Translation")
+                {
+                    <p class="rt-meta">@T["Research.Original.ShownIsTranslation", LanguageBadge.LanguageLabel(S, VersionLanguage)]</p>
+                }
             }
         </ResearchSection>
 
-        @* §12.2, with the §16 states: the other versions of this work in the catalogue, none of them aligned. *@
+        @* §12.2, with the §16 states: the other versions of this work in the catalogue, each with what the reference
+           alignment matches to this passage (the keys of its passages, not their text). "No alignment data" and "not
+           shown in this panel" are told apart. *@
         <ResearchSection @ref="_translations" Id="@($"{IdPrefix}-translations")" Title="@T["Research.Translations.Title"]" Status="@TranslationsStatus"
-                         Open="IsOpen(Section.Translations)" Busy="CatalogueOutcome is null" OnToggle="() => OnToggle.InvokeAsync(Section.Translations)">
+                         Open="IsOpen(Section.Translations)" Busy="CatalogueOutcome is null || (OtherVersions.Count > 0 && AlignmentOutcome is null)"
+                         OnToggle="() => OnToggle.InvokeAsync(Section.Translations)">
             @switch (CatalogueOutcome)
             {
                 case null:
@@ -57,17 +96,29 @@
                     <p class="rt-meta">@T["Research.Translations.NotAClaim"]</p>
                     break;
                 case ApiOutcome.Ok:
-                    <p>@T.Plural("Research.Translations.NotAligned", OtherVersions.Count)</p>
+                    <p>@T.Plural("Research.Translations.Count", OtherVersions.Count)</p>
+                    @if (GlobalAlignmentState is { } state)
+                    {
+                        <p class="rt-meta">@AlignmentStateText(state)</p>
+                    }
+                    else
+                    {
+                        <p class="rt-meta">@T["Research.Translations.ByReferenceNote", Alignment?.SchemeKey ?? ""]</p>
+                        @PassageSpansNote
+                    }
+
                     <ul class="rt-research-versions" aria-label="@T["Research.Translations.ListLabel"]">
-                        @foreach (var version in OtherVersions)
+                        @foreach (var match in OtherVersions.Select(MatchOf))
                         {
+                            var version = match.Version;
                             <li @key="version.Key">
                                 <span class="rt-research-version">
                                     <span lang="@version.Language">@version.PublicationTitle</span>
                                     <LanguageBadge Tag="@version.Language" />
                                     <span class="rt-meta">@KindLabel(version.Kind)</span>
                                 </span>
-                                @* The other version from its beginning: without an alignment, no passage of it can be named. *@
+                                @MatchLine(match)
+                                @* The other version from its beginning; the panel names a matching passage by its key only. *@
                                 <a class="rt-link" href="@VersionSelection.ReaderHref(version.Key, 1, 1, null)"
                                    aria-label="@T["Research.Translations.ReadFromStartNamed", version.PublicationTitle]">@T["Research.Translations.ReadFromStart"]</a>
                             </li>
@@ -82,12 +133,13 @@
             }
         </ResearchSection>
 
-        @* §12.7 (RDR-23 acceptance 2). This copy holds no witness or attestation data at all, so the state is the same for
-           every passage. It infers nothing from that absence: no attestation status (TXH-02, TXH-03), no lacuna, damage
-           or coverage, and no witness, siglum, date or link. *@
-        <ResearchSection Id="@($"{IdPrefix}-witnesses")" Title="@T["Research.Witnesses.Title"]" Status="@T["Research.Status.Unavailable"]"
+        @* §12.7 (RDR-23 acceptance 2). M08: a copy may now hold witness transcriptions (CNTR pilot), read only through the
+           witness passage query, so this panel no longer says the copy has none; it states that it does not show them, the
+           same for every passage. It infers nothing: no attestation status (TXH-02, TXH-03), no lacuna, damage or coverage,
+           and no witness, siglum, date or link. *@
+        <ResearchSection Id="@($"{IdPrefix}-witnesses")" Title="@T["Research.Witnesses.Title"]" Status="@T["Research.Status.NotShownHere"]"
                          Open="IsOpen(Section.Witnesses)" OnToggle="() => OnToggle.InvokeAsync(Section.Witnesses)">
-            <p>@T["Research.Witnesses.Unavailable"]</p>
+            <p>@T["Research.Witnesses.NotShown"]</p>
             <p class="rt-meta">@T["Research.Witnesses.NotAClaim"]</p>
         </ResearchSection>
 
@@ -176,13 +228,173 @@
     /// <summary>Keeps element ids unique: the panel and the sheet each render one copy.</summary>
     [Parameter, EditorRequired] public string IdPrefix { get; set; } = "";
 
+    /// <summary>The outcome of the alignment request for the work (M08), or null while it runs.</summary>
+    [Parameter] public ApiOutcome? AlignmentOutcome { get; set; }
+
+    /// <summary>The reference alignment of the work's readable versions, when the request succeeded.</summary>
+    [Parameter] public ReferenceAlignmentDto? Alignment { get; set; }
+
+    /// <summary>The key of the shown version, to find its column in the alignment.</summary>
+    [Parameter] public string ShownVersionKey { get; set; } = "";
+
+    /// <summary>What the reference alignment says about another version at the selected passage.</summary>
+    private enum MatchKind
+    {
+        /// <summary>
+        /// Nothing is known for this version: the alignment is being checked, could not be checked, has no data, or does
+        /// not include the shown version. The section's single state line says which; no line is claimed per version.
+        /// </summary>
+        Unknown,
+
+        /// <summary>The alignment is known and includes the shown version, but not this one: it has no locators in the scheme.</summary>
+        NotAligned,
+
+        /// <summary>Aligned, but it has no passage at this passage's reference.</summary>
+        Missing,
+
+        /// <summary>Aligned, with one or more passages at this passage's reference.</summary>
+        Matched,
+    }
+
+    /// <summary>A state of the alignment that holds for every other version.</summary>
+    private enum AlignmentState
+    {
+        Checking,
+        NoData,
+        Failed,
+        ShownNotAligned,
+    }
+
+    private sealed record VersionMatch(TextVersionSummaryDto Version, MatchKind Kind, IReadOnlyList<string> Keys);
+
+    /// <summary>The state that holds for every other version, or null when each version has its own match.</summary>
+    private AlignmentState? GlobalAlignmentState => AlignmentOutcome switch
+    {
+        null => AlignmentState.Checking,
+        ApiOutcome.NotFound => AlignmentState.NoData,
+        ApiOutcome.Ok when Alignment is not { Versions.Count: > 0 } => AlignmentState.NoData,
+        ApiOutcome.Ok when ShownColumn < 0 => AlignmentState.ShownNotAligned,
+        ApiOutcome.Ok => null,
+        _ => AlignmentState.Failed,
+    };
+
+    private int ShownColumn => Alignment is { } alignment ? Column(alignment, ShownVersionKey) : -1;
+
+    /// <summary>The loci of the selected passage in the shown version, in reference order.</summary>
+    private IReadOnlyList<string> PassageLoci => Alignment is { } alignment && Passage is { } passage && ShownColumn is var shown and >= 0
+        ? alignment.Rows.Where(r => r.Segments[shown].Contains(passage.Key)).Select(r => r.Locus).ToList()
+        : [];
+
+    private string LociText => string.Join(", ", PassageLoci);
+
+    private IReadOnlyList<VersionMatch> OriginalMatches => OtherVersions.Where(v => v.Kind == "Edition").Select(MatchOf).ToList();
+
+    private bool OriginalStatusChecking => CatalogueOutcome is null || (OriginalMatches.Count > 0 && AlignmentOutcome is null);
+
+    private string OriginalStatus =>
+        CatalogueOutcome is null ? T["Research.Status.Checking"]
+        : CatalogueOutcome != ApiOutcome.Ok ? T["Research.Status.CheckFailed"]
+        : OriginalMatches.Count == 0 ? T[VersionKind == "Edition" ? "Research.Status.ShownHere" : "Research.Status.Unavailable"]
+        : GlobalAlignmentState is { } state ? StatusOf(state)
+        : OriginalMatches.Any(m => m.Kind == MatchKind.Matched) ? T["Research.Status.ByReference"]
+        : T["Research.Status.NoMatch"];
+
+    private VersionMatch MatchOf(TextVersionSummaryDto version)
+    {
+        if (Alignment is not { } alignment || GlobalAlignmentState is not null || Passage is not { } passage)
+        {
+            return new VersionMatch(version, MatchKind.Unknown, []);
+        }
+
+        var other = Column(alignment, version.Key);
+        if (other < 0)
+        {
+            return new VersionMatch(version, MatchKind.NotAligned, []);
+        }
+
+        var shown = ShownColumn;
+        var keys = alignment.Rows.Where(r => r.Segments[shown].Contains(passage.Key)).SelectMany(r => r.Segments[other]).Distinct().ToList();
+        return new VersionMatch(version, keys.Count == 0 ? MatchKind.Missing : MatchKind.Matched, keys);
+    }
+
+    private static int Column(ReferenceAlignmentDto alignment, string key)
+    {
+        for (var i = 0; i < alignment.Versions.Count; i++)
+        {
+            if (alignment.Versions[i].TextVersionKey == key)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    // The loci of one passage of another version (a passage the source numbers with several verses stands at each).
+    private IReadOnlyList<string> LociOf(string versionKey, string segmentKey) =>
+        Alignment is { } alignment && Column(alignment, versionKey) is var column and >= 0
+            ? alignment.Rows.Where(r => r.Segments[column].Contains(segmentKey)).Select(r => r.Locus).ToList()
+            : [];
+
+    private string StatusOf(AlignmentState state) => state switch
+    {
+        AlignmentState.Checking => T["Research.Status.Checking"],
+        AlignmentState.Failed => T["Research.Status.CheckFailed"],
+        _ => T["Research.Status.NoAlignmentData"],
+    };
+
+    private string AlignmentStateText(AlignmentState state) => state switch
+    {
+        AlignmentState.Checking => T["Research.Alignment.Checking"],
+        AlignmentState.Failed => T["Research.Alignment.Failed"],
+        AlignmentState.ShownNotAligned => T["Research.Alignment.ShownNotAligned"],
+        _ => T["Research.Alignment.NoData"],
+    };
+
+    private RenderFragment? PassageSpansNote => PassageLoci.Count > 1
+        ? @<p class="rt-meta">@T["Research.Alignment.PassageSpans", LociText]</p>
+        : null;
+
+    private RenderFragment MatchLine(VersionMatch match) => match.Kind switch
+    {
+        @* The spaces are explicit text: the Razor compiler drops whitespace around code blocks. *@
+        MatchKind.Matched => @<span class="rt-meta rt-research-match">@T["Research.Alignment.At", LociText]@foreach (var key in match.Keys)
+            {
+                var loci = LociOf(match.Version.Key, key);
+                @(" ")<code class="rt-research-key" translate="no">@key</code>
+                @if (loci.Count > 1)
+                {
+                    <span>@(" ")@T["Research.Alignment.Spans", string.Join(", ", loci)]</span>
+                }
+            }</span>,
+        MatchKind.Missing => @<span class="rt-meta rt-research-match">@T["Research.Alignment.Missing", LociText]</span>,
+        MatchKind.NotAligned => @<span class="rt-meta rt-research-match">@T["Research.Alignment.VersionNotAligned"]</span>,
+        _ => @<text></text>,
+    };
+
+    private RenderFragment MatchList(IReadOnlyList<VersionMatch> matches, string label) =>
+        @<ul class="rt-research-versions" aria-label="@label">
+            @foreach (var match in matches)
+            {
+                <li @key="match.Version.Key">
+                    <span class="rt-research-version">
+                        <span lang="@match.Version.Language">@match.Version.PublicationTitle</span>
+                        <LanguageBadge Tag="@match.Version.Language" />
+                        <span class="rt-meta">@KindLabel(match.Version.Kind)</span>
+                    </span>
+                    @MatchLine(match)
+                </li>
+            }
+        </ul>;
+
     private ResearchSection? _translations;
 
     private string TranslationsStatus => CatalogueOutcome switch
     {
         null => T["Research.Status.Checking"],
         ApiOutcome.Ok when OtherVersions.Count == 0 => T["Research.Status.Unavailable"],
-        ApiOutcome.Ok => T["Research.Status.NotAligned"],
+        ApiOutcome.Ok when GlobalAlignmentState is { } state => StatusOf(state),
+        ApiOutcome.Ok => OtherVersions.Select(MatchOf).Any(m => m.Kind == MatchKind.Matched) ? T["Research.Status.ByReference"] : T["Research.Status.NoMatch"],
         _ => T["Research.Status.CheckFailed"],
     };
 

@@ -1,5 +1,6 @@
 using ReligionTexts.Application.Common.Mediator;
 using ReligionTexts.Application.Library.Queries;
+using ReligionTexts.Application.TextualHistory.Queries;
 
 namespace ReligionTexts.Api.Endpoints;
 
@@ -33,6 +34,19 @@ internal static class CatalogueEndpoints
             mediator.Send(new GetWork(key, lang), ct));
 
         // The displayable dating hypotheses of a work; an undated work answers with an empty list (M07-E).
+        // M08 (IMP-10): the reference-based alignment of the work's readable versions, computed on request.
+        works.MapGet("/{key}/alignment", (string key, string? scheme, Guid[]? revision, IMediator mediator, CancellationToken ct) =>
+            mediator.Send(new GetReferenceAlignment(key, scheme, revision), ct));
+
+        // M08: a passage of the work in its manuscript witnesses (published transcriptions), with attestation evidence.
+        works.MapGet("/{key}/witnesses", (string key, string? from, string? to, IMediator mediator, CancellationToken ct) =>
+            mediator.Send(new GetWitnessPassage(key, from, to), ct));
+
+        // M08 (run 20261120-004): the recorded manuscript witnesses with their sourced holdings and production date claims.
+        var witnesses = app.MapGroup("/api/witnesses").WithTags("Witnesses");
+        witnesses.MapGet("/", (IMediator mediator, CancellationToken ct) => mediator.Send(new GetWitnessRecords(null), ct));
+        witnesses.MapGet("/{key}", (string key, IMediator mediator, CancellationToken ct) => mediator.Send(new GetWitnessRecords(key), ct));
+
         works.MapGet("/{key}/dates", (string key, string? lang, IMediator mediator, CancellationToken ct) =>
             mediator.Send(new GetWorkDates(key, lang), ct));
 

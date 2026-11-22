@@ -1,10 +1,6 @@
 namespace ReligionTexts.Domain.Corpus;
 
 /// <summary>The kinds of a publication (DOMAIN_MODEL §5.4).</summary>
-/// <remarks>
-/// DOMAIN_MODEL §5.4 also lists <i>transcription set</i>. It is added together with its rule (a witness for
-/// transcriptions); no path creates it yet.
-/// </remarks>
 public enum PublicationKind
 {
     CriticalEdition = 1,
@@ -18,4 +14,10 @@ public enum PublicationKind
     /// Created only by <see cref="Publication.CreateTranslationEdition"/>.
     /// </summary>
     TranslationEdition = 5,
+
+    /// <summary>
+    /// A set of digital transcriptions of manuscript witnesses published by one transcriber or project, for example the
+    /// CNTR electronic transcriptions (M08). Its text versions are transcriptions, each linked to one witness.
+    /// </summary>
+    TranscriptionSet = 6,
 }

@@ -21,6 +21,11 @@
             <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Class="ma-0">@KindLabel(Version.Kind)</MudChip>
             <MudText Typo="Typo.body2" Class="rt-meta">
                 @S.Plural("Chapters", Version.DivisionCount) · @S.Plural("Verses", Version.SegmentCount)
+                @if (Version.CharacterCount is { } count)
+                {
+                    @* LIB-14: the stored count of this version, always with the reading layer it describes (D-096). *@
+                    <text> · @S.Plural("Characters", (int)Math.Min(count.Characters, int.MaxValue)) (@LayerLabel(count.ReadingLayer))</text>
+                }
             </MudText>
         </MudStack>
         <MudText Typo="Typo.body2" Class="rt-meta mt-3">
@@ -54,6 +59,12 @@
     private string ReadLabel => ShowWorkTitle
         ? T["Library.ReadTitle", Version.WorkTitle.Value]
         : T["Library.ReadVersion", Version.WorkTitle.Value, Version.PublicationTitle];
+
+    private string LayerLabel(string layer)
+    {
+        var label = S[$"CharacterLayer.{layer}"];
+        return label.ResourceNotFound ? layer : label.Value;
+    }
 
     private string KindLabel(string kind)
     {

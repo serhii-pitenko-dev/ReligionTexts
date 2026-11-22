@@ -66,23 +66,58 @@ public sealed class ImportRun
     /// <summary>The outcome or failure message, without secrets.</summary>
     public string? Message { get; private set; }
 
+    /// <summary>The durable job this run is an attempt of (M08); null for runs before import jobs existed.</summary>
+    public Guid? ImportJobId { get; private set; }
+
+    /// <summary>The attempt number within the job, from 1; null without a job.</summary>
+    public int? Attempt { get; private set; }
+
     public static ImportRun Start(
         Guid datasetVersionId, string configurationKey, string configuration, string adapterId, string adapterVersion,
-        DateTimeOffset startedAt) => new()
+        DateTimeOffset startedAt, Guid? importJobId = null, int? attempt = null)
     {
-        Id = Guid.CreateVersion7(),
-        DatasetVersionId = datasetVersionId,
-        ConfigurationKey = Guard.Key(configurationKey, "An import configuration key"),
-        Configuration = Guard.NotBlank(configuration, "An import configuration"),
-        AdapterId = Guard.Key(adapterId, "An adapter id"),
-        AdapterVersion = Guard.Key(adapterVersion, "An adapter version"),
-        Status = ImportRunStatus.Running,
-        StartedAt = Guard.Timestamp(startedAt, "The start time"),
-    };
+        if ((importJobId is null) != (attempt is null) || attempt < 1)
+        {
+            throw new DomainInvariantException("An import run is an attempt of a job only with a job and an attempt number from 1.");
+        }
+
+        return new ImportRun
+        {
+            Id = Guid.CreateVersion7(),
+            DatasetVersionId = datasetVersionId,
+            ConfigurationKey = Guard.Key(configurationKey, "An import configuration key"),
+            Configuration = Guard.NotBlank(configuration, "An import configuration"),
+            AdapterId = Guard.Key(adapterId, "An adapter id"),
+            AdapterVersion = Guard.Key(adapterVersion, "An adapter version"),
+            Status = ImportRunStatus.Running,
+            StartedAt = Guard.Timestamp(startedAt, "The start time"),
+            ImportJobId = importJobId,
+            Attempt = attempt,
+        };
+    }
 
     public void Succeed(Guid revisionId, int divisionCount, int segmentCount, DateTimeOffset finishedAt)
     {
         Finish(ImportRunStatus.Succeeded, $"Published revision {revisionId}.", finishedAt);
+        RevisionId = revisionId;
+        DivisionCount = Guard.Positive(divisionCount, "A division count");
+        SegmentCount = Guard.Positive(segmentCount, "A segment count");
+    }
+
+    /// <summary>
+    /// The run created and validated a revision that is held for an owner decision, because another revision of the text
+    /// version is published (M08). Nothing was published.
+    /// </summary>
+    public void SucceedHeld(
+        Guid revisionId, Guid publishedRevisionId, bool sameContent, int divisionCount, int segmentCount, DateTimeOffset finishedAt)
+    {
+        Finish(ImportRunStatus.Succeeded,
+            $"Validated revision {revisionId} and held it: revision {publishedRevisionId} stays published until the owner " +
+            "decides to publish the new one (import publish) or to reject it (import reject). " +
+            (sameContent
+                ? "Its content digest equals the published revision's: only the source package (dataset version) differs."
+                : "Its content differs from the published revision's."),
+            finishedAt);
         RevisionId = revisionId;
         DivisionCount = Guard.Positive(divisionCount, "A division count");
         SegmentCount = Guard.Positive(segmentCount, "A segment count");

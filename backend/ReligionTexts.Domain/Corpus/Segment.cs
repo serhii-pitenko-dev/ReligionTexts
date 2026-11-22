@@ -9,7 +9,8 @@ namespace ReligionTexts.Domain.Corpus;
 /// <remarks>
 /// <para>
 /// <see cref="Text"/> is kept exactly as given: no trimming, Unicode normalization, case change or whitespace
-/// rewriting (I-08). It may be empty. Markup and the empty-container flag are added with structured sources (M08).
+/// rewriting (I-08). It may be empty. A segment whose source has inline structure also has <see cref="Markup"/> (M08),
+/// and then its text is exactly the markup's text nodes. The empty-container flag comes with witness sources.
 /// </para>
 /// <para>
 /// Content is immutable: a segment is created while its revision is being imported and has no methods that change it.
@@ -64,12 +65,18 @@ public sealed class Segment
     public string? SourceLocator { get; private set; }
 
     /// <summary>
+    /// The source's inline structure (TEXT_STORAGE_STRATEGY §3.1), or null for a plain segment. When present,
+    /// <see cref="Text"/> equals its concatenated text nodes.
+    /// </summary>
+    public SegmentMarkup? Markup { get; private set; }
+
+    /// <summary>
     /// Creates a segment of <paramref name="revision"/>, which must still be importing, in <paramref name="division"/>,
     /// which must belong to the same revision.
     /// </summary>
     public static Segment Create(
         TextVersionRevision revision, Division division, int sequence, string key, string? label, string text,
-        string? sourceLocator = null)
+        string? sourceLocator = null, SegmentMarkup? markup = null)
     {
         ArgumentNullException.ThrowIfNull(revision);
         ArgumentNullException.ThrowIfNull(division);
@@ -82,6 +89,11 @@ public sealed class Segment
                 $"Division {division.Ordinal} belongs to another revision, not to revision {revision.Id}.");
         }
 
+        if (markup is not null && !string.Equals(markup.PlainText, text, StringComparison.Ordinal))
+        {
+            throw new DomainInvariantException($"Segment {key}: the text is not exactly the text nodes of its markup.");
+        }
+
         return new Segment
         {
             RevisionId = revision.Id,
@@ -92,6 +104,7 @@ public sealed class Segment
             Label = Guard.NullOrNotBlank(label, "A segment label"),
             Text = text,
             SourceLocator = Guard.NullOrNotBlank(sourceLocator, "A source locator"),
+            Markup = markup,
         };
     }
 }

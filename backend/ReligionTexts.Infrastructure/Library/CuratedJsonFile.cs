@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using ReligionTexts.Application.Corpus.Curation;
 using ReligionTexts.Application.Library.Curation;
+using ReligionTexts.Application.TextualHistory.Curation;
 
 namespace ReligionTexts.Infrastructure.Library;
 
@@ -101,6 +102,13 @@ internal sealed class JsonCuratedEditorialTextsSource(string path) : ICuratedEdi
 {
     public CuratedEditorialTexts Load() => CuratedJsonFile.Load<CuratedEditorialTexts>(
         path, "The curated editorial-text record (Curation/Library/editorial-texts.json, next to the application)");
+}
+
+/// <summary>Reads the curated manuscript record (<c>Curation/Library/witnesses.json</c>, M08, Bridge run 20261120-004).</summary>
+internal sealed class JsonCuratedWitnessRecordsSource(string path) : ICuratedWitnessRecordsSource
+{
+    public CuratedWitnessRecords Load() => CuratedJsonFile.Load<CuratedWitnessRecords>(
+        path, "The curated manuscript record (Curation/Library/witnesses.json, next to the application)");
 }
 
 /// <summary>Reads the curated publication date record (<c>Curation/Corpus/publication-dates.json</c>, M07, run 20261115-001).</summary>

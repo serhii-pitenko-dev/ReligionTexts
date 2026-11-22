@@ -1,0 +1,124 @@
+{
+  "key": "vri-dhammapada",
+  "title": "Vipassana Research Institute, tipitaka-xml: Dhammapadapāḷi (romn/s0502m.mul.xml)",
+  "distributor": "Vipassana Research Institute (GitHub VipassanaTech/tipitaka-xml)",
+  "package": {
+    "url": "https://raw.githubusercontent.com/VipassanaTech/tipitaka-xml/d9d377506b439797984479e637a1cda3e3b25c44/romn/s0502m.mul.xml",
+    "fileName": "s0502m.mul.xml",
+    "mediaType": "application/xml",
+    "termsUrl": "https://raw.githubusercontent.com/VipassanaTech/tipitaka-xml/d9d377506b439797984479e637a1cda3e3b25c44/README.md",
+    "termsStatement": "These files are made freely available for non-commericial use. Please attribute Vipassana Research Institute when incorporating these files into your projects.",
+    "commitSha": "d9d377506b439797984479e637a1cda3e3b25c44"
+  },
+  "rightsEvaluation": {
+    "classification": "ConditionallySuitable",
+    "licence": "VRI terms: freely available for non-commercial use, with attribution to the Vipassana Research Institute",
+    "termsUrl": "https://raw.githubusercontent.com/VipassanaTech/tipitaka-xml/d9d377506b439797984479e637a1cda3e3b25c44/README.md",
+    "termsVerbatim": "These files are made freely available for non-commericial use. Please attribute Vipassana Research Institute when incorporating these files into your projects. / These files are updated from time to time in order to correct errors that come to light. So, please ensure that you set up your project to be able to sync with this repo to ensure that you are working with the latest versions.",
+    "evaluatedOn": "2026-11-17",
+    "evaluator": "Claude Code, Bridge run 20261116-002, task 002",
+    "notes": "Read-only checks on 2026-11-17 at 10:42–10:43Z (generic client identity source-check/1.0; evidence in data/verification/20261116-002/task002/sources/vri, gitignored). The repository VipassanaTech/tipitaka-xml (\"tipitaka.org public xml files\"; no licence file or SPDX licence on GitHub) at main head d9d377506b439797984479e637a1cda3e3b25c44 (2026-11-16T19:42:09Z); its README (SHA-256 6b317125…) gives the statement quoted above and asks users to keep in sync with corrections. The file romn/s0502m.mul.xml (252,782 bytes, SHA-256 17bd8e40331d5a90384459f4c00f4f93c6df84c565f9a276f28c117f6f1f94e8, last changed in commit 60c7fb31… of 2023-06-22, \"Initial conversion of Deva XML to other scripts\") is VRI's romanized conversion of its Devanagari master; it contains Khuddakanikāye, Dhammapadapāḷi (book kn2) only. The README names no edition; the file names no edition beyond its collection and book titles, so no edition name is recorded as source metadata. The terms are VRI's for its digital files; the age of the Pali text is not a basis for any use of them. The assessments below are the rights evaluation only. Whether a site that accepts donations is non-commercial is not established; attribution to VRI is required by the terms. AI uses are not addressed by the terms (OQ-42 stays open). The owner's authorizations are recorded separately below (D-107); they cover local storage and private reading of this file only.",
+    "decisions": {
+      "LocalStorage": {
+        "assessment": "AllowedNonCommercial",
+        "reason": "The README makes the files freely available for non-commercial use, with attribution to VRI."
+      },
+      "PrivateReading": {
+        "assessment": "AllowedNonCommercial",
+        "reason": "Non-commercial private use with attribution to VRI; reading starts from the storage assessment (R-39)."
+      },
+      "PublicDisplay": {
+        "assessment": "AllowedNonCommercial",
+        "reason": "Non-commercial use with attribution to VRI. Whether a site with donations is non-commercial is not established; not authorized."
+      },
+      "Redistribution": {
+        "assessment": "AllowedNonCommercial",
+        "reason": "Non-commercial use with attribution to VRI; the README asks users to keep in sync with its corrections. Not authorized."
+      },
+      "LexicalIndexing": {
+        "assessment": "AllowedNonCommercial",
+        "reason": "Non-commercial use with attribution to VRI. Not authorized."
+      },
+      "Embeddings": {
+        "assessment": "Unknown",
+        "reason": "AI processing is not addressed by the README (OQ-42)."
+      },
+      "LlmInference": {
+        "assessment": "Unknown",
+        "reason": "AI processing is not addressed by the README (OQ-42)."
+      },
+      "ModelTraining": {
+        "assessment": "Unknown",
+        "reason": "AI processing is not addressed by the README (OQ-42)."
+      },
+      "CommercialUse": {
+        "assessment": "NotAllowed",
+        "reason": "The README makes the files available for non-commercial use only."
+      }
+    }
+  },
+  "authorizations": [
+    {
+      "use": "LocalStorage",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-107 (owner authorization OA-M08-B, Bridge run 20261116-002, task 002, 2026-11-17): local storage of the VRI Pali Dhammapada file romn/s0502m.mul.xml only. Not public display, redistribution, indexing, AI or commercial use; not other texts of the distributor. Time is when the task was claimed.",
+      "decidedAt": "2026-11-17T10:39:15Z"
+    },
+    {
+      "use": "PrivateReading",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-107 (owner authorization OA-M08-B, Bridge run 20261116-002, task 002, 2026-11-17): private reading of the VRI Pali Dhammapada file romn/s0502m.mul.xml only. Not public display, redistribution, indexing, AI or commercial use; not other texts of the distributor. Time is when the task was claimed.",
+      "decidedAt": "2026-11-17T10:39:15Z"
+    }
+  ],
+  "imports": [
+    {
+      "key": "vri-dhammapada-pali",
+      "adapterId": "vri-cst",
+      "adapterVersion": "1",
+      "bookCode": "kn2",
+      "sourceBookTitle": "Dhammapadapāḷi",
+      "workKey": "dhammapada",
+      "workTitles": [
+        {
+          "language": "pi-Latn",
+          "value": "Dhammapadapāḷi",
+          "origin": "SourceProvided"
+        },
+        {
+          "language": "en",
+          "value": "Dhammapada",
+          "origin": "Editorial"
+        },
+        {
+          "language": "uk",
+          "value": "Дхаммапада",
+          "origin": "Editorial"
+        },
+        {
+          "language": "ru",
+          "value": "Дхаммапада",
+          "origin": "Editorial"
+        }
+      ],
+      "publicationKey": "vri-dhammapada",
+      "publicationTitle": "Tipitaka.org XML (Vipassana Research Institute): Khuddakanikāye, Dhammapadapāḷi",
+      "translationBasisEvidence": "Not applicable: an original-language edition (publication kind CanonicalCollectionEdition); no translation basis is recorded.",
+      "textVersionKey": "vri-dhammapada",
+      "language": "pi-Latn",
+      "segmentKeyPrefix": "Dhp",
+      "scope": {
+        "status": "Authorized",
+        "reference": "D-107 (owner authorization OA-M08-B, Bridge run 20261116-002, task 002): the Dhammapada is imported from this file for local storage and private reading only. Profile established on 2026-11-17 from the file (SHA-256 17bd8e40…, 252,782 bytes, commit d9d377506b439797984479e637a1cda3e3b25c44) by an independent extraction (data/verification/20261116-002/task002/reference): 26 vaggas, 423 verses numbered 1–423 without a gap or a combined verse, 888 gāthā paragraphs, 187 notes and 232 page breaks inside the verses, 26 vagga closing lines. Language pi-Latn: Pali in VRI's romanized (romn) conversion. Outside the verses and not imported, recorded by the adapter: the homage line and the collection title before the book, and the closing section after vagga 26 (summary verses and the book's end line). The ninth vagga's n attribute (kn2_2) differs from its id (kn2_9); this is recorded, not repaired."
+      },
+      "expectedCoverage": {
+        "chapters": 26,
+        "verses": 423,
+        "paragraphs": 888,
+        "verseNumbers": 423
+      },
+      "publicationKind": "CanonicalCollectionEdition",
+      "verseNumbering": "Continuous"
+    }
+  ]
+}

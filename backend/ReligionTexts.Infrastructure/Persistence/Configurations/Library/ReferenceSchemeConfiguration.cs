@@ -113,7 +113,9 @@ internal sealed class SegmentLocatorConfiguration : IEntityTypeConfiguration<Seg
             .HasForeignKey(l => new { l.SegmentId, l.RevisionId })
             .HasPrincipalKey(s => new { s.Id, s.RevisionId })
             .OnDelete(DeleteBehavior.Restrict);
-        builder.HasIndex(l => new { l.SetId, l.SegmentId }).IsUnique();
+        // A segment may stand at several loci of one set (VerseNumber, M08: a passage the source numbers with several
+        // verses); a locus never has two segments of a set.
+        builder.HasIndex(l => new { l.SetId, l.SegmentId });
         builder.HasIndex(l => new { l.SetId, l.LocusPath }).IsUnique();
         builder.HasIndex(l => new { l.SetId, l.SortKey }).IsUnique();
     }
