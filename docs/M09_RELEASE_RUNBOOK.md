@@ -33,17 +33,33 @@ stay as they are. No `migrate`, `acquire`, `import`, `batch` or `record` command
 
 ## 2. Binding the commit to the image
 
-The accepted image was built from the uncommitted working tree. Before the release, the same `docker build -f
-backend/Dockerfile .` ran again on the working tree to be committed, under a temporary tag
-(`data/verification/20261124-002/task006/run/s0b-binding.txt`):
-- every step was a BuildKit cache hit, including each `COPY` of the sources (keyed on the content of the copied files)
-  and `dotnet publish`;
-- the image ID differed (the image configuration carries its creation time), so the `/app` files of both images were
-  compared: **294 of 294 files byte-equal**;
-- the temporary image was removed; the accepted image was not touched.
+The accepted image was built from the uncommitted working tree. Two checks bind it to what is committed (files in
+`data/verification/20261124-002/task006/run/`):
 
-So every input that reaches the image equals the committed tree. Since the end of task 005 only documentation changed
-(D-115 and the acceptance notes in ROADMAP and STATUS, then this release's documents).
+- **Before the release** (s0b, `s0b-binding.txt`): the same `docker build -f backend/Dockerfile .` ran again on the
+  working tree under a temporary tag.
+  - Every step was a BuildKit cache hit, including each `COPY` of the sources (keyed on the content of the copied
+    files) and `dotnet publish`.
+  - The image ID differed, because the image configuration carries its creation time. So the `/app` files of both
+    images were compared: **294 of 294 byte-equal**.
+- **After the push** (s4a and s4b, `s4-commit-binding.txt`, `s4b-commit-eol.txt`): the pushed commit
+  `9a8a8cb182e6eca810944bf0fc60d03b2226ed8a` was exported with `git archive` and built the same way.
+  - **Exported as stored (LF everywhere):** 3 of 294 `/app` files differ: `ReligionTexts.Infrastructure.dll`, its
+    `.pdb` and the static web assets endpoints manifest.
+  - **The cause is line endings.** 42 build-context files of the working tree differ from the commit by CR only.
+    Git checked them out with CRLF (`core.autocrlf=true`), and M09 did not change them: 28 EF migration sources, 12
+    `.resx` files and 2 `launchSettings.json`. The commit stores them with LF (`text=auto`).
+  - **Built from the commit with only those 42 files in their checked-out form (CRLF): 293 of 294 files are
+    byte-equal**, including every assembly. The endpoints manifest differs only in its 742 `Last-Modified` header
+    values (file times). Its routes, ETags and every other field are equal.
+- Inside the build context, only `frontend/README.md` changed after s0b, and it does not reach `/app`.
+- The temporary images were removed; the accepted image was not touched.
+
+So the released image is what this commit builds when it is checked out on this machine. A checkout with LF line endings
+(for example on Linux) builds a byte-different `ReligionTexts.Infrastructure.dll` and `.pdb`, because those 28
+migration sources then differ in line endings. Those migrations are already applied on live, and the release ran none.
+The commit message of `9a8a8cb` states the s0b result only ("byte-equal (294 files)" of the working tree); this section
+is the exact record.
 
 ## 3. Steps
 
@@ -106,8 +122,14 @@ UTC.
 
 No gate failed and `rollback.sh` was not run. After the release, live runs `religiontexts-api:local` =
 `religiontexts-api:m09-20261126` = `sha256:bd1c6013…2ada`. `religiontexts-api:rollback-m08-20261126` names M08 build 3,
-and `m08-20261122` and `rollback-m07def-20261122` are unchanged. The commit, the push and the remote check follow this
-record; their hash is in `data/verification/20261124-002/task006/report.md` (a commit cannot contain its own hash).
+and `m08-20261122` and `rollback-m07def-20261122` are unchanged.
+
+| Step | Time | Result |
+|---|---|---|
+| Commit | 18:06:56 | `9a8a8cb182e6eca810944bf0fc60d03b2226ed8a` on `3aec313`: 63 files (51 changed, 12 added), reviewed before staging: no `.env`, `data/`, `backups/`, database or corpus file, no secret value, `git diff --cached --check` clean |
+| Push | 18:07:06 | `git push origin main`, normal: `3aec313..9a8a8cb`; the remote `refs/heads/main` = `origin/main` = HEAD |
+| s4a, s4b. Commit binding | 18:07:51–18:14:09 | §2: from the commit with this checkout's line endings, 293 of 294 `/app` files byte-equal; the endpoints manifest differs only in `Last-Modified` dates |
+| s5. After the push | 18:15:19 | Live: M09 by ID, ready 200, `/health/live` and the home page 200; fingerprint, 14 migrations, store, tags, backup, M07 database unchanged; no `cli` or `migrate`; the other stacks 200; containers as after s3 (`run/s5-post-push1.txt`). The only open item was this record, completed in a follow-up documentation commit |
 
 **Limits of the checks.** The phone views are emulated in desktop Chrome; accessibility was checked with automated tools
 (axe); the timeline and parallels exist only as their unavailable states. These are the limits recorded in D-115.
@@ -116,4 +138,5 @@ record; their hash is in `data/verification/20261124-002/task006/report.md` (a c
 
 | Date, run | Change |
 |---|---|
-| 2026-11-26, 20261124-002 task 006 | Written and executed on live under D-116 (§6) |
+| 2026-11-26, 20261124-002 task 006 | Written and executed on live under D-116 (§6); committed in `9a8a8cb` |
+| 2026-11-26, 20261124-002 task 006 | §2 records the binding of the pushed commit (s4a, s4b) precisely; §6 records the commit, the push and the state after it. Documentation only |
