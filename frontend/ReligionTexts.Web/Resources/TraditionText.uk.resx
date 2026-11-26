@@ -12,6 +12,7 @@
   <data name="Editorial.ScopeBasis" xml:space="preserve"><value>Складено на основі затвердженого обсягу колекції проєкту.</value></data>
   <data name="Editorial.Reviewed" xml:space="preserve"><value>Редакційний текст, перевірено {0}</value></data>
   <data name="Editorial.Approval" xml:space="preserve"><value>Затвердження: {0}</value></data>
+  <data name="Editorial.Approval.Language" xml:space="preserve"><value>Записано мовою: {0}</value></data>
   <data name="Editorial.AiAssisted" xml:space="preserve"><value>Підготовлено за допомогою ШІ.</value></data>
   <data name="Editorial.Sources" xml:space="preserve"><value>Джерела</value></data>
   <data name="Editorial.Description.Failed" xml:space="preserve"><value>Не вдалося завантажити вступ.</value></data>

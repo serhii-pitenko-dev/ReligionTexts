@@ -2,6 +2,7 @@
 @implements IDisposable
 @inject ReaderApi Api
 @inject IStringLocalizer<LibraryText> T
+@inject Preferences Prefs
 
 <PageTitle>@T["Library.Title"] · ReligionTexts</PageTitle>
 
@@ -25,8 +26,11 @@ else
 {
     <section aria-labelledby="library-list">
         <MudText Typo="Typo.h2" id="library-list" Class="mud-sr-only">@T["Library.List"]</MudText>
+        @* ROADMAP M09 item 2: versions in the preferred language of texts first, then by language in the order of the interface
+           language selector, then the other languages; within a language in the API's order (by key). Every version stays
+           listed. The order is over the whole list, so it holds within each work too. *@
         <MudGrid Spacing="4">
-            @foreach (var version in _result.Value)
+            @foreach (var version in VersionSelection.OrderForPreference(_result.Value, Prefs.PreferredContentLanguage))
             {
                 <MudItem xs="12" md="6">
                     <TextVersionCard Version="version" />

@@ -3,6 +3,8 @@
 **Status:** v1.2 (scope updated in Prompt 02A; §12.5 localization note for D-101, 2026-10-25) · **Last updated:** 2026-10-25
 Related: [REQUIREMENTS](REQUIREMENTS.md) (UX, RDR, TL, TXH, TRA, L10N, CLP) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
+**M09 (2026-11-26):** accepted by the owner in the verified scope ([D-115](DECISIONS.md#d-115)) and released to the local stack ([D-116](DECISIONS.md#d-116)). The M09 notes below marked *as built … not yet accepted* keep the state at the time they were written; the behaviour they describe is what was accepted and released. This note approves nothing beyond D-115.
+
 This is the practical design specification for the Blazor + MudBlazor frontend. It defines principles, tokens, layouts and behavior. It contains **no component code**.
 
 **What is approved here:** only statements that cite an approved decision (D-xxx) or an approved requirement. Everything else is a **design proposal** that the M05 UI prototype must validate, whether or not it carries an explicit **[R]**. That covers layouts, wireframes, tokens beyond the approved palette, component names, sizes and wording examples (D-057).
@@ -283,13 +285,15 @@ Dark theme rules: elevation is shown with slightly lighter surfaces, not shadows
 
 The active item uses a Primary indicator bar together with a weight change, not color alone.
 
+**As built after the M09 UI review (owner request of 2026-11-26; Bridge run 20261124-002, task 005; not yet accepted):** from 1280 px there is no left panel. The same destinations (Home, the traditions of the catalogue, Collections, Library), in the same order and with the same current state, sit in the app bar right after the wordmark, as a named `<nav>` landmark: text links at least 44 px high, the current one bold with a 3 px Primary bar under it. Nothing is reserved beside the content. Below 1280 px the temporary drawer opened by the menu button is unchanged; only one of the two is ever displayed. The language, theme and Settings controls keep their place at the end of the app bar.
+
 **Breadcrumbs** on tradition, work and reader pages: Tradition › (Collection) › Work › Division (RDR-06).
 
 **Responsive behavior:**
 
 | Width | Navigation panel |
 |---|---|
-| ≥1280 px | Permanent drawer, 264–280 px. In the reader it collapses to a rail by default to give the text space [R]. |
+| ≥1280 px | Permanent drawer, 264–280 px. In the reader it collapses to a rail by default to give the text space [R]. **As built after the M09 UI review (2026-11-26, not yet accepted):** no drawer and no rail; the destinations are in the app bar (§7). |
 | 600–1279 px | Rail or temporary drawer |
 | <600 px | Temporary drawer opened from a menu button in the app bar |
 
@@ -444,7 +448,7 @@ The most important screen (RDR-01–RDR-25). Desktop layout:
 
 **Header:**
 - Breadcrumb, then the H1 with the localized title (and the original title in secondary style).
-- **Version selector** (RDR-07): grouped by language, with the preferred language first, then English, then the others. Original-language versions are marked *Original language*. Each option shows its kind, translator or editor, and year.
+- **Version selector** (RDR-07): grouped by language, with the preferred language first, then the other languages in the order of the interface language selector, then the others (owner decision of 2026-11-25, [ROADMAP M09](ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1)). Original-language versions are marked *Original language*. Each option shows its kind, translator or editor, and year.
 - `LanguageBadge`, *About this text* (provenance and license, RDR-16) and the font-size control (RDR-13).
 - **Fallback notice** (CLP-05), only when the shown version is not in the preferred content language (§20).
 
@@ -484,10 +488,26 @@ The most important screen (RDR-01–RDR-25). Desktop layout:
 - Shows the aligned original-language passage(s) with label *Original text · ⟨language⟩ · ⟨edition⟩*, RTL where needed and the script font stack.
 - **1:n alignments** show every aligned segment. Several original-language versions (for example a Greek critical edition and an ancient Coptic version, or a Pali edition and a Gāndhārī witness) are each labeled separately.
 - States: *not available*, *not aligned* (with an *Open original version* link), *earliest attested language* (CLP-09).
+- **As built in M09 stage 3 (Bridge run 20261124-002, task 004; not yet accepted):** a version of the catalogue kind *Edition* that the reference alignment matches is shown like a translation (§12.2): its title, language and kind, its source and licence, the full text of every mapped passage in its own `lang` and a `Link`. Today that is only the Dhammapada's VRI Pali edition. Where no edition is held (John), the section says so and invents none; where witnesses are held it adds that their transcriptions are readings of single manuscripts, not an edition. The *earliest attested language* state is not built.
 
 ### 12.2 Translations
-- Lists the aligned passage in the other versions. The preferred language comes first, then English, then the rest. Each entry shows `VersionLabel` and `LanguageBadge`, plus an action: *Read in this version*.
+- Lists the aligned passage in the other versions. The preferred language comes first, then the other languages in the order of the interface language selector, then the rest (owner decision of 2026-11-25, [ROADMAP M09](ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1)). Each entry shows `VersionLabel` and `LanguageBadge`, plus an action: *Read in this version*.
 - Shows the first ⟨n⟩ entries with a *Show all* link.
+- **As built in M09 stage 3 (the owner's Translations requirement of 2026-11-25; Bridge run 20261124-002, task 004; not yet accepted).** It replaces the *Read in this version* action; every entry is shown (this copy has at most two per work), so there is no *Show all*. Each entry has three visibly distinct parts:
+  - **Source:** the version title in its language with `LanguageBadge` and kind (bold, interface font), a line *Source: ⟨distributor⟩ · ⟨licence⟩*, and a *Source and licence* disclosure with the dataset, distributor, licence, the terms as published and the terms page (new tab, announced).
+  - **Verse:** for each passage the reference alignment maps to the selected one (all of them for 1:n), the reference and the full text exactly as stored, in the reading font at 0.875 of the reading size, with a start border, in the version's `lang` and `dir`.
+  - **Link:** a separate underlined link with a link icon and the visible text *Link*, at least 44 px high, to that exact verse in its version (`/read/{version}/{chapter}?page=…&passage=…`). Its accessible name adds the version and the reference, so repeated links differ.
+  - States per passage: loading, failed (with *Retry*), unreachable, not found; per version: no passage at this reference, not aligned. Versions of the kind *Edition* appear under *Original text* instead.
+
+- **As changed by the M09 UI review (owner request of 2026-11-26; Bridge run 20261124-002, task 005; not yet accepted):** directly under each verse is one actions row: the *Link*, then right after it the *Source and licence* button, which expands that translation's details (dataset, distributor, licence, terms as published, terms page) below the row; `aria-expanded` and `aria-controls` state what it controls, and its accessible name adds the version. The row wraps on narrow screens. For a 1:n mapping every passage has its own *Link*; the button follows the last one. A version without a passage at this reference shows *Read from the beginning* and the button in the same row. The source line under the title stays. *Original text* entries use the same row.
+
+### Explanations in Research (M09 UI review)
+
+**As built (owner request of 2026-11-26; Bridge run 20261124-002, task 005; not yet accepted).** Paragraphs that explain a section's method or how to read it are not in the section body. A link-styled button with a question (for example *How are verses matched?*, Russian *Как сопоставлены стихи?*) next to the section title opens them in a popover:
+- The button is beside the section's own disclosure button, never inside it, so using it never opens or closes the section. In a narrow panel or the phone sheet it moves under the title.
+- Hover with a mouse shows it, and the popover can be hovered; keyboard focus shows it; a click, a tap, Enter or Space pins it or closes it; Escape closes it and leaves focus on the button without closing the research sheet; a click or tap elsewhere or focus moving on closes it (WCAG 1.4.13). One at a time. `aria-expanded` and `aria-controls` on the button.
+- Short state and availability messages (for example *No parallel data is available for this passage yet*, the number of other translations, *This local copy has no original-language edition of this work*) stay visible in the section.
+- Contents: Parallels — "this describes only this copy"; Translations — the matching method, the reference scheme and "not a claim"; Textual witnesses — how to read a card, or what "none" means; Original text — what a shared reference means and that manuscript transcriptions are not an edition.
 
 ### 12.3 AI content container (applies everywhere)
 
@@ -545,6 +565,12 @@ The most important screen (RDR-01–RDR-25). Desktop layout:
 - Witnesses that do not cover the passage are hidden behind *Show witnesses not covering this passage*.
 - **Wording rules (TXH-03):** never "removed", "added", "original" or "corrupted". A scholarly hypothesis that uses such terms is quoted and attributed.
 - Actions: *Open transcription*, *Witness details*, *External archive* (outside link). States: *No witness data for this passage*.
+- **As built in M09 stage 4 (Bridge run 20261124-002, task 004; not yet accepted):**
+  - One compact card per witness of the work, in the API's order (no dating hypothesis of the witnesses is recorded, so no date sort): siglum, designation, every catalogue dating of the manuscript with its source as the source expresses it, and a note when the sources differ. These are dates of the manuscript, never of the work.
+  - The chip text is the full state name (for example *Present in surviving text*), with an explanation below for every state but *Present*. Icons: filled circle (present), circle with a bar (absent where text survives), partial circle (missing or damaged), dashed frame (not covered), question mark (insufficient evidence), a blocked sign (outside the imported scope).
+  - Every witness of the work is listed, including one with *Insufficient evidence* at the passage; the column set is the work's, so nothing is hidden behind a toggle.
+  - Actions: *Witness details* (a page, `/witnesses/{key}`, instead of the side sheet of §12.6) and *Transcription, chapter ⟨n⟩* (`/witnesses/{key}/{work}/{chapter}`, opening at the selected verse). Both keep the way back to the passage. No *External archive* action: the details page links the catalogue entries its citations name.
+  - The details page shows identity, the manuscript dates with citations and verification, the work's dating apart, holdings with shelfmarks as the sources give them (or *not recorded in this source*), and the transcription's source, licence, version anchor, SHA-256 and coverage. No physical locator (folio, page, line) is shown, because none is recorded.
 
 ### 12.8 Parallels (source-attested)
 - Lists parallels attested by a cited source (LIB-17, RDR-25). Examples: the Chinese Āgama parallels of a Pali discourse, Sanskrit or Gāndhārī witnesses, or parallel Gospel passages.
@@ -558,6 +584,17 @@ Every marking is preserved from the source markup (IMP-11) and has an accessible
 - **Supplied text** (editorial restoration): square brackets in a lighter weight, labeled *supplied by editor*. It is never shown as if the witness had it.
 - **Corrections in the manuscript:** marked with the corrector's siglum where the source records it.
 
+**As built for the CNTR transcriptions (M09 stage 4, Bridge run 20261124-002, task 004; not yet accepted).** The marks of the CNTR markup (its README and Technical Reference) are shown in the witness cards and the chapter transcription. The signs this site adds are secondary text and hidden from screen readers, which hear a label in the interface language instead:
+- **Damaged letters** (`%`, traces remain): dotted underline.
+- **Supplied by the editor** (`^` letters, `~` word, `+` apparent reading, `+~` apparent order): square brackets, italic in the secondary text colour; the label names the kind.
+- **Lacuna** (`&` line remnant, `*` verse remnant): `[…]` or `[⋯]`.
+- **Nomina sacra and numerals** (`=`, `$`): overline.
+- **Corrections:** `⸢x … | corr. … | a …⸣`, every hand's reading, an empty reading as `∅`.
+- **Breaks:** `‖` page, `¦` column, `/` line, with the units skipped where given.
+- **Verse coded absent** (`-`): `–`.
+
+A legend lists the marks, each with an example taken from the shown reading, never invented.
+
 ## 13. Future parallel reading (not in MVP)
 
 - Two to four columns of text versions side by side, aligned by work locus, with synchronized scrolling and selection. Each column has a version header. RTL columns are supported (RDR-19).
@@ -570,10 +607,10 @@ Desktop-first, usable on tablets and phones (D-036). Breakpoints follow MudBlazo
 
 | Screen | ≥1280 (lg+) | 960–1279 (md) | 600–959 (sm) | <600 (xs) |
 |---|---|---|---|---|
-| Shell | Nav drawer + content (+ right panel on home) | Nav rail | Temporary drawer | Temporary drawer, menu button |
+| Shell | Nav drawer + content (+ right panel on home). *As built after the M09 UI review (not yet accepted): navigation in the app bar, no drawer* | Nav rail. *As built: temporary drawer, menu button* | Temporary drawer | Temporary drawer, menu button |
 | Home | 3 columns | 2 columns; right panel below | Cards in 2 columns | Single column |
 | Tradition | Full timeline + list | Same, compact | Timeline zoomable; list toggle | List view default |
-| Reader | Two panels side by side (60/40) | Reading full width; research panel as toggleable right sheet | Same as md | Reading full width; a **bottom bar** *⟨ref⟩ · Research ▸* opens a full-height sheet with tabs (Original · Translations · Similar · AI) |
+| Reader | Two panels side by side (60/40). *As built after the M09 UI review (2026-11-26, not yet accepted): the page is at most 1600 px wide, with no minimum; the reading column keeps its measure (70 characters of the reading font) and Research, at least 340 px, takes the rest, so most extra width goes to Research* | Reading full width; research panel as toggleable right sheet | Same as md | Reading full width; a **bottom bar** *⟨ref⟩ · Research ▸* opens a full-height sheet with tabs (Original · Translations · Similar · AI) |
 
 - Touch targets at least 44 px. No hover-only affordances.
 - No horizontal page scrolling at 360 px (UX-10). Content must reflow at 320 CSS px (WCAG 1.4.10).
@@ -666,6 +703,7 @@ Localized UI resources, localized bibliographic metadata and religious text tran
   - If it *follows* the UI language, the new language becomes the preference for **newly opened works and for search ranking**.
   - **[R]** The work currently open keeps its displayed version, because the URL holds the version key, so the text never jumps unexpectedly. If the new language has a version of the current work, a subtle notice offers to switch.
 - **First visit:** browser language detection (L10N-06), with English as the fallback. The detected value is not stored as an explicit choice **[R]**.
+  - **As built and verified in M09 stage 5 (Bridge run 20261124-002, task 005; not yet accepted):** a saved explicit choice, then the first of the browser's languages whose primary subtag is en, uk or ru, then English. No IP address or location service is used (ROADMAP M09 item 1 leaves an IP hint as an unapproved proposal). The owner's language policy is not yet approved.
 - **Local storage keys [R]:** `rt.ui-culture`, `rt.content-language` (`follow` or a BCP 47 tag), `rt.theme` (`light` | `dark` | `system`), `rt.reader.font-size`, `rt.reader.sections`. Every read and write tolerates storage being unavailable.
 
 ## 19. Preferred content language settings
@@ -686,7 +724,7 @@ Preferred language of texts        [ Same as interface language (English) ▾ ]
   2. The UI languages.
   3. Every other language that has at least one publishable text version, such as Ancient Greek, Pali or Classical Chinese.
 
-  Language names are localized, for example `grc` → *Давньогрецька* in Ukrainian.
+  Language names are localized, for example `grc` → *Давньогрецька* in Ukrainian. As built in M09 stage 5, the corpus language `pi-Latn` reads *Pali, Latin script (pi-Latn)* (*Палі, латиниця*, *Пали, латиница*) instead of the bare tag.
 - **Effect:** applies immediately to newly opened works and to search ranking (SRCH-07). An established reading context is never altered (§18).
 - *Same as interface language* restores following the UI language (CLP-03).
 - Plain wording, with no jargon such as "content language" in the UI (CLP-10).

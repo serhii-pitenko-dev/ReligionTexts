@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Mark.Break.line.Skip" xml:space="preserve"><value>line break, lines skipped: {0}</value></data>
+  <data name="Mark.Break.line.SkipUnknown" xml:space="preserve"><value>line break, an unknown number of lines skipped</value></data>
+  <data name="Mark.Break.page.Skip" xml:space="preserve"><value>page break, pages skipped: {0}</value></data>
+  <data name="Mark.Break.page.SkipUnknown" xml:space="preserve"><value>page break, an unknown number of pages skipped</value></data>
+  <data name="Mark.Break.column.Skip" xml:space="preserve"><value>column break, columns skipped: {0}</value></data>
+  <data name="Mark.Break.column.SkipUnknown" xml:space="preserve"><value>column break, an unknown number of columns skipped</value></data>
+  <data name="Mark.Gap.Line" xml:space="preserve"><value>lacuna: the rest of the line is lost</value></data>
+  <data name="Mark.Gap.Verse" xml:space="preserve"><value>lacuna: the rest of the verse is lost</value></data>
+  <data name="Mark.Damaged.Start" xml:space="preserve"><value>damaged letters:</value></data>
+  <data name="Mark.Damaged.End" xml:space="preserve"><value>end of damaged letters</value></data>
+  <data name="Mark.Supplied.Letters.Start" xml:space="preserve"><value>missing letters supplied by the editor:</value></data>
+  <data name="Mark.Supplied.LettersApparent.Start" xml:space="preserve"><value>missing letters supplied by the editor, apparent reading (vid):</value></data>
+  <data name="Mark.Supplied.LettersAmbiguous.Start" xml:space="preserve"><value>missing letters supplied by the editor, ambiguous reading:</value></data>
+  <data name="Mark.Supplied.Word.Start" xml:space="preserve"><value>word supplied by the editor:</value></data>
+  <data name="Mark.Supplied.WordApparent.Start" xml:space="preserve"><value>word supplied by the editor, apparent reading (vid):</value></data>
+  <data name="Mark.Supplied.WordApparentOrder.Start" xml:space="preserve"><value>word supplied by the editor, apparent reading, order uncertain:</value></data>
+  <data name="Mark.Supplied.Other.Start" xml:space="preserve"><value>supplied by the editor:</value></data>
+  <data name="Mark.Supplied.End" xml:space="preserve"><value>end of supplied text</value></data>
+  <data name="Mark.NomenSacrum" xml:space="preserve"><value>(abbreviated as a nomen sacrum)</value></data>
+  <data name="Mark.Numeral" xml:space="preserve"><value>(number written as a letter)</value></data>
+  <data name="Mark.VerseAbsent" xml:space="preserve"><value>verse coded as absent</value></data>
+  <data name="Mark.VerseStatus" xml:space="preserve"><value>verse status code {0}</value></data>
+  <data name="Mark.AlternateVerse" xml:space="preserve"><value>alternative verse division {0}</value></data>
+  <data name="Mark.Unknown" xml:space="preserve"><value>marking {0}, not described on this page:</value></data>
+  <data name="Mark.Correction.Start" xml:space="preserve"><value>correction, the readings by hand:</value></data>
+  <data name="Mark.Correction.End" xml:space="preserve"><value>end of correction</value></data>
+  <data name="Mark.Correction.Empty" xml:space="preserve"><value>no text</value></data>
+  <data name="Hand.Corrected.Short" xml:space="preserve"><value>corr.</value></data>
+  <data name="Hand.Uncorrected" xml:space="preserve"><value>original scribe, before correction:</value></data>
+  <data name="Hand.Corrected" xml:space="preserve"><value>original scribe's correction:</value></data>
+  <data name="Hand.Second" xml:space="preserve"><value>second scribe's correction:</value></data>
+  <data name="Hand.Third" xml:space="preserve"><value>third scribe's correction:</value></data>
+  <data name="Hand.Other" xml:space="preserve"><value>hand {0}:</value></data>
+  <data name="Legend.Title" xml:space="preserve"><value>Marks in the readings</value></data>
+  <data name="Legend.SourceCode" xml:space="preserve"><value>Code in the source:</value></data>
+  <data name="Legend.Source" xml:space="preserve"><value>The meanings follow the key of the CNTR transcriptions (their README) and the CNTR Technical Reference, §1.2.1. Brackets, strokes and ∅ are signs added by this site, not letters of the manuscript; the transcriptions themselves use the codes shown.</value></data>
+  <data name="Legend.Damaged" xml:space="preserve"><value>Damaged letters</value></data>
+  <data name="Legend.Damaged.Help" xml:space="preserve"><value>Traces of the letters remain (like an underdot). Shown with a dotted underline.</value></data>
+  <data name="Legend.SuppliedLetters" xml:space="preserve"><value>Missing letters supplied by the editor</value></data>
+  <data name="Legend.SuppliedLetters.Help" xml:space="preserve"><value>The letters are lost; the transcription supplies them from the context (like square brackets). Shown in brackets and lighter type. They are not the manuscript's text.</value></data>
+  <data name="Legend.SuppliedWord" xml:space="preserve"><value>Word supplied by the editor</value></data>
+  <data name="Legend.SuppliedWord.Help" xml:space="preserve"><value>The whole word is lost and the transcription supplies it. Shown in brackets and lighter type.</value></data>
+  <data name="Legend.SuppliedApparent" xml:space="preserve"><value>Supplied, apparent reading (vid)</value></data>
+  <data name="Legend.SuppliedApparent.Help" xml:space="preserve"><value>Supplied where the space or the remaining letters make one reading highly probable (videtur, “apparently”).</value></data>
+  <data name="Legend.SuppliedApparentOrder" xml:space="preserve"><value>Supplied, apparent reading, order uncertain</value></data>
+  <data name="Legend.SuppliedApparentOrder.Help" xml:space="preserve"><value>Supplied as highly probable, but the word does not necessarily stand in the order shown.</value></data>
+  <data name="Legend.GapLine" xml:space="preserve"><value>Lacuna: the rest of the line is lost</value></data>
+  <data name="Legend.GapLine.Help" xml:space="preserve"><value>Part of the line is lost and its text is not supplied.</value></data>
+  <data name="Legend.GapVerse" xml:space="preserve"><value>Lacuna: the rest of the verse is lost</value></data>
+  <data name="Legend.GapVerse.Help" xml:space="preserve"><value>Text of unknown extent is lost and not supplied.</value></data>
+  <data name="Legend.NomenSacrum" xml:space="preserve"><value>Nomen sacrum</value></data>
+  <data name="Legend.NomenSacrum.Help" xml:space="preserve"><value>A word written in abbreviated form with a line over it, such as θσ for θεοσ. Shown with an overline.</value></data>
+  <data name="Legend.Numeral" xml:space="preserve"><value>Number</value></data>
+  <data name="Legend.Numeral.Help" xml:space="preserve"><value>A number written as a letter with a line over it. Shown with an overline.</value></data>
+  <data name="Legend.Correction" xml:space="preserve"><value>Correction</value></data>
+  <data name="Legend.Correction.Help" xml:space="preserve"><value>Every reading, in the order the transcription gives: x is the original scribe’s reading before correction, “corr.” the original scribe’s correction, a and b corrections by later scribes. ∅ means no text.</value></data>
+  <data name="Legend.Breaks" xml:space="preserve"><value>Page, column and line breaks</value></data>
+  <data name="Legend.Breaks.Help" xml:space="preserve"><value>The layout of the manuscript: ‖ page, ¦ column, / line. A number after the sign is how many pages, columns or lines are skipped; 0 means an unknown number.</value></data>
+  <data name="Legend.VerseAbsent" xml:space="preserve"><value>Verse absent</value></data>
+  <data name="Legend.VerseAbsent.Help" xml:space="preserve"><value>The transcription codes the whole verse as absent where the text around it survives. Shown as the status “Absent where corresponding text survives”.</value></data>
+  <data name="State.PresentInSurvivingText" xml:space="preserve"><value>Present in surviving text</value></data>
+  <data name="State.AbsentWhereCorrespondingTextSurvives" xml:space="preserve"><value>Absent where corresponding text survives</value></data>
+  <data name="State.AbsentWhereCorrespondingTextSurvives.Help" xml:space="preserve"><value>The transcription codes this verse as absent from the manuscript, where the text around it survives. This is what the manuscript shows, not a judgement about the original text.</value></data>
+  <data name="State.PhysicallyMissingOrDamaged" xml:space="preserve"><value>Physically missing or damaged</value></data>
+  <data name="State.PhysicallyMissingOrDamaged.Help" xml:space="preserve"><value>The manuscript is lost or damaged at this verse.</value></data>
+  <data name="State.OutsideManuscriptCoverage" xml:space="preserve"><value>Outside manuscript coverage</value></data>
+  <data name="State.OutsideManuscriptCoverage.Help" xml:space="preserve"><value>The manuscript does not cover this verse.</value></data>
+  <data name="State.InsufficientEvidence" xml:space="preserve"><value>Insufficient evidence</value></data>
+  <data name="State.InsufficientEvidence.Help" xml:space="preserve"><value>The transcription has no line for this verse. This copy cannot say whether the manuscript lacks the verse, is damaged here or does not cover it.</value></data>
+  <data name="State.OutsideImportedScope" xml:space="preserve"><value>Outside the imported passage</value></data>
+  <data name="State.OutsideImportedScope.Help" xml:space="preserve"><value>This verse is outside the passage imported from this witness’s transcription, so this copy has no evidence for it.</value></data>
+  <data name="Date.Year" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Date.Range" xml:space="preserve"><value>{0}–{1} {2}</value></data>
+  <data name="Date.RangeEras" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="Date.Circa" xml:space="preserve"><value>c. {0}</value></data>
+  <data name="Era.CE" xml:space="preserve"><value>CE</value></data>
+  <data name="Era.BCE" xml:space="preserve"><value>BCE</value></data>
+  <data name="Dates.Loading" xml:space="preserve"><value>Loading the dates…</value></data>
+  <data name="Dates.Failed" xml:space="preserve"><value>The dates could not be loaded.</value></data>
+  <data name="Dates.FailedAll" xml:space="preserve"><value>The dates of the manuscripts could not be loaded: the server returned an error.</value></data>
+  <data name="Dates.UnreachableAll" xml:space="preserve"><value>The dates of the manuscripts could not be loaded: the server could not be reached.</value></data>
+  <data name="Dates.NoRecord" xml:space="preserve"><value>No record of this witness was found.</value></data>
+  <data name="Dates.None" xml:space="preserve"><value>No date of production of this manuscript is recorded in this copy.</value></data>
+  <data name="Dates.Source" xml:space="preserve"><value>Source:</value></data>
+  <data name="Dates.Differ" xml:space="preserve"><value>The sources give different dates. All are shown; none is preferred.</value></data>
+  <data name="Card.Kind" xml:space="preserve"><value>Transcription of one manuscript</value></data>
+  <data name="Card.Date" xml:space="preserve"><value>Date of the manuscript (catalogue dating):</value></data>
+  <data name="Card.Verse" xml:space="preserve"><value>Verse {0}</value></data>
+  <data name="Card.NoEntry" xml:space="preserve"><value>The transcription has no entry for this verse in this copy.</value></data>
+  <data name="Card.Details" xml:space="preserve"><value>Witness details</value></data>
+  <data name="Card.Chapter" xml:space="preserve"><value>Transcription, chapter {0}</value></data>
+  <data name="Panel.Checking" xml:space="preserve"><value>Checking which manuscript witnesses this copy holds for this passage…</value></data>
+  <data name="Panel.NotLookedUp" xml:space="preserve"><value>This passage has no reference of the form book, chapter and verse, so no manuscript witness was looked up for it.</value></data>
+  <data name="Panel.Failed" xml:space="preserve"><value>The manuscript witnesses of this passage could not be checked: the server returned an error.</value></data>
+  <data name="Panel.Unreachable" xml:space="preserve"><value>The manuscript witnesses of this passage could not be checked: the server could not be reached.</value></data>
+  <data name="Panel.None" xml:space="preserve"><value>This local copy holds no transcription of a manuscript witness of this work.</value></data>
+  <data name="Panel.NoneNotAClaim" xml:space="preserve"><value>This describes only what this copy holds. It says nothing about the manuscripts of this work.</value></data>
+  <data name="Panel.Count.One" xml:space="preserve"><value>Manuscript witnesses of this work in this copy: {0}.</value></data>
+  <data name="Panel.Count.Other" xml:space="preserve"><value>Manuscript witnesses of this work in this copy: {0}.</value></data>
+  <data name="Panel.Status.Count.One" xml:space="preserve"><value>{0} witness</value></data>
+  <data name="Panel.Status.Count.Other" xml:space="preserve"><value>{0} witnesses</value></data>
+  <data name="Panel.Status.NotLookedUp" xml:space="preserve"><value>Not looked up</value></data>
+  <data name="Panel.NotAJudgement" xml:space="preserve"><value>Each card shows what one manuscript’s transcription has at this passage, with the status the transcription gives. It is not a judgement about the original text.</value></data>
+  <data name="Panel.ListLabel" xml:space="preserve"><value>Manuscript witnesses: {0}</value></data>
+  <data name="Panel.Attribution" xml:space="preserve"><value>Transcriptions:</value></data>
+  <data name="Panel.Licence" xml:space="preserve"><value>Licence:</value></data>
+  <data name="Panel.Terms" xml:space="preserve"><value>Terms of the transcriptions</value></data>
+  <data name="Page.NotFound" xml:space="preserve"><value>This local copy has no witness with this key.</value></data>
+  <data name="Page.ChapterTitle" xml:space="preserve"><value>{0}, chapter {1}</value></data>
+  <data name="Page.BackToPassage" xml:space="preserve"><value>Back to the passage</value></data>
+  <data name="Page.Breadcrumb" xml:space="preserve"><value>Witness {0}</value></data>
+  <data name="Page.ChapterBreadcrumb" xml:space="preserve"><value>Chapter {0}</value></data>
+  <data name="Page.Kicker.Details" xml:space="preserve"><value>Textual witness: details</value></data>
+  <data name="Page.Kicker.Transcription" xml:space="preserve"><value>Textual witness: transcription</value></data>
+  <data name="Page.ChapterHeading" xml:space="preserve"><value>{0}, chapter {1}</value></data>
+  <data name="Page.Identity" xml:space="preserve"><value>Identity</value></data>
+  <data name="Page.Siglum" xml:space="preserve"><value>Siglum</value></data>
+  <data name="Page.SiglumSystem" xml:space="preserve"><value>system:</value></data>
+  <data name="Page.Designation" xml:space="preserve"><value>Designation</value></data>
+  <data name="Page.IdentityBasis" xml:space="preserve"><value>Basis of the siglum and designation</value></data>
+  <data name="Page.IdentityBasis.Registration" xml:space="preserve"><value>As recorded when the witness was registered, and not updated since. Dates and holdings recorded later are shown below.</value></data>
+  <data name="Page.IdentityBasis.Other" xml:space="preserve"><value>As recorded with the witness.</value></data>
+  <data name="Page.Dates" xml:space="preserve"><value>Date of the manuscript</value></data>
+  <data name="Page.Dates.Intro" xml:space="preserve"><value>The catalogue dating of this surviving manuscript, as each source gives it, with the years it is recorded as. These are dates of the manuscript, not of the work.</value></data>
+  <data name="Page.Claim.Type" xml:space="preserve"><value>Kind of dating</value></data>
+  <data name="Page.Claim.Precision" xml:space="preserve"><value>Precision</value></data>
+  <data name="Page.Claim.Circa" xml:space="preserve"><value>approximate (circa)</value></data>
+  <data name="Page.Claim.Status" xml:space="preserve"><value>Assessment</value></data>
+  <data name="Page.Sources" xml:space="preserve"><value>Sources</value></data>
+  <data name="Page.Verification" xml:space="preserve"><value>Verification: level {0}, checked {1}</value></data>
+  <data name="Page.Link.Record" xml:space="preserve"><value>record</value></data>
+  <data name="Page.WorkDates" xml:space="preserve"><value>Dating of the work</value></data>
+  <data name="Page.WorkDates.None" xml:space="preserve"><value>No dating of the work “{0}” is recorded in this copy.</value></data>
+  <data name="Page.WorkDates.NoWork" xml:space="preserve"><value>Open this page from a passage of the reader to see the dating of its work.</value></data>
+  <data name="Page.WorkDates.Failed" xml:space="preserve"><value>The dating of the work could not be loaded.</value></data>
+  <data name="Page.WorkDates.Apart" xml:space="preserve"><value>A manuscript’s date is when that copy was produced. It is not the date of the work, and neither is derived from the other.</value></data>
+  <data name="Page.Holdings" xml:space="preserve"><value>Where the manuscript is held</value></data>
+  <data name="Page.Holdings.None" xml:space="preserve"><value>No holding of this manuscript is recorded in this copy.</value></data>
+  <data name="Page.Holdings.Intro" xml:space="preserve"><value>Each holding as its sources give it, in the recorded order. Parts of one manuscript can be held in several places.</value></data>
+  <data name="Page.Holding.Shelfmark" xml:space="preserve"><value>Shelfmark</value></data>
+  <data name="Page.Holding.Extent" xml:space="preserve"><value>Extent</value></data>
+  <data name="Page.Holding.Contents" xml:space="preserve"><value>Contents as described</value></data>
+  <data name="Page.NotRecorded" xml:space="preserve"><value>not recorded in this source</value></data>
+  <data name="Page.ExtantCoverage" xml:space="preserve"><value>Which passages of the work survive in this manuscript is not recorded in this copy.</value></data>
+  <data name="Page.Transcription" xml:space="preserve"><value>Transcription in this copy</value></data>
+  <data name="Page.Transcription.NoWork" xml:space="preserve"><value>Open this page from a passage of the reader to see the transcription of its work in this manuscript.</value></data>
+  <data name="Page.Transcription.None" xml:space="preserve"><value>This copy holds no transcription of “{0}” in this manuscript.</value></data>
+  <data name="Page.Transcription.Intro" xml:space="preserve"><value>The transcription of “{0}” in this manuscript as this copy holds it, with its source.</value></data>
+  <data name="Page.Source.Dataset" xml:space="preserve"><value>Dataset</value></data>
+  <data name="Page.Source.Distributor" xml:space="preserve"><value>Distributor</value></data>
+  <data name="Page.Source.Licence" xml:space="preserve"><value>Licence</value></data>
+  <data name="Page.Source.Anchor" xml:space="preserve"><value>Version of the source</value></data>
+  <data name="Page.Source.Terms" xml:space="preserve"><value>Terms</value></data>
+  <data name="Page.Source.File" xml:space="preserve"><value>Source file</value></data>
+  <data name="Page.Source.Sha" xml:space="preserve"><value>SHA-256 of the file</value></data>
+  <data name="Page.Source.FileCoverage" xml:space="preserve"><value>Lines in the source file</value></data>
+  <data name="Page.Source.Imported" xml:space="preserve"><value>Imported passage</value></data>
+  <data name="Page.Source.Layer" xml:space="preserve"><value>Text shown</value></data>
+  <data name="Page.Source.Layer.FirstHand" xml:space="preserve"><value>The first hand’s reading; a correction shows the readings of every hand.</value></data>
+  <data name="Page.Source.Extant" xml:space="preserve"><value>Extant coverage of the manuscript</value></data>
+  <data name="Page.Chapters" xml:space="preserve"><value>Transcription of “{0}” by chapter</value></data>
+  <data name="Page.Chapter.NotFound" xml:space="preserve"><value>This work has no chapter {0} in this copy.</value></data>
+  <data name="Page.Chapter.Intro" xml:space="preserve"><value>Every verse of this chapter as this manuscript’s transcription has it, with its status. Nothing is filled in where the manuscript gives no text. Folio, page and line numbers are not recorded in this copy.</value></data>
+  <data name="Page.Chapter.Selected" xml:space="preserve"><value>selected verse</value></data>
+  <data name="Page.Chapter.Nav.Top" xml:space="preserve"><value>Chapters, top of the page</value></data>
+  <data name="Page.Chapter.Nav.Bottom" xml:space="preserve"><value>Chapters, end of the page</value></data>
+  <data name="Page.Chapter.Previous" xml:space="preserve"><value>Previous: chapter {0}</value></data>
+  <data name="Page.Chapter.Next" xml:space="preserve"><value>Next: chapter {0}</value></data>
+  <data name="Value.ClaimType.Catalogue" xml:space="preserve"><value>catalogue dating</value></data>
+  <data name="Value.Basis.CatalogueStatement" xml:space="preserve"><value>as the catalogue states it</value></data>
+  <data name="Value.Precision.Century" xml:space="preserve"><value>century</value></data>
+  <data name="Value.Precision.Decade" xml:space="preserve"><value>decade</value></data>
+  <data name="Value.Precision.Year" xml:space="preserve"><value>year</value></data>
+  <data name="Value.Status.Unassessed" xml:space="preserve"><value>not assessed by this project</value></data>
+  <data name="Value.Extent.Whole" xml:space="preserve"><value>the whole manuscript</value></data>
+  <data name="Value.Extent.Part" xml:space="preserve"><value>a part of the manuscript</value></data>
+  <data name="Value.Extent.Fragment" xml:space="preserve"><value>a fragment</value></data>
+</root>

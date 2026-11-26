@@ -1,0 +1,84 @@
+@* One manuscript witness at the selected passage (ROADMAP M09 stage 4, RDR-23, TXH-01–TXH-03, UI_UX_GUIDELINES §12.7):
+   its siglum and designation, the production dates the catalogues record for the manuscript (each with its source; all of
+   them when they differ, none preferred), and per locus the attestation status the API gives, with the reading as the
+   transcription marks it. The dates are those of this manuscript, never of the work. Links open the witness details and
+   the transcription of the chapter at this locus. Nothing is inferred: no status, date, holding or locator of its own. *@
+@inject IStringLocalizer<WitnessText> T
+@inject IStringLocalizer<SharedText> S
+
+<li class="rt-wx-card" data-witness="@Column.WitnessKey">
+    <h4 class="rt-wx-card-title">
+        <span class="rt-wx-siglum" translate="no">@Column.Siglum</span>
+        <span class="rt-wx-designation" lang="en">@Column.Designation</span>
+    </h4>
+    <p class="rt-meta rt-wx-kind">@T["Card.Kind"] <LanguageBadge Tag="@Column.Language" /></p>
+    <div class="rt-wx-field" data-field="dates">
+        <span class="rt-wx-label">@T["Card.Date"]</span>
+        <WitnessDates Record="Record" Outcome="RecordsOutcome" />
+    </div>
+    @foreach (var (locus, cell) in Cells)
+    {
+        <div class="rt-wx-locus" data-locus="@locus" data-state="@(cell?.State ?? "none")">
+            @if (ShowLoci)
+            {
+                <span class="rt-wx-label">@T["Card.Verse", WitnessFormat.Verse(locus) ?? locus]</span>
+            }
+            @if (cell is null)
+            {
+                <p class="rt-meta">@T["Card.NoEntry"]</p>
+            }
+            else
+            {
+                <span class="rt-wx-chip" data-chip="@cell.State">
+                    <MudIcon Icon="@WitnessFormat.StateIcon(cell.State)" Size="Size.Small" aria-hidden="true" />
+                    <span>@WitnessFormat.StateName(T, cell.State)</span>
+                </span>
+                @if (WitnessFormat.StateHelp(T, cell.State) is { Length: > 0 } help)
+                {
+                    <p class="rt-meta rt-wx-state-help">@help</p>
+                }
+                @if (HasReading(cell))
+                {
+                    <p class="rt-wx-text" lang="@Column.Language" data-reading>
+                        <WitnessReading Nodes="cell.Markup" Text="@cell.Text" />
+                    </p>
+                }
+            }
+        </div>
+    }
+    <div class="rt-wx-actions">
+        <a class="rt-link" href="@WitnessFormat.DetailsHref(Column.WitnessKey, WorkKey, Cells.FirstOrDefault().Locus, Back)"
+           data-link="details">@T["Card.Details"]<span class="rt-visually-hidden">: @Column.Siglum</span></a>
+        @if (Cells.Count > 0 && WitnessFormat.Chapter(Cells[0].Locus) is { } chapter)
+        {
+            <a class="rt-link" href="@WitnessFormat.ChapterHref(Column.WitnessKey, WorkKey, chapter, Cells[0].Locus, Back)"
+               data-link="chapter">@T["Card.Chapter", chapter]<span class="rt-visually-hidden">: @Column.Siglum</span></a>
+        }
+    </div>
+</li>
+
+@code {
+    [Parameter, EditorRequired] public WitnessColumnDto Column { get; set; } = default!;
+
+    /// <summary>The selected passage's loci with this witness's cell at each (null when the answer has none).</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<(string Locus, WitnessCellDto? Cell)> Cells { get; set; } = [];
+
+    /// <summary>The witness's record with its date claims, when the records were loaded.</summary>
+    [Parameter] public WitnessRecordDto? Record { get; set; }
+
+    /// <summary>The outcome of the records request, or null while it runs.</summary>
+    [Parameter] public ApiOutcome? RecordsOutcome { get; set; }
+
+    [Parameter, EditorRequired] public string WorkKey { get; set; } = "";
+
+    /// <summary>The reader address to return to from the witness pages.</summary>
+    [Parameter] public string? Back { get; set; }
+
+    /// <summary>The passage covers several loci, so each is labelled.</summary>
+    [Parameter] public bool ShowLoci { get; set; }
+
+    // A reading is shown when the transcription has text here: an absent verse's markup holds only its "-" code, which the
+    // status already states.
+    private static bool HasReading(WitnessCellDto cell) =>
+        !string.IsNullOrEmpty(cell.Text) || cell.Markup?.Any(n => n.Type != "verse-status") == true;
+}

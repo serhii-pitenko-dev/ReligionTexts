@@ -86,7 +86,7 @@ internal sealed partial class GetWitnessPassageHandler(IAppDbContext db) : IRequ
             s.rights.Licence, s.rights.TermsUrl, s.file.SourceUrl, s.file.Sha256,
             coverages.GetValueOrDefault((s.revision.Id, CoverageKind.SourceFile))?.Summary ?? "Not recorded.",
             coverages.GetValueOrDefault((s.revision.Id, CoverageKind.Imported))?.Summary ?? "Not recorded.",
-            "NotRecorded", !held.Contains(s.witness.Id), !dated.Contains(s.witness.Id))).ToList();
+            "NotRecorded", !held.Contains(s.witness.Id), !dated.Contains(s.witness.Id), s.textVersion.Language.Value)).ToList();
 
         var byLocus = attestations.GroupBy(a => (a.SortKey, a.Locus)).OrderBy(g => g.Key.SortKey).ToList();
         var rows = new List<WitnessPassageRowDto>(byLocus.Count);

@@ -12,6 +12,7 @@
   <data name="Editorial.ScopeBasis" xml:space="preserve"><value>Составлено на основе утверждённого объёма коллекции проекта.</value></data>
   <data name="Editorial.Reviewed" xml:space="preserve"><value>Редакционный текст, проверен {0}</value></data>
   <data name="Editorial.Approval" xml:space="preserve"><value>Утверждение: {0}</value></data>
+  <data name="Editorial.Approval.Language" xml:space="preserve"><value>Записано на языке: {0}</value></data>
   <data name="Editorial.AiAssisted" xml:space="preserve"><value>Подготовлено с помощью ИИ.</value></data>
   <data name="Editorial.Sources" xml:space="preserve"><value>Источники</value></data>
   <data name="Editorial.Description.Failed" xml:space="preserve"><value>Не удалось загрузить вступление.</value></data>

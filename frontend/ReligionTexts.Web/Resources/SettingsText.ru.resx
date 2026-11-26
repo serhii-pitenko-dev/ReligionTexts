@@ -32,13 +32,4 @@
   <data name="Settings.ReadingSize.Default" xml:space="preserve"><value>{0} (по умолчанию)</value></data>
   <data name="Settings.ReadingSize.Help" xml:space="preserve"><value>Меняет размер текста, который вы читаете, а не меню и кнопок. Та же настройка есть на странице чтения. Размеры указаны для стандартного размера текста браузера; больший размер текста или масштаб в браузере увеличивает и их.</value></data>
   <data name="Settings.ReadingSize.Sample" xml:space="preserve"><value>Так выглядит текст для чтения в этом размере.</value></data>
-  <data name="Settings.Demonstrations" xml:space="preserve"><value>Демонстрации</value></data>
-  <data name="Settings.Demonstrations.Intro" xml:space="preserve"><value>Отдельные примеры того, как интерфейс показывает материал, которого нет в этой копии. Каждый использует подлинный материал с указанным источником, помечен как демонстрационные данные и не входит в коллекцию.</value></data>
-  <data name="Settings.Demonstrations.Fragmentary" xml:space="preserve"><value>Фрагментарная транскрипция: греческое письмо на папирусе</value></data>
-  <data name="Settings.Demonstrations.Coptic" xml:space="preserve"><value>Коптское письмо: документальный папирус</value></data>
-  <data name="Settings.Demonstrations.ClassicalChinese" xml:space="preserve"><value>Классический китайский традиционными иероглифами: страница транскрипции из Викитеки</value></data>
-  <data name="Settings.Demonstrations.Hebrew" xml:space="preserve"><value>Иврит с огласовкой, справа налево: короткое стихотворение из Проекта Бен-Иегуда</value></data>
-  <data name="Settings.Demonstrations.GospelParallel" xml:space="preserve"><value>Параллели: два евангельских рассказа об одном эпизоде, объединённые изданной гармонией</value></data>
-  <data name="Settings.Demonstrations.Witnesses" xml:space="preserve"><value>Свидетели текста: что засвидетельствует один греческий папирус, строка за строкой, рядом с его транскрипцией</value></data>
-  <data name="Settings.Demonstrations.Timeline" xml:space="preserve"><value>Хронология: один папирус по датировке, которую фиксирует папирологический каталог</value></data>
 </root>

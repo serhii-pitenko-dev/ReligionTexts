@@ -19,7 +19,13 @@ public enum ThemePreference
 /// </summary>
 public sealed class Preferences(IJSRuntime js, NavigationManager navigation)
 {
-    /// <summary>The supported UI cultures in selector order (D-012).</summary>
+    /// <summary>
+    /// The supported UI cultures in selector order (D-012): the one ordered list of languages. The interface language
+    /// selectors (app bar, settings) list it in this order, and the order of text versions follows it
+    /// (<see cref="VersionSelection.OrderForPreference"/>, ROADMAP M09 item 2, owner decision of 2026-11-25), so reordering
+    /// it here reorders both. <c>wwwroot/js/preferences.js</c> keeps the same tags only as the set of supported values,
+    /// for before the app starts; its order has no effect.
+    /// </summary>
     public static readonly IReadOnlyList<string> Cultures = ["en", "uk", "ru"];
 
     /// <summary>The reading text sizes in px at the browser's default text size, smallest first (RDR-13, UI_UX_GUIDELINES §4).</summary>

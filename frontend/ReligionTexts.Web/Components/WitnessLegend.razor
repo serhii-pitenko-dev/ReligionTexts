@@ -1,0 +1,85 @@
+@* The legend of the marks in witness readings (ROADMAP M09 stage 4, RDR-24, UI_UX_GUIDELINES §12.9): each kind of marking
+   with how this site shows it, its name and what the source's code means, after the CNTR's own definitions (README of the
+   transcriptions and Technical Reference §1.2.1, kept with run 20261120-001's evidence). An example is the first one in
+   the readings shown (Sample); a kind with no text, or none in them, shows its sign only: no example text is made up. *@
+@inject IStringLocalizer<WitnessText> T
+
+<dl class="rt-wx-legend">
+    @foreach (var item in Items)
+    {
+        <div class="rt-wx-legend-item" data-legend="@item.Key">
+            <dt>
+                <span class="rt-wx-legend-example rt-wx-text" lang="@Language" aria-hidden="true">
+                    @if (item.Example is { } example)
+                    {
+                        <WitnessReading Nodes="[example]" />
+                    }
+                    else
+                    {
+                        <span class="@item.Css"><span class="rt-wx-sign">@item.Sign</span></span>
+                    }
+                </span>
+                <span>@T[$"Legend.{item.Key}"]</span>
+            </dt>
+            <dd>
+                @T[$"Legend.{item.Key}.Help"]
+                <span class="rt-meta">@T["Legend.SourceCode"] <code translate="no">@item.Code</code></span>
+            </dd>
+        </div>
+    }
+</dl>
+<p class="rt-meta rt-wx-legend-source">@T["Legend.Source"]</p>
+
+@code {
+    /// <summary>The nodes of the readings shown with this legend, for its examples.</summary>
+    [Parameter] public IEnumerable<WitnessMarkupNodeDto> Sample { get; set; } = [];
+
+    /// <summary>The language of the transcriptions, for the examples.</summary>
+    [Parameter] public string Language { get; set; } = "";
+
+    private sealed record Item(string Key, string Code, string Css, string Sign, WitnessMarkupNodeDto? Example);
+
+    private IReadOnlyList<Item> Items
+    {
+        get
+        {
+            var all = Flatten(Sample).ToList();
+            WitnessMarkupNodeDto? First(Func<WitnessMarkupNodeDto, bool> match) => all.FirstOrDefault(match);
+            return
+            [
+                new("Damaged", "%", "rt-wx-damaged", "", First(n => n.Type == "damaged")),
+                new("SuppliedLetters", "^", "rt-wx-supplied", "[ ]", First(n => n is { Type: "supplied", Code: "^" })),
+                new("SuppliedWord", "~", "rt-wx-supplied", "[ ]", First(n => n is { Type: "supplied", Code: "~" })),
+                new("SuppliedApparent", "+", "rt-wx-supplied", "[ ]", First(n => n is { Type: "supplied", Code: "+" })),
+                new("SuppliedApparentOrder", "+~", "rt-wx-supplied", "[ ]", First(n => n is { Type: "supplied", Code: "+~" })),
+                new("GapLine", "&", "rt-wx-gap", "[…]", null),
+                new("GapVerse", "*", "rt-wx-gap", "[⋯]", null),
+                new("NomenSacrum", "=", "rt-wx-abbr", "", First(n => n is { Type: "abbreviation", Code: "=" })),
+                new("Numeral", "$", "rt-wx-abbr", "", First(n => n is { Type: "abbreviation", Code: "$" })),
+                new("Correction", "x{ } { } a{ }", "rt-wx-correction", "⸢ | ⸣", First(n => n.Type == "correction")),
+                new("Breaks", "\\ | /", "rt-wx-break", "‖ ¦ /", null),
+                new("VerseAbsent", "-", "rt-wx-verse-status", "–", null),
+            ];
+        }
+    }
+
+    private static IEnumerable<WitnessMarkupNodeDto> Flatten(IEnumerable<WitnessMarkupNodeDto> nodes)
+    {
+        foreach (var node in nodes)
+        {
+            yield return node;
+            foreach (var child in Flatten(node.Nodes ?? []))
+            {
+                yield return child;
+            }
+
+            foreach (var reading in node.Readings ?? [])
+            {
+                foreach (var child in Flatten(reading.Nodes))
+                {
+                    yield return child;
+                }
+            }
+        }
+    }
+}

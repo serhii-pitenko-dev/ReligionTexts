@@ -7,6 +7,7 @@
   <data name="Language.en" xml:space="preserve"><value>Англійська</value></data>
   <data name="Language.uk" xml:space="preserve"><value>Українська</value></data>
   <data name="Language.ru" xml:space="preserve"><value>Російська</value></data>
+  <data name="Language.pi-Latn" xml:space="preserve"><value>Палі, латиниця</value></data>
   <data name="Language.Badge" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="TitleLanguage" xml:space="preserve"><value>Назва мовою: {0}</value></data>
   <data name="TitleOrigin.Editorial" xml:space="preserve"><value>Редакційна назва, не з джерела</value></data>

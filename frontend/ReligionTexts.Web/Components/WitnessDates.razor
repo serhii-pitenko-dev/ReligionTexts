@@ -1,0 +1,56 @@
+@* The production dates recorded for a manuscript witness, compact (ROADMAP M09 stage 4, OD-11): each claim as its source
+   expresses it, with its years and the work it is cited from. When the claims differ, all are listed and the difference is
+   stated; none is preferred and no date is narrowed or combined. "None recorded" is told apart from "could not be
+   loaded". These are dates of the manuscript, never of the work. *@
+@inject IStringLocalizer<WitnessText> T
+
+@if (Outcome is null)
+{
+    <span class="rt-meta">@T["Dates.Loading"]</span>
+}
+else if (Outcome != ApiOutcome.Ok)
+{
+    <span class="rt-meta">@T["Dates.Failed"]</span>
+}
+else if (Record is null)
+{
+    <span class="rt-meta">@T["Dates.NoRecord"]</span>
+}
+else if (Record.DateClaims.Count == 0)
+{
+    <span>@T["Dates.None"]</span>
+}
+else
+{
+    <ul class="rt-wx-dates">
+        @foreach (var claim in Record.DateClaims)
+        {
+            var citation = claim.Citations.FirstOrDefault();
+            <li data-claim="@claim.Key">
+                <q class="rt-wx-date-expr" lang="@WitnessFormat.ExpressionLanguage(claim)">@claim.Date.SourceExpression</q>
+                @if (WitnessFormat.Years(T, claim.Date) is { Length: > 0 } years)
+                {
+                    <span>@(" ")(@years)</span>
+                }
+                @if (citation is not null)
+                {
+                    <span class="rt-meta">@(" ")@T["Dates.Source"] <cite lang="@citation.Reference.TitleLanguage">@citation.Reference.Title</cite></span>
+                }
+            </li>
+        }
+    </ul>
+    @if (WitnessFormat.DatesDiffer(Record.DateClaims))
+    {
+        <p class="rt-wx-differ" data-dates-differ>
+            <MudIcon Icon="@Icons.Material.Outlined.CompareArrows" Size="Size.Small" aria-hidden="true" />
+            <span>@T["Dates.Differ"]</span>
+        </p>
+    }
+}
+
+@code {
+    [Parameter] public WitnessRecordDto? Record { get; set; }
+
+    /// <summary>The outcome of the records request, or null while it runs.</summary>
+    [Parameter] public ApiOutcome? Outcome { get; set; }
+}

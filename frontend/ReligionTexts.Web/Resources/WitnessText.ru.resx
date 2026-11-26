@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Mark.Break.line.Skip" xml:space="preserve"><value>разрыв строки, пропущено строк: {0}</value></data>
+  <data name="Mark.Break.line.SkipUnknown" xml:space="preserve"><value>разрыв строки, пропущено неизвестное число строк</value></data>
+  <data name="Mark.Break.page.Skip" xml:space="preserve"><value>разрыв страницы, пропущено страниц: {0}</value></data>
+  <data name="Mark.Break.page.SkipUnknown" xml:space="preserve"><value>разрыв страницы, пропущено неизвестное число страниц</value></data>
+  <data name="Mark.Break.column.Skip" xml:space="preserve"><value>разрыв колонки, пропущено колонок: {0}</value></data>
+  <data name="Mark.Break.column.SkipUnknown" xml:space="preserve"><value>разрыв колонки, пропущено неизвестное число колонок</value></data>
+  <data name="Mark.Gap.Line" xml:space="preserve"><value>лакуна: остаток строки утрачен</value></data>
+  <data name="Mark.Gap.Verse" xml:space="preserve"><value>лакуна: остаток стиха утрачен</value></data>
+  <data name="Mark.Damaged.Start" xml:space="preserve"><value>повреждённые буквы:</value></data>
+  <data name="Mark.Damaged.End" xml:space="preserve"><value>конец повреждённых букв</value></data>
+  <data name="Mark.Supplied.Letters.Start" xml:space="preserve"><value>утраченные буквы, восполненные издателем:</value></data>
+  <data name="Mark.Supplied.LettersApparent.Start" xml:space="preserve"><value>утраченные буквы, восполненные издателем, вероятное прочтение (vid):</value></data>
+  <data name="Mark.Supplied.LettersAmbiguous.Start" xml:space="preserve"><value>утраченные буквы, восполненные издателем, неоднозначное прочтение:</value></data>
+  <data name="Mark.Supplied.Word.Start" xml:space="preserve"><value>слово, восполненное издателем:</value></data>
+  <data name="Mark.Supplied.WordApparent.Start" xml:space="preserve"><value>слово, восполненное издателем, вероятное прочтение (vid):</value></data>
+  <data name="Mark.Supplied.WordApparentOrder.Start" xml:space="preserve"><value>слово, восполненное издателем, вероятное прочтение, порядок не установлен:</value></data>
+  <data name="Mark.Supplied.Other.Start" xml:space="preserve"><value>восполнено издателем:</value></data>
+  <data name="Mark.Supplied.End" xml:space="preserve"><value>конец восполненного текста</value></data>
+  <data name="Mark.NomenSacrum" xml:space="preserve"><value>(сокращение nomen sacrum)</value></data>
+  <data name="Mark.Numeral" xml:space="preserve"><value>(число, записанное буквой)</value></data>
+  <data name="Mark.VerseAbsent" xml:space="preserve"><value>стих обозначен как отсутствующий</value></data>
+  <data name="Mark.VerseStatus" xml:space="preserve"><value>код состояния стиха {0}</value></data>
+  <data name="Mark.AlternateVerse" xml:space="preserve"><value>иное деление на стихи: {0}</value></data>
+  <data name="Mark.Unknown" xml:space="preserve"><value>пометка {0}, не описанная на этой странице:</value></data>
+  <data name="Mark.Correction.Start" xml:space="preserve"><value>исправление, прочтения по почеркам:</value></data>
+  <data name="Mark.Correction.End" xml:space="preserve"><value>конец исправления</value></data>
+  <data name="Mark.Correction.Empty" xml:space="preserve"><value>без текста</value></data>
+  <data name="Hand.Corrected.Short" xml:space="preserve"><value>испр.</value></data>
+  <data name="Hand.Uncorrected" xml:space="preserve"><value>первоначальный писец, до исправления:</value></data>
+  <data name="Hand.Corrected" xml:space="preserve"><value>исправление первоначального писца:</value></data>
+  <data name="Hand.Second" xml:space="preserve"><value>исправление второго писца:</value></data>
+  <data name="Hand.Third" xml:space="preserve"><value>исправление третьего писца:</value></data>
+  <data name="Hand.Other" xml:space="preserve"><value>почерк {0}:</value></data>
+  <data name="Legend.Title" xml:space="preserve"><value>Пометки в прочтениях</value></data>
+  <data name="Legend.SourceCode" xml:space="preserve"><value>Код в источнике:</value></data>
+  <data name="Legend.Source" xml:space="preserve"><value>Значения приведены по ключу транскрипций CNTR (их README) и по CNTR Technical Reference, §1.2.1. Скобки, черты и ∅ — знаки, добавленные этим сайтом, а не буквы рукописи; сами транскрипции используют приведённые коды.</value></data>
+  <data name="Legend.Damaged" xml:space="preserve"><value>Повреждённые буквы</value></data>
+  <data name="Legend.Damaged.Help" xml:space="preserve"><value>От букв сохранились следы (как точка под буквой). Показано пунктирным подчёркиванием.</value></data>
+  <data name="Legend.SuppliedLetters" xml:space="preserve"><value>Утраченные буквы, восполненные издателем</value></data>
+  <data name="Legend.SuppliedLetters.Help" xml:space="preserve"><value>Буквы утрачены; транскрипция восполняет их по контексту (как квадратные скобки). Показано в скобках и более светлым шрифтом. Это не текст рукописи.</value></data>
+  <data name="Legend.SuppliedWord" xml:space="preserve"><value>Слово, восполненное издателем</value></data>
+  <data name="Legend.SuppliedWord.Help" xml:space="preserve"><value>Всё слово утрачено, и транскрипция его восполняет. Показано в скобках и более светлым шрифтом.</value></data>
+  <data name="Legend.SuppliedApparent" xml:space="preserve"><value>Восполнено, вероятное прочтение (vid)</value></data>
+  <data name="Legend.SuppliedApparent.Help" xml:space="preserve"><value>Восполнено там, где место или остатки букв делают одно прочтение весьма вероятным (videtur, «по-видимому»).</value></data>
+  <data name="Legend.SuppliedApparentOrder" xml:space="preserve"><value>Восполнено, вероятное прочтение, порядок не установлен</value></data>
+  <data name="Legend.SuppliedApparentOrder.Help" xml:space="preserve"><value>Восполнено как весьма вероятное, но слово не обязательно стоит в показанном порядке.</value></data>
+  <data name="Legend.GapLine" xml:space="preserve"><value>Лакуна: остаток строки утрачен</value></data>
+  <data name="Legend.GapLine.Help" xml:space="preserve"><value>Часть строки утрачена, и её текст не восполнен.</value></data>
+  <data name="Legend.GapVerse" xml:space="preserve"><value>Лакуна: остаток стиха утрачен</value></data>
+  <data name="Legend.GapVerse.Help" xml:space="preserve"><value>Утрачен текст неизвестного объёма, и он не восполнен.</value></data>
+  <data name="Legend.NomenSacrum" xml:space="preserve"><value>Nomen sacrum</value></data>
+  <data name="Legend.NomenSacrum.Help" xml:space="preserve"><value>Слово, записанное сокращённо с чертой над ним, например θσ вместо θεοσ. Показано с чертой сверху.</value></data>
+  <data name="Legend.Numeral" xml:space="preserve"><value>Число</value></data>
+  <data name="Legend.Numeral.Help" xml:space="preserve"><value>Число, записанное буквой с чертой над ней. Показано с чертой сверху.</value></data>
+  <data name="Legend.Correction" xml:space="preserve"><value>Исправление</value></data>
+  <data name="Legend.Correction.Help" xml:space="preserve"><value>Все прочтения в порядке транскрипции: x — прочтение первоначального писца до исправления, «испр.» — исправление первоначального писца, a и b — исправления более поздних писцов. ∅ означает отсутствие текста.</value></data>
+  <data name="Legend.Breaks" xml:space="preserve"><value>Разрывы страницы, колонки и строки</value></data>
+  <data name="Legend.Breaks.Help" xml:space="preserve"><value>Разметка рукописи: ‖ страница, ¦ колонка, / строка. Число после знака — сколько страниц, колонок или строк пропущено; 0 означает неизвестное количество.</value></data>
+  <data name="Legend.VerseAbsent" xml:space="preserve"><value>Стих отсутствует</value></data>
+  <data name="Legend.VerseAbsent.Help" xml:space="preserve"><value>Транскрипция обозначает весь стих как отсутствующий там, где текст вокруг сохранился. Показано как статус «Отсутствует (соответствующий текст сохранился)».</value></data>
+  <data name="State.PresentInSurvivingText" xml:space="preserve"><value>Присутствует в сохранившемся тексте</value></data>
+  <data name="State.AbsentWhereCorrespondingTextSurvives" xml:space="preserve"><value>Отсутствует (соответствующий текст сохранился)</value></data>
+  <data name="State.AbsentWhereCorrespondingTextSurvives.Help" xml:space="preserve"><value>Транскрипция обозначает этот стих как отсутствующий в рукописи там, где текст вокруг сохранился. Это то, что показывает рукопись, а не суждение о первоначальном тексте.</value></data>
+  <data name="State.PhysicallyMissingOrDamaged" xml:space="preserve"><value>Физически утрачено или повреждено</value></data>
+  <data name="State.PhysicallyMissingOrDamaged.Help" xml:space="preserve"><value>В этом стихе рукопись утрачена или повреждена.</value></data>
+  <data name="State.OutsideManuscriptCoverage" xml:space="preserve"><value>Не охвачено рукописью</value></data>
+  <data name="State.OutsideManuscriptCoverage.Help" xml:space="preserve"><value>Рукопись не охватывает этот стих.</value></data>
+  <data name="State.InsufficientEvidence" xml:space="preserve"><value>Недостаточно данных</value></data>
+  <data name="State.InsufficientEvidence.Help" xml:space="preserve"><value>В транскрипции нет строки для этого стиха. Эта копия не может сказать, нет ли стиха в рукописи, повреждена ли рукопись здесь или она не охватывает этого места.</value></data>
+  <data name="State.OutsideImportedScope" xml:space="preserve"><value>Вне импортированного отрывка</value></data>
+  <data name="State.OutsideImportedScope.Help" xml:space="preserve"><value>Этот стих вне отрывка, импортированного из транскрипции этого свидетеля текста, поэтому у этой копии нет данных о нём.</value></data>
+  <data name="Date.Year" xml:space="preserve"><value>{0} г. {1}</value></data>
+  <data name="Date.Range" xml:space="preserve"><value>{0}–{1} гг. {2}</value></data>
+  <data name="Date.RangeEras" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="Date.Circa" xml:space="preserve"><value>ок. {0}</value></data>
+  <data name="Era.CE" xml:space="preserve"><value>н. э.</value></data>
+  <data name="Era.BCE" xml:space="preserve"><value>до н. э.</value></data>
+  <data name="Dates.Loading" xml:space="preserve"><value>Загрузка датировок…</value></data>
+  <data name="Dates.Failed" xml:space="preserve"><value>Не удалось загрузить датировки.</value></data>
+  <data name="Dates.FailedAll" xml:space="preserve"><value>Не удалось загрузить датировки рукописей: сервер вернул ошибку.</value></data>
+  <data name="Dates.UnreachableAll" xml:space="preserve"><value>Не удалось загрузить датировки рукописей: сервер недоступен.</value></data>
+  <data name="Dates.NoRecord" xml:space="preserve"><value>Запись об этом свидетеле текста не найдена.</value></data>
+  <data name="Dates.None" xml:space="preserve"><value>В этой копии не зафиксирована датировка изготовления этой рукописи.</value></data>
+  <data name="Dates.Source" xml:space="preserve"><value>Источник:</value></data>
+  <data name="Dates.Differ" xml:space="preserve"><value>Источники дают разные даты. Показаны все; ни одной не отдано предпочтение.</value></data>
+  <data name="Card.Kind" xml:space="preserve"><value>Транскрипция одной рукописи</value></data>
+  <data name="Card.Date" xml:space="preserve"><value>Датировка рукописи (каталожная датировка):</value></data>
+  <data name="Card.Verse" xml:space="preserve"><value>Стих {0}</value></data>
+  <data name="Card.NoEntry" xml:space="preserve"><value>В транскрипции нет записи для этого стиха в этой копии.</value></data>
+  <data name="Card.Details" xml:space="preserve"><value>Сведения о свидетеле текста</value></data>
+  <data name="Card.Chapter" xml:space="preserve"><value>Транскрипция, глава {0}</value></data>
+  <data name="Panel.Checking" xml:space="preserve"><value>Проверка, какие свидетели текста для этого отрывка есть в этой копии…</value></data>
+  <data name="Panel.NotLookedUp" xml:space="preserve"><value>У этого отрывка нет ссылки в форме «книга, глава, стих», поэтому свидетели текста для него не искались.</value></data>
+  <data name="Panel.Failed" xml:space="preserve"><value>Не удалось проверить свидетелей текста этого отрывка: сервер вернул ошибку.</value></data>
+  <data name="Panel.Unreachable" xml:space="preserve"><value>Не удалось проверить свидетелей текста этого отрывка: сервер недоступен.</value></data>
+  <data name="Panel.None" xml:space="preserve"><value>В этой локальной копии нет транскрипций свидетелей текста этого произведения.</value></data>
+  <data name="Panel.NoneNotAClaim" xml:space="preserve"><value>Это касается только того, что есть в этой копии. Это ничего не говорит о рукописях этого произведения.</value></data>
+  <data name="Panel.Count.One" xml:space="preserve"><value>Свидетелей текста этого произведения в этой копии: {0}.</value></data>
+  <data name="Panel.Count.Few" xml:space="preserve"><value>Свидетелей текста этого произведения в этой копии: {0}.</value></data>
+  <data name="Panel.Count.Many" xml:space="preserve"><value>Свидетелей текста этого произведения в этой копии: {0}.</value></data>
+  <data name="Panel.Status.Count.One" xml:space="preserve"><value>{0} свидетель</value></data>
+  <data name="Panel.Status.Count.Few" xml:space="preserve"><value>{0} свидетеля</value></data>
+  <data name="Panel.Status.Count.Many" xml:space="preserve"><value>{0} свидетелей</value></data>
+  <data name="Panel.Status.NotLookedUp" xml:space="preserve"><value>Не проверялось</value></data>
+  <data name="Panel.NotAJudgement" xml:space="preserve"><value>Каждая карточка показывает, что есть в этом отрывке в транскрипции одной рукописи, со статусом, который даёт транскрипция. Это не суждение о первоначальном тексте.</value></data>
+  <data name="Panel.ListLabel" xml:space="preserve"><value>Свидетели текста: {0}</value></data>
+  <data name="Panel.Attribution" xml:space="preserve"><value>Транскрипции:</value></data>
+  <data name="Panel.Licence" xml:space="preserve"><value>Лицензия:</value></data>
+  <data name="Panel.Terms" xml:space="preserve"><value>Условия использования транскрипций</value></data>
+  <data name="Page.NotFound" xml:space="preserve"><value>В этой локальной копии нет свидетеля текста с таким ключом.</value></data>
+  <data name="Page.ChapterTitle" xml:space="preserve"><value>{0}, глава {1}</value></data>
+  <data name="Page.BackToPassage" xml:space="preserve"><value>Назад к отрывку</value></data>
+  <data name="Page.Breadcrumb" xml:space="preserve"><value>Свидетель текста {0}</value></data>
+  <data name="Page.ChapterBreadcrumb" xml:space="preserve"><value>Глава {0}</value></data>
+  <data name="Page.Kicker.Details" xml:space="preserve"><value>Свидетель текста: сведения</value></data>
+  <data name="Page.Kicker.Transcription" xml:space="preserve"><value>Свидетель текста: транскрипция</value></data>
+  <data name="Page.ChapterHeading" xml:space="preserve"><value>{0}, глава {1}</value></data>
+  <data name="Page.Identity" xml:space="preserve"><value>Идентификация</value></data>
+  <data name="Page.Siglum" xml:space="preserve"><value>Сиглум</value></data>
+  <data name="Page.SiglumSystem" xml:space="preserve"><value>система:</value></data>
+  <data name="Page.Designation" xml:space="preserve"><value>Обозначение</value></data>
+  <data name="Page.IdentityBasis" xml:space="preserve"><value>Основание сиглума и обозначения</value></data>
+  <data name="Page.IdentityBasis.Registration" xml:space="preserve"><value>Как зафиксировано при регистрации свидетеля текста, без последующих изменений. Датировки и места хранения, зафиксированные позже, приведены ниже.</value></data>
+  <data name="Page.IdentityBasis.Other" xml:space="preserve"><value>Как зафиксировано для свидетеля текста.</value></data>
+  <data name="Page.Dates" xml:space="preserve"><value>Датировка рукописи</value></data>
+  <data name="Page.Dates.Intro" xml:space="preserve"><value>Каталожная датировка этой сохранившейся рукописи так, как её даёт каждый источник, с годами, которыми она зафиксирована. Это даты рукописи, а не произведения.</value></data>
+  <data name="Page.Claim.Type" xml:space="preserve"><value>Вид датировки</value></data>
+  <data name="Page.Claim.Precision" xml:space="preserve"><value>Точность</value></data>
+  <data name="Page.Claim.Circa" xml:space="preserve"><value>приблизительно (circa)</value></data>
+  <data name="Page.Claim.Status" xml:space="preserve"><value>Оценка</value></data>
+  <data name="Page.Sources" xml:space="preserve"><value>Источники</value></data>
+  <data name="Page.Verification" xml:space="preserve"><value>Проверка: уровень {0}, проверено {1}</value></data>
+  <data name="Page.Link.Record" xml:space="preserve"><value>запись</value></data>
+  <data name="Page.WorkDates" xml:space="preserve"><value>Датировка произведения</value></data>
+  <data name="Page.WorkDates.None" xml:space="preserve"><value>В этой копии не зафиксирована датировка произведения «{0}».</value></data>
+  <data name="Page.WorkDates.NoWork" xml:space="preserve"><value>Откройте эту страницу из отрывка в чтении, чтобы увидеть датировку его произведения.</value></data>
+  <data name="Page.WorkDates.Failed" xml:space="preserve"><value>Не удалось загрузить датировку произведения.</value></data>
+  <data name="Page.WorkDates.Apart" xml:space="preserve"><value>Датировка рукописи — это время изготовления этого экземпляра. Это не датировка произведения, и ни одна из них не выводится из другой.</value></data>
+  <data name="Page.Holdings" xml:space="preserve"><value>Где хранится рукопись</value></data>
+  <data name="Page.Holdings.None" xml:space="preserve"><value>В этой копии не зафиксировано место хранения этой рукописи.</value></data>
+  <data name="Page.Holdings.Intro" xml:space="preserve"><value>Каждое место хранения так, как его дают источники, в зафиксированном порядке. Части одной рукописи могут храниться в нескольких местах.</value></data>
+  <data name="Page.Holding.Shelfmark" xml:space="preserve"><value>Шифр</value></data>
+  <data name="Page.Holding.Extent" xml:space="preserve"><value>Объём</value></data>
+  <data name="Page.Holding.Contents" xml:space="preserve"><value>Содержание по описанию</value></data>
+  <data name="Page.NotRecorded" xml:space="preserve"><value>не указано в этом источнике</value></data>
+  <data name="Page.ExtantCoverage" xml:space="preserve"><value>Какие отрывки произведения сохранились в этой рукописи, в этой копии не зафиксировано.</value></data>
+  <data name="Page.Transcription" xml:space="preserve"><value>Транскрипция в этой копии</value></data>
+  <data name="Page.Transcription.NoWork" xml:space="preserve"><value>Откройте эту страницу из отрывка в чтении, чтобы увидеть транскрипцию его произведения в этой рукописи.</value></data>
+  <data name="Page.Transcription.None" xml:space="preserve"><value>Эта копия не содержит транскрипции произведения «{0}» в этой рукописи.</value></data>
+  <data name="Page.Transcription.Intro" xml:space="preserve"><value>Транскрипция произведения «{0}» в этой рукописи так, как её содержит эта копия, с источником.</value></data>
+  <data name="Page.Source.Dataset" xml:space="preserve"><value>Набор данных</value></data>
+  <data name="Page.Source.Distributor" xml:space="preserve"><value>Распространитель</value></data>
+  <data name="Page.Source.Licence" xml:space="preserve"><value>Лицензия</value></data>
+  <data name="Page.Source.Anchor" xml:space="preserve"><value>Версия источника</value></data>
+  <data name="Page.Source.Terms" xml:space="preserve"><value>Условия</value></data>
+  <data name="Page.Source.File" xml:space="preserve"><value>Файл источника</value></data>
+  <data name="Page.Source.Sha" xml:space="preserve"><value>SHA-256 файла</value></data>
+  <data name="Page.Source.FileCoverage" xml:space="preserve"><value>Строки в файле источника</value></data>
+  <data name="Page.Source.Imported" xml:space="preserve"><value>Импортированный отрывок</value></data>
+  <data name="Page.Source.Layer" xml:space="preserve"><value>Показанный текст</value></data>
+  <data name="Page.Source.Layer.FirstHand" xml:space="preserve"><value>Прочтение первого почерка; исправление показывает прочтения всех почерков.</value></data>
+  <data name="Page.Source.Extant" xml:space="preserve"><value>Сохранившийся объём рукописи</value></data>
+  <data name="Page.Chapters" xml:space="preserve"><value>Транскрипция произведения «{0}» по главам</value></data>
+  <data name="Page.Chapter.NotFound" xml:space="preserve"><value>У этого произведения нет главы {0} в этой копии.</value></data>
+  <data name="Page.Chapter.Intro" xml:space="preserve"><value>Каждый стих этой главы так, как он есть в транскрипции этой рукописи, со статусом. Там, где рукопись не даёт текста, ничего не восполнено. Номера листов, страниц и строк в этой копии не зафиксированы.</value></data>
+  <data name="Page.Chapter.Selected" xml:space="preserve"><value>выбранный стих</value></data>
+  <data name="Page.Chapter.Nav.Top" xml:space="preserve"><value>Главы, в начале страницы</value></data>
+  <data name="Page.Chapter.Nav.Bottom" xml:space="preserve"><value>Главы, в конце страницы</value></data>
+  <data name="Page.Chapter.Previous" xml:space="preserve"><value>Предыдущая: глава {0}</value></data>
+  <data name="Page.Chapter.Next" xml:space="preserve"><value>Следующая: глава {0}</value></data>
+  <data name="Value.ClaimType.Catalogue" xml:space="preserve"><value>каталожная датировка</value></data>
+  <data name="Value.Basis.CatalogueStatement" xml:space="preserve"><value>как указано в каталоге</value></data>
+  <data name="Value.Precision.Century" xml:space="preserve"><value>век</value></data>
+  <data name="Value.Precision.Decade" xml:space="preserve"><value>десятилетие</value></data>
+  <data name="Value.Precision.Year" xml:space="preserve"><value>год</value></data>
+  <data name="Value.Status.Unassessed" xml:space="preserve"><value>этим проектом не оценивалась</value></data>
+  <data name="Value.Extent.Whole" xml:space="preserve"><value>вся рукопись</value></data>
+  <data name="Value.Extent.Part" xml:space="preserve"><value>часть рукописи</value></data>
+  <data name="Value.Extent.Fragment" xml:space="preserve"><value>фрагмент</value></data>
+</root>

@@ -32,13 +32,4 @@
   <data name="Settings.ReadingSize.Default" xml:space="preserve"><value>{0} (за замовчуванням)</value></data>
   <data name="Settings.ReadingSize.Help" xml:space="preserve"><value>Змінює розмір тексту, який ви читаєте, а не меню й кнопок. Той самий параметр є на сторінці читання. Розміри вказано для стандартного розміру тексту браузера; більший розмір тексту або масштаб у браузері збільшує і їх.</value></data>
   <data name="Settings.ReadingSize.Sample" xml:space="preserve"><value>Так виглядає текст для читання в цьому розмірі.</value></data>
-  <data name="Settings.Demonstrations" xml:space="preserve"><value>Демонстрації</value></data>
-  <data name="Settings.Demonstrations.Intro" xml:space="preserve"><value>Окремі приклади того, як інтерфейс показує матеріал, якого немає в цій копії. Кожен використовує автентичний матеріал із зазначеним джерелом, позначений як демонстраційні дані й не є частиною колекції.</value></data>
-  <data name="Settings.Demonstrations.Fragmentary" xml:space="preserve"><value>Фрагментарна транскрипція: грецький лист на папірусі</value></data>
-  <data name="Settings.Demonstrations.Coptic" xml:space="preserve"><value>Коптське письмо: документальний папірус</value></data>
-  <data name="Settings.Demonstrations.ClassicalChinese" xml:space="preserve"><value>Класична китайська традиційними ієрогліфами: сторінка транскрипції з Вікіджерел</value></data>
-  <data name="Settings.Demonstrations.Hebrew" xml:space="preserve"><value>Іврит з огласовкою, справа наліво: короткий вірш із Проєкту Бен-Єгуда</value></data>
-  <data name="Settings.Demonstrations.GospelParallel" xml:space="preserve"><value>Паралелі: дві євангельські розповіді про той самий епізод, об’єднані виданою гармонією</value></data>
-  <data name="Settings.Demonstrations.Witnesses" xml:space="preserve"><value>Свідки тексту: що засвідчує один грецький папірус, рядок за рядком, поруч із його транскрипцією</value></data>
-  <data name="Settings.Demonstrations.Timeline" xml:space="preserve"><value>Хронологія: один папірус за датуванням, яке фіксує папірологічний каталог</value></data>
 </root>

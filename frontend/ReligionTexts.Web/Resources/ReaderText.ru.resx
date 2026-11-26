@@ -73,6 +73,7 @@
   <data name="Research.Status.Checking" xml:space="preserve"><value>Проверка…</value></data>
   <data name="Research.Status.CheckFailed" xml:space="preserve"><value>Не удалось проверить</value></data>
   <data name="Research.Original.Title" xml:space="preserve"><value>Текст оригинала</value></data>
+  <data name="Research.Original.Help" xml:space="preserve"><value>Что считается оригиналом?</value></data>
   <data name="Research.Original.Unavailable" xml:space="preserve"><value>В этой локальной копии нет текста на языке оригинала, сопоставленного с этим отрывком.</value></data>
   <data name="Research.Original.Reason" xml:space="preserve"><value>Это касается только того, что есть в этой копии, и не означает, что текста на языке оригинала не существует или что он не сохранился.</value></data>
   <data name="Research.Original.ShownIsTranslation" xml:space="preserve"><value>Показанная версия — перевод, а не текст на языке оригинала. Язык перевода: {0}.</value></data>
@@ -83,25 +84,26 @@
   <data name="Research.Translations.Retry" xml:space="preserve"><value>Проверить ещё раз</value></data>
   <data name="Research.Translations.None" xml:space="preserve"><value>В этой локальной копии нет другой версии этого произведения, поэтому этот отрывок нельзя показать в другом переводе.</value></data>
   <data name="Research.Translations.NotAClaim" xml:space="preserve"><value>Это касается только того, что есть в этой копии, а не того, существуют ли другие переводы.</value></data>
+  <data name="Research.Translations.Help" xml:space="preserve"><value>Как сопоставлены стихи?</value></data>
+  <data name="Research.Translations.Method" xml:space="preserve"><value>Отрывки сопоставлены только по общему номеру ссылки. Это не значит, что тексты равнозначны. Каждый соответствующий отрывок показан полностью, точно как сохранён, с источником.</value></data>
+  <data name="Research.Translations.Scheme" xml:space="preserve"><value>Система ссылок: {0}.</value></data>
   <data name="Research.Status.ByReference" xml:space="preserve"><value>По ссылке</value></data>
   <data name="Research.Status.NoAlignmentData" xml:space="preserve"><value>Нет данных сопоставления</value></data>
   <data name="Research.Status.NoMatch" xml:space="preserve"><value>Здесь не сопоставлено</value></data>
-  <data name="Research.Original.ByReference" xml:space="preserve"><value>В этой локальной копии есть издание на языке оригинала с отрывком по той же ссылке. Здесь оно названо только ключом; эта панель не показывает его текст.</value></data>
+  <data name="Research.Original.ByReference" xml:space="preserve"><value>В этой локальной копии есть издание на языке оригинала с отрывком по той же ссылке. Он показан ниже полностью, точно как сохранён, с источником.</value></data>
   <data name="Research.Original.NotAClaim" xml:space="preserve"><value>Общая ссылка — это лишь совпадение нумерации. Она не означает, что тексты равнозначны или что показанная версия сделана с этого издания.</value></data>
   <data name="Research.Original.NoEdition" xml:space="preserve"><value>В этой локальной копии нет издания этого произведения на языке оригинала.</value></data>
   <data name="Research.Original.ShownIsEdition" xml:space="preserve"><value>Показанная версия — издание, а не перевод. Никакое другое издание этого произведения не сопоставлено с этим отрывком в этой локальной копии.</value></data>
   <data name="Research.Original.ListLabel" xml:space="preserve"><value>Издания этого произведения на языке оригинала в этой локальной копии</value></data>
-  <data name="Research.Translations.Count.One" xml:space="preserve"><value>В этой локальной копии есть ещё {0} версия этого произведения.</value></data>
-  <data name="Research.Translations.Count.Few" xml:space="preserve"><value>В этой локальной копии есть ещё {0} версии этого произведения.</value></data>
-  <data name="Research.Translations.Count.Many" xml:space="preserve"><value>В этой локальной копии есть ещё {0} версий этого произведения.</value></data>
-  <data name="Research.Translations.ByReferenceNote" xml:space="preserve"><value>Отрывки сопоставлены только по общему номеру ссылки (система ссылок {0}). Это не значит, что тексты равнозначны. Здесь названы только ключи соответствующих отрывков; эта панель не показывает их текст.</value></data>
+  <data name="Research.Translations.Count.One" xml:space="preserve"><value>В этой локальной копии есть ещё {0} перевод этого произведения.</value></data>
+  <data name="Research.Translations.Count.Few" xml:space="preserve"><value>В этой локальной копии есть ещё {0} перевода этого произведения.</value></data>
+  <data name="Research.Translations.Count.Many" xml:space="preserve"><value>В этой локальной копии есть ещё {0} переводов этого произведения.</value></data>
   <data name="Research.Alignment.Checking" xml:space="preserve"><value>Проверяем сопоставление по ссылкам…</value></data>
   <data name="Research.Alignment.NoData" xml:space="preserve"><value>Для этого произведения в этой локальной копии не записано сопоставление по ссылкам, поэтому ни один отрывок другой версии не сопоставлен с этим.</value></data>
   <data name="Research.Alignment.Failed" xml:space="preserve"><value>Не удалось проверить сопоставление по ссылкам.</value></data>
   <data name="Research.Alignment.ShownNotAligned" xml:space="preserve"><value>Для показанной версии не записаны локаторы ссылок, поэтому ни один отрывок другой версии с ней не сопоставлен.</value></data>
   <data name="Research.Alignment.VersionNotAligned" xml:space="preserve"><value>Не сопоставлено: для этой версии не записаны локаторы ссылок.</value></data>
   <data name="Research.Alignment.Missing" xml:space="preserve"><value>В этой версии нет отрывка по ссылке {0}.</value></data>
-  <data name="Research.Alignment.At" xml:space="preserve"><value>По ссылке {0}:</value></data>
   <data name="Research.Alignment.Spans" xml:space="preserve"><value>(охватывает ссылки {0} как один отрывок)</value></data>
   <data name="Research.Alignment.PassageSpans" xml:space="preserve"><value>Этот отрывок охватывает ссылки {0} как один отрывок.</value></data>
   <data name="Research.Original.NoOtherEdition" xml:space="preserve"><value>В этой локальной копии нет другого издания этого произведения на языке оригинала.</value></data>
@@ -109,11 +111,31 @@
   <data name="Research.Translations.ListLabel" xml:space="preserve"><value>Другие версии этого произведения в этой локальной копии</value></data>
   <data name="Research.Translations.ReadFromStart" xml:space="preserve"><value>Читать с начала</value></data>
   <data name="Research.Translations.ReadFromStartNamed" xml:space="preserve"><value>Читать с начала: {0}</value></data>
-  <data name="Research.Status.NotShownHere" xml:space="preserve"><value>Не показано в этой панели</value></data>
   <data name="Research.Witnesses.Title" xml:space="preserve"><value>Свидетели текста</value></data>
-  <data name="Research.Witnesses.NotShown" xml:space="preserve"><value>Эта панель не показывает рукописных свидетелей текста. Транскрипции свидетелей, которые могут быть в этой копии, — это свидетельства о рукописях: их читают отдельно, по ссылке, и никогда не показывают здесь и не смешивают с этой версией.</value></data>
-  <data name="Research.Witnesses.NotAClaim" xml:space="preserve"><value>Это касается только этой панели. Это не означает, что этот отрывок не засвидетельствован ни в одной рукописи, и ничего не говорит о том, присутствует ли он, отсутствует, повреждён или находится вне объёма рукописи.</value></data>
+  <data name="Research.Witnesses.Help" xml:space="preserve"><value>Что показывают свидетели?</value></data>
   <data name="Research.Parallels.Title" xml:space="preserve"><value>Параллели</value></data>
-  <data name="Research.Parallels.Unavailable" xml:space="preserve"><value>В этой локальной копии нет данных о параллелях, подтверждённых указанным источником, поэтому для этого отрывка нельзя показать ни одной параллели.</value></data>
+  <data name="Research.Parallels.Empty" xml:space="preserve"><value>Для этого отрывка пока нет данных о параллелях.</value></data>
   <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>Это касается только этой копии. Это не означает, что у этого отрывка нет параллелей.</value></data>
+  <data name="Research.Parallels.Help" xml:space="preserve"><value>Что это значит?</value></data>
+  <data name="Reader.Version.Select" xml:space="preserve"><value>Версия текста</value></data>
+  <data name="Reader.Version.NoPassage" xml:space="preserve"><value>В сопоставлении по ссылкам этой копии у версии «{0}» нет отрывка по ссылке выбранного отрывка ({1}), поэтому чтение остаётся здесь.</value></data>
+  <data name="Reader.Version.NotAligned" xml:space="preserve"><value>В этой копии нет сопоставления по ссылкам между этой версией и «{0}», поэтому выбранный отрывок ({1}) там не найти; чтение остаётся здесь.</value></data>
+  <data name="Reader.Version.CheckFailed" xml:space="preserve"><value>Не удалось проверить сопоставление по ссылкам, поэтому версия «{0}» не открыта и чтение остаётся на выбранном отрывке ({1}). Чтобы повторить, выберите версию ещё раз.</value></data>
+  <data name="Reader.Version.OpenFromStart" xml:space="preserve"><value>Открыть «{0}» с начала</value></data>
+  <data name="Research.Translations.NoneOther" xml:space="preserve"><value>В этой локальной копии нет другого перевода этого произведения, поэтому этот отрывок нельзя показать в другом переводе.</value></data>
+  <data name="Research.Translations.EditionElsewhere" xml:space="preserve"><value>Его издание на языке оригинала из этой копии показано в разделе «Текст оригинала».</value></data>
+  <data name="Research.Original.ManuscriptReadings" xml:space="preserve"><value>Транскрипции в разделе «Свидетели текста» — это прочтения отдельных рукописей. Они не являются изданием текста оригинала.</value></data>
+  <data name="Research.Link" xml:space="preserve"><value>Ссылка</value></data>
+  <data name="Research.NewTab" xml:space="preserve"><value>открывается в новой вкладке</value></data>
+  <data name="Research.Source.Line" xml:space="preserve"><value>Источник:</value></data>
+  <data name="Research.Source.Details" xml:space="preserve"><value>Источник и лицензия</value></data>
+  <data name="Research.Source.Dataset" xml:space="preserve"><value>Набор данных</value></data>
+  <data name="Research.Source.Distributor" xml:space="preserve"><value>Распространитель</value></data>
+  <data name="Research.Source.Licence" xml:space="preserve"><value>Лицензия</value></data>
+  <data name="Research.Source.Terms" xml:space="preserve"><value>Условия источника, как они опубликованы</value></data>
+  <data name="Research.Source.TermsLink" xml:space="preserve"><value>Страница условий</value></data>
+  <data name="Research.Passage.Loading" xml:space="preserve"><value>Загрузка текста этого отрывка…</value></data>
+  <data name="Research.Passage.NotFound" xml:space="preserve"><value>Текст этого отрывка не найден в этой версии.</value></data>
+  <data name="Research.Passage.Failed" xml:space="preserve"><value>Не удалось загрузить текст этого отрывка: сервер вернул ошибку.</value></data>
+  <data name="Research.Passage.Unreachable" xml:space="preserve"><value>Не удалось загрузить текст этого отрывка: сервер недоступен.</value></data>
 </root>

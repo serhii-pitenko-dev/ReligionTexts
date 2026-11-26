@@ -1,9 +1,13 @@
 @* A reviewed editorial text (M07-F; D-051, LIB-19): project-authored and approved, never styled like a primary text. It
    always says that it is editorial, when it was reviewed and under which approval, whether AI assisted, its actual
    language when that is not the UI language (L10N-09), and its sources in their recorded order. The API serves only
-   reviewed texts; this component is never given a draft. *@
+   reviewed texts; this component is never given a draft.
+   The approval reference is review metadata as the catalogue records it, in English, and the API gives no language for
+   it: it is marked lang="en" and, in another interface language, followed by a visible note of its language, so it is
+   never taken for a translated text (L10N-09, ROADMAP M09 stage 5). *@
 
 @inject IStringLocalizer<TraditionText> T
+@inject IStringLocalizer<SharedText> S
 
 @foreach (var paragraph in Text.Body.Split('\n'))
 {
@@ -18,7 +22,16 @@
         <MudIcon Icon="@Icons.Material.Outlined.FactCheck" Size="Size.Small" aria-hidden="true" />
         <span>@T["Editorial.Reviewed", ReviewedOn]</span>
     </MudText>
-    <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.Approval", Text.Review.ApprovalReference]</MudText>
+    @{
+        var (beforeApproval, afterApproval) = T.Around("Editorial.Approval", 0, (object?)null);
+    }
+    <MudText Typo="Typo.caption" Class="rt-meta d-block" data-field="approval">
+        @beforeApproval<span lang="en">@Text.Review.ApprovalReference</span>@afterApproval
+        @if (Preferences.CurrentCulture != "en")
+        {
+            <span aria-hidden="true"> · </span><span data-field="approval-language">@T["Editorial.Approval.Language", LanguageBadge.LanguageName(S, "en")]</span>
+        }
+    </MudText>
     @if (Text.AiAssisted)
     {
         <MudText Typo="Typo.caption" Class="rt-meta d-block">@T["Editorial.AiAssisted"]</MudText>

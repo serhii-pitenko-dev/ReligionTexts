@@ -73,6 +73,7 @@
   <data name="Research.Status.Checking" xml:space="preserve"><value>Перевірка…</value></data>
   <data name="Research.Status.CheckFailed" xml:space="preserve"><value>Не вдалося перевірити</value></data>
   <data name="Research.Original.Title" xml:space="preserve"><value>Текст оригіналу</value></data>
+  <data name="Research.Original.Help" xml:space="preserve"><value>Що вважається оригіналом?</value></data>
   <data name="Research.Original.Unavailable" xml:space="preserve"><value>У цій локальній копії немає тексту мовою оригіналу, зіставленого з цим уривком.</value></data>
   <data name="Research.Original.Reason" xml:space="preserve"><value>Це стосується лише того, що є в цій копії, і не означає, що тексту мовою оригіналу не існує або що він не зберігся.</value></data>
   <data name="Research.Original.ShownIsTranslation" xml:space="preserve"><value>Показана версія — переклад, а не текст мовою оригіналу. Мова перекладу: {0}.</value></data>
@@ -83,25 +84,26 @@
   <data name="Research.Translations.Retry" xml:space="preserve"><value>Перевірити ще раз</value></data>
   <data name="Research.Translations.None" xml:space="preserve"><value>У цій локальній копії немає іншої версії цього твору, тому цей уривок не можна показати в іншому перекладі.</value></data>
   <data name="Research.Translations.NotAClaim" xml:space="preserve"><value>Це стосується лише того, що є в цій копії, а не того, чи існують інші переклади.</value></data>
+  <data name="Research.Translations.Help" xml:space="preserve"><value>Як зіставлено вірші?</value></data>
+  <data name="Research.Translations.Method" xml:space="preserve"><value>Уривки зіставлено лише за спільним номером посилання. Це не означає, що тексти рівнозначні. Кожен відповідний уривок показано повністю, точно як збережено, із джерелом.</value></data>
+  <data name="Research.Translations.Scheme" xml:space="preserve"><value>Система посилань: {0}.</value></data>
   <data name="Research.Status.ByReference" xml:space="preserve"><value>За посиланням</value></data>
   <data name="Research.Status.NoAlignmentData" xml:space="preserve"><value>Немає даних зіставлення</value></data>
   <data name="Research.Status.NoMatch" xml:space="preserve"><value>Тут не зіставлено</value></data>
-  <data name="Research.Original.ByReference" xml:space="preserve"><value>У цій локальній копії є видання мовою оригіналу з уривком за тим самим посиланням. Тут його названо лише ключем; ця панель не показує його текст.</value></data>
+  <data name="Research.Original.ByReference" xml:space="preserve"><value>У цій локальній копії є видання мовою оригіналу з уривком за тим самим посиланням. Його показано нижче повністю, точно як збережено, із джерелом.</value></data>
   <data name="Research.Original.NotAClaim" xml:space="preserve"><value>Спільне посилання — це лише збіг нумерації. Воно не означає, що тексти рівнозначні або що показану версію зроблено з цього видання.</value></data>
   <data name="Research.Original.NoEdition" xml:space="preserve"><value>У цій локальній копії немає видання цього твору мовою оригіналу.</value></data>
   <data name="Research.Original.ShownIsEdition" xml:space="preserve"><value>Показана версія — видання, а не переклад. Жодне інше видання цього твору не зіставлено з цим уривком у цій локальній копії.</value></data>
   <data name="Research.Original.ListLabel" xml:space="preserve"><value>Видання цього твору мовою оригіналу в цій локальній копії</value></data>
-  <data name="Research.Translations.Count.One" xml:space="preserve"><value>У цій локальній копії є ще {0} версія цього твору.</value></data>
-  <data name="Research.Translations.Count.Few" xml:space="preserve"><value>У цій локальній копії є ще {0} версії цього твору.</value></data>
-  <data name="Research.Translations.Count.Many" xml:space="preserve"><value>У цій локальній копії є ще {0} версій цього твору.</value></data>
-  <data name="Research.Translations.ByReferenceNote" xml:space="preserve"><value>Уривки зіставлено лише за спільним номером посилання (система посилань {0}). Це не означає, що тексти рівнозначні. Тут названо лише ключі відповідних уривків; ця панель не показує їхній текст.</value></data>
+  <data name="Research.Translations.Count.One" xml:space="preserve"><value>У цій локальній копії є ще {0} переклад цього твору.</value></data>
+  <data name="Research.Translations.Count.Few" xml:space="preserve"><value>У цій локальній копії є ще {0} переклади цього твору.</value></data>
+  <data name="Research.Translations.Count.Many" xml:space="preserve"><value>У цій локальній копії є ще {0} перекладів цього твору.</value></data>
   <data name="Research.Alignment.Checking" xml:space="preserve"><value>Перевіряємо зіставлення за посиланнями…</value></data>
   <data name="Research.Alignment.NoData" xml:space="preserve"><value>Для цього твору в цій локальній копії не записано зіставлення за посиланнями, тому жоден уривок іншої версії не зіставлено з цим.</value></data>
   <data name="Research.Alignment.Failed" xml:space="preserve"><value>Не вдалося перевірити зіставлення за посиланнями.</value></data>
   <data name="Research.Alignment.ShownNotAligned" xml:space="preserve"><value>Для показаної версії не записано локаторів посилань, тому жоден уривок іншої версії з нею не зіставлено.</value></data>
   <data name="Research.Alignment.VersionNotAligned" xml:space="preserve"><value>Не зіставлено: для цієї версії не записано локаторів посилань.</value></data>
   <data name="Research.Alignment.Missing" xml:space="preserve"><value>У цій версії немає уривка за посиланням {0}.</value></data>
-  <data name="Research.Alignment.At" xml:space="preserve"><value>За посиланням {0}:</value></data>
   <data name="Research.Alignment.Spans" xml:space="preserve"><value>(охоплює посилання {0} як один уривок)</value></data>
   <data name="Research.Alignment.PassageSpans" xml:space="preserve"><value>Цей уривок охоплює посилання {0} як один уривок.</value></data>
   <data name="Research.Original.NoOtherEdition" xml:space="preserve"><value>У цій локальній копії немає іншого видання цього твору мовою оригіналу.</value></data>
@@ -109,11 +111,31 @@
   <data name="Research.Translations.ListLabel" xml:space="preserve"><value>Інші версії цього твору в цій локальній копії</value></data>
   <data name="Research.Translations.ReadFromStart" xml:space="preserve"><value>Читати з початку</value></data>
   <data name="Research.Translations.ReadFromStartNamed" xml:space="preserve"><value>Читати з початку: {0}</value></data>
-  <data name="Research.Status.NotShownHere" xml:space="preserve"><value>Не показано в цій панелі</value></data>
   <data name="Research.Witnesses.Title" xml:space="preserve"><value>Свідки тексту</value></data>
-  <data name="Research.Witnesses.NotShown" xml:space="preserve"><value>Ця панель не показує рукописних свідків тексту. Транскрипції свідків, які можуть бути в цій копії, є свідченнями про рукописи: їх читають окремо, за посиланням, і ніколи не показують тут і не змішують із цією версією.</value></data>
-  <data name="Research.Witnesses.NotAClaim" xml:space="preserve"><value>Це стосується лише цієї панелі. Це не означає, що цей уривок не засвідчений у жодному рукописі, і нічого не каже про те, чи він наявний, відсутній, пошкоджений або поза обсягом рукопису.</value></data>
+  <data name="Research.Witnesses.Help" xml:space="preserve"><value>Що показують свідки?</value></data>
   <data name="Research.Parallels.Title" xml:space="preserve"><value>Паралелі</value></data>
-  <data name="Research.Parallels.Unavailable" xml:space="preserve"><value>У цій локальній копії немає даних про паралелі, підтверджені вказаним джерелом, тому для цього уривка не можна показати жодної паралелі.</value></data>
+  <data name="Research.Parallels.Empty" xml:space="preserve"><value>Для цього уривка поки що немає даних про паралелі.</value></data>
   <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>Це стосується лише цієї копії. Це не означає, що в цього уривка немає паралелей.</value></data>
+  <data name="Research.Parallels.Help" xml:space="preserve"><value>Що це означає?</value></data>
+  <data name="Reader.Version.Select" xml:space="preserve"><value>Версія тексту</value></data>
+  <data name="Reader.Version.NoPassage" xml:space="preserve"><value>У зіставленні за посиланнями цієї копії версія «{0}» не має уривка за посиланням вибраного уривка ({1}), тому читання залишається тут.</value></data>
+  <data name="Reader.Version.NotAligned" xml:space="preserve"><value>У цій копії немає зіставлення за посиланнями між цією версією та «{0}», тому вибраний уривок ({1}) там не знайти; читання залишається тут.</value></data>
+  <data name="Reader.Version.CheckFailed" xml:space="preserve"><value>Не вдалося перевірити зіставлення за посиланнями, тому версію «{0}» не відкрито й читання залишається на вибраному уривку ({1}). Щоб спробувати ще раз, виберіть версію знову.</value></data>
+  <data name="Reader.Version.OpenFromStart" xml:space="preserve"><value>Відкрити «{0}» з початку</value></data>
+  <data name="Research.Translations.NoneOther" xml:space="preserve"><value>У цій локальній копії немає іншого перекладу цього твору, тому цей уривок не можна показати в іншому перекладі.</value></data>
+  <data name="Research.Translations.EditionElsewhere" xml:space="preserve"><value>Його видання мовою оригіналу з цієї копії показано в розділі «Текст оригіналу».</value></data>
+  <data name="Research.Original.ManuscriptReadings" xml:space="preserve"><value>Транскрипції в розділі «Свідки тексту» — це прочитання окремих рукописів. Вони не є виданням тексту оригіналу.</value></data>
+  <data name="Research.Link" xml:space="preserve"><value>Посилання</value></data>
+  <data name="Research.NewTab" xml:space="preserve"><value>відкривається в новій вкладці</value></data>
+  <data name="Research.Source.Line" xml:space="preserve"><value>Джерело:</value></data>
+  <data name="Research.Source.Details" xml:space="preserve"><value>Джерело і ліцензія</value></data>
+  <data name="Research.Source.Dataset" xml:space="preserve"><value>Набір даних</value></data>
+  <data name="Research.Source.Distributor" xml:space="preserve"><value>Розповсюджувач</value></data>
+  <data name="Research.Source.Licence" xml:space="preserve"><value>Ліцензія</value></data>
+  <data name="Research.Source.Terms" xml:space="preserve"><value>Умови джерела, як їх опубліковано</value></data>
+  <data name="Research.Source.TermsLink" xml:space="preserve"><value>Сторінка умов</value></data>
+  <data name="Research.Passage.Loading" xml:space="preserve"><value>Завантаження тексту цього уривка…</value></data>
+  <data name="Research.Passage.NotFound" xml:space="preserve"><value>Текст цього уривка не знайдено в цій версії.</value></data>
+  <data name="Research.Passage.Failed" xml:space="preserve"><value>Не вдалося завантажити текст цього уривка: сервер повернув помилку.</value></data>
+  <data name="Research.Passage.Unreachable" xml:space="preserve"><value>Не вдалося завантажити текст цього уривка: сервер недоступний.</value></data>
 </root>

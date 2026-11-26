@@ -5,6 +5,8 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using ReligionTexts.Application.Contracts.Corpus;
 using ReligionTexts.Application.Contracts.Library;
+using ReligionTexts.Application.Contracts.Sources;
+using ReligionTexts.Application.Contracts.TextualHistory;
 
 namespace ReligionTexts.Web.Services;
 
@@ -35,6 +37,11 @@ public sealed class ReaderApi(HttpClient http)
             ApiJson.Default.ReaderPageDto,
             cancellationToken);
 
+    // The locators of a version in its work's canonical scheme (M07-C): which division holds a passage, for a passage link
+    // without a chapter (ROADMAP M09, stage 2). Only keys, divisions, sequence numbers and loci; no text.
+    public Task<ApiResult<SegmentLocatorsDto>> GetLocatorsAsync(string key, CancellationToken cancellationToken) =>
+        GetAsync($"api/text-versions/{Uri.EscapeDataString(key)}/locators", ApiJson.Default.SegmentLocatorsDto, cancellationToken);
+
     // The catalogue (M07-A): traditions, the works listed under them, and single works.
     public Task<ApiResult<IReadOnlyList<TraditionSummaryDto>>> GetTraditionsAsync(string lang, CancellationToken cancellationToken) =>
         GetAsync($"api/traditions?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.IReadOnlyListTraditionSummaryDto, cancellationToken);
@@ -52,6 +59,26 @@ public sealed class ReaderApi(HttpClient http)
 
     public Task<ApiResult<WorkDetailsDto>> GetWorkAsync(string key, string lang, CancellationToken cancellationToken) =>
         GetAsync($"api/works/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.WorkDetailsDto, cancellationToken);
+
+    // The work's own dating hypotheses (M07-E), shown apart from any manuscript's production date (ROADMAP M09 stage 4).
+    public Task<ApiResult<WorkDatesDto>> GetWorkDatesAsync(string key, string lang, CancellationToken cancellationToken) =>
+        GetAsync($"api/works/{Uri.EscapeDataString(key)}/dates?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.WorkDatesDto, cancellationToken);
+
+    // A passage of a work in its manuscript witnesses (M08): per locus and witness the attestation status, the stored
+    // first-hand text and the source's markup (ROADMAP M09 stage 4). Loci are Book.chapter.verse.
+    public Task<ApiResult<WitnessPassageDto>> GetWitnessPassageAsync(string workKey, string from, string to, CancellationToken cancellationToken) =>
+        GetAsync(
+            $"api/works/{Uri.EscapeDataString(workKey)}/witnesses?from={Uri.EscapeDataString(from)}&to={Uri.EscapeDataString(to)}",
+            ApiJson.Default.WitnessPassageDto,
+            cancellationToken);
+
+    // The recorded witnesses with their sourced holdings and production date claims (M08).
+    public Task<ApiResult<WitnessRecordsDto>> GetWitnessRecordsAsync(CancellationToken cancellationToken) =>
+        GetAsync("api/witnesses", ApiJson.Default.WitnessRecordsDto, cancellationToken);
+
+    // The bibliographic references (M07-D), for the external links of the citations in a witness record.
+    public Task<ApiResult<IReadOnlyList<BibliographicReferenceDto>>> GetBibliographyAsync(string lang, CancellationToken cancellationToken) =>
+        GetAsync($"api/bibliography?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.IReadOnlyListBibliographicReferenceDto, cancellationToken);
 
     // Collections (M07-B): the collection tree and single collections with their members.
     public Task<ApiResult<IReadOnlyList<CollectionSummaryDto>>> GetCollectionsAsync(string lang, CancellationToken cancellationToken) =>
@@ -136,7 +163,12 @@ public sealed record ProblemInfo(string? Title, int? Status, string? TraceId);
 [JsonSerializable(typeof(TraditionDescriptionDto))]
 [JsonSerializable(typeof(WorkDetailsDto))]
 [JsonSerializable(typeof(ReferenceAlignmentDto))]
+[JsonSerializable(typeof(SegmentLocatorsDto))]
 [JsonSerializable(typeof(IReadOnlyList<CollectionSummaryDto>))]
 [JsonSerializable(typeof(CollectionDetailsDto))]
+[JsonSerializable(typeof(WorkDatesDto))]
+[JsonSerializable(typeof(WitnessPassageDto))]
+[JsonSerializable(typeof(WitnessRecordsDto))]
+[JsonSerializable(typeof(IReadOnlyList<BibliographicReferenceDto>))]
 [JsonSerializable(typeof(ProblemInfo))]
 internal sealed partial class ApiJson : JsonSerializerContext;

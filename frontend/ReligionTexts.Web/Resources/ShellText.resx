@@ -27,7 +27,5 @@
   <data name="Shell.Traditions" xml:space="preserve"><value>Traditions</value></data>
   <data name="Shell.Traditions.None" xml:space="preserve"><value>None in this copy</value></data>
   <data name="Shell.Traditions.Unavailable" xml:space="preserve"><value>Could not load the traditions.</value></data>
-  <data name="Shell.Navigation.Expand" xml:space="preserve"><value>Expand navigation</value></data>
-  <data name="Shell.Navigation.Collapse" xml:space="preserve"><value>Collapse navigation</value></data>
   <data name="Shell.Collections" xml:space="preserve"><value>Collections</value></data>
 </root>

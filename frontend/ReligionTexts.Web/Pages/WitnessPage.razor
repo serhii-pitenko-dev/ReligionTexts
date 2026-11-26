@@ -1,0 +1,573 @@
+@page "/witnesses/{Key}"
+@page "/witnesses/{Key}/{Work}/{Chapter:int}"
+@implements IDisposable
+@inject ResearchData Data
+@inject IJSRuntime JS
+@inject IStringLocalizer<WitnessText> T
+@inject IStringLocalizer<ReaderText> R
+@inject IStringLocalizer<ShellText> Shell
+@inject IStringLocalizer<StateText> States
+@inject IStringLocalizer<SharedText> S
+
+@* A manuscript witness (ROADMAP M09 stage 4, RDR-23, TXH-01–TXH-03, UI_UX_GUIDELINES §12.7, §12.9), opened from a witness
+   card of the research panel. /witnesses/{key} shows its details: identity as recorded at registration, the production
+   dates the catalogues record for the manuscript (every claim, with its sources; none preferred), apart from any dating of
+   the work, the holdings with shelfmarks as the sources give them, and the transcription this copy holds with its source,
+   licence and coverage. /witnesses/{key}/{work}/{chapter} shows that transcription for one chapter, every verse with the
+   API's status and the reading as marked, at the verse it was opened from (?locus=). Nothing is inferred: no date, holding,
+   shelfmark, status or physical locator (folio, page or line) of the page's own. ?back= returns to the reader, and only
+   to a reader address of this site. *@
+
+@if (_record is null)
+{
+    <PageTitle>ReligionTexts</PageTitle>
+    <MudSkeleton SkeletonType="SkeletonType.Text" Width="40%" Height="3rem" />
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="6" />
+}
+else if (_record.Outcome == ApiOutcome.Ok && Record is null)
+{
+    <PageTitle>@States["State.NotFound.Title"] · ReligionTexts</PageTitle>
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mb-4">@States["State.NotFound.Title"]</MudText>
+    <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@T["Page.NotFound"]" ActionText="@Shell["Shell.Home"]" ActionHref="" />
+}
+else if (Record is not { } witness)
+{
+    <PageTitle>ReligionTexts</PageTitle>
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_record.Outcome == ApiOutcome.Unreachable)"
+                StatusCode="_record.StatusCode" TraceId="@_record.TraceId" OnRetry="RetryAsync" />
+}
+else
+{
+    var name = $"{witness.Siglum} · {witness.Designation}";
+    <PageTitle>@(IsChapter ? $"{T["Page.ChapterTitle", witness.Siglum, Chapter ?? 0]} · " : "")@name · ReligionTexts</PageTitle>
+
+    <nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+        <ol>
+            <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+            @if (Back is { } back)
+            {
+                <li><a href="@back" class="rt-link" data-link="back">@T["Page.BackToPassage"]</a></li>
+            }
+            @if (IsChapter)
+            {
+                <li><a href="@WitnessFormat.DetailsHref(Key, Work, Locus, Back)" class="rt-link">@T["Page.Breadcrumb", witness.Siglum]</a></li>
+                <li aria-current="page">@T["Page.ChapterBreadcrumb", Chapter ?? 0]</li>
+            }
+            else
+            {
+                <li aria-current="page">@T["Page.Breadcrumb", witness.Siglum]</li>
+            }
+        </ol>
+    </nav>
+
+    <header class="rt-wx-header mb-6">
+        <p class="rt-meta rt-wx-kicker">@T[IsChapter ? "Page.Kicker.Transcription" : "Page.Kicker.Details"]</p>
+        <MudText Typo="Typo.h1" tabindex="-1">
+            <span translate="no">@witness.Siglum</span> · <span lang="en">@witness.Designation</span>@if (IsChapter)
+            {<span>@(": ")@T["Page.ChapterHeading", WorkTitle, Chapter ?? 0]</span>}
+        </MudText>
+        <p class="rt-wx-header-links">
+            @if (Back is { } backLink)
+            {
+                <a href="@backLink" class="rt-link"><MudIcon Icon="@Icons.Material.Outlined.ArrowBack" Size="Size.Small" aria-hidden="true" /> @T["Page.BackToPassage"]</a>
+            }
+            @if (IsChapter)
+            {
+                <a href="@WitnessFormat.DetailsHref(Key, Work, Locus, Back)" class="rt-link" data-link="details">@T["Card.Details"]<span class="rt-visually-hidden">: @witness.Siglum</span></a>
+            }
+        </p>
+    </header>
+
+    @if (IsChapter)
+    {
+        @ChapterView(witness)
+    }
+    else
+    {
+        @DetailsView(witness)
+    }
+}
+
+@code {
+    [Parameter] public string Key { get; set; } = "";
+
+    /// <summary>The work of the chapter transcription (route), or the work the details were opened from (?work=).</summary>
+    [Parameter] public string? Work { get; set; }
+
+    [Parameter] public int? Chapter { get; set; }
+
+    [SupplyParameterFromQuery(Name = "work")] public string? WorkQuery { get; set; }
+
+    /// <summary>The Book.chapter.verse locus the page was opened at.</summary>
+    [SupplyParameterFromQuery(Name = "locus")] public string? LocusQuery { get; set; }
+
+    [SupplyParameterFromQuery(Name = "back")] public string? BackQuery { get; set; }
+
+    private readonly CancellationTokenSource _disposed = new();
+    private ApiResult<WitnessRecordsDto>? _record;
+    private ApiResult<IReadOnlyList<BibliographicReferenceDto>>? _bibliography;
+    private ApiResult<ReferenceAlignmentDto>? _alignment;
+    private ApiResult<WitnessPassageDto>? _passage;
+    private ApiResult<WorkDatesDto>? _workDates;
+    private string _loaded = "";
+    private int _generation;
+    private string? _focusLocus;
+
+    private bool IsChapter => Chapter is not null && Work is not null;
+
+    private string? WorkKey => Work ?? WorkQuery;
+
+    private string? Locus => WitnessFormat.IsLocus(LocusQuery) ? LocusQuery : null;
+
+    private string? Back => WitnessFormat.SafeBack(BackQuery);
+
+    private WitnessRecordDto? Record => _record?.Value?.Witnesses.FirstOrDefault(w => w.Key == Key);
+
+    private WitnessColumnDto? Column => _passage?.Value?.Witnesses.FirstOrDefault(w => w.WitnessKey == Key);
+
+    private string WorkTitle => _workDates?.Value?.WorkTitle.Value ?? WorkKey ?? "";
+
+    /// <summary>The book component and the chapters of the work, from its loci in the canonical scheme (the alignment).</summary>
+    private (string Book, IReadOnlyList<int> Chapters)? WorkChapters
+    {
+        get
+        {
+            if (_alignment?.Value is not { } alignment)
+            {
+                return null;
+            }
+
+            var loci = alignment.Rows.Select(r => r.Locus).Where(WitnessFormat.IsLocus).ToList();
+            return loci.Count == 0 ? null : (WitnessFormat.Book(loci[0])!, loci.Select(l => WitnessFormat.Chapter(l)!.Value).Distinct().Order().ToList());
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var signature = $"{Key}|{WorkKey}|{Chapter}|{Locus}";
+        if (signature == _loaded)
+        {
+            return;
+        }
+
+        _loaded = signature;
+        var generation = ++_generation;
+        _passage = null;
+        _focusLocus = IsChapter ? Locus : null;
+        await LoadAsync(generation);
+    }
+
+    private async Task LoadAsync(int generation)
+    {
+        _record = await Data.WitnessRecordsAsync();
+        if (generation != _generation || Record is null)
+        {
+            return;
+        }
+
+        StateHasChanged();
+        var bibliography = Data.BibliographyAsync();
+        if (WorkKey is { } work)
+        {
+            var dates = Data.WorkDatesAsync(work);
+            _alignment = await Data.AlignmentAsync(work);
+            if (generation != _generation)
+            {
+                return;
+            }
+
+            if (WorkChapters is { } chapters)
+            {
+                // The details need only the witness's column (its source); the chapter view needs every verse of the chapter.
+                var chapter = IsChapter ? Chapter!.Value : WitnessFormat.Chapter(Locus ?? "") ?? chapters.Chapters[0];
+                var from = $"{chapters.Book}.{chapter}.1";
+                var to = IsChapter ? $"{chapters.Book}.{chapter}.{LastVerse(chapter)}" : from;
+                _passage = await Data.WitnessPassageAsync(work, from, to);
+            }
+
+            _workDates = await dates;
+        }
+
+        _bibliography = await bibliography;
+        if (generation == _generation && !_disposed.IsCancellationRequested)
+        {
+            StateHasChanged();
+        }
+    }
+
+    // The last verse of a chapter: the highest verse of its loci in the canonical scheme. The witness API takes a range of at
+    // most 500 loci, which a chapter never exceeds.
+    private int LastVerse(int chapter) => _alignment?.Value?.Rows
+        .Where(r => WitnessFormat.Chapter(r.Locus) == chapter)
+        .Select(r => int.TryParse(WitnessFormat.Verse(r.Locus), out var v) ? v : 0)
+        .DefaultIfEmpty(1).Max() ?? 1;
+
+    private async Task RetryAsync()
+    {
+        _loaded = "";
+        _record = null;
+        StateHasChanged();
+        await OnParametersSetAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // The chapter view opens at the verse it was asked for: once its rows are shown, that row gets focus and is centred.
+        if (_focusLocus is { } locus && _passage is { Outcome: ApiOutcome.Ok })
+        {
+            _focusLocus = null;
+            await JS.InvokeVoidAsync("rtWitness.focusRow", WitnessFormat.RowId(locus));
+        }
+    }
+
+    public void Dispose()
+    {
+        _disposed.Cancel();
+        _disposed.Dispose();
+    }
+
+    // ----- Details -----
+
+    private RenderFragment DetailsView(WitnessRecordDto witness) => @<text>
+        <section aria-labelledby="wx-identity" class="mb-8">
+            <MudText Typo="Typo.h2" id="wx-identity" Class="rt-heading mb-2">@T["Page.Identity"]</MudText>
+            <dl class="rt-meta-list rt-wx-dl" data-section="identity">
+                <dt>@T["Page.Siglum"]</dt>
+                <dd><span translate="no">@witness.Siglum</span> <span class="rt-meta">(@T["Page.SiglumSystem"] <span lang="en">@witness.SiglumSystem</span>)</span></dd>
+                <dt>@T["Page.Designation"]</dt>
+                <dd lang="en">@witness.Designation</dd>
+                <dt>@T["Page.IdentityBasis"]</dt>
+                <dd>
+                    <q lang="en">@witness.IdentityBasis.Text</q>
+                    <div class="rt-meta">@T[witness.IdentityBasis.AsOf == "Registration" ? "Page.IdentityBasis.Registration" : "Page.IdentityBasis.Other"]</div>
+                </dd>
+            </dl>
+        </section>
+
+        <section aria-labelledby="wx-dates" class="mb-8">
+            <MudText Typo="Typo.h2" id="wx-dates" Class="rt-heading mb-2">@T["Page.Dates"]</MudText>
+            <p class="rt-meta">@T["Page.Dates.Intro"]</p>
+            @if (witness.DateClaims.Count == 0)
+            {
+                <p>@T["Dates.None"]</p>
+            }
+            else
+            {
+                @if (WitnessFormat.DatesDiffer(witness.DateClaims))
+                {
+                    <p class="rt-wx-differ" data-dates-differ>
+                        <MudIcon Icon="@Icons.Material.Outlined.CompareArrows" Size="Size.Small" aria-hidden="true" />
+                        <span>@T["Dates.Differ"]</span>
+                    </p>
+                }
+                <ol class="rt-wx-entries" data-section="dates">
+                    @foreach (var claim in witness.DateClaims)
+                    {
+                        <li class="rt-wx-entry" data-claim="@claim.Key">
+                            <p class="rt-wx-entry-title">
+                                <q lang="@WitnessFormat.ExpressionLanguage(claim)">@claim.Date.SourceExpression</q>
+                                @if (WitnessFormat.Years(T, claim.Date) is { Length: > 0 } years)
+                                {
+                                    <span>@(" ")(@years)</span>
+                                }
+                            </p>
+                            <dl class="rt-meta-list rt-wx-dl">
+                                <dt>@T["Page.Claim.Type"]</dt>
+                                <dd>@Named("ClaimType", claim.ClaimType) · @Named("Basis", claim.Basis)</dd>
+                                @if (claim.Date.Precision is { } precision)
+                                {
+                                    <dt>@T["Page.Claim.Precision"]</dt>
+                                    <dd>@Named("Precision", precision)@(claim.Date.Circa ? $" · {T["Page.Claim.Circa"]}" : "")</dd>
+                                }
+                                <dt>@T["Page.Claim.Status"]</dt>
+                                <dd>@Named("Status", claim.Status.Value)</dd>
+                                <dt>@T["Page.Sources"]</dt>
+                                <dd>@Citations(claim.Citations)</dd>
+                            </dl>
+                            @Verification(claim.Verification.Level, claim.Verification.CheckedOn, claim.Verification.Basis)
+                        </li>
+                    }
+                </ol>
+            }
+            <MudText Typo="Typo.h3" Class="rt-wx-h3 mt-6 mb-2">@T["Page.WorkDates"]</MudText>
+            @WorkDating()
+        </section>
+
+        <section aria-labelledby="wx-holdings" class="mb-8">
+            <MudText Typo="Typo.h2" id="wx-holdings" Class="rt-heading mb-2">@T["Page.Holdings"]</MudText>
+            @if (witness.Holdings.Count == 0)
+            {
+                <p>@T["Page.Holdings.None"]</p>
+            }
+            else
+            {
+                <p class="rt-meta">@T["Page.Holdings.Intro"]</p>
+                <ol class="rt-wx-entries" data-section="holdings">
+                    @foreach (var holding in witness.Holdings.OrderBy(h => h.Position))
+                    {
+                        <li class="rt-wx-entry" data-holding="@holding.Key">
+                            <p class="rt-wx-entry-title"><span lang="en">@holding.Institution</span>, <span lang="en">@holding.Place</span></p>
+                            <dl class="rt-meta-list rt-wx-dl">
+                                <dt>@T["Page.Holding.Shelfmark"]</dt>
+                                <dd data-field="shelfmark">@if (holding.Shelfmark is { } shelfmark)
+                                    {<span lang="en" translate="no">@shelfmark</span>}
+                                    else
+                                    {<span class="rt-meta">@T["Page.NotRecorded"]</span>}</dd>
+                                <dt>@T["Page.Holding.Extent"]</dt>
+                                <dd>@Named("Extent", holding.Extent)</dd>
+                                <dt>@T["Page.Holding.Contents"]</dt>
+                                <dd data-field="contents">@if (holding.Contents is { } contents)
+                                    {<q lang="en">@contents</q>}
+                                    else
+                                    {<span class="rt-meta">@T["Page.NotRecorded"]</span>}</dd>
+                                <dt>@T["Page.Sources"]</dt>
+                                <dd>@Citations(holding.Citations)</dd>
+                            </dl>
+                            @Verification(holding.Verification.Level, holding.Verification.CheckedOn, holding.Verification.Basis)
+                        </li>
+                    }
+                </ol>
+            }
+            <p class="rt-meta">@T["Page.ExtantCoverage"]</p>
+        </section>
+
+        <section aria-labelledby="wx-transcription" class="mb-8">
+            <MudText Typo="Typo.h2" id="wx-transcription" Class="rt-heading mb-2">@T["Page.Transcription"]</MudText>
+            @TranscriptionSource(witness)
+        </section>
+
+        <section aria-labelledby="wx-legend" class="mb-8">
+            <MudText Typo="Typo.h2" id="wx-legend" Class="rt-heading mb-2">@T["Legend.Title"]</MudText>
+            <WitnessLegend Language="@(Column?.Language ?? "")" />
+        </section>
+    </text>;
+
+    private RenderFragment TranscriptionSource(WitnessRecordDto witness) => @<text>
+        @if (WorkKey is null)
+        {
+            <p>@T["Page.Transcription.NoWork"]</p>
+        }
+        else if (_alignment is null || (_alignment.Outcome == ApiOutcome.Ok && WorkChapters is not null && _passage is null))
+        {
+            <StatePanel Kind="StatePanel.StateKind.Loading" Lines="3" />
+        }
+        else if (_alignment.Outcome != ApiOutcome.Ok || (_passage is { Outcome: not ApiOutcome.Ok }))
+        {
+            <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@((_passage?.Outcome ?? _alignment.Outcome) == ApiOutcome.Unreachable)" OnRetry="RetryAsync" />
+        }
+        else if (Column is not { } column || WorkChapters is not { } chapters)
+        {
+            <p>@T["Page.Transcription.None", WorkTitle]</p>
+        }
+        else
+        {
+            <p class="rt-meta">@T["Page.Transcription.Intro", WorkTitle]</p>
+            <dl class="rt-meta-list rt-wx-dl" data-section="transcription">
+                <dt>@T["Page.Source.Dataset"]</dt>
+                <dd lang="en">@column.DatasetTitle</dd>
+                @if (column.Distributor is { } distributor)
+                {
+                    <dt>@T["Page.Source.Distributor"]</dt>
+                    <dd lang="en">@distributor</dd>
+                }
+                <dt>@T["Page.Source.Licence"]</dt>
+                <dd lang="en">@column.Licence</dd>
+                <dt>@T["Page.Source.Anchor"]</dt>
+                <dd><code translate="no" class="rt-wx-code">@column.DatasetVersionAnchor</code></dd>
+                <dt>@T["Page.Source.Terms"]</dt>
+                <dd>@External(column.TermsUrl, column.TermsUrl)</dd>
+                <dt>@T["Page.Source.File"]</dt>
+                <dd>@External(column.SourceUrl, column.SourceUrl)</dd>
+                <dt>@T["Page.Source.Sha"]</dt>
+                <dd><code translate="no" class="rt-wx-code">@column.SourceFileSha256</code></dd>
+                <dt>@T["Page.Source.FileCoverage"]</dt>
+                <dd lang="en">@column.SourceFileCoverage</dd>
+                <dt>@T["Page.Source.Imported"]</dt>
+                <dd lang="en">@column.ImportedCoverage</dd>
+                <dt>@T["Page.Source.Layer"]</dt>
+                <dd>@T["Page.Source.Layer.FirstHand"]</dd>
+                <dt>@T["Page.Source.Extant"]</dt>
+                <dd>@T["Page.NotRecorded"]</dd>
+            </dl>
+            <MudText Typo="Typo.h3" Class="rt-wx-h3 mt-6 mb-2" id="wx-chapters">@T["Page.Chapters", WorkTitle]</MudText>
+            <ul class="rt-wx-chapters" aria-labelledby="wx-chapters">
+                @foreach (var chapter in chapters.Chapters)
+                {
+                    var here = WitnessFormat.Chapter(Locus ?? "") == chapter;
+                    <li>
+                        <a class="rt-link rt-wx-chapter-link" href="@WitnessFormat.ChapterHref(Key, WorkKey!, chapter, here ? Locus : null, Back)"
+                           aria-current="@(here ? "true" : null)">@chapter<span class="rt-visually-hidden">: @T["Page.ChapterBreadcrumb", chapter]</span></a>
+                    </li>
+                }
+            </ul>
+        }
+    </text>;
+
+    private RenderFragment WorkDating() => @<text>
+        @if (_workDates is null && WorkKey is not null)
+        {
+            <StatePanel Kind="StatePanel.StateKind.Loading" Lines="1" />
+        }
+        else if (WorkKey is null)
+        {
+            <p class="rt-meta">@T["Page.WorkDates.NoWork"]</p>
+        }
+        else if (_workDates is not { Outcome: ApiOutcome.Ok, Value: { } dates })
+        {
+            <p class="rt-meta" role="status">@T["Page.WorkDates.Failed"]</p>
+        }
+        else if (dates.Hypotheses.Count == 0)
+        {
+            <p data-section="work-dates">@T["Page.WorkDates.None", dates.WorkTitle.Value]</p>
+        }
+        else
+        {
+            <ul class="rt-wx-dates" data-section="work-dates">
+                @foreach (var hypothesis in dates.Hypotheses)
+                {
+                    <li><q>@hypothesis.Date.SourceExpression</q>@if (WitnessFormat.Years(T, hypothesis.Date) is { Length: > 0 } years)
+                        {<span>@(" ")(@years)</span>} @Citations(hypothesis.Citations)</li>
+                }
+            </ul>
+        }
+        <p class="rt-meta">@T["Page.WorkDates.Apart"]</p>
+    </text>;
+
+    // Each citation: the work cited (in its language), where in it, the quotation when one is recorded, and the links the
+    // bibliography records for it (external, in a new tab).
+    private RenderFragment Citations(IReadOnlyList<CitationDto> citations) => @<ul class="rt-wx-citations">
+        @foreach (var citation in citations)
+        {
+            <li>
+                <cite lang="@citation.Reference.TitleLanguage">@citation.Reference.Title</cite>@(", ")<span lang="en">@citation.Locator</span>
+                @if (citation.Quotation is { } quotation)
+                {
+                    <span>@(": ")<q lang="@citation.Reference.TitleLanguage">@quotation</q></span>
+                }
+                @foreach (var link in WitnessFormat.LinksFor(citation, _bibliography?.Value))
+                {
+                    <span>@(" ")@External(link.Url, link.Label ?? T["Page.Link.Record"])</span>
+                }
+            </li>
+        }
+    </ul>;
+
+    private RenderFragment External(string url, string text) =>
+        @<a class="rt-link rt-wx-external" href="@url" target="_blank" rel="noopener noreferrer" lang="@(text == url ? "en" : null)">@text<span class="rt-visually-hidden"> (@R["Research.NewTab"])</span><MudIcon Icon="@Icons.Material.Outlined.OpenInNew" Size="Size.Small" aria-hidden="true" Class="rt-wx-external-icon" /></a>;
+
+    private RenderFragment Verification(string level, string checkedOn, string basis) =>
+        @<details class="rt-disclosure rt-wx-verification">
+            <summary>@T["Page.Verification", level, checkedOn]</summary>
+            <q lang="en">@basis</q>
+        </details>;
+
+    private string Named(string group, string value) =>
+        T[$"Value.{group}.{value}"] is { ResourceNotFound: false } name ? name.Value : value;
+
+    // ----- Chapter transcription -----
+
+    private RenderFragment ChapterView(WitnessRecordDto witness) => @<text>
+        @if (_alignment is null || (_alignment.Outcome == ApiOutcome.Ok && WorkChapters is not null && _passage is null))
+        {
+            <StatePanel Kind="StatePanel.StateKind.Loading" Lines="8" />
+        }
+        else if (_alignment.Outcome != ApiOutcome.Ok || _passage is { Outcome: not ApiOutcome.Ok })
+        {
+            <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@((_passage?.Outcome ?? _alignment.Outcome) == ApiOutcome.Unreachable)" OnRetry="RetryAsync" />
+        }
+        else if (WorkChapters is not { } chapters || !chapters.Chapters.Contains(Chapter!.Value))
+        {
+            <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@T["Page.Chapter.NotFound", Chapter!.Value]" />
+        }
+        else if (Column is not { } column)
+        {
+            <p>@T["Page.Transcription.None", WorkTitle]</p>
+        }
+        else
+        {
+            var rows = ChapterRows(chapters.Book, column);
+            <p class="rt-meta">@T["Page.Chapter.Intro"]</p>
+            @ChapterNav(chapters.Chapters, "top")
+            <ol class="rt-wx-rows" aria-label="@T["Page.ChapterBreadcrumb", Chapter!.Value]">
+                @foreach (var (locus, cell) in rows)
+                {
+                    var selected = locus == Locus;
+                    <li id="@WitnessFormat.RowId(locus)" class="rt-wx-row@(selected ? " rt-wx-row-selected" : "")" tabindex="-1"
+                        aria-current="@(selected ? "true" : null)" data-locus="@locus" data-state="@(cell?.State ?? "none")">
+                        <span class="rt-wx-row-verse">@T["Card.Verse", WitnessFormat.Verse(locus) ?? locus]@if (selected)
+                            {<span class="rt-wx-selected-label">@(" · ")@T["Page.Chapter.Selected"]</span>}</span>
+                        @if (cell is null)
+                        {
+                            <p class="rt-meta">@T["Card.NoEntry"]</p>
+                        }
+                        else
+                        {
+                            @if (cell.State == "PresentInSurvivingText")
+                            {
+                                <span class="rt-visually-hidden">@WitnessFormat.StateName(T, cell.State): </span>
+                            }
+                            else
+                            {
+                                <span class="rt-wx-chip" data-chip="@cell.State">
+                                    <MudIcon Icon="@WitnessFormat.StateIcon(cell.State)" Size="Size.Small" aria-hidden="true" />
+                                    <span>@WitnessFormat.StateName(T, cell.State)</span>
+                                </span>
+                                @if (WitnessFormat.StateHelp(T, cell.State) is { Length: > 0 } help)
+                                {
+                                    <p class="rt-meta rt-wx-state-help">@help</p>
+                                }
+                            }
+                            @if (!string.IsNullOrEmpty(cell.Text) || cell.Markup?.Any(n => n.Type != "verse-status") == true)
+                            {
+                                <p class="rt-wx-text" lang="@column.Language" data-reading><WitnessReading Nodes="cell.Markup" Text="@cell.Text" /></p>
+                            }
+                        }
+                    </li>
+                }
+            </ol>
+            @ChapterNav(chapters.Chapters, "bottom")
+            <details class="rt-disclosure rt-wx-legend-box mt-6" data-field="legend">
+                <summary>@T["Legend.Title"]</summary>
+                <WitnessLegend Sample="rows.Where(r => r.Cell?.Markup is not null).SelectMany(r => r.Cell!.Markup!)" Language="@column.Language" />
+            </details>
+            <p class="rt-meta rt-wx-attribution mt-4" data-field="attribution">
+                @T["Panel.Attribution"] <span lang="en">@(column.Distributor ?? column.DatasetTitle)</span>.
+                @T["Panel.Licence"] <span lang="en">@column.Licence</span>.
+                @External(column.TermsUrl, T["Panel.Terms"])
+            </p>
+        }
+    </text>;
+
+    private RenderFragment ChapterNav(IReadOnlyList<int> chapters, string place)
+    {
+        var index = chapters.ToList().IndexOf(Chapter!.Value);
+        int? previous = index > 0 ? chapters[index - 1] : null;
+        int? next = index >= 0 && index < chapters.Count - 1 ? chapters[index + 1] : null;
+        // The top and the bottom navigation are two landmarks, so each has its own name.
+        return @<nav class="rt-wx-chapter-nav" aria-label="@T[place == "top" ? "Page.Chapter.Nav.Top" : "Page.Chapter.Nav.Bottom"]" data-place="@place">
+            @if (previous is { } p)
+            {
+                <a class="rt-link" href="@WitnessFormat.ChapterHref(Key, Work!, p, null, Back)" rel="prev">
+                    <MudIcon Icon="@Icons.Material.Outlined.ChevronLeft" Size="Size.Small" aria-hidden="true" />@T["Page.Chapter.Previous", p]</a>
+            }
+            @if (next is { } n)
+            {
+                <a class="rt-link" href="@WitnessFormat.ChapterHref(Key, Work!, n, null, Back)" rel="next">@T["Page.Chapter.Next", n]<MudIcon Icon="@Icons.Material.Outlined.ChevronRight" Size="Size.Small" aria-hidden="true" /></a>
+            }
+        </nav>;
+    }
+
+    // Every verse of the chapter: the work's loci in the canonical scheme and any locus the witness answer adds, in verse
+    // order, each with this witness's cell (null when the answer has none).
+    private IReadOnlyList<(string Locus, WitnessCellDto? Cell)> ChapterRows(string book, WitnessColumnDto column)
+    {
+        var answer = _passage!.Value!;
+        var loci = (_alignment?.Value?.Rows.Select(r => r.Locus) ?? [])
+            .Concat(answer.Rows.Select(r => r.Locus))
+            .Where(l => WitnessFormat.Book(l) == book && WitnessFormat.Chapter(l) == Chapter)
+            .Distinct()
+            .OrderBy(l => int.TryParse(WitnessFormat.Verse(l), out var v) ? v : int.MaxValue)
+            .ToList();
+        return loci.Select(l => (l, answer.Rows.FirstOrDefault(r => r.Locus == l)?.Cells.FirstOrDefault(c => c.WitnessKey == column.WitnessKey))).ToList();
+    }
+}

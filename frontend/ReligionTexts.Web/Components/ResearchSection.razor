@@ -1,19 +1,39 @@
 @* One collapsible section of the research panel (UI_UX_GUIDELINES §11): an H3 holding a disclosure button that names the
    section and its state, so a closed section still says what it holds, and the content it controls. The reader holds
-   the open state, so the side panel and the sheet agree. *@
+   the open state, so the side panel and the sheet agree.
+   A section may explain its method or how to read it (M09 UI review, 2026-11-26): a link-styled button next to the title
+   opens that explanation in a popover. The button sits beside the section's button, never inside it, so using it never
+   opens or closes the section. js/popover.js shows the popover on hover and keyboard focus, keeps it while the pointer is
+   over it, pins it on a click or tap, and closes it on Escape, a click or tap elsewhere, or when focus moves on. The
+   section's own short messages, such as an empty or unavailable state, stay in the section. *@
 @inject IStringLocalizer<ReaderText> T
 
 <div class="rt-research-section">
-    <h3 class="rt-research-section-heading">
-        <button type="button" class="rt-research-section-toggle" aria-expanded="@(Open ? "true" : "false")" aria-controls="@Id"
-                aria-label="@T["Research.SectionButton", Title, Status]" @onclick="OnToggle" @ref="_toggle">
-            <span class="rt-research-section-label">
-                <span class="rt-research-section-name">@Title</span>
-                <span class="rt-research-section-status">@Status</span>
-            </span>
-            <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Class="rt-research-section-icon" aria-hidden="true" />
-        </button>
-    </h3>
+    <div class="@(Help is null ? "rt-research-section-header" : "rt-research-section-header rt-has-help")">
+        <h3 class="rt-research-section-heading">
+            <button type="button" class="rt-research-section-toggle" aria-expanded="@(Open ? "true" : "false")" aria-controls="@Id"
+                    aria-label="@T["Research.SectionButton", Title, Status]" @onclick="OnToggle" @ref="_toggle">
+                <span class="rt-research-section-label">
+                    <span class="rt-research-section-name">@Title</span>
+                    <span class="rt-research-section-status">@Status</span>
+                </span>
+                <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Class="rt-research-section-icon" aria-hidden="true" />
+            </button>
+        </h3>
+        @if (Help is not null)
+        {
+            @* The popover follows its button, so it is read right after it; aria-expanded says whether it is shown. *@
+            <div class="rt-help" data-rt-popover>
+                <button type="button" class="rt-help-trigger" aria-expanded="false" aria-controls="@($"{Id}-help")" data-rt-popover-trigger>
+                    <MudIcon Icon="@Icons.Material.Outlined.HelpOutline" Size="Size.Small" aria-hidden="true" />
+                    <span><span class="rt-visually-hidden">@Title: </span>@HelpLabel</span>
+                </button>
+                <div id="@($"{Id}-help")" class="rt-help-popover" hidden data-rt-popover-content>
+                    @Help
+                </div>
+            </div>
+        }
+    </div>
     <div id="@Id" class="rt-research-section-body" hidden="@(!Open)" aria-busy="@(Busy ? "true" : null)">
         @ChildContent
     </div>
@@ -38,6 +58,12 @@
     [Parameter] public EventCallback OnToggle { get; set; }
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>The label of the explanation's button, a short question such as "How are verses matched?".</summary>
+    [Parameter] public string HelpLabel { get; set; } = "";
+
+    /// <summary>The explanation of the section's method or reading, shown in the popover; none when null.</summary>
+    [Parameter] public RenderFragment? Help { get; set; }
 
     public ValueTask FocusAsync() => _toggle.FocusAsync();
 }

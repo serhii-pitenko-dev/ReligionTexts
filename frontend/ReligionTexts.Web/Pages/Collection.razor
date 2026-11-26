@@ -165,8 +165,9 @@ else
                 </MudButton>
                 <MudText Typo="Typo.body2" Class="rt-meta mt-1" id="@($"{id}-entry")">@T["Collection.Work.ReadHelp", PreferredLabel]</MudText>
             </div>
+            @* The same version order as on tradition pages (ROADMAP M09 item 2); every version stays listed. *@
             <MudGrid Spacing="4" Class="mt-1">
-                @foreach (var version in versions)
+                @foreach (var version in VersionSelection.OrderForPreference(versions, Prefs.PreferredContentLanguage))
                 {
                     <MudItem xs="12" md="6">
                         <TextVersionCard Version="version" ShowWorkTitle="false" />

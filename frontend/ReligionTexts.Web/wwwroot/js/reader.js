@@ -1,26 +1,33 @@
-// The reader's passage keys (UI_UX_GUIDELINES §11, RDR-18). While a passage of a reading area has focus, the arrow keys
-// Up and Down, Home and End move focus and the selection within the page, and Enter and Space select it. Only these keys,
+// The reader's passages (UI_UX_GUIDELINES §11, RDR-18; ROADMAP M09, item 3). While a passage of a reading area has focus,
+// the arrow keys Up and Down, Home and End move focus and the selection within the page. In the reader, Enter and Space,
+// like a click or a tap, activate it: they select it and open or update Research (the panel beside the text from 1280 px,
+// the sheet below that); in the witness demonstration they select it, and the page handles its clicks. Only these keys,
 // without modifiers, on a focused passage are handled. Tab, copying, text selection, Page Up and Page Down keep their
-// default, and so does an arrow key at the first or last passage, which scrolls the page as usual.
+// default, and so does an arrow key at the first or last passage, which scrolls the page as usual. In the reader, a click
+// that ends a press that selected text in a passage (a drag, a double click, Shift+click) is left to the selection: it
+// changes neither the selected passage, nor the URL, nor Research, so the text can be selected and copied.
 //
 // The research sheet (§14, §15): below 1280 px the research panel opens in a native modal <dialog>. The browser makes the
 // rest of the page inert and closes it on Escape. These hooks add a close on a backdrop click and on widening to 1280 px
-// (where the panel is beside the text), keep Tab and Shift+Tab inside it, and return focus when it closes: to the button
-// that opened it or, when wide, to the panel.
+// (where the panel is beside the text), keep Tab and Shift+Tab inside it, and return focus when it closes: to the passage
+// or the button that opened it or, when wide, to the panel.
 //
 // The page buttons (§15): they are below the text, and MudPagination reuses them for other pages, replaces the current
 // one and disables Previous or Next at the ends. After a page change, focus in them goes to the page line at the start of
 // the new page's text (focusPageLine).
 //
-// The chapter list (O1): a press outside the open list only closes it. MudBlazor closes it at the press on its overlay
-// (pointerdown), and after a tap a touch screen sends the mouse events and the click only then, so without this they
-// reached what had been under the overlay: they selected a passage or opened the research sheet.
+// The chapter list (O1) and the version list (ROADMAP M09 stage 2): a press outside the open list only closes it.
+// MudBlazor closes it at the press on its overlay (pointerdown), and after a tap a touch screen sends the mouse events and
+// the click only then, so without this they reached what had been under the overlay: they selected a passage or opened
+// the research sheet.
 (function () {
     "use strict";
 
     // From this width the research panel is beside the text and the sheet is not used (§14).
     var wide = window.matchMedia("(min-width: 1280px)");
     var research = null;
+    // The key of the passage the open sheet was opened from, which gets focus back when it closes; null from the bar.
+    var sheetFrom = null;
 
     // Whether focus, or the last press, was in the page buttons. When the focused button is replaced or disabled, the
     // browser drops focus to the body without a focus event, so this still says where it was. And whether the last input
@@ -39,15 +46,16 @@
         keyboardInput = true;
     }, true);
 
-    // The press that closes the open chapter list, by its pointer id, until its mouse events and click have passed. Only
-    // these are dropped, so the closing press does not also focus or act on what is under it. A mouse or pen sends them
-    // with the release; a touch screen sends them after it, so a touch press ends with its click, or with a scroll
-    // (pointercancel) or a long press (contextmenu), which send none. Any new press or key also ends it.
+    // The press that closes the open chapter or version list, by its pointer id, until its mouse events and click have
+    // passed. Only these are dropped, so the closing press does not also focus or act on what is under it. A mouse or pen
+    // sends them with the release; a touch screen sends them after it, so a touch press ends with its click, or with a
+    // scroll (pointercancel) or a long press (contextmenu), which send none. Any new press or key also ends it.
     var dismissal = null;
     window.addEventListener("pointerdown", function (event) {
         var target = event.target;
         dismissal = target && target.classList && target.classList.contains("mud-overlay")
-            && document.querySelector(".rt-chapter-select [role='combobox'][aria-expanded='true']") ? event.pointerId : null;
+            && document.querySelector(".rt-chapter-select [role='combobox'][aria-expanded='true'], .rt-version-select [role='combobox'][aria-expanded='true']")
+            ? event.pointerId : null;
     }, true);
     window.addEventListener("pointerup", function (event) {
         if (dismissal !== null && event.pointerId === dismissal && event.pointerType !== "touch") {
@@ -103,10 +111,68 @@
         return null;
     }
 
+    // The document's text selection as its ends, or null when nothing is selected.
+    function textSelection() {
+        var selection = window.getSelection();
+        return selection && !selection.isCollapsed && selection.rangeCount > 0
+            ? { anchor: selection.anchorNode, anchorOffset: selection.anchorOffset, focus: selection.focusNode,
+                focusOffset: selection.focusOffset, range: selection.getRangeAt(0) }
+            : null;
+    }
+
+    // Whether a press made or changed a text selection that touches this passage: a drag over its text, a double click on
+    // a word or a Shift+click. Then the click that ends the press is left to the selection. A plain click on text that was
+    // already selected changes nothing in the selection before its click (the browser clears it afterwards), so it still
+    // selects the passage.
+    function pressSelectedText(passage, before) {
+        var now = textSelection();
+        if (!now || !now.range.intersectsNode(passage)) {
+            return false;
+        }
+        return !before || before.anchor !== now.anchor || before.anchorOffset !== now.anchorOffset
+            || before.focus !== now.focus || before.focusOffset !== now.focusOffset;
+    }
+
     window.rtReader = {
-        watchPassages: function (area, dotNet) {
+        // Activating (the reader, ROADMAP M09 item 3): a click, a tap, Enter or Space calls ActivatePassage, which selects
+        // the passage and opens or updates Research; a click that makes a text selection does nothing. Without it (the
+        // witness demonstration), Enter and Space call SelectPassage and the page handles clicks itself, as before.
+        watchPassages: function (area, dotNet, activating) {
             if (!area || area.rtPassageKeys) {
                 return;
+            }
+
+            // The reader may be gone by the time these run (a navigation in between); nothing is left to select then.
+            var select = function (passage) {
+                dotNet.invokeMethodAsync("SelectPassage", passage.getAttribute("data-passage")).catch(function () { });
+            };
+            // Below 1280 px Research is the sheet, which then opens; from 1280 px the panel beside the text updates.
+            var activate = activating === true
+                ? function (passage) {
+                    dotNet.invokeMethodAsync("ActivatePassage", passage.getAttribute("data-passage"), !wide.matches).catch(function () { });
+                }
+                : select;
+
+            if (activating === true) {
+                // The selection when the last press in this area began, to tell a press that selects text from a click.
+                var before = null;
+                area.addEventListener("pointerdown", function () {
+                    before = textSelection();
+                }, true);
+
+                // A click or a tap. The second click of a double click is left to the selection, and so is a click that
+                // ends a press that selected text. A click from assistive technology (detail 0) has no press: it activates.
+                area.rtPassageClick = function (event) {
+                    if (event.defaultPrevented || event.detail > 1 || !event.target || !event.target.closest) {
+                        return;
+                    }
+                    var passage = event.target.closest(".rt-verse[data-passage]");
+                    if (!passage || passage.parentElement !== area || event.detail > 0 && pressSelectedText(passage, before)) {
+                        return;
+                    }
+                    activate(passage);
+                };
+                area.addEventListener("click", area.rtPassageClick);
             }
 
             area.rtPassageKeys = function (event) {
@@ -137,14 +203,16 @@
                 }
 
                 event.preventDefault();
+                if (event.key === "Enter" || event.key === " ") {
+                    activate(target);
+                    return;
+                }
                 if (target !== passage) {
                     // Focus moves at once; the selection and the roving tabindex follow when the page renders.
                     target.focus({ preventScroll: true });
                     target.scrollIntoView({ block: "nearest" });
                 }
-
-                // The reader may be gone by the time this runs (a navigation in between); nothing is left to select then.
-                dotNet.invokeMethodAsync("SelectPassage", target.getAttribute("data-passage")).catch(function () { });
+                select(target);
             };
             area.addEventListener("keydown", area.rtPassageKeys);
         },
@@ -185,7 +253,9 @@
             var trigger = function () { return bar ? bar.querySelector("button") : null; };
             var onClose = function () {
                 dotNet.invokeMethodAsync("ResearchSheetClosed").catch(function () { });
-                var target = wide.matches ? panel : trigger();
+                var from = sheetFrom === null ? null : passageOf(document, sheetFrom);
+                sheetFrom = null;
+                var target = wide.matches ? panel : displayed(from) ? from : trigger();
                 if (displayed(target)) {
                     target.focus();
                 }
@@ -261,11 +331,13 @@
             }
         },
 
-        // Opens the sheet with focus on its heading, so its name and the context are read first.
-        openResearch: function (sheet) {
+        // Opens the sheet with focus on its heading, so its name and the context are read first. Opened from a passage
+        // (its key), focus goes back to that passage when the sheet closes; otherwise to the bar's button.
+        openResearch: function (sheet, passageKey) {
             if (!sheet || wide.matches) {
                 return;
             }
+            sheetFrom = typeof passageKey === "string" ? passageKey : null;
             if (!sheet.open) {
                 sheet.showModal();
             }

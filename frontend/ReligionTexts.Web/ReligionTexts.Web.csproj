@@ -13,6 +13,13 @@
     <Compile Include="..\..\backend\ReligionTexts.Application\Contracts\**\*.cs" LinkBase="Contracts" />
   </ItemGroup>
 
+  <!-- The demonstrations are disabled in the working UI (ROADMAP M09 stage 5): their sample files stay in the repository
+       but are not part of the app, so no address serves them. -->
+  <ItemGroup>
+    <Content Remove="wwwroot\demo\**" />
+    <None Include="wwwroot\demo\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />

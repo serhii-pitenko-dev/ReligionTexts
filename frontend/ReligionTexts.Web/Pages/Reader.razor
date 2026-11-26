@@ -67,6 +67,34 @@ else
             <LanguageBadge Tag="@summary.Language" />
             <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Class="ma-0">@KindLabel(summary.Kind)</MudChip>
         </MudStack>
+        @* RDR-07, ROADMAP M09 stage 2: the versions of this work in the catalogue, each with its edition, language and kind,
+           in the version order of item 2 (VersionSelection.OrderForPreference). Shown only when the work has another
+           version. Choosing one opens it at the passage the reference alignment gives for the selected one, with the full
+           deep link (SwitchVersionAsync); when it gives none, the reader stays on this passage and says why. As in the
+           chapter list, the arrow keys only highlight; Enter or a click chooses. The UI language never changes the opened
+           version: the version is in the URL. *@
+        @if (WorkVersions is { Count: > 1 } versions && versions.Any(v => v.Key == VersionKey))
+        {
+            <div class="rt-version-switch mt-2 mt-sm-3">
+                <MudSelect T="string" Value="@(_versionValue ?? VersionKey)" ValueChanged="SwitchVersionAsync" Label="@T["Reader.Version.Select"]"
+                           ToStringFunc="VersionOptionText" Variant="Variant.Outlined" Margin="Margin.Dense" Class="rt-version-select" Modal="true"
+                           AnchorOrigin="Origin.BottomLeft" TransformOrigin="Origin.TopLeft" SelectionOnEnter="true">
+                    @foreach (var option in versions)
+                    {
+                        <MudSelectItem T="string" Value="option.Key"><span lang="@option.Language">@option.PublicationTitle</span> · @LanguageLabel(option.Language) · @KindLabel(option.Kind)</MudSelectItem>
+                    }
+                </MudSelect>
+            </div>
+        }
+        @if (_switchNotice is { } notice && notice.From == VersionKey && notice.Passage == SelectedPassage?.Key)
+        {
+            var (beforeTarget, afterTarget) = T.Around(SwitchNoticeKey(notice.Problem), 0, null, ResearchReference);
+            var (beforeStart, afterStart) = T.Around("Reader.Version.OpenFromStart", 0, (object?)null);
+            <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="mt-2 mt-sm-3 rt-switch-notice" Icon="@Icons.Material.Outlined.Info" role="status">
+                <span>@beforeTarget<span lang="@notice.Target.Language">@notice.Target.PublicationTitle</span>@afterTarget</span>
+                <a href="@VersionSelection.ReaderHref(notice.Target.Key, 1, 1, null)" class="rt-link">@beforeStart<span lang="@notice.Target.Language">@notice.Target.PublicationTitle</span>@afterStart</a>
+            </MudAlert>
+        }
         @* RDR-13 (§11 "A− A+"): changes only the reading text, at once. The URL, the text and the other preferences stay.
            At a bound the button stays focusable and is marked aria-disabled, so keyboard focus is not lost. *@
         <div class="rt-text-size mt-1 mt-sm-2" role="group" aria-labelledby="reader-text-size">
@@ -197,18 +225,20 @@ else
                     @* Passage selection (§11, RDR-03, RDR-04, RDR-18). A passage stays a paragraph of the source text, not a
                        button or an option, so it keeps its text, language and direction for reading and copying. The
                        selected one is the single Tab stop (roving tabindex) and is marked by aria-current, the highlight
-                       tint and the marker. A click or tap selects; js/reader.js adds Enter, Space, the arrow keys, Home
-                       and End while a passage has focus. The verse number is read as visually hidden text ("Verse 40") in
-                       the interface language, and the visible digits are hidden from assistive technology, so the number
-                       is read once. Neither can be selected, so copying takes the verse text only. *@
+                       tint and the marker. js/reader.js handles the passages (ROADMAP M09, item 3): a click or tap, Enter
+                       or Space selects one and opens or updates Research (below 1280 px it opens the sheet), the arrow
+                       keys, Home and End only move the selection, and a click that ends a text selection (a drag, a
+                       double click) changes nothing, so text can be selected and copied. The pointer cursor marks them as
+                       selectable (app.css). The verse number is read as visually hidden text ("Verse 40") in the interface
+                       language, and the visible digits are hidden from assistive technology, so the number is read once.
+                       Neither can be selected, so copying takes the verse text only. *@
                     var selected = SelectedPassage;
                     <div class="rt-reading" lang="@_page.Language" dir="@TextDirection(_page.Language)" @ref="_reading">
                         @foreach (var verse in _page.Segments)
                         {
                             var isSelected = ReferenceEquals(verse, selected);
                             <p @key="verse.Key" class="@(isSelected ? "rt-verse rt-verse-selected" : "rt-verse")" id="@($"v{verse.Label}")"
-                               data-passage="@verse.Key" tabindex="@(isSelected ? 0 : -1)" aria-current="@(isSelected ? "true" : null)"
-                               @onclick="() => SelectPassage(verse.Key)">
+                               data-passage="@verse.Key" tabindex="@(isSelected ? 0 : -1)" aria-current="@(isSelected ? "true" : null)">
                                 <span class="rt-verse-number" lang="@Preferences.CurrentCulture"><span class="rt-visually-hidden">@T["Reader.Verse", verse.Label ?? ""]</span><span aria-hidden="true">@verse.Label</span></span>@verse.Text
                             </p>
                         }
@@ -255,12 +285,13 @@ else
                        VersionLanguage="@summary.Language" KindText="@KindLabel(summary.Kind)" TextLanguage="@(_page?.Language ?? summary.Language)"
                        TextDirection="@TextDirection(_page?.Language ?? summary.Language)" VersionKind="@summary.Kind"
                        CatalogueOutcome="CatalogueOutcome" OtherVersions="OtherVersions" OnRetryCatalogue="RetryCatalogueAsync"
-                       AlignmentOutcome="AlignmentOutcome" Alignment="Alignment" ShownVersionKey="@VersionKey"
+                       AlignmentOutcome="AlignmentOutcome" Alignment="Alignment" ShownVersionKey="@VersionKey" WorkKey="@summary.WorkKey" ReturnHref="@ReturnHref"
                        ClosedSections="_closedSections" OnToggle="ToggleSection" IdPrefix="research-panel" />
     </aside>
     </div>
 
-    @* Below 1280 px: the bar names the selection and opens the sheet. It never opens by itself when the selection changes. *@
+    @* Below 1280 px: the bar names the selection and opens the sheet. A click, tap, Enter or Space on a passage opens it
+       too (ActivatePassage); the arrow keys, a passage link and a page or chapter change do not. *@
     <div class="rt-research-bar" @ref="_researchBar">
         <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="OpenResearch" Class="rt-research-open"
                    aria-haspopup="dialog" aria-expanded="@(_researchOpen ? "true" : "false")" aria-controls="research-sheet">
@@ -282,7 +313,7 @@ else
                            VersionLanguage="@summary.Language" KindText="@KindLabel(summary.Kind)" TextLanguage="@(_page?.Language ?? summary.Language)"
                            TextDirection="@TextDirection(_page?.Language ?? summary.Language)" VersionKind="@summary.Kind"
                            CatalogueOutcome="CatalogueOutcome" OtherVersions="OtherVersions" OnRetryCatalogue="RetryCatalogueAsync"
-                           AlignmentOutcome="AlignmentOutcome" Alignment="Alignment" ShownVersionKey="@VersionKey"
+                           AlignmentOutcome="AlignmentOutcome" Alignment="Alignment" ShownVersionKey="@VersionKey" WorkKey="@summary.WorkKey" ReturnHref="@ReturnHref"
                            ClosedSections="_closedSections" OnToggle="ToggleSection" IdPrefix="research-sheet" />
         </div>
     </dialog>
@@ -290,7 +321,7 @@ else
 
 @code {
     /// <summary>Verses per page. The API allows 1 to 100; long chapters get several pages (UI_UX_GUIDELINES §11).</summary>
-    private const int PageSize = 30;
+    private const int PageSize = VersionSelection.ReaderPageSize;
 
     /// <summary>The API's largest page, used only to find the page of a linked passage in its division.</summary>
     private const int LocateSize = 100;
@@ -326,10 +357,35 @@ else
     // The reference alignment of this version's work (GET /api/works/{work}/alignment, M08), for the research panel.
     // Requested once per version and not cancelled: a result for another version is ignored.
     private (string Key, ApiResult<ReferenceAlignmentDto> Result)? _alignment;
+    private (string Key, Task<ApiResult<ReferenceAlignmentDto>> Request)? _alignmentRequest;
 
-    // The research panel's closed sections; all are open by default. Held here, so the panel and the sheet agree; kept for
-    // the visit across passages, pages and chapters, and not stored.
+    // The version selector (ROADMAP M09 stage 2): its value while a choice is checked, else null (this version), and the
+    // notice of a choice that could not keep the selected passage. The notice belongs to that version and passage only.
+    private string? _versionValue;
+    private SwitchNotice? _switchNotice;
+
+    private enum SwitchProblem
+    {
+        /// <summary>Both versions are aligned, but the other one has no passage at this passage's reference.</summary>
+        NoPassage,
+
+        /// <summary>No alignment of the work, or one of the two versions is not in it.</summary>
+        NotAligned,
+
+        /// <summary>The alignment request failed; choosing again retries it.</summary>
+        CheckFailed,
+    }
+
+    private sealed record SwitchNotice(string From, string Passage, TextVersionSummaryDto Target, SwitchProblem Problem);
+
+    // The research panel's closed sections; all are open by default. Held here, so the panel and the sheet agree, and not
+    // stored. Each section opens and closes on its own (no accordion). When another passage is shown, by a selection, a
+    // page or chapter change, Back or Forward, a link or another version, all open again (ROADMAP M09, item 4).
     private readonly HashSet<ResearchPanel.Section> _closedSections = [];
+    private (string Version, string? Passage)? _sectionsFor;
+
+    // The passage the sheet was opened from, whose element gets focus back when the sheet closes; null from the bar.
+    private string? _sheetFromPassage;
 
     [Parameter] public string VersionKey { get; set; } = "";
 
@@ -370,6 +426,9 @@ else
         ? T["Research.Reference", division.Label ?? division.Ordinal.ToString(CultureInfo.CurrentCulture), passage.Label ?? passage.Key]
         : "";
 
+    // The reader address of this page, for the way back from the witness pages (M09 stage 4).
+    private string ReturnHref => Navigation.ToBaseRelativePath(Navigation.Uri);
+
     // The landmark and the sheet are named after the passage (§15: "Research panel for ⟨ref⟩").
     private string ResearchLabel => SelectedPassage is null ? T["Research.PanelLabel"] : T["Research.PanelFor", ResearchReference];
 
@@ -385,14 +444,19 @@ else
         _alignment is { Result: { Outcome: ApiOutcome.Ok, Value: { } value } } alignment && alignment.Key == VersionKey ? value : null;
 
     /// <summary>
-    /// The other versions of this work in the rights-filtered catalogue, in the §12.2 order. The panel names them and, from
-    /// the reference alignment, the keys of their passages at this passage's reference; it shows no text of theirs.
+    /// Every version of this work in the rights-filtered catalogue, this one included, in the version order of ROADMAP M09
+    /// item 2, for the version selector; empty while the catalogue loads or when it failed.
     /// </summary>
-    private IReadOnlyList<TextVersionSummaryDto> OtherVersions =>
+    private IReadOnlyList<TextVersionSummaryDto> WorkVersions =>
         _otherVersions is { Result: { Outcome: ApiOutcome.Ok, Value: { } catalogue } } other && other.Key == VersionKey && _details is not null
-            ? VersionSelection.OrderForPreference(
-                catalogue.Where(v => v.WorkKey == _details.Summary.WorkKey && v.Key != VersionKey), Prefs.PreferredContentLanguage)
+            ? VersionSelection.OrderForPreference(catalogue.Where(v => v.WorkKey == _details.Summary.WorkKey), Prefs.PreferredContentLanguage)
             : [];
+
+    /// <summary>
+    /// The other versions of this work, in the same order. The panel names them and, from the reference alignment, the keys
+    /// of their passages at this passage's reference, each with a link to that passage; it shows no text of theirs.
+    /// </summary>
+    private IReadOnlyList<TextVersionSummaryDto> OtherVersions => WorkVersions.Where(v => v.Key != VersionKey).ToList();
 
     private int ChapterNumber => Chapter ?? 1;
 
@@ -406,11 +470,43 @@ else
 
     protected override async Task OnParametersSetAsync()
     {
-        // Every reader URL names its chapter, so a passage link always reads /read/{version}/{chapter}?passage=…
-        // A URL without one opens chapter 1, as before; only the address changes, in place.
+        // Every reader URL names its chapter, so a passage link always reads /read/{version}/{chapter}?passage=… A URL
+        // without one is replaced in place by the full one. A passage link without a chapter (a version switch or a
+        // Translations link, ROADMAP M09 stage 2: VersionSelection.PassageHref) opens the division that holds the passage
+        // by this version's locators; without a passage, or when the locators lack it or cannot be read, chapter 1, as
+        // before, where a passage that is not there gets the usual notice.
         if (Chapter is null)
         {
-            Navigation.NavigateTo(ChapterHref(1, PageNumber, RequestedPassage), replace: true);
+            var chapter = 1;
+            if (RequestedPassage is { } linked)
+            {
+                _cancellation.Cancel();
+                _cancellation.Dispose();
+                _cancellation = new CancellationTokenSource();
+                var resolving = _cancellation.Token;
+                if (_details?.Summary.Key != VersionKey)
+                {
+                    // Another version: its text replaces the shown one, so nothing of the previous version stays shown.
+                    _shown = null;
+                    _details = null;
+                    _detailsError = null;
+                    _page = null;
+                    _pageError = null;
+                }
+
+                var locators = await Api.GetLocatorsAsync(VersionKey, resolving);
+                if (resolving.IsCancellationRequested)
+                {
+                    return;
+                }
+
+                if (locators is { Outcome: ApiOutcome.Ok, Value: { } set } && set.Locators.FirstOrDefault(l => l.SegmentKey == linked) is { } locator)
+                {
+                    chapter = locator.Division;
+                }
+            }
+
+            Navigation.NavigateTo(ChapterHref(chapter, PageNumber, RequestedPassage), replace: true);
             return;
         }
 
@@ -421,6 +517,7 @@ else
             // restored or edited URL) is looked up like a new link.
             if (RequestedPassage is not { } passage || _page is null || _page.Segments.Any(s => s.Key == passage))
             {
+                OpenSectionsForNewPassage();
                 return;
             }
 
@@ -463,8 +560,14 @@ else
             await CheckAutoChoiceAsync(token);
         }
 
+        var pageShown = await LoadPageAsync(token);
+        if (pageShown && !token.IsCancellationRequested)
+        {
+            OpenSectionsForNewPassage();
+        }
+
         // A linked passage is scrolled into view after the render instead (OnAfterRenderAsync).
-        if (await LoadPageAsync(token) && pageChanged && _revealPassage is null && !token.IsCancellationRequested)
+        if (pageShown && pageChanged && _revealPassage is null && !token.IsCancellationRequested)
         {
             await Prefs.ScrollToTopAsync();
         }
@@ -523,12 +626,93 @@ else
     private async Task LoadAlignmentAsync(string workKey)
     {
         var key = VersionKey;
-        var result = await Api.GetAlignmentAsync(workKey, CancellationToken.None);
+        var result = await AlignmentAsync(workKey);
         if (key == VersionKey)
         {
             _alignment = (key, result);
         }
     }
+
+    /// <summary>
+    /// The alignment request of this version's work, shared by the research panel and the version selector: requested
+    /// once per version, and again after a failure. It is not cancelled: a result for another version is ignored.
+    /// </summary>
+    private Task<ApiResult<ReferenceAlignmentDto>> AlignmentAsync(string workKey)
+    {
+        if (_alignmentRequest is not { } request || request.Key != VersionKey
+            || request.Request is { IsCompletedSuccessfully: true, Result.Outcome: ApiOutcome.Failed or ApiOutcome.Unreachable })
+        {
+            request = (VersionKey, Api.GetAlignmentAsync(workKey, CancellationToken.None));
+            _alignmentRequest = request;
+        }
+
+        return request.Request;
+    }
+
+    /// <summary>
+    /// The version selector's choice (RDR-07 acceptance 2, ROADMAP M09 stage 2). The other version opens at the passage
+    /// the reference alignment gives for the selected one (VersionSelection.MappedPassage), with a new history entry and
+    /// its own deep link; the work's locators then give its chapter and page. When the alignment gives none, or cannot be
+    /// read, nothing is opened: the reader stays on this passage, the selector shows this version again, and a notice says
+    /// why and offers the other version from its beginning. With no selected passage (an empty or missing chapter or
+    /// page), the other version opens at its beginning. No "auto": a chosen version is the explicit reading context.
+    /// </summary>
+    private async Task SwitchVersionAsync(string target)
+    {
+        _switchNotice = null;
+        if (target == VersionKey || _details is not { } details || WorkVersions.FirstOrDefault(v => v.Key == target) is not { } version)
+        {
+            return;
+        }
+
+        if (SelectedPassage is not { } passage)
+        {
+            Navigation.NavigateTo(VersionSelection.ReaderHref(target, 1, 1, null));
+            return;
+        }
+
+        var from = VersionKey;
+        // The selector shows the choice while the alignment is read, so that showing this version again is a change it
+        // takes (it keeps its own value while its Value parameter stays the same).
+        _versionValue = target;
+        await Task.Yield();
+        var alignment = await AlignmentAsync(details.Summary.WorkKey);
+        _versionValue = null;
+        if (from != VersionKey || SelectedPassage?.Key != passage.Key)
+        {
+            return;
+        }
+
+        _alignment = (from, alignment);
+        var mapped = alignment is { Outcome: ApiOutcome.Ok, Value: { } value }
+            ? VersionSelection.MappedPassage(value, from, passage.Key, target)
+            : null;
+        if (mapped is not null)
+        {
+            Navigation.NavigateTo(VersionSelection.PassageHref(target, mapped));
+            return;
+        }
+
+        _switchNotice = new SwitchNotice(from, passage.Key, version, alignment switch
+        {
+            { Outcome: ApiOutcome.Failed or ApiOutcome.Unreachable } => SwitchProblem.CheckFailed,
+            { Outcome: ApiOutcome.Ok, Value: { } aligned } when VersionSelection.ColumnOf(aligned, from) >= 0
+                && VersionSelection.ColumnOf(aligned, target) >= 0 => SwitchProblem.NoPassage,
+            _ => SwitchProblem.NotAligned,
+        });
+    }
+
+    private string VersionOptionText(string key) =>
+        WorkVersions.FirstOrDefault(v => v.Key == key) is { } v
+            ? $"{v.PublicationTitle} · {LanguageLabel(v.Language)} · {KindLabel(v.Kind)}"
+            : key;
+
+    private static string SwitchNoticeKey(SwitchProblem problem) => problem switch
+    {
+        SwitchProblem.NoPassage => "Reader.Version.NoPassage",
+        SwitchProblem.CheckFailed => "Reader.Version.CheckFailed",
+        _ => "Reader.Version.NotAligned",
+    };
 
     private async Task LoadOtherVersionsAsync()
     {
@@ -558,6 +742,20 @@ else
         if (!_closedSections.Remove(section))
         {
             _closedSections.Add(section);
+        }
+    }
+
+    // Opens every section again once the parameters or a loaded page show another passage (ROADMAP M09, item 4). The
+    // same passage selected again keeps the sections as the reader left them. A version-switch notice, which is about the
+    // previous passage, goes with it.
+    private void OpenSectionsForNewPassage()
+    {
+        var current = (VersionKey, SelectedPassage?.Key);
+        if (_sectionsFor != current)
+        {
+            _sectionsFor = current;
+            _closedSections.Clear();
+            _switchNotice = null;
         }
     }
 
@@ -630,7 +828,8 @@ else
     /// <summary>
     /// Finds which page of this division holds a passage. It reads only this division, in the API's largest pages: at most
     /// ⌈segments / 100⌉ requests, one for every chapter of John. Other divisions are never read, so a passage of another
-    /// chapter is not found here, and no passage is resolved across versions (work loci, M09).
+    /// chapter is not found here. A passage link without a chapter gets its division from the locators first, and a
+    /// passage of another version comes from the reference alignment (ROADMAP M09 stage 2).
     /// </summary>
     private async Task<(int? Page, ApiResult<ReaderPageDto>? Error)> LocatePassageAsync(
         DivisionDto division, string passage, CancellationToken token)
@@ -666,15 +865,35 @@ else
     }
 
     /// <summary>
-    /// Selects a passage of this page by click, tap, Enter, Space or an arrow key (RDR-04). Only the URL's passage
-    /// changes, in place: no new history entry and no reload. Focus stays where the user put it.
+    /// Selects a passage of this page by an arrow key, Home or End (RDR-04, RDR-18). Only the URL's passage changes, in
+    /// place: no new history entry and no reload. Focus stays where the user put it.
     /// </summary>
     [JSInvokable]
-    public void SelectPassage(string key)
+    public void SelectPassage(string key) => TrySelectPassage(key);
+
+    /// <summary>
+    /// A click, tap, Enter or Space on a passage (ROADMAP M09, item 3): selects it, as <see cref="SelectPassage"/>, and
+    /// opens or updates Research. From 1280 px the panel beside the text shows it. Below that js/reader.js asks for the
+    /// sheet (<paramref name="openSheet"/>, from the layout's own media query), which opens with focus on its heading and
+    /// gives focus back to this passage when it closes. A click that ends a text selection never gets here.
+    /// </summary>
+    [JSInvokable]
+    public void ActivatePassage(string key, bool openSheet)
+    {
+        if (TrySelectPassage(key) && openSheet)
+        {
+            OpenResearch();
+            _sheetFromPassage = key;
+            StateHasChanged();
+        }
+    }
+
+    /// <returns>False when the passage is not on the shown page.</returns>
+    private bool TrySelectPassage(string key)
     {
         if (_page is null || CurrentDivision is not { } division || !_page.Segments.Any(s => s.Key == key))
         {
-            return;
+            return false;
         }
 
         if (_missingPassage is not null)
@@ -687,6 +906,8 @@ else
         {
             Navigation.NavigateTo(ChapterHref(division.Ordinal, PageNumber, key), replace: true);
         }
+
+        return true;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -702,7 +923,7 @@ else
         if (_showResearchSheet)
         {
             _showResearchSheet = false;
-            await JS.InvokeVoidAsync("rtReader.openResearch", _researchSheet);
+            await JS.InvokeVoidAsync("rtReader.openResearch", _researchSheet, _sheetFromPassage);
         }
 
         // Another page of this chapter, once its text is shown and the page has scrolled to its top (UI_UX_GUIDELINES §15).
@@ -728,7 +949,7 @@ else
         {
             _watchedReading = reading;
             _dotNet ??= DotNetObjectReference.Create(this);
-            await JS.InvokeVoidAsync("rtReader.watchPassages", _reading, _dotNet);
+            await JS.InvokeVoidAsync("rtReader.watchPassages", _reading, _dotNet, true);
         }
 
         // A linked passage is scrolled into view without taking focus: the page heading keeps it (HeadingFocus).
@@ -739,11 +960,12 @@ else
         }
     }
 
-    // Opens the sheet after this render; focus moves to its heading (js/reader.js).
+    // Opens the sheet after this render; focus moves to its heading (js/reader.js). From the bar, focus returns to the bar.
     private void OpenResearch()
     {
         _researchOpen = true;
         _showResearchSheet = true;
+        _sheetFromPassage = null;
     }
 
     // The dialog's close event reports back (ResearchSheetClosed), whatever closed it.
@@ -830,6 +1052,7 @@ else
         _otherVersions = null;
         _work = null;
         _alignment = null;
+        _alignmentRequest = null;
         await OnParametersSetAsync();
     }
 

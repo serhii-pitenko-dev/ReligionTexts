@@ -59,7 +59,7 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 | Search / Settings | Пошук / Налаштування | Поиск / Настройки | Налаштування / Настройки | No search UI (M10) |
 | Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема | same; *Use system setting*: Використовувати налаштування системи / Использовать настройку системы |  |
 | Textual history | Історія тексту | История текста | not used |  |
-| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses* |
+| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses*. The research panel's section is titled *Textual witnesses* in English since M09 stage 1 (owner's wording, [ROADMAP M09](ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1) item 4); uk/ru already read so |
 | Transcription | Транскрипція | Транскрипция | same |  |
 | Textual variant | Різночитання | Разночтение | not used |  |
 | Lacuna | Лакуна | Лакуна | same |  |
@@ -148,6 +148,40 @@ Read from the resources by the M05 review (task 049, §3).
 | Contents (of a collection) | Склад | Состав | The members heading |
 | Also in the collections nested here; Listed in: | Також у вкладених збірках; Входить до: | Также во вложенных собраниях; Входит в: | Works reached through nested collections |
 | Book / Chapter / Verse (levels of the `nt-verse` reference scheme) | Книга / Розділ / Вірш | Книга / Глава / Стих | Catalogue data in `Curation/Library/reference-schemes.json`, not UI resources; chapter and verse match the reader's division labels above. No page shows them yet |
+
+**Added by M09 stages 3 and 4** (Bridge run 20261124-002, task 004, 2026-11-25; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. Earlier terms reused as they were: *Lacuna*, *supplied by the editor* ([T7](#t7)), *witness details*, *catalogue dating*, *kind of dating*, and the attestation state names of §1.
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| Link | Посилання | Ссылка | The owner's label for the link to a matched verse (`Research.Link`). In uk/ru the same word also means "reference"; each link's accessible name adds the version and the reference |
+| Source: ; Source and licence | Джерело: ; Джерело і ліцензія | Источник: ; Источник и лицензия | The source line and disclosure of a matched version |
+| Damaged letters | Пошкоджені літери | Повреждённые буквы | CNTR `%`: traces of the letters remain. Not *uncertain reading* (§2), which is the demonstration's term |
+| Missing letters supplied by the editor; Word supplied by the editor | Втрачені літери, доповнені редактором; Слово, доповнене редактором | Утраченные буквы, восполненные издателем; Слово, восполненное издателем | CNTR `^` and `~`; see [T7](#t7) |
+| Supplied, apparent reading (vid) | Доповнено, імовірне прочитання (vid) | Восполнено, вероятное прочтение (vid) | CNTR `+`; *vid* kept as the scholarly abbreviation |
+| Lacuna: the rest of the line / verse is lost | Лакуна: решту рядка / вірша втрачено | Лакуна: остаток строки / стиха утрачен | CNTR `&` and `*` |
+| Nomen sacrum | Nomen sacrum | Nomen sacrum | Kept in Latin in every language; screen readers hear "abbreviated as a nomen sacrum" in the interface language |
+| Correction; original scribe, before correction; original scribe's correction; second scribe's correction | Виправлення; первісний писар, до виправлення; виправлення первісного писаря; виправлення другого писаря | Исправление; первоначальный писец, до исправления; исправление первоначального писца; исправление второго писца | Visible marks *x*, *corr.* (*випр.*, *испр.*), *a* |
+| Page, column and line breaks | Розриви сторінки, колонки й рядка | Разрывы страницы, колонки и строки |  |
+| Verse absent | Вірш відсутній | Стих отсутствует | CNTR `-` |
+| Siglum; designation | Сиглум; позначення | Сиглум; обозначение | Witness identity |
+| Shelfmark | Шифр | Шифр | A holding's call number as its source gives it |
+| Where the manuscript is held; extent; contents as described | Де зберігається рукопис; обсяг; вміст за описом | Где хранится рукопись; объём; содержание по описанию | Holdings |
+| not recorded in this source | не зазначено в цьому джерелі | не указано в этом источнике | An empty field of a record; never a claim about the manuscript |
+| The sources give different dates. All are shown; none is preferred. | Джерела подають різні дати. Показано всі; жодній не надано переваги. | Источники дают разные даты. Показаны все; ни одной не отдано предпочтение. | Conflicting manuscript dates |
+| Transcription, chapter ⟨n⟩ | Транскрипція, розділ ⟨n⟩ | Транскрипция, глава ⟨n⟩ | The card's link to the chapter transcription |
+| Outside the imported passage | Поза імпортованим уривком | Вне импортированного отрывка | The sixth witness state of the API (`OutsideImportedScope`) |
+
+**Added by the M09 UI review and stage 5** (Bridge run 20261124-002, task 005, 2026-11-26; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. The four questions are the labels of the link-styled buttons that open each Research section's explanation; the owner gave the Russian example *Как сопоставлены стихи?*. The navigation rail's *Expand/Collapse navigation* and the Settings *Demonstrations* entries are no longer in the UI (their strings were removed). *2026-11-26:* M09 was accepted with "the reviewed ru/uk wording" ([D-115](DECISIONS.md#d-115)) and released ([D-116](DECISIONS.md#d-116)), so the UI forms of the M09 terms above are the ones live. Whether D-115 makes them approved entries of this register is not recorded here: the worker changed neither their status nor the review record (§6); that is the owner's step.
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| What does this mean? | Що це означає? | Что это значит? | Parallels: opens "this describes only this copy" |
+| How are verses matched? | Як зіставлено вірші? | Как сопоставлены стихи? | Translations: the method, the reference scheme and "not a claim" |
+| What do the witnesses show? | Що показують свідки? | Что показывают свидетели? | Textual witnesses: how to read a card, or what "none" means |
+| What counts as the original? | Що вважається оригіналом? | Что считается оригиналом? | Original text: what a shared reference means, and that manuscript transcriptions are not an edition |
+| Reference scheme: ⟨key⟩. | Система посилань: ⟨key⟩. | Система ссылок: ⟨key⟩. | The scheme key (for example `nt-verse`) stays untranslated |
+| Pali, Latin script (pi-Latn) | Палі, латиниця (pi-Latn) | Пали, латиница (pi-Latn) | The language label of the VRI edition; before stage 5 the bare tag `pi-Latn` was shown |
+| Recorded in: English | Записано мовою: Англійська | Записано на языке: Английский | After an approval reference that the catalogue records in English, in a uk or ru interface (L10N-09). Capitalised language names as in *Title in ⟨language⟩* (*Назва мовою:*, *Название на языке:*) |
 
 ## 4. Dates and era labels in the UI
 

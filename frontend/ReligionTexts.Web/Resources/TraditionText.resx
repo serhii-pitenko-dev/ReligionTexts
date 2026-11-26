@@ -12,6 +12,7 @@
   <data name="Editorial.ScopeBasis" xml:space="preserve"><value>Based on the collection scope approved for this project.</value></data>
   <data name="Editorial.Reviewed" xml:space="preserve"><value>Editorial text, reviewed on {0}</value></data>
   <data name="Editorial.Approval" xml:space="preserve"><value>Approval: {0}</value></data>
+  <data name="Editorial.Approval.Language" xml:space="preserve"><value>Recorded in: {0}</value></data>
   <data name="Editorial.AiAssisted" xml:space="preserve"><value>Drafted with AI assistance.</value></data>
   <data name="Editorial.Sources" xml:space="preserve"><value>Sources</value></data>
   <data name="Editorial.Description.Failed" xml:space="preserve"><value>The introduction could not be loaded.</value></data>

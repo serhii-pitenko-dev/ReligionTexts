@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using MudBlazor;
 using MudBlazor.Services;
 using ReligionTexts.Web;
-using ReligionTexts.Web.Demonstration;
 using ReligionTexts.Web.Localization;
 using ReligionTexts.Web.Services;
 
@@ -14,17 +13,12 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 
 builder.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 builder.Services.AddScoped<ReaderApi>();
+// ROADMAP M09 stages 3 and 4: the research panel's and witness pages' requests, shared by every copy of the panel.
+builder.Services.AddScoped<ResearchData>();
 // The catalogue's tradition list, shared by the navigation and the home page (one request per app load).
 builder.Services.AddScoped<TraditionDirectory>();
-// The isolated sample provider of the fragmentary-transcription demonstration (INT-03): a static file, never the API.
-builder.Services.AddScoped<FragmentaryDemoSampleProvider>();
-builder.Services.AddScoped<CopticDemoSampleProvider>();
-builder.Services.AddScoped<ClassicalChineseDemoSampleProvider>();
-builder.Services.AddScoped<HebrewDemoSampleProvider>();
-// The Parallels demonstration's static record (INT-03): no file and no API, so one instance serves the whole app.
-builder.Services.AddSingleton<GospelParallelDemoProvider>();
-// The timeline demonstration's static record (INT-03): HGV's dating of one papyrus, likewise with no file and no API.
-builder.Services.AddSingleton<TimelineDemoProvider>();
+// The demonstrations' sample providers (INT-03) are not registered: the demonstrations are disabled in the working UI
+// (ROADMAP M09 stage 5; Pages/*Demo.razor have no route).
 // One instance for the whole app: it holds the theme state that the app bar and the settings page share.
 builder.Services.AddSingleton<Preferences>();
 builder.Services.AddLocalization();

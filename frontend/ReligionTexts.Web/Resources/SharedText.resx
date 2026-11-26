@@ -7,6 +7,7 @@
   <data name="Language.en" xml:space="preserve"><value>English</value></data>
   <data name="Language.uk" xml:space="preserve"><value>Ukrainian</value></data>
   <data name="Language.ru" xml:space="preserve"><value>Russian</value></data>
+  <data name="Language.pi-Latn" xml:space="preserve"><value>Pali, Latin script</value></data>
   <data name="Language.Badge" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="TitleLanguage" xml:space="preserve"><value>Title in {0}</value></data>
   <data name="TitleOrigin.Editorial" xml:space="preserve"><value>Editorial title, not from the source</value></data>

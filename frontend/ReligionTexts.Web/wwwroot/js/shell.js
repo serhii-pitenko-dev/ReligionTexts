@@ -3,7 +3,7 @@
 (function () {
     "use strict";
 
-    // Wider than this, the navigation is docked next to the content; narrower, it is a temporary drawer (§14).
+    // Wider than this, the navigation is in the header; narrower, it is a temporary drawer (§14).
     var docked = window.matchMedia("(min-width: 1280px)");
     var pendingHeading = null;
     var drawerWatch = null;
@@ -69,8 +69,9 @@
     }
 
     // While the temporary drawer is open: focus that leaves it for another element (Tab past either end) closes it, and
-    // so does widening the window to the docked layout. The trigger is excluded, because its own click toggles the
-    // drawer. Focus that goes nowhere (a click on the backdrop, the window losing focus) is left to the click handlers.
+    // so does widening the window to the layout with the navigation in the header. The trigger is excluded, because its
+    // own click toggles the drawer. Focus that goes nowhere (a click on the backdrop, the window losing focus) is left
+    // to the click handlers.
     function watchDrawer(nav, trigger, dotNet) {
         unwatchDrawer();
 
@@ -119,6 +120,18 @@
             if (element) {
                 element.focus({ preventScroll: true });
                 element.scrollIntoView({ block: block });
+            }
+        }
+    };
+
+    // The chapter transcription of a witness (M09 stage 4) opens at the verse it was asked for: that row gets focus and is
+    // brought to the middle of the window, so the verse and the text around it are in view.
+    window.rtWitness = {
+        focusRow: function (id) {
+            var row = document.getElementById(id);
+            if (row) {
+                row.focus({ preventScroll: true });
+                row.scrollIntoView({ block: "center" });
             }
         }
     };

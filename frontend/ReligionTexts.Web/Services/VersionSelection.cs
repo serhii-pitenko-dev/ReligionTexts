@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using ReligionTexts.Application.Contracts.Corpus;
+using ReligionTexts.Application.Contracts.Library;
 
 namespace ReligionTexts.Web.Services;
 
@@ -68,15 +69,88 @@ public static partial class VersionSelection
     }
 
     /// <summary>
-    /// Versions in the order UI_UX_GUIDELINES §12.2 lists translations: the preferred language of texts first, then
-    /// English, then the rest, each group by (language tag, version key) in ordinal order.
+    /// Versions in the owner's order (ROADMAP M09 item 2, decision of 2026-11-25), for the tradition, library and
+    /// collection lists, the reader's version selector and Translations: the preferred language of texts first (the
+    /// explicit choice, else the UI language, as the caller passes it), then the other languages in the order of the
+    /// interface language selector (<see cref="Preferences.Cultures"/>), then the languages that selector does not list,
+    /// in the order they first appear. Within a language the given order is kept (the sort is stable), and no version is
+    /// left out. Languages match on the primary subtag, as in <see cref="SameLanguage"/>; English has no place of its own.
     /// </summary>
-    public static IReadOnlyList<TextVersionSummaryDto> OrderForPreference(IEnumerable<TextVersionSummaryDto> versions, string preferred) =>
-        versions
-            .OrderBy(v => SameLanguage(v.Language, preferred) ? 0 : SameLanguage(v.Language, "en") ? 1 : 2)
-            .ThenBy(v => v.Language, StringComparer.Ordinal)
-            .ThenBy(v => v.Key, StringComparer.Ordinal)
-            .ToArray();
+    public static IReadOnlyList<TextVersionSummaryDto> OrderForPreference(IEnumerable<TextVersionSummaryDto> versions, string preferred)
+    {
+        var list = versions.ToList();
+        var unlisted = list.Select(v => PrimarySubtag(v.Language))
+            .Where(primary => !Preferences.Cultures.Any(c => SameLanguage(c, primary)))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        int Rank(string language)
+        {
+            if (SameLanguage(language, preferred))
+            {
+                return 0;
+            }
+
+            for (var i = 0; i < Preferences.Cultures.Count; i++)
+            {
+                if (SameLanguage(language, Preferences.Cultures[i]))
+                {
+                    return 1 + i;
+                }
+            }
+
+            return 1 + Preferences.Cultures.Count + unlisted.FindIndex(u => SameLanguage(u, language));
+        }
+
+        // Enumerable.OrderBy is a stable sort: versions of one language keep their order.
+        return list.OrderBy(v => Rank(v.Language)).ToArray();
+    }
+
+    /// <summary>
+    /// The passage of <paramref name="targetKey"/> that the reference alignment gives at the reference of
+    /// <paramref name="passageKey"/> of <paramref name="shownKey"/> (RDR-07 acceptance 2), or null when it gives none: either
+    /// version is not aligned, or the target has no passage there. A passage at several loci, or several target passages
+    /// at one, give the first in reference order. A shared locus is a reference correspondence, not a claim that the texts
+    /// are equivalent.
+    /// </summary>
+    public static string? MappedPassage(ReferenceAlignmentDto alignment, string shownKey, string passageKey, string targetKey)
+    {
+        var shown = ColumnOf(alignment, shownKey);
+        var target = ColumnOf(alignment, targetKey);
+        if (shown < 0 || target < 0)
+        {
+            return null;
+        }
+
+        return alignment.Rows.Where(r => r.Segments[shown].Contains(passageKey)).SelectMany(r => r.Segments[target]).FirstOrDefault();
+    }
+
+    /// <summary>The column of a version in the alignment's rows, or -1 when it is not aligned.</summary>
+    public static int ColumnOf(ReferenceAlignmentDto alignment, string versionKey)
+    {
+        for (var i = 0; i < alignment.Versions.Count; i++)
+        {
+            if (alignment.Versions[i].TextVersionKey == versionKey)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    /// <summary>The number of passages on one reader page; a passage's page follows from its sequence in its division.</summary>
+    public const int ReaderPageSize = 30;
+
+    /// <summary>
+    /// A link to one passage of a version without its chapter (a version switch, a Translations link): the reader finds
+    /// the passage's division from the version's locators and replaces the address with the full one,
+    /// <c>read/{version}/{chapter}?page=…&amp;passage=…</c>, which is the deep link that is kept.
+    /// </summary>
+    public static string PassageHref(string versionKey, string passage) =>
+        $"read/{Uri.EscapeDataString(versionKey)}?{PassageParameter}={Uri.EscapeDataString(passage)}";
+
+    private static string PrimarySubtag(string tag) => tag.Split('-')[0];
 
     public static bool SameLanguage(string a, string b) =>
         string.Equals(a.Split('-')[0], b.Split('-')[0], StringComparison.OrdinalIgnoreCase);

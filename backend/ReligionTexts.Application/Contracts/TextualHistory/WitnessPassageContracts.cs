@@ -22,6 +22,10 @@ public sealed record WitnessPassageDto(
 /// are served by <c>/api/witnesses/{key}</c>.
 /// </param>
 /// <param name="Undated">True when no displayable production date claim of the witness is recorded (no date is inferred).</param>
+/// <param name="Language">
+/// The BCP 47 tag of the transcription text, as recorded on its text version (M09 stage 4), so that a reader can mark the
+/// text with its own language. Added after the fields above, which are unchanged.
+/// </param>
 public sealed record WitnessColumnDto(
     string WitnessKey,
     string Siglum,
@@ -44,7 +48,8 @@ public sealed record WitnessColumnDto(
     string ImportedCoverage,
     string ExtantCoverage,
     bool HoldingsUnknown,
-    bool Undated);
+    bool Undated,
+    string Language);
 
 public sealed record WitnessPassageRowDto(string Locus, IReadOnlyList<WitnessCellDto> Cells);
 

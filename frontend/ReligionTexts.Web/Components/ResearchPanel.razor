@@ -1,17 +1,26 @@
 @* The research panel's content (UI_UX_GUIDELINES §11, §12; RDR-01, RDR-03, RDR-04): the selected passage's reference,
-   its version and language, and its exact text, then the Original text, Translations, Witnesses and Parallels sections
-   (§12.1, §12.2, §12.7, §12.8). The reader shows it beside the text from 1280 px and in a sheet below that, always from
-   Reader.SelectedPassage. The text is the segment the reader already shows on this private page: nothing more is
-   requested, stored or offered for export (PrivateReading only).
-   The sections say only what this local copy holds. The catalogue says which other versions of the work exist here,
-   each named with its own language and kind; the reference alignment (M08, GET /api/works/{work}/alignment, rule
-   rt-align-ref) says which of their passages stand at this passage's reference, and the panel names those passages by
-   their keys only: it shows no text of another version (that is the parallel reader of M09) and infers no match itself.
-   "No alignment data" (no canonical scheme, no locators) is told apart from "not shown in this panel". This copy holds no witness,
-   attestation or source-attested parallel data, and no API serves any, so those two sections state that and request
-   nothing. *@
+   its version and language, and its exact text, then the Parallels, Translations, Textual witnesses and Original text
+   sections, in the order the owner set for M09 (ROADMAP M09, item 4; §12.8, §12.2, §12.7, §12.1). Each holds its own
+   state, empty or unavailable states included. The reader shows it beside the text from 1280 px and in a sheet below that,
+   always from Reader.SelectedPassage. Nothing is offered for export.
+   The sections say only what this local copy holds. The catalogue says which other versions of the work exist here; the
+   reference alignment (M08, rule rt-align-ref) says which of their passages stand at this passage's reference. M09 stage 3
+   shows each such passage in full, exactly as stored and read through the reader API (which serves only texts this copy
+   may show for private reading), with its source and licence and a separate link to that passage in its version.
+   Translations and other non-edition versions are under Translations; original-language editions under Original text.
+   M09 stage 4 shows the manuscript witnesses held for the work at this passage (GET /api/works/{work}/witnesses), one
+   card each, with the catalogue dates of the manuscript, the status and reading at each locus, and links to the witness
+   details and the chapter transcription. Results are kept per version, segment and locus range (ResearchData), and the
+   panel shows only those of the passage selected now, so a late answer for an earlier passage is never shown for this one.
+   M09 UI review (2026-11-26): each section's explanation of its method or of how to read it is in a popover opened from a
+   link-styled button next to the section's title (ResearchSection); short empty and availability messages stay visible
+   in the section. Below each shown passage of another version, its Link and that version's "Source and licence"
+   disclosure share one actions row, which wraps when the panel is narrow. *@
 @inject IStringLocalizer<ReaderText> T
 @inject IStringLocalizer<SharedText> S
+@inject IStringLocalizer<WitnessText> W
+@inject ResearchData Data
+@implements IDisposable
 
 @switch (State)
 {
@@ -33,18 +42,126 @@
         <blockquote class="rt-research-excerpt" lang="@TextLanguage" dir="@TextDirection" aria-labelledby="@($"{IdPrefix}-text")">@Passage.Text</blockquote>
         <MudText Typo="Typo.body2" Class="rt-meta">@T["Research.Scope"]</MudText>
 
-        @* §12.1 (M08). An original-language edition of this work that the reference alignment (rt-align-ref) matches to
-           this passage is named with the key of its passage: never its text, and never the shown version presented as
-           the original. Without such a match the section says why: no edition here, no alignment data, or no passage of
-           the edition at this reference. *@
+        @* §12.8 (RDR-25, LIB-17). Only parallels attested by a cited source belong here, and this copy holds none. No
+           parallel, source or relationship is inferred, and there is no AI similarity in this section. Discovering
+           parallels belongs to M11–M12 (D-110, D-111); until then the section states that it has no data. *@
+        <ResearchSection Id="@($"{IdPrefix}-parallels")" Title="@T["Research.Parallels.Title"]" Status="@T["Research.Status.Unavailable"]"
+                         Open="IsOpen(Section.Parallels)" OnToggle="() => OnToggle.InvokeAsync(Section.Parallels)"
+                         HelpLabel="@T["Research.Parallels.Help"]">
+            <Help>
+                <p>@T["Research.Parallels.NotAClaim"]</p>
+            </Help>
+            <ChildContent>
+                <p>@T["Research.Parallels.Empty"]</p>
+            </ChildContent>
+        </ResearchSection>
+
+        @* §12.2, with the §16 states: every other version of this work that is not an original-language edition, in the
+           stage 2 order, with its own language, kind, source and licence. Each passage the reference alignment matches to
+           this one is shown in full, in its own language, with a separate link to exactly that passage in its version; a
+           version without such a passage says why. "No alignment data" and "no passage at this reference" are told apart. *@
+        <ResearchSection @ref="_translations" Id="@($"{IdPrefix}-translations")" Title="@T["Research.Translations.Title"]" Status="@TranslationsStatus"
+                         Open="IsOpen(Section.Translations)" Busy="TranslationsBusy"
+                         OnToggle="() => OnToggle.InvokeAsync(Section.Translations)" HelpLabel="@T["Research.Translations.Help"]">
+            <Help>
+                <p>@T["Research.Translations.Method"]</p>
+                @if (Alignment?.SchemeKey is { Length: > 0 } scheme)
+                {
+                    var (beforeScheme, afterScheme) = T.Around("Research.Translations.Scheme", 0, (object?)null);
+                    <p>@beforeScheme<code translate="no">@scheme</code>@afterScheme</p>
+                }
+                <p>@T["Research.Translations.NotAClaim"]</p>
+            </Help>
+            <ChildContent>
+            @switch (CatalogueOutcome)
+            {
+                case null:
+                    <p class="rt-meta">@T["Research.Translations.Checking"]</p>
+                    <MudSkeleton SkeletonType="SkeletonType.Text" Width="70%" />
+                    break;
+                case ApiOutcome.Ok when OtherVersions.Count == 0:
+                    <p>@T["Research.Translations.None"]</p>
+                    break;
+                case ApiOutcome.Ok when TranslationVersions.Count == 0:
+                    <p>@T["Research.Translations.NoneOther"]</p>
+                    <p class="rt-meta">@T["Research.Translations.EditionElsewhere"]</p>
+                    break;
+                case ApiOutcome.Ok:
+                    <p>@T.Plural("Research.Translations.Count", TranslationVersions.Count)</p>
+                    @if (GlobalAlignmentState is { } state)
+                    {
+                        <p class="rt-meta">@AlignmentStateText(state)</p>
+                    }
+                    else
+                    {
+                        @PassageSpansNote
+                    }
+
+                    <ul class="rt-research-versions rt-tr-list" aria-label="@T["Research.Translations.ListLabel"]">
+                        @foreach (var match in TranslationVersions.Select(MatchOf))
+                        {
+                            @VersionEntry(match)
+                        }
+                    </ul>
+                    break;
+                default:
+                    <p role="status">@T[CatalogueOutcome == ApiOutcome.Unreachable ? "Research.Translations.Unreachable" : "Research.Translations.Failed"]</p>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small" OnClick="RetryAsync"
+                               StartIcon="@Icons.Material.Outlined.Refresh" Class="rt-research-retry">@T["Research.Translations.Retry"]</MudButton>
+                    break;
+            }
+            </ChildContent>
+        </ResearchSection>
+
+        @* §12.7 (RDR-23, TXH-01–TXH-03), M09 stage 4: the manuscript witnesses this copy holds for the work, at the loci of
+           this passage. Each card shows what one manuscript's transcription has there, by the API's status; it is not a
+           judgement about the original text, and no status, date or locator is inferred. A work without witness
+           transcriptions here says so; the lookup failing is told apart from that. *@
+        <ResearchSection @ref="_witnessSection" Id="@($"{IdPrefix}-witnesses")" Title="@T["Research.Witnesses.Title"]" Status="@WitnessStatus"
+                         Open="IsOpen(Section.Witnesses)" Busy="WitnessBusy" OnToggle="() => OnToggle.InvokeAsync(Section.Witnesses)"
+                         HelpLabel="@T["Research.Witnesses.Help"]">
+            <Help>
+                @* Cards say what one transcription has; with none, the note says what "none" means. *@
+                <p>@W[CurrentLookup is { NotLookedUp: true } or { Outcome: ApiOutcome.Ok, Passage.Witnesses.Count: 0 } ? "Panel.NoneNotAClaim" : "Panel.NotAJudgement"]</p>
+            </Help>
+            <ChildContent>
+                @WitnessContent
+            </ChildContent>
+        </ResearchSection>
+
+        @* §12.1 (M08, M09 stage 3). An original-language edition of this work whose passage the reference alignment
+           (rt-align-ref) matches to this one is shown in full, with its source and licence and a link to that passage: never
+           the shown version presented as the original, and no original invented where this copy holds none (John). Without
+           such a match the section says why. Manuscript transcriptions are readings of single manuscripts, under Textual
+           witnesses, not an original text. *@
         <ResearchSection Id="@($"{IdPrefix}-original")" Title="@T["Research.Original.Title"]" Status="@OriginalStatus"
-                         Open="IsOpen(Section.Original)" Busy="OriginalStatusChecking" OnToggle="() => OnToggle.InvokeAsync(Section.Original)">
+                         Open="IsOpen(Section.Original)" Busy="OriginalStatusChecking" OnToggle="() => OnToggle.InvokeAsync(Section.Original)"
+                         HelpLabel="@T["Research.Original.Help"]">
+            <Help>
+                @if (OriginalMatches.Any(m => m.Kind == MatchKind.Matched))
+                {
+                    <p>@T["Research.Original.NotAClaim"]</p>
+                }
+                else
+                {
+                    <p>@T["Research.Original.Reason"]</p>
+                }
+                @if (CurrentWitnesses is { Witnesses.Count: > 0 })
+                {
+                    <p data-note="manuscript-readings">@T["Research.Original.ManuscriptReadings"]</p>
+                }
+            </Help>
+            <ChildContent>
             @if (OriginalMatches.Any(m => m.Kind == MatchKind.Matched))
             {
                 <p>@T["Research.Original.ByReference"]</p>
                 @PassageSpansNote
-                @MatchList(OriginalMatches.Where(m => m.Kind == MatchKind.Matched).ToList(), T["Research.Original.ListLabel"])
-                <p class="rt-meta">@T["Research.Original.NotAClaim"]</p>
+                <ul class="rt-research-versions rt-tr-list" aria-label="@T["Research.Original.ListLabel"]">
+                    @foreach (var match in OriginalMatches.Where(m => m.Kind == MatchKind.Matched))
+                    {
+                        @VersionEntry(match)
+                    }
+                </ul>
             }
             else
             {
@@ -68,87 +185,20 @@
                 }
                 else
                 {
-                    @MatchList(OriginalMatches, T["Research.Original.ListLabel"])
+                    <ul class="rt-research-versions rt-tr-list" aria-label="@T["Research.Original.ListLabel"]">
+                        @foreach (var match in OriginalMatches)
+                        {
+                            @VersionEntry(match)
+                        }
+                    </ul>
                 }
 
-                <p class="rt-meta">@T["Research.Original.Reason"]</p>
                 @if (VersionKind == "Translation")
                 {
                     <p class="rt-meta">@T["Research.Original.ShownIsTranslation", LanguageBadge.LanguageLabel(S, VersionLanguage)]</p>
                 }
             }
-        </ResearchSection>
-
-        @* §12.2, with the §16 states: the other versions of this work in the catalogue, each with what the reference
-           alignment matches to this passage (the keys of its passages, not their text). "No alignment data" and "not
-           shown in this panel" are told apart. *@
-        <ResearchSection @ref="_translations" Id="@($"{IdPrefix}-translations")" Title="@T["Research.Translations.Title"]" Status="@TranslationsStatus"
-                         Open="IsOpen(Section.Translations)" Busy="CatalogueOutcome is null || (OtherVersions.Count > 0 && AlignmentOutcome is null)"
-                         OnToggle="() => OnToggle.InvokeAsync(Section.Translations)">
-            @switch (CatalogueOutcome)
-            {
-                case null:
-                    <p class="rt-meta">@T["Research.Translations.Checking"]</p>
-                    <MudSkeleton SkeletonType="SkeletonType.Text" Width="70%" />
-                    break;
-                case ApiOutcome.Ok when OtherVersions.Count == 0:
-                    <p>@T["Research.Translations.None"]</p>
-                    <p class="rt-meta">@T["Research.Translations.NotAClaim"]</p>
-                    break;
-                case ApiOutcome.Ok:
-                    <p>@T.Plural("Research.Translations.Count", OtherVersions.Count)</p>
-                    @if (GlobalAlignmentState is { } state)
-                    {
-                        <p class="rt-meta">@AlignmentStateText(state)</p>
-                    }
-                    else
-                    {
-                        <p class="rt-meta">@T["Research.Translations.ByReferenceNote", Alignment?.SchemeKey ?? ""]</p>
-                        @PassageSpansNote
-                    }
-
-                    <ul class="rt-research-versions" aria-label="@T["Research.Translations.ListLabel"]">
-                        @foreach (var match in OtherVersions.Select(MatchOf))
-                        {
-                            var version = match.Version;
-                            <li @key="version.Key">
-                                <span class="rt-research-version">
-                                    <span lang="@version.Language">@version.PublicationTitle</span>
-                                    <LanguageBadge Tag="@version.Language" />
-                                    <span class="rt-meta">@KindLabel(version.Kind)</span>
-                                </span>
-                                @MatchLine(match)
-                                @* The other version from its beginning; the panel names a matching passage by its key only. *@
-                                <a class="rt-link" href="@VersionSelection.ReaderHref(version.Key, 1, 1, null)"
-                                   aria-label="@T["Research.Translations.ReadFromStartNamed", version.PublicationTitle]">@T["Research.Translations.ReadFromStart"]</a>
-                            </li>
-                        }
-                    </ul>
-                    break;
-                default:
-                    <p role="status">@T[CatalogueOutcome == ApiOutcome.Unreachable ? "Research.Translations.Unreachable" : "Research.Translations.Failed"]</p>
-                    <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small" OnClick="RetryAsync"
-                               StartIcon="@Icons.Material.Outlined.Refresh" Class="rt-research-retry">@T["Research.Translations.Retry"]</MudButton>
-                    break;
-            }
-        </ResearchSection>
-
-        @* §12.7 (RDR-23 acceptance 2). M08: a copy may now hold witness transcriptions (CNTR pilot), read only through the
-           witness passage query, so this panel no longer says the copy has none; it states that it does not show them, the
-           same for every passage. It infers nothing: no attestation status (TXH-02, TXH-03), no lacuna, damage or coverage,
-           and no witness, siglum, date or link. *@
-        <ResearchSection Id="@($"{IdPrefix}-witnesses")" Title="@T["Research.Witnesses.Title"]" Status="@T["Research.Status.NotShownHere"]"
-                         Open="IsOpen(Section.Witnesses)" OnToggle="() => OnToggle.InvokeAsync(Section.Witnesses)">
-            <p>@T["Research.Witnesses.NotShown"]</p>
-            <p class="rt-meta">@T["Research.Witnesses.NotAClaim"]</p>
-        </ResearchSection>
-
-        @* §12.8 (RDR-25, LIB-17). Only parallels attested by a cited source belong here, and this copy holds none. No
-           parallel, source or relationship is inferred, and there is no AI similarity in this section. *@
-        <ResearchSection Id="@($"{IdPrefix}-parallels")" Title="@T["Research.Parallels.Title"]" Status="@T["Research.Status.Unavailable"]"
-                         Open="IsOpen(Section.Parallels)" OnToggle="() => OnToggle.InvokeAsync(Section.Parallels)">
-            <p>@T["Research.Parallels.Unavailable"]</p>
-            <p class="rt-meta">@T["Research.Parallels.NotAClaim"]</p>
+            </ChildContent>
         </ResearchSection>
         break;
     case PanelState.Loading:
@@ -182,13 +232,13 @@
         None,
     }
 
-    /// <summary>The panel's collapsible sections (§11), in their order.</summary>
+    /// <summary>The panel's collapsible sections (§11), in their order (ROADMAP M09, item 4).</summary>
     public enum Section
     {
-        Original,
+        Parallels,
         Translations,
         Witnesses,
-        Parallels,
+        Original,
     }
 
     [Parameter, EditorRequired] public PanelState State { get; set; }
@@ -236,6 +286,12 @@
 
     /// <summary>The key of the shown version, to find its column in the alignment.</summary>
     [Parameter] public string ShownVersionKey { get; set; } = "";
+
+    /// <summary>The work of the shown version, whose manuscript witnesses the panel shows (M09 stage 4).</summary>
+    [Parameter] public string WorkKey { get; set; } = "";
+
+    /// <summary>The reader address of this page, for the witness pages' way back.</summary>
+    [Parameter] public string? ReturnHref { get; set; }
 
     /// <summary>What the reference alignment says about another version at the selected passage.</summary>
     private enum MatchKind
@@ -317,18 +373,7 @@
         return new VersionMatch(version, keys.Count == 0 ? MatchKind.Missing : MatchKind.Matched, keys);
     }
 
-    private static int Column(ReferenceAlignmentDto alignment, string key)
-    {
-        for (var i = 0; i < alignment.Versions.Count; i++)
-        {
-            if (alignment.Versions[i].TextVersionKey == key)
-            {
-                return i;
-            }
-        }
-
-        return -1;
-    }
+    private static int Column(ReferenceAlignmentDto alignment, string key) => VersionSelection.ColumnOf(alignment, key);
 
     // The loci of one passage of another version (a passage the source numbers with several verses stands at each).
     private IReadOnlyList<string> LociOf(string versionKey, string segmentKey) =>
@@ -355,48 +400,415 @@
         ? @<p class="rt-meta">@T["Research.Alignment.PassageSpans", LociText]</p>
         : null;
 
-    private RenderFragment MatchLine(VersionMatch match) => match.Kind switch
-    {
-        @* The spaces are explicit text: the Razor compiler drops whitespace around code blocks. *@
-        MatchKind.Matched => @<span class="rt-meta rt-research-match">@T["Research.Alignment.At", LociText]@foreach (var key in match.Keys)
-            {
-                var loci = LociOf(match.Version.Key, key);
-                @(" ")<code class="rt-research-key" translate="no">@key</code>
-                @if (loci.Count > 1)
+    // One other version (§12.2) or original-language edition (§12.1): a source line (title in its language, language,
+    // kind, distributor and licence), then each passage the alignment matches to this one, or why there is none. Below
+    // the last passage, one actions row holds its Link and the version's "Source and licence" disclosure, which opens the
+    // full source and terms right under that row (M09 UI review, 2026-11-26). The parts look different: the source line in
+    // the interface font, the passage in the reading font in smaller type, the link underlined with its icon, and the
+    // disclosure as a button with a chevron.
+    private RenderFragment VersionEntry(VersionMatch match) => @<li @key="match.Version.Key" class="rt-tr-item" data-version="@match.Version.Key">
+        <p class="rt-tr-source">
+            <span class="rt-tr-title" lang="@match.Version.Language">@match.Version.PublicationTitle</span>
+            <LanguageBadge Tag="@match.Version.Language" />
+            <span class="rt-meta">@KindLabel(match.Version.Kind)</span>
+        </p>
+        <p class="rt-meta rt-tr-attribution" data-field="attribution">@T["Research.Source.Line"] <span lang="en">@(match.Version.Source.Distributor ?? match.Version.Source.DatasetTitle)</span>@(" · ")<span lang="en">@match.Version.Source.Licence</span></p>
+        @switch (match.Kind)
+        {
+            case MatchKind.Matched:
+                for (var i = 0; i < match.Keys.Count; i++)
                 {
-                    <span>@(" ")@T["Research.Alignment.Spans", string.Join(", ", loci)]</span>
+                    @MappedPassage(match.Version, match.Keys[i], i == match.Keys.Count - 1)
                 }
-            }</span>,
-        MatchKind.Missing => @<span class="rt-meta rt-research-match">@T["Research.Alignment.Missing", LociText]</span>,
-        MatchKind.NotAligned => @<span class="rt-meta rt-research-match">@T["Research.Alignment.VersionNotAligned"]</span>,
-        _ => @<text></text>,
-    };
+                break;
+            case MatchKind.Missing:
+                <p class="rt-meta rt-research-match">@T["Research.Alignment.Missing", LociText]</p>
+                <div class="rt-tr-actions">@ReadFromStart(match.Version)@RightsToggle(match.Version)</div>
+                break;
+            case MatchKind.NotAligned:
+                <p class="rt-meta rt-research-match">@T["Research.Alignment.VersionNotAligned"]</p>
+                <div class="rt-tr-actions">@ReadFromStart(match.Version)@RightsToggle(match.Version)</div>
+                break;
+            default:
+                <div class="rt-tr-actions">@ReadFromStart(match.Version)@RightsToggle(match.Version)</div>
+                break;
+        }
+        <div id="@RightsId(match.Version)" class="rt-tr-rights" data-field="rights" hidden="@(!_rightsOpen.Contains(match.Version.Key))">
+            <dl class="rt-meta-list">
+                <dt>@T["Research.Source.Dataset"]</dt>
+                <dd lang="en">@match.Version.Source.DatasetTitle</dd>
+                @if (match.Version.Source.Distributor is { } distributor)
+                {
+                    <dt>@T["Research.Source.Distributor"]</dt>
+                    <dd lang="en">@distributor</dd>
+                }
+                <dt>@T["Research.Source.Licence"]</dt>
+                <dd lang="en">@match.Version.Source.Licence</dd>
+                <dt>@T["Research.Source.Terms"]</dt>
+                <dd><q lang="en">@match.Version.Source.TermsVerbatim</q></dd>
+                <dt>@T["Research.Source.TermsLink"]</dt>
+                <dd><a class="rt-link" href="@match.Version.Source.TermsUrl" target="_blank" rel="noopener noreferrer">@match.Version.Source.TermsUrl<span class="rt-visually-hidden"> (@T["Research.NewTab"])</span></a></dd>
+            </dl>
+        </div>
+    </li>;
 
-    private RenderFragment MatchList(IReadOnlyList<VersionMatch> matches, string label) =>
-        @<ul class="rt-research-versions" aria-label="@label">
-            @foreach (var match in matches)
+    // The versions whose "Source and licence" is open in this copy of the panel. It stays open across passages.
+    private readonly HashSet<string> _rightsOpen = new(StringComparer.Ordinal);
+
+    private string RightsId(TextVersionSummaryDto version) => $"{IdPrefix}-rights-{version.Key}";
+
+    // The disclosure of a version's source and terms: a button that says whether its details are shown, named with the
+    // version's title as well, so each such button in the list says whose source it opens.
+    private RenderFragment RightsToggle(TextVersionSummaryDto version)
+    {
+        var open = _rightsOpen.Contains(version.Key);
+        return @<button type="button" class="rt-tr-rights-toggle" data-field="rights-toggle" aria-expanded="@(open ? "true" : "false")"
+                        aria-controls="@RightsId(version)" @onclick="() => ToggleRights(version.Key)">
+            <span>@T["Research.Source.Details"]<span class="rt-visually-hidden">: <span lang="@version.Language">@version.PublicationTitle</span></span></span>
+            <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Size="Size.Small" Class="rt-tr-rights-icon" aria-hidden="true" />
+        </button>;
+    }
+
+    private void ToggleRights(string versionKey)
+    {
+        if (!_rightsOpen.Remove(versionKey))
+        {
+            _rightsOpen.Add(versionKey);
+        }
+    }
+
+    // One matched passage: its reference, its full text exactly as stored, in its own language and direction, and right
+    // under it an actions row with a separate visible link to exactly this passage in its version, followed by the
+    // version's "Source and licence" disclosure after its last passage. The link's name adds the version and the
+    // reference, so each of several links says where it leads.
+    private RenderFragment MappedPassage(TextVersionSummaryDto version, string key, bool withRights)
+    {
+        var text = _texts.GetValueOrDefault((version.Key, key));
+        var reference = text is { Segment: { } segment, Division: { } division }
+            ? T["Research.Reference", division.Label ?? division.Ordinal.ToString(CultureInfo.CurrentCulture), segment.Label ?? segment.Key]
+            : string.Join(", ", LociOf(version.Key, key));
+        var spans = LociOf(version.Key, key);
+        var language = text?.Language ?? version.Language;
+        return @<div class="rt-tr-passage" data-segment="@key" data-state="@(text?.Outcome.ToString() ?? "Loading")">
+            <p class="rt-meta rt-tr-ref">@reference@if (spans.Count > 1)
+                {<span>@(" ")@T["Research.Alignment.Spans", string.Join(", ", spans)]</span>}</p>
+            @switch (text?.Outcome)
             {
-                <li @key="match.Version.Key">
-                    <span class="rt-research-version">
-                        <span lang="@match.Version.Language">@match.Version.PublicationTitle</span>
-                        <LanguageBadge Tag="@match.Version.Language" />
-                        <span class="rt-meta">@KindLabel(match.Version.Kind)</span>
-                    </span>
-                    @MatchLine(match)
-                </li>
+                case null:
+                    <p class="rt-meta">@T["Research.Passage.Loading"]</p>
+                    <MudSkeleton SkeletonType="SkeletonType.Text" Width="90%" />
+                    break;
+                case ApiOutcome.Ok:
+                    <blockquote class="rt-tr-text" lang="@language" dir="@Direction(language)">@text.Segment!.Text</blockquote>
+                    break;
+                case ApiOutcome.NotFound:
+                    <p class="rt-meta" role="status">@T["Research.Passage.NotFound"]</p>
+                    break;
+                default:
+                    <p class="rt-meta" role="status">@T[text.Outcome == ApiOutcome.Unreachable ? "Research.Passage.Unreachable" : "Research.Passage.Failed"]</p>
+                    <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small" OnClick="RetryPassagesAsync"
+                               StartIcon="@Icons.Material.Outlined.Refresh" Class="rt-research-retry">@T["Research.Translations.Retry"]</MudButton>
+                    break;
             }
-        </ul>;
+            <div class="rt-tr-actions">
+                <a class="rt-link rt-tr-link" href="@(text?.Href(version.Key) ?? VersionSelection.PassageHref(version.Key, key))" data-link="passage">
+                    <MudIcon Icon="@Icons.Material.Outlined.Link" Size="Size.Small" aria-hidden="true" />
+                    <span>@T["Research.Link"]</span><span class="rt-visually-hidden">: <span lang="@version.Language">@version.PublicationTitle</span>, @reference</span>
+                </a>
+                @if (withRights)
+                {
+                    @RightsToggle(version)
+                }
+            </div>
+        </div>;
+    }
+
+    private RenderFragment ReadFromStart(TextVersionSummaryDto version) =>
+        @<a class="rt-link" href="@VersionSelection.ReaderHref(version.Key, 1, 1, null)"
+            aria-label="@T["Research.Translations.ReadFromStartNamed", version.PublicationTitle]">@T["Research.Translations.ReadFromStart"]</a>;
+
+    private static string Direction(string language) =>
+        language.Split('-')[0] is "he" or "hbo" or "arc" || language.EndsWith("-Khar", StringComparison.Ordinal) ? "rtl" : "ltr";
 
     private ResearchSection? _translations;
 
     private string TranslationsStatus => CatalogueOutcome switch
     {
         null => T["Research.Status.Checking"],
-        ApiOutcome.Ok when OtherVersions.Count == 0 => T["Research.Status.Unavailable"],
+        ApiOutcome.Ok when TranslationVersions.Count == 0 => T["Research.Status.Unavailable"],
         ApiOutcome.Ok when GlobalAlignmentState is { } state => StatusOf(state),
-        ApiOutcome.Ok => OtherVersions.Select(MatchOf).Any(m => m.Kind == MatchKind.Matched) ? T["Research.Status.ByReference"] : T["Research.Status.NoMatch"],
+        ApiOutcome.Ok => TranslationVersions.Select(MatchOf).Any(m => m.Kind == MatchKind.Matched) ? T["Research.Status.ByReference"] : T["Research.Status.NoMatch"],
         _ => T["Research.Status.CheckFailed"],
     };
+
+    /// <summary>The other versions shown under Translations: all but original-language editions, in the stage 2 order.</summary>
+    private IReadOnlyList<TextVersionSummaryDto> TranslationVersions => OtherVersions.Where(v => v.Kind != "Edition").ToList();
+
+    private bool TranslationsBusy => CatalogueOutcome is null || (TranslationVersions.Count > 0 && AlignmentOutcome is null)
+        || TranslationVersions.Select(MatchOf).Any(m => m.Kind == MatchKind.Matched && m.Keys.Any(k => !_texts.ContainsKey((m.Version.Key, k))));
+
+    // ----- Loading (M09 stages 3 and 4) -----
+
+    /// <summary>The witness lookup of one passage: its loci, and the API's answer for them.</summary>
+    /// <param name="NotLookedUp">The passage has no Book.chapter.verse reference, so no witness passage could be asked for.</param>
+    private sealed record WitnessLookup(ApiOutcome? Outcome, IReadOnlyList<string> Loci, WitnessPassageDto? Passage, bool NotLookedUp = false);
+
+    // A selection that rests this long is loaded: moving through the text with the arrow keys starts no requests on the way.
+    private const int SettleMilliseconds = 120;
+
+    private readonly Dictionary<(string Version, string Segment), PassageText> _texts = [];
+    private readonly Dictionary<string, WitnessLookup> _witnessLookups = new(StringComparer.Ordinal);
+    private readonly CancellationTokenSource _disposed = new();
+    private ApiResult<WitnessRecordsDto>? _records;
+    private ResearchSection? _witnessSection;
+    private string _requested = "";
+    private int _generation;
+
+    private string CurrentLookupKey => $"{ShownVersionKey}|{Passage?.Key}|{WorkKey}";
+
+    private WitnessLookup? CurrentLookup => State == PanelState.Passage && Passage is not null ? _witnessLookups.GetValueOrDefault(CurrentLookupKey) : null;
+
+    private WitnessPassageDto? CurrentWitnesses => CurrentLookup is { Outcome: ApiOutcome.Ok, Passage: { } passage } ? passage : null;
+
+    protected override void OnParametersSet()
+    {
+        if (State != PanelState.Passage || Passage is null || string.IsNullOrEmpty(ShownVersionKey))
+        {
+            return;
+        }
+
+        // Everything the requests depend on: a change of any starts a new generation, and only the latest one renders.
+        var signature = string.Join('\n', ShownVersionKey, Passage.Key, WorkKey, CatalogueOutcome, AlignmentOutcome,
+            Alignment?.Rows.Count, string.Join(',', OtherVersions.Select(v => v.Key)));
+        if (signature == _requested)
+        {
+            return;
+        }
+
+        _requested = signature;
+        _ = LoadAsync(++_generation, Passage.Key);
+    }
+
+    private async Task LoadAsync(int generation, string passageKey)
+    {
+        try
+        {
+            await Task.Delay(SettleMilliseconds, _disposed.Token);
+            if (generation != _generation)
+            {
+                return;
+            }
+
+            var work = new List<Task>();
+            foreach (var match in OtherVersions.Select(MatchOf).Where(m => m.Kind == MatchKind.Matched))
+            {
+                foreach (var key in match.Keys)
+                {
+                    if (_texts.GetValueOrDefault((match.Version.Key, key)) is not { Outcome: ApiOutcome.Ok or ApiOutcome.NotFound })
+                    {
+                        _texts.Remove((match.Version.Key, key));
+                        work.Add(LoadPassageAsync(generation, match.Version.Key, key));
+                    }
+                }
+            }
+
+            work.Add(LoadWitnessesAsync(generation, ShownVersionKey, passageKey, WorkKey));
+            await Task.WhenAll(work);
+        }
+        catch (OperationCanceledException)
+        {
+            // The panel went away.
+        }
+    }
+
+    private async Task LoadPassageAsync(int generation, string versionKey, string segmentKey)
+    {
+        // Kept under its own version and segment: shown only while that passage is the one matched to the selection.
+        _texts[(versionKey, segmentKey)] = await Data.PassageAsync(versionKey, segmentKey);
+        await RenderIfCurrentAsync(generation);
+    }
+
+    private async Task LoadWitnessesAsync(int generation, string shownKey, string passageKey, string workKey)
+    {
+        var lookupKey = $"{shownKey}|{passageKey}|{workKey}";
+        if (_witnessLookups.GetValueOrDefault(lookupKey) is { Outcome: ApiOutcome.Ok } or { NotLookedUp: true })
+        {
+            await LoadRecordsAsync(generation, _witnessLookups[lookupKey]);
+            return;
+        }
+
+        _witnessLookups.Remove(lookupKey);
+        WitnessLookup lookup;
+        var locators = await Data.LocatorsAsync(shownKey);
+        if (string.IsNullOrEmpty(workKey))
+        {
+            lookup = new WitnessLookup(null, [], null, NotLookedUp: true);
+        }
+        else if (locators.Outcome is ApiOutcome.Failed or ApiOutcome.Unreachable)
+        {
+            lookup = new WitnessLookup(locators.Outcome, [], null);
+        }
+        else if (ResearchData.WitnessRange(locators.Value, passageKey) is not { } range)
+        {
+            lookup = new WitnessLookup(null, [], null, NotLookedUp: true);
+        }
+        else
+        {
+            // The loci of this passage in the shown version (several when it covers several verses), else the range's ends.
+            IReadOnlyList<string> loci = locators.Value is { Syntax: "BookChapterVerse" } scheme
+                ? scheme.Locators.Where(l => l.SegmentKey == passageKey && WitnessFormat.IsLocus(l.Locus)).OrderBy(l => l.SortKey).Select(l => l.Locus).ToList()
+                : [];
+            if (loci.Count == 0)
+            {
+                loci = range.From == range.To ? [range.From] : [range.From, range.To];
+            }
+
+            var answer = await Data.WitnessPassageAsync(workKey, range.From, range.To);
+            lookup = new WitnessLookup(answer.Outcome, loci, answer.Value);
+        }
+
+        _witnessLookups[lookupKey] = lookup;
+        await RenderIfCurrentAsync(generation);
+        await LoadRecordsAsync(generation, lookup);
+    }
+
+    // The witnesses' records (their dates) are asked for only when a passage has witnesses, once per panel.
+    private async Task LoadRecordsAsync(int generation, WitnessLookup lookup)
+    {
+        if (lookup.Passage is not { Witnesses.Count: > 0 } || _records is { Outcome: ApiOutcome.Ok })
+        {
+            return;
+        }
+
+        _records = null;
+        await RenderIfCurrentAsync(generation);
+        _records = await Data.WitnessRecordsAsync();
+        await RenderIfCurrentAsync(generation);
+    }
+
+    private Task RenderIfCurrentAsync(int generation) =>
+        generation == _generation && !_disposed.IsCancellationRequested ? InvokeAsync(StateHasChanged) : Task.CompletedTask;
+
+    // Failed passages are asked for again (ResearchData kept no failure), the others stay.
+    private Task RetryPassagesAsync()
+    {
+        foreach (var key in _texts.Where(e => e.Value.Outcome is not (ApiOutcome.Ok or ApiOutcome.NotFound)).Select(e => e.Key).ToList())
+        {
+            _texts.Remove(key);
+        }
+
+        return ReloadAsync();
+    }
+
+    // The retry button goes away while the lookup runs again, so focus moves to the section's heading button first.
+    private async Task RetryWitnessesAsync()
+    {
+        if (_witnessSection is not null)
+        {
+            await _witnessSection.FocusAsync();
+        }
+
+        _witnessLookups.Remove(CurrentLookupKey);
+        if (_records is { Outcome: not ApiOutcome.Ok })
+        {
+            _records = null;
+        }
+
+        await ReloadAsync();
+    }
+
+    private Task ReloadAsync()
+    {
+        if (State != PanelState.Passage || Passage is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        _requested = "";
+        OnParametersSet();
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    public void Dispose()
+    {
+        _disposed.Cancel();
+        _disposed.Dispose();
+    }
+
+    // ----- Textual witnesses (M09 stage 4) -----
+
+    private string WitnessStatus => CurrentLookup switch
+    {
+        null => T["Research.Status.Checking"],
+        { NotLookedUp: true } => W["Panel.Status.NotLookedUp"],
+        { Outcome: ApiOutcome.Ok, Passage.Witnesses.Count: 0 } => T["Research.Status.Unavailable"],
+        { Outcome: ApiOutcome.Ok, Passage: { } passage } => W.Plural("Panel.Status.Count", passage.Witnesses.Count),
+        _ => T["Research.Status.CheckFailed"],
+    };
+
+    private bool WitnessBusy => CurrentLookup is null || (CurrentWitnesses is { Witnesses.Count: > 0 } && _records is null);
+
+    // The notes on how to read the cards and what "none" means are in the section's explanation popover (M09 UI review
+    // item 3); the section keeps its short state and count messages.
+    private RenderFragment WitnessContent => @<text>
+        @if (CurrentLookup is not { } lookup)
+        {
+            <p class="rt-meta">@W["Panel.Checking"]</p>
+            <MudSkeleton SkeletonType="SkeletonType.Text" Width="70%" />
+        }
+        else if (lookup.NotLookedUp)
+        {
+            <p>@W["Panel.NotLookedUp"]</p>
+        }
+        else if (lookup is not { Outcome: ApiOutcome.Ok, Passage: { } passage })
+        {
+            <p role="status">@W[lookup.Outcome == ApiOutcome.Unreachable ? "Panel.Unreachable" : "Panel.Failed"]</p>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small" OnClick="RetryWitnessesAsync"
+                       StartIcon="@Icons.Material.Outlined.Refresh" Class="rt-research-retry">@T["Research.Translations.Retry"]</MudButton>
+        }
+        else if (passage.Witnesses.Count == 0)
+        {
+            <p>@W["Panel.None"]</p>
+        }
+        else
+        {
+            <p>@W.Plural("Panel.Count", passage.Witnesses.Count)</p>
+            @if (_records is { Outcome: not ApiOutcome.Ok })
+            {
+                <p class="rt-meta" role="status">@W[_records.Outcome == ApiOutcome.Unreachable ? "Dates.UnreachableAll" : "Dates.FailedAll"]</p>
+                <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small" OnClick="RetryWitnessesAsync"
+                           StartIcon="@Icons.Material.Outlined.Refresh" Class="rt-research-retry">@T["Research.Translations.Retry"]</MudButton>
+            }
+            <ul class="rt-wx-cards" aria-label="@W["Panel.ListLabel", Reference]">
+                @foreach (var column in passage.Witnesses)
+                {
+                    <WitnessCard @key="column.WitnessKey" Column="column" Cells="CellsOf(lookup, passage, column)" Record="RecordOf(column)"
+                                 RecordsOutcome="_records?.Outcome" WorkKey="@WorkKey" Back="@ReturnHref" ShowLoci="lookup.Loci.Count > 1" />
+                }
+            </ul>
+            <details class="rt-disclosure rt-wx-legend-box" data-field="legend">
+                <summary>@W["Legend.Title"]</summary>
+                <WitnessLegend Sample="SampleOf(lookup, passage)" Language="@passage.Witnesses[0].Language" />
+            </details>
+            @foreach (var source in passage.Witnesses.GroupBy(w => (w.Distributor, w.Licence, w.TermsUrl)))
+            {
+                <p class="rt-meta rt-wx-attribution" data-field="attribution">
+                    @W["Panel.Attribution"] <span lang="en">@(source.Key.Distributor ?? source.First().DatasetTitle)</span>.
+                    @W["Panel.Licence"] <span lang="en">@source.Key.Licence</span>.
+                    <a class="rt-link" href="@source.Key.TermsUrl" target="_blank" rel="noopener noreferrer">@W["Panel.Terms"]<span class="rt-visually-hidden"> (@T["Research.NewTab"])</span></a>
+                </p>
+            }
+        }
+    </text>;
+
+    private static IReadOnlyList<(string Locus, WitnessCellDto? Cell)> CellsOf(WitnessLookup lookup, WitnessPassageDto passage, WitnessColumnDto column) =>
+        lookup.Loci.Select(locus => (locus, passage.Rows.FirstOrDefault(r => r.Locus == locus)?.Cells.FirstOrDefault(c => c.WitnessKey == column.WitnessKey))).ToList();
+
+    private static IEnumerable<WitnessMarkupNodeDto> SampleOf(WitnessLookup lookup, WitnessPassageDto passage) =>
+        passage.Rows.Where(r => lookup.Loci.Contains(r.Locus)).SelectMany(r => r.Cells).SelectMany(c => c.Markup ?? []);
+
+    private WitnessRecordDto? RecordOf(WitnessColumnDto column) => _records?.Value?.Witnesses.FirstOrDefault(r => r.Key == column.WitnessKey);
 
     private bool IsOpen(Section section) => !ClosedSections.Contains(section);
 

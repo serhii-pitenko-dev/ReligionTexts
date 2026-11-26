@@ -104,8 +104,10 @@ else
                         <MudText Typo="Typo.body2" Class="rt-meta mt-1" id="@($"work-{work.WorkKey}-entry")">@T["Tradition.Work.ReadHelp", PreferredLabel]</MudText>
                         <a href="settings" class="rt-link">@T["Tradition.Work.ChangePreference"]</a>
                     </div>
+                    @* ROADMAP M09 item 2: the preferred language of texts first, then by language in the order of the
+                       interface language selector, then the other languages; every version stays listed. *@
                     <MudGrid Spacing="4" Class="mt-1">
-                        @foreach (var version in work.Versions)
+                        @foreach (var version in VersionSelection.OrderForPreference(work.Versions, Prefs.PreferredContentLanguage))
                         {
                             <MudItem xs="12" md="6">
                                 <TextVersionCard Version="version" ShowWorkTitle="false" />
