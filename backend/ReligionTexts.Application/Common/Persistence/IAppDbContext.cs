@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using ReligionTexts.Domain.Corpus;
 using ReligionTexts.Domain.Ingestion;
 using ReligionTexts.Domain.Library;
+using ReligionTexts.Domain.Search;
 using ReligionTexts.Domain.Sources;
 using ReligionTexts.Domain.TextualHistory;
 
@@ -45,6 +46,8 @@ public interface IAppDbContext
 
     DbSet<WorkCanonicalScheme> WorkCanonicalSchemes { get; }
 
+    DbSet<WorkReferenceName> WorkReferenceNames { get; }
+
     DbSet<DatingHypothesis> DatingHypotheses { get; }
 
     DbSet<EditorialText> EditorialTexts { get; }
@@ -82,6 +85,10 @@ public interface IAppDbContext
     DbSet<WitnessDateClaim> WitnessDateClaims { get; }
 
     DbSet<RevisionCoverage> RevisionCoverages { get; }
+
+    DbSet<RevisionSearchData> RevisionSearchData { get; }
+
+    DbSet<SegmentSearchData> SegmentSearchData { get; }
 
     DatabaseFacade Database { get; }
 

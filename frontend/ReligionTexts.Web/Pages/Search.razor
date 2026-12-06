@@ -1,0 +1,1034 @@
+@page "/search"
+@implements IDisposable
+@inject ReaderApi Api
+@inject IStringLocalizer<SearchText> T
+@inject IStringLocalizer<SharedText> S
+@inject IStringLocalizer<WitnessText> W
+@inject Preferences Prefs
+@inject NavigationManager Navigation
+@inject SearchSubmission Submission
+@inject TraditionDirectory Traditions
+
+@* M10 (SRCH-01, SRCH-02, SRCH-03, SRCH-04): reference, exact text, phrase and full-text search (all words, in any form,
+   ranked by relevance). SRCH-08 and SRCH-10: a search area (the whole library, one tradition or one work) and the
+   languages of texts (all, or one or several), which the API applies before counting and paging; SRCH-07: results are
+   ranked for the preferred language of texts (never filtered by it; the UI language is independent of it). The URL
+   holds the search (mode, q, fold, the area, the languages, page), so a result list survives reload and Back. Only a
+   submitted reference that resolves to one passage opens the reader at once (also when submitted on a tradition page,
+   through SearchSubmission); a restored URL shows the result and never redirects. Text search runs only over versions
+   whose source allows lexical indexing (the API decides); this page shows what was and was not searched. *@
+
+<PageTitle>@T["Search.Title"] · ReligionTexts</PageTitle>
+
+<MudText Typo="Typo.h1" tabindex="-1" Class="mb-2">@T["Search.Title"]</MudText>
+<MudText Typo="Typo.body1" Class="rt-meta mb-6">@T["Search.Intro"]</MudText>
+
+<form class="rt-search-form" role="search" aria-label="@T["Search.Title"]" @onsubmit="SubmitAsync" @onsubmit:preventDefault="true">
+    <fieldset class="rt-search-modes">
+        <legend class="rt-search-legend">@T["Search.Mode.Label"]</legend>
+        <MudRadioGroup T="string" Value="_mode" ValueChanged="ChangeMode" Class="rt-search-mode-options">
+            @foreach (var mode in Modes)
+            {
+                <MudRadio T="string" Value="mode" Color="Color.Primary">@T[$"Search.Mode.{mode}"]</MudRadio>
+            }
+        </MudRadioGroup>
+    </fieldset>
+
+    <div class="rt-search-row">
+        <MudTextField T="string" @bind-Value="_query" Immediate="true" Variant="Variant.Outlined" Class="rt-search-input"
+                      Label="@T[$"Search.Query.{_mode}"]" HelperText="@T[$"Search.Help.{_mode}"]" MaxLength="@MaxLength"
+                      spellcheck="false" autocomplete="off" />
+        <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="rt-search-submit"
+                   StartIcon="@Icons.Material.Outlined.Search">@T["Search.Submit"]</MudButton>
+    </div>
+
+    @if (Folds(_mode))
+    {
+        <div class="rt-search-fold">
+            <MudCheckBox T="bool" @bind-Value="_fold" Color="Color.Primary" Label="@T["Search.Fold"]" aria-describedby="rt-search-fold-help" />
+            <MudText Typo="Typo.body2" Class="rt-meta" id="rt-search-fold-help">@T["Search.Fold.Help"]</MudText>
+        </div>
+    }
+
+    <div class="rt-search-filters">
+        <MudSelect T="string" Value="_scope" ValueChanged="ChangeScope" ToStringFunc="ScopeOptionName" Variant="Variant.Outlined"
+                   Label="@T["Search.Scope.Label"]" HelperText="@T["Search.Scope.Help"]" Class="rt-search-scope">
+            @foreach (var option in ScopeOptions)
+            {
+                <MudSelectItem T="string" Value="option">@ScopeOptionName(option)</MudSelectItem>
+            }
+        </MudSelect>
+
+        <fieldset class="rt-search-languages">
+            <legend class="rt-search-legend">@T["Search.Languages.Label"]</legend>
+            <MudRadioGroup T="bool" Value="_allLanguages" ValueChanged="ChangeAllLanguages" Class="rt-search-mode-options">
+                <MudRadio T="bool" Value="true" Color="Color.Primary">@T["Search.Languages.All"]</MudRadio>
+                <MudRadio T="bool" Value="false" Color="Color.Primary">@T["Search.Languages.Some"]</MudRadio>
+            </MudRadioGroup>
+            @if (!_allLanguages)
+            {
+                @if (LanguageOptions.Count == 0)
+                {
+                    <MudText Typo="Typo.body2" Class="rt-meta" role="status">@T["Search.Languages.Loading"]</MudText>
+                }
+                <div class="rt-search-language-options" role="group" aria-label="@T["Search.Languages.Choose"]">
+                    @foreach (var tag in LanguageOptions)
+                    {
+                        <MudCheckBox T="bool" Value="@(_languages.Contains(tag, StringComparer.OrdinalIgnoreCase))" ValueChanged="@((bool on) => ToggleLanguage(tag, on))"
+                                     Color="Color.Primary" Label="@LanguageBadge.LanguageLabel(S, tag)" />
+                    }
+                </div>
+                @if (_languages.Count == 0)
+                {
+                    <MudText Typo="Typo.body2" Class="@(_languagesMissing ? "rt-search-invalid" : "rt-meta")" role="@(_languagesMissing ? "alert" : null)">@T["Search.Languages.NoneChosen"]</MudText>
+                }
+            }
+        </fieldset>
+    </div>
+</form>
+
+<section aria-labelledby="search-results" class="mt-6">
+    <MudText Typo="Typo.h2" id="search-results" Class="mud-sr-only">@T["Search.Results"]</MudText>
+    <div role="status" class="rt-search-status">
+        @if (_opening)
+        {
+            <MudText Typo="Typo.body1">@T["Search.Reference.Opening"]</MudText>
+        }
+        else if (_shownSummary is { } summary)
+        {
+            <MudText Typo="Typo.body1" Class="rt-search-summary">@summary</MudText>
+        }
+    </div>
+
+    @if (_loading)
+    {
+        <StatePanel Kind="StatePanel.StateKind.Loading" Lines="4" />
+    }
+    else if (_emptySubmitted)
+    {
+        <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T[ShownMode == "reference" ? "Search.Reference.Empty" : "Search.Text.Empty"]" />
+    }
+    else if (ShownMode == "reference" && _reference is { } reference)
+    {
+        @ReferenceResult(reference)
+    }
+    else if (ShownMode != "reference" && _text is { } text)
+    {
+        @TextResult(text)
+    }
+</section>
+
+@code {
+    private static readonly string[] Modes = ["reference", "exact", "phrase", "fulltext"];
+    private const int PageSize = 20;
+
+    private readonly CancellationTokenSource _cancellation = new();
+    private CancellationTokenSource? _load;
+    private string _mode = "reference";
+    private string _query = "";
+    private bool _fold;
+    private bool _loading;
+    private bool _opening;
+    private bool _openAfterLoad;
+    private bool _emptySubmitted;
+    private string? _shownSummary;
+    private SearchState? _shown;
+    private ApiResult<ReferenceSearchDto>? _reference;
+    private ApiResult<TextSearchResultDto>? _text;
+    private ApiResult<IReadOnlyList<TextVersionSummaryDto>>? _catalogue;
+    private ApiResult<IReadOnlyList<TraditionSummaryDto>>? _traditions;
+    private string _scope = "global";
+    private bool _allLanguages = true;
+    private List<string> _languages = [];
+    private bool _languagesMissing;
+
+    /// <summary>One search as the URL holds it; a change of any part loads again.</summary>
+    private sealed record SearchState(string Mode, string Query, bool Fold, int Page, SearchFilter Filter);
+
+    [SupplyParameterFromQuery(Name = "mode")] public string? Mode { get; set; }
+
+    [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
+
+    [SupplyParameterFromQuery(Name = "fold")] public bool? Fold { get; set; }
+
+    [SupplyParameterFromQuery(Name = "page")] public int? PageParameter { get; set; }
+
+    [SupplyParameterFromQuery(Name = "languages")] public string? LanguagesParameter { get; set; }
+
+    [SupplyParameterFromQuery(Name = "tradition")] public string? TraditionParameter { get; set; }
+
+    [SupplyParameterFromQuery(Name = "work")] public string? WorkParameter { get; set; }
+
+    private int MaxLength => _mode == "reference" ? 100 : 200;
+
+    private string UrlMode => Mode is "exact" or "phrase" or "fulltext" ? Mode : "reference";
+
+    // The option to ignore case and diacritics belongs to exact and phrase search; full text has its own normalization.
+    private static bool Folds(string mode) => mode is "exact" or "phrase";
+
+    private string ShownMode => _shown?.Mode ?? UrlMode;
+
+    private int UrlPage => PageParameter is > 0 and <= 10_000 ? PageParameter.Value : 1;
+
+    private SearchFilter UrlFilter => SearchFilter.FromUrl(TraditionParameter, WorkParameter, LanguagesParameter);
+
+    // The form's area and languages, as the next search will send them.
+    private SearchFilter FormFilter => SearchFilter.Everything.WithScope(_scope).WithLanguages(_allLanguages ? [] : _languages);
+
+    // The options of the area and language controls: the catalogue's readable versions (their works and languages) and its
+    // traditions, requested once without holding up the search; a failure leaves only the options the URL names.
+    protected override void OnInitialized() => _ = LoadOptionsAsync();
+
+    private async Task LoadOptionsAsync()
+    {
+        try
+        {
+            var traditions = Traditions.GetAsync();
+            if (_catalogue is not { Outcome: ApiOutcome.Ok })
+            {
+                var catalogue = await Api.GetTextVersionsAsync(Preferences.CurrentCulture, _cancellation.Token);
+                _catalogue ??= catalogue;
+                if (_catalogue is not { Outcome: ApiOutcome.Ok })
+                {
+                    _catalogue = catalogue;
+                }
+            }
+
+            _traditions = await traditions;
+        }
+        catch (OperationCanceledException) when (_cancellation.IsCancellationRequested)
+        {
+            return;
+        }
+
+        StateHasChanged();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // A search submitted on a tradition page is carried out as if submitted here.
+        if (Submission.Take())
+        {
+            _openAfterLoad = UrlMode == "reference";
+        }
+
+        var target = new SearchState(UrlMode, Q ?? "", Folds(UrlMode) && Fold == true, UrlPage, UrlFilter);
+        if (_shown == target && !_openAfterLoad)
+        {
+            return;
+        }
+
+        // The form shows what the URL searched for.
+        (_mode, _query, _fold) = (target.Mode, target.Query, target.Fold);
+        ShowFilter(target.Filter);
+        await LoadAsync(target);
+    }
+
+    private void ShowFilter(SearchFilter filter)
+    {
+        _scope = filter.ScopeValue;
+        _allLanguages = filter.AllLanguages;
+        _languages = filter.LanguageList.ToList();
+        _languagesMissing = false;
+    }
+
+    private async Task LoadAsync(SearchState target)
+    {
+        _load?.Cancel();
+        _load?.Dispose();
+        _load = CancellationTokenSource.CreateLinkedTokenSource(_cancellation.Token);
+        var token = _load.Token;
+        _shown = target;
+        _reference = null;
+        _text = null;
+        _shownSummary = null;
+        _emptySubmitted = false;
+        if (string.IsNullOrEmpty(target.Query))
+        {
+            // A search submitted without text (the URL has an empty q) says what to enter; /search alone shows the form only.
+            _emptySubmitted = Q is not null;
+            _openAfterLoad = false;
+            return;
+        }
+
+        _loading = true;
+        try
+        {
+            if (target.Mode == "reference")
+            {
+                var reference = await Api.SearchReferenceAsync(target.Query, Preferences.CurrentCulture, target.Filter, token);
+                if (reference is { Outcome: ApiOutcome.Ok, Value.Targets.Count: > 0 } && _catalogue is not { Outcome: ApiOutcome.Ok })
+                {
+                    _catalogue = await Api.GetTextVersionsAsync(Preferences.CurrentCulture, token);
+                }
+
+                _reference = reference;
+                _shownSummary = reference.Value is { } value ? T["Search.Query.Shown", value.Query].Value : null;
+                if (_openAfterLoad && reference.Value is { Outcome: "Resolved", Targets: [{ Found: true } single] } && OpenHref(single) is { } href)
+                {
+                    _openAfterLoad = false;
+                    _opening = true;
+                    Navigation.NavigateTo(href);
+                    return;
+                }
+            }
+            else
+            {
+                var text = await Api.SearchTextAsync(
+                    target.Query, target.Mode, target.Fold, target.Page, PageSize, Preferences.CurrentCulture, target.Filter, Prefs.PreferredContentLanguage, token);
+                _text = text;
+                _shownSummary = text.Value is { Outcome: "Ok" } value ? T.Plural("Search.Hits", value.Total) : null;
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+        finally
+        {
+            if (!token.IsCancellationRequested)
+            {
+                _loading = false;
+            }
+        }
+
+        _openAfterLoad = false;
+    }
+
+    private async Task SubmitAsync()
+    {
+        // "Only the languages chosen below" with none chosen is not sent: the page says what to choose.
+        if (!_allLanguages && _languages.Count == 0)
+        {
+            _languagesMissing = true;
+            return;
+        }
+
+        _languagesMissing = false;
+        var query = _query.Trim().Length == 0 ? "" : _query;
+        var filter = FormFilter;
+        var url = Url(_mode, query, _fold, 1, filter);
+        _openAfterLoad = _mode == "reference";
+        if (string.Equals(Navigation.ToBaseRelativePath(Navigation.Uri), url, StringComparison.Ordinal))
+        {
+            // The same search again: no navigation happens, so search here.
+            await LoadAsync(new SearchState(_mode, query, Folds(_mode) && _fold, 1, filter));
+            return;
+        }
+
+        Navigation.NavigateTo(url);
+    }
+
+    private void ChangeMode(string mode) => _mode = Modes.Contains(mode) ? mode : "reference";
+
+    private void ChangeScope(string scope) => _scope = scope;
+
+    private void ChangeAllLanguages(bool all)
+    {
+        _allLanguages = all;
+        _languagesMissing = false;
+    }
+
+    private void ToggleLanguage(string tag, bool on)
+    {
+        _languages.RemoveAll(l => string.Equals(l, tag, StringComparison.OrdinalIgnoreCase));
+        if (on)
+        {
+            _languages.Add(tag);
+            _languagesMissing = false;
+        }
+    }
+
+    private void GoToPage(int page)
+    {
+        if (_shown is { } shown)
+        {
+            Navigation.NavigateTo(Url(shown.Mode, shown.Query, shown.Fold, page, shown.Filter));
+        }
+    }
+
+    // The shown search again with another area or languages (the suggestions of an empty result).
+    private string? ShownUrl(Func<SearchFilter, SearchFilter> change, bool? fold = null) =>
+        _shown is { } shown ? Url(shown.Mode, shown.Query, fold ?? shown.Fold, 1, change(shown.Filter)) : null;
+
+    private static string Url(string mode, string query, bool fold, int page, SearchFilter filter)
+    {
+        var url = $"search?mode={mode}&q={Uri.EscapeDataString(query)}";
+        if (Folds(mode) && fold)
+        {
+            url += "&fold=true";
+        }
+
+        url += filter.Query();
+        return page > 1 ? $"{url}&page={page}" : url;
+    }
+
+    // ---- Search area and languages ----
+
+    /// <summary>
+    /// The whole library, the catalogue's traditions, then the works that have a readable version (by title). An area the
+    /// URL names that is not among them stays listed, so it is never replaced silently.
+    /// </summary>
+    private IReadOnlyList<string> ScopeOptions
+    {
+        get
+        {
+            var options = new List<string> { "global" };
+            if (_traditions is { Outcome: ApiOutcome.Ok, Value: { } traditions })
+            {
+                options.AddRange(traditions.Select(t => $"tradition:{t.Key}"));
+            }
+
+            options.AddRange(Works.Select(w => $"work:{w.Key}"));
+            if (!options.Contains(_scope, StringComparer.Ordinal))
+            {
+                options.Add(_scope);
+            }
+
+            return options;
+        }
+    }
+
+    private IEnumerable<(string Key, LocalizedValueDto Title)> Works =>
+        _catalogue is { Outcome: ApiOutcome.Ok, Value: { } versions }
+            ? versions.GroupBy(v => v.WorkKey, StringComparer.Ordinal).Select(g => (g.Key, g.First().WorkTitle))
+                .OrderBy(w => w.WorkTitle.Value, StringComparer.CurrentCulture).ThenBy(w => w.Key, StringComparer.Ordinal)
+            : [];
+
+    private string ScopeOptionName(string option)
+    {
+        var filter = SearchFilter.Everything.WithScope(option);
+        return filter.ScopeKind switch
+        {
+            "tradition" => T["Search.Scope.Tradition", TraditionName(filter.ScopeKey!)?.Value ?? filter.ScopeKey!].Value,
+            "work" => T["Search.Scope.Work", WorkTitle(filter.ScopeKey!)?.Value ?? filter.ScopeKey!].Value,
+            _ => T["Search.Scope.Global"].Value,
+        };
+    }
+
+    private LocalizedValueDto? TraditionName(string key) =>
+        _traditions is { Outcome: ApiOutcome.Ok, Value: { } traditions } ? traditions.FirstOrDefault(t => t.Key == key)?.Name : null;
+
+    private LocalizedValueDto? WorkTitle(string key) => Works.Where(w => w.Key == key).Select(w => w.Title).FirstOrDefault();
+
+    /// <summary>
+    /// The languages of the readable versions, in the order of the interface language selector, then the others by tag; a
+    /// chosen language that is not among them stays listed.
+    /// </summary>
+    private IReadOnlyList<string> LanguageOptions
+    {
+        get
+        {
+            var tags = _catalogue is { Outcome: ApiOutcome.Ok, Value: { } versions }
+                ? versions.Select(v => v.Language).Distinct(StringComparer.OrdinalIgnoreCase).ToList()
+                : [];
+            var ordered = Preferences.Cultures.SelectMany(c => tags.Where(t => string.Equals(t, c, StringComparison.OrdinalIgnoreCase)))
+                .Concat(tags.Where(t => !Preferences.Cultures.Contains(t, StringComparer.OrdinalIgnoreCase)).Order(StringComparer.Ordinal))
+                .ToList();
+            ordered.AddRange(_languages.Where(l => !ordered.Contains(l, StringComparer.OrdinalIgnoreCase)));
+            return ordered;
+        }
+    }
+
+    // What the API says was searched: the area and the languages (SRCH-08: the active filter is always visible).
+    private RenderFragment Applied(SearchScopeDto? scope, IReadOnlyList<string>? languages) => __builder =>
+    {
+        <MudText Typo="Typo.body2" Class="rt-meta rt-search-applied">
+            @if (scope is null || scope.Kind == "global")
+            {
+                @T["Search.Applied.Global"]
+            }
+            else
+            {
+                var key = scope.Name is null ? "Search.Applied.Unknown" : scope.Kind == "work" ? "Search.Applied.Work" : "Search.Applied.Tradition";
+                var (before, after) = T.Around(key, 0, (object?)null);
+                <span>@before<span lang="@scope.Name?.Language">@(scope.Name?.Value ?? scope.Key)</span>@after</span>
+            }
+            @(" ")
+            @if (languages is null || languages.Count == 0)
+            {
+                @T["Search.Applied.Languages.All"]
+            }
+            else
+            {
+                @T["Search.Applied.Languages", string.Join(", ", languages.Select(l => LanguageBadge.LanguageLabel(S, l)))]
+            }
+        </MudText>
+    };
+
+    // SRCH-07: how the preferred language of texts ordered the results, with the way to change it.
+    private RenderFragment RankingNote(SearchRankingDto ranking) => __builder =>
+    {
+        if (ranking.PreferredLanguage is not { } preferred)
+        {
+            return;
+        }
+
+        var label = LanguageBadge.LanguageLabel(S, preferred);
+        <MudText Typo="Typo.body2" Class="rt-meta rt-search-ranking">
+            @(ranking.PreferredVersions == 0
+                ? T["Search.Ranking.NoneSearched", label]
+                : T[ranking.Order == "relevance" ? "Search.Ranking.Relevance" : "Search.Ranking.Position", label])
+            <a href="settings" class="rt-link">@T["Search.Ranking.Change"]</a>
+        </MudText>
+    };
+
+    // An empty result (§16, J-04): the query echoed, then what may find more: all languages, the whole library, folding.
+    private RenderFragment Suggestions(string query, string mode, bool fold, bool showFold) => __builder =>
+    {
+        var filter = _shown?.Filter ?? SearchFilter.Everything;
+        <div class="rt-search-suggestions">
+            <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.None.Echo", query]</MudText>
+            <MudText Typo="Typo.body2" Class="mt-2">@T["Search.Suggest.Title"]</MudText>
+            <ul class="rt-search-suggestion-list">
+                @if (!filter.AllLanguages)
+                {
+                    <li><a href="@ShownUrl(f => f.WithLanguages([]))" class="rt-link">@T["Search.Suggest.AllLanguages"]</a></li>
+                }
+                @if (!filter.IsGlobal)
+                {
+                    <li><a href="@ShownUrl(f => f.WithScope("global"))" class="rt-link">@T["Search.Suggest.WholeLibrary"]</a></li>
+                }
+                @if (showFold && Folds(mode) && !fold)
+                {
+                    <li><a href="@ShownUrl(f => f, fold: true)" class="rt-link">@T["Search.Suggest.Fold"]</a></li>
+                }
+                <li>@T["Search.Suggest.Spelling"]</li>
+            </ul>
+        </div>
+    };
+
+    // ---- Reference search ----
+
+    private RenderFragment ReferenceResult(ApiResult<ReferenceSearchDto> result) => __builder =>
+    {
+        if (result.Outcome != ApiOutcome.Ok)
+        {
+            <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(result.Outcome == ApiOutcome.Unreachable)"
+                        StatusCode="result.StatusCode" TraceId="@result.TraceId" OnRetry="Retry" />
+            return;
+        }
+
+        var value = result.Value!;
+        if (value.Outcome != "Empty")
+        {
+            @Applied(value.Scope, value.Languages)
+        }
+
+        switch (value.Outcome)
+        {
+            case "Empty":
+                <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Search.Reference.Empty"]" />
+                break;
+            case "Invalid":
+                <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Class="my-4">@ProblemText("Search.Reference.Invalid", value.Problem)</MudAlert>
+                @if (value.Problem == "UnknownScope")
+                {
+                    @Suggestions(value.Query, "reference", false, false)
+                }
+                break;
+            case "NotFound" when value.Problem == "NotInScope":
+                <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@T["Search.Reference.NotFound.NotInScope"]" />
+                @Suggestions(value.Query, "reference", false, false)
+                break;
+            case "NotFound":
+                <StatePanel Kind="StatePanel.StateKind.NotFound"
+                            Message="@(value.Targets.Count == 1 ? T["Search.Reference.NotFound.Target", TargetLabel(value.Targets[0])] : T["Search.Reference.NotFound"])"
+                            Detail="@(value.Targets.Count == 1 && value.Targets[0].Missing.Count > 0 ? T["Search.Reference.Missing", LociText(value.Targets[0], value.Targets[0].Missing)].Value : null)" />
+                @if (_shown?.Filter is { } shownFilter && shownFilter != SearchFilter.Everything)
+                {
+                    @Suggestions(value.Query, "reference", false, false)
+                }
+                break;
+            case "Ambiguous":
+                <MudText Typo="Typo.body1" Class="mb-3">@T["Search.Reference.Ambiguous"]</MudText>
+                <ul class="rt-search-list">
+                    @foreach (var target in value.Targets)
+                    {
+                        <li>@TargetCard(target)</li>
+                    }
+                </ul>
+                break;
+            default:
+                <ul class="rt-search-list">
+                    @foreach (var target in value.Targets)
+                    {
+                        <li>@TargetCard(target)</li>
+                    }
+                </ul>
+                break;
+        }
+    };
+
+    private RenderFragment TargetCard(ReferenceTargetDto target) => __builder =>
+    {
+        var choice = Choice(target);
+        <MudPaper Outlined="true" Class="pa-4 rt-card rt-search-card">
+            <MudText Typo="Typo.h3" Class="rt-heading mb-1">
+                <span lang="@target.WorkTitle.Language">@target.WorkTitle.Value</span> @ReferenceText(target)
+            </MudText>
+            @if (target.Name is { } name)
+            {
+                var (before, after) = T.Around(name.Exact ? "Search.Reference.MatchedExact" : "Search.Reference.MatchedPrefix", 1, name.Input, null);
+                <MudText Typo="Typo.body2" Class="rt-meta">@before<span lang="@name.Language">@name.Matched</span>@after</MudText>
+            }
+            @if (target.IsRange && target.Found)
+            {
+                <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.Reference.Range", S.Plural("Verses", target.LocusCount)]</MudText>
+            }
+            @if (target.Missing.Count > 0)
+            {
+                <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.Reference.Missing", LociText(target, target.Missing)]</MudText>
+            }
+
+            @if (!target.Found || (target.Versions.Count == 0 && target.Witnesses is not { Count: > 0 }))
+            {
+                <MudText Typo="Typo.body1" Class="mt-2">@T["Search.Reference.NotReadable"]</MudText>
+            }
+            else if (target.Versions.Count == 0)
+            {
+                <MudText Typo="Typo.body1" Class="mt-2">@T["Search.Reference.NotReadable"]</MudText>
+                @WitnessList(target)
+            }
+            else
+            {
+                @if (choice is { } chosen && target.Versions.FirstOrDefault(v => v.TextVersionKey == chosen.Version.Key) is { } opened)
+                {
+                    var key = chosen.Reason switch
+                    {
+                        SelectionReason.Preferred => "Search.Reference.Opens.Preferred",
+                        SelectionReason.English => "Search.Reference.Opens.English",
+                        _ => "Search.Reference.Opens.Fallback",
+                    };
+                    var (before, after) = chosen.Reason == SelectionReason.Preferred
+                        ? T.Around(key, 0, (object?)null)
+                        : T.Around(key, 1, LanguageBadge.LanguageLabel(S, Prefs.PreferredContentLanguage), null);
+                    <MudText Typo="Typo.body1" Class="mt-3">
+                        @before<span lang="@opened.Language">@opened.PublicationTitle</span> (@LanguageBadge.LanguageLabel(S, opened.Language))@after
+                    </MudText>
+                    <MudButton Href="@Href(target, opened, Prefs.PreferredContentLanguage)" Variant="Variant.Filled" Color="Color.Primary" Class="mt-2"
+                               EndIcon="@Icons.Material.Outlined.MenuBook"
+                               aria-label="@T["Search.Reference.OpenLabel", ReferenceLabel(target), opened.PublicationTitle]">@T["Search.Reference.Open"]</MudButton>
+                }
+
+                <MudText Typo="Typo.h4" Class="mt-4 mb-1">@T["Search.Reference.Versions"]</MudText>
+                <ul class="rt-search-versions">
+                    @foreach (var version in target.Versions)
+                    {
+                        <li class="rt-search-version">
+                            <MudStack Row="true" Wrap="Wrap.Wrap" AlignItems="AlignItems.Center" Spacing="2">
+                                <MudLink Href="@Href(target, version, null)" Class="rt-link"
+                                         aria-label="@T["Search.Reference.OpenLabel", ReferenceLabel(target), version.PublicationTitle]">
+                                    <span lang="@version.Language">@version.PublicationTitle</span>
+                                </MudLink>
+                                <LanguageBadge Tag="@version.Language" />
+                                <MudText Typo="Typo.body2" Class="rt-meta">@KindLabel(version.Kind)</MudText>
+                            </MudStack>
+                            <MudText Typo="Typo.body2" Class="rt-meta">
+                                @T["Search.Reference.Passages", string.Join(", ", version.Passages.Select(p => PassageLabel(target, p)))]
+                            </MudText>
+                            @foreach (var shared in version.Passages.Where(p => p.Loci.Count > 1))
+                            {
+                                <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.Reference.Shared", PassageLabel(target, shared), LociText(target, shared.Loci)]</MudText>
+                            }
+                            @if (version.MissingLoci.Count > 0)
+                            {
+                                <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.Reference.Lacks", LociText(target, version.MissingLoci)]</MudText>
+                            }
+                        </li>
+                    }
+                </ul>
+                @WitnessList(target)
+            }
+        </MudPaper>
+    };
+
+    // M10 (D-118, Bridge run 20261129-001): the work's readable manuscript witnesses at this passage, each with the status
+    // its transcription records at every locus (text, never colour alone), and a link that opens the transcription at the
+    // first locus where it has text (else the first locus), with the way back to these results.
+    private RenderFragment WitnessList(ReferenceTargetDto target) => __builder =>
+    {
+        if (target.Witnesses is not { Count: > 0 } witnesses)
+        {
+            return;
+        }
+
+        <MudText Typo="Typo.h4" Class="mt-4 mb-1">@T["Search.Reference.Witnesses"]</MudText>
+        <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.Reference.Witnesses.Note"]</MudText>
+        <ul class="rt-search-versions rt-search-witnesses">
+            @foreach (var witness in witnesses)
+            {
+                var opened = witness.Loci.FirstOrDefault(l => l.Status == "PresentInSurvivingText") ?? witness.Loci.FirstOrDefault();
+                <li class="rt-search-version" data-witness="@witness.WitnessKey">
+                    <MudStack Row="true" Wrap="Wrap.Wrap" AlignItems="AlignItems.Center" Spacing="2">
+                        @if (opened is not null && WitnessFormat.Chapter(opened.Locus) is { } chapter)
+                        {
+                            @* The visible text starts the link's name; the hidden rest says where it opens (WCAG 2.5.3). *@
+                            <MudLink Href="@WitnessFormat.ChapterHref(witness.WitnessKey, target.WorkKey, chapter, opened.Locus, CurrentBack)" Class="rt-link">
+                                <span translate="no">@witness.Siglum</span> · <span lang="en">@witness.Designation</span><span class="rt-visually-hidden">@T["Search.Reference.OpenWitnessLabel", $"{target.WorkTitle.Value} {LocusText(target, opened.Locus)}"]</span>
+                            </MudLink>
+                        }
+                        else
+                        {
+                            <MudText Typo="Typo.body1"><span translate="no">@witness.Siglum</span> · <span lang="en">@witness.Designation</span></MudText>
+                        }
+                        <LanguageBadge Tag="@witness.Language" />
+                        <MudText Typo="Typo.body2" Class="rt-meta">@KindLabel("Transcription")</MudText>
+                    </MudStack>
+                    @foreach (var state in witness.Loci.GroupBy(l => l.Status))
+                    {
+                        <MudText Typo="Typo.body2" Class="rt-meta" data-state="@state.Key">@T["Search.Reference.WitnessState", W[$"State.{state.Key}"], LociText(target, state.Select(l => l.Locus))]</MudText>
+                    }
+                </li>
+            }
+        </ul>
+    };
+
+    // The search address the results were opened from, kept as the way back from a witness transcription.
+    private string CurrentBack => Navigation.ToBaseRelativePath(Navigation.Uri);
+
+    /// <summary>
+    /// The version that opens (D-039, as the work entry chooses): among the readable versions that have this passage, one in
+    /// the preferred language of texts, else in English, else the first by (language, key).
+    /// </summary>
+    private VersionChoice? Choice(ReferenceTargetDto target)
+    {
+        if (_catalogue is not { Outcome: ApiOutcome.Ok, Value: { } catalogue })
+        {
+            return null;
+        }
+
+        var keys = target.Versions.Select(v => v.TextVersionKey).ToHashSet(StringComparer.Ordinal);
+        return VersionSelection.Choose(catalogue.Where(v => keys.Contains(v.Key)), target.WorkKey, Prefs.PreferredContentLanguage);
+    }
+
+    private string? OpenHref(ReferenceTargetDto target)
+    {
+        if (Choice(target) is { } choice && target.Versions.FirstOrDefault(v => v.TextVersionKey == choice.Version.Key) is { } version)
+        {
+            return Href(target, version, Prefs.PreferredContentLanguage);
+        }
+
+        // Without the catalogue the first version in key order opens, with no claim about the choice.
+        return target.Versions.FirstOrDefault() is { } first ? Href(target, first, null) : null;
+    }
+
+    // The reader opens at the first passage of the reference in this version, selected.
+    private static string Href(ReferenceTargetDto target, ReferenceVersionDto version, string? autoFor)
+    {
+        var first = version.Passages[0];
+        return VersionSelection.ReaderHref(version.TextVersionKey, first.Division, 1, autoFor, first.SegmentKey);
+    }
+
+    private string ReferenceLabel(ReferenceTargetDto target) => $"{target.WorkTitle.Value} {ReferenceText(target)}";
+
+    private string TargetLabel(ReferenceTargetDto target) => ReferenceLabel(target);
+
+    // John.3.16 → 3:16; 183 → 183. A range in one chapter is written 3:16–18.
+    private static string ReferenceText(ReferenceTargetDto target)
+    {
+        var from = LocusText(target, target.From);
+        var to = LocusText(target, target.To);
+        if (!target.IsRange || from == to)
+        {
+            return from;
+        }
+
+        var fromParts = from.Split(':');
+        var toParts = to.Split(':');
+        return fromParts.Length == 2 && toParts.Length == 2 && fromParts[0] == toParts[0]
+            ? $"{from}–{toParts[1]}"
+            : $"{from}–{to}";
+    }
+
+    private static string LocusText(ReferenceTargetDto target, string locus) =>
+        target.Syntax == "BookChapterVerse" ? string.Join(':', locus.Split('.').Skip(1)) : locus;
+
+    private static string LociText(ReferenceTargetDto target, IEnumerable<string> loci) => string.Join(", ", loci.Select(l => LocusText(target, l)));
+
+    private static string PassageLabel(ReferenceTargetDto target, ReferencePassageDto passage) =>
+        passage.Loci.Count switch
+        {
+            0 => passage.Label ?? passage.SegmentKey,
+            1 => LocusText(target, passage.Loci[0]),
+            _ => $"{LocusText(target, passage.Loci[0])}–{LocusText(target, passage.Loci[^1]).Split(':')[^1]}",
+        };
+
+    // ---- Text search ----
+
+    private RenderFragment TextResult(ApiResult<TextSearchResultDto> result) => __builder =>
+    {
+        if (result.Outcome != ApiOutcome.Ok)
+        {
+            <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(result.Outcome == ApiOutcome.Unreachable)"
+                        StatusCode="result.StatusCode" TraceId="@result.TraceId" OnRetry="Retry" />
+            return;
+        }
+
+        var value = result.Value!;
+        var filtered = value.Scope is { Kind: not "global" } || value.Languages is { Count: > 0 };
+        if (value.Outcome != "Empty")
+        {
+            @Applied(value.Scope, value.Languages)
+        }
+
+        switch (value.Outcome)
+        {
+            case "Empty":
+                <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Search.Text.Empty"]" />
+                return;
+            case "Invalid":
+                <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Class="my-4">@ProblemText("Search.Text.Invalid", value.Problem, value.Mode)</MudAlert>
+                @if (value.Problem == "UnknownScope")
+                {
+                    @Suggestions(value.Query, value.Mode, value.IgnoreCaseAndDiacritics, false)
+                }
+                return;
+            case "Unavailable" when filtered:
+                <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@T["Search.Text.Unavailable.Scoped"]"
+                            Detail="@T["Search.Text.Unavailable.Scoped.Detail", value.Coverage.ReadableVersions, value.Coverage.LexicalIndexingAllowed, value.Coverage.SearchableVersions]" />
+                @Suggestions(value.Query, value.Mode, value.IgnoreCaseAndDiacritics, false)
+                return;
+            case "Unavailable":
+                <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@T["Search.Text.Unavailable"]"
+                            Detail="@T["Search.Text.Unavailable.Detail", value.Coverage.ReadableVersions, value.Coverage.LexicalIndexingAllowed, value.Coverage.SearchableVersions]" />
+                return;
+        }
+
+        <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.Text.Coverage", value.Coverage.SearchableVersions, value.Coverage.ReadableVersions]</MudText>
+        @if (value.Coverage.ReadableTranscriptions is > 0)
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.Text.Coverage.Transcriptions", value.Coverage.SearchableTranscriptions ?? 0, value.Coverage.ReadableTranscriptions]</MudText>
+        }
+        @if (value.Mode == "fulltext")
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta">
+                @T["Search.Text.Method.FullText", value.Method.Method, value.Method.MethodVersion]
+                @T["Search.Text.Order.Relevance"]
+            </MudText>
+            @if (value.FullText is { } analysis)
+            {
+                var (before, after) = T.Around("Search.FullText.Words", 0, (object?)null);
+                <MudText Typo="Typo.body2" Class="rt-meta">@before<span lang="">@string.Join(" ", analysis.Words)</span>@after</MudText>
+                @if (analysis.Configurations.Count > 0)
+                {
+                    <ul class="rt-search-analysis" aria-label="@T["Search.FullText.Forms"]">
+                        @foreach (var configuration in analysis.Configurations)
+                        {
+                            <li><MudText Typo="Typo.body2" Class="rt-meta">@ConfigurationText(configuration)</MudText></li>
+                        }
+                    </ul>
+                }
+            }
+        }
+        else
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta">
+                @(value.IgnoreCaseAndDiacritics ? T["Search.Text.Method.Folded", value.Method.Method, value.Method.MethodVersion] : T["Search.Text.Method.Exact"])
+                @T["Search.Text.Order"]
+            </MudText>
+        }
+        @if (value.Phrase.Count > 0)
+        {
+            var (before, after) = T.Around("Search.Text.Phrase", 0, (object?)null);
+            <MudText Typo="Typo.body2" Class="rt-meta">@before<span lang="">@string.Join(" ", value.Phrase)</span>@after</MudText>
+        }
+
+        if (value.Ranking is { } ranking)
+        {
+            @RankingNote(ranking)
+        }
+
+        if (value.Total == 0)
+        {
+            <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@T[$"Search.Text.None.{value.Mode}"]" />
+            @Suggestions(value.Query, value.Mode, value.IgnoreCaseAndDiacritics, true)
+            return;
+        }
+
+        <ol class="rt-search-list rt-search-hits" start="@((value.Page - 1) * value.Size + 1)">
+            @foreach (var hit in value.Hits)
+            {
+                <li>@HitCard(hit)</li>
+            }
+        </ol>
+
+        @* The sources of the texts shown on this page, with their licence and terms (Bridge run 20261129-001): the attribution
+           that VRI and CNTR ask for, and the licence of every other source, wherever their text is shown. *@
+        @if (value.Sources is { Count: > 0 } sources)
+        {
+            <section class="rt-search-sources mt-6" aria-labelledby="search-sources">
+                <MudText Typo="Typo.h3" id="search-sources" Class="rt-heading mb-1">@T["Search.Sources.Title"]</MudText>
+                <ul class="rt-search-sources-list">
+                    @foreach (var source in sources)
+                    {
+                        <li data-dataset="@source.DatasetKey">
+                            <MudText Typo="Typo.body2"><span lang="">@source.Title</span>@if (source.Distributor is { } distributor)
+                                {<span lang="">@($" · {distributor}")</span>}</MudText>
+                            <MudText Typo="Typo.body2" Class="rt-meta">@T["Search.Sources.Licence"] <span lang="en">@source.Licence</span> · <a href="@source.TermsUrl" class="rt-link" rel="noopener noreferrer" target="_blank">@T["Search.Sources.Terms"]</a></MudText>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+
+        var pages = (value.Total + value.Size - 1) / value.Size;
+        if (pages > 1)
+        {
+            <nav aria-label="@T["Search.Pages"]" class="d-flex justify-center mt-6">
+                <MudPagination Count="pages" Selected="value.Page" SelectedChanged="GoToPage" Class="rt-pagination"
+                               Color="Color.Primary" Variant="Variant.Outlined" ShowFirstButton="false" ShowLastButton="false" />
+            </nav>
+        }
+    };
+
+    private RenderFragment HitCard(TextSearchHitDto hit) => __builder =>
+    {
+        var reference = HitReference(hit);
+        <MudPaper Outlined="true" Class="pa-4 rt-card rt-search-card">
+            <MudText Typo="Typo.h3" Class="rt-heading mb-1">
+                <span lang="@hit.WorkTitle.Language">@hit.WorkTitle.Value</span> @reference
+            </MudText>
+            <MudStack Row="true" Wrap="Wrap.Wrap" AlignItems="AlignItems.Center" Spacing="2" Class="mb-2">
+                <MudText Typo="Typo.body2" lang="@(hit.Witness is null ? hit.Language : "")">@hit.PublicationTitle</MudText>
+                <LanguageBadge Tag="@hit.Language" />
+                <MudText Typo="Typo.body2" Class="rt-meta">@KindLabel(hit.Kind)</MudText>
+                @foreach (var tradition in hit.Traditions)
+                {
+                    var (before, after) = T.Around("Search.Hit.Tradition", 0, (object?)null);
+                    <MudText Typo="Typo.body2" Class="rt-meta">@before<span lang="@tradition.Name.Language">@tradition.Name.Value</span>@after</MudText>
+                }
+                @if (hit.Witness is { } witness)
+                {
+                    <MudText Typo="Typo.body2" Class="rt-meta" translate="no">@T["Search.Hit.Witness", witness.Siglum]</MudText>
+                    @if (witness.Designation is { } designation)
+                    {
+                        <MudText Typo="Typo.body2" Class="rt-meta" lang="en">@designation</MudText>
+                    }
+                }
+            </MudStack>
+            @if (hit.Witness is not null)
+            {
+                <MudText Typo="Typo.body2" Class="rt-meta mb-1">@T["Search.Hit.Transcription.Note"]</MudText>
+            }
+            @* The snippet is the stored text, character for character: Razor keeps the line break between two sibling
+               elements as a space, so each match is written on one line, and the spaces that separate the screen-reader
+               notes from the text are inside those (visually hidden) notes. *@
+            <p class="rt-search-snippet" lang="@hit.Language" dir="auto" aria-label="@T["Search.Hit.Snippet"]">
+                @if (hit.Snippet.StartsWithin)
+                {
+                    <span aria-hidden="true">@("… ")</span><span class="mud-sr-only" lang="@Preferences.CurrentCulture">@($"{T["Search.Hit.Omitted"]} ")</span>
+                }
+                @foreach (var (part, match) in Parts(hit.Snippet))
+                {
+                    if (match)
+                    {
+                        <span class="mud-sr-only" lang="@Preferences.CurrentCulture">@($" {T["Search.Hit.MatchStart"]} ")</span><mark class="rt-search-match">@part</mark><span class="mud-sr-only" lang="@Preferences.CurrentCulture">@($" {T["Search.Hit.MatchEnd"]} ")</span>
+                    }
+                    else
+                    {
+                        @part
+                    }
+                }
+                @if (hit.Snippet.EndsWithin)
+                {
+                    <span aria-hidden="true">@(" …")</span><span class="mud-sr-only" lang="@Preferences.CurrentCulture">@($" {T["Search.Hit.Omitted"]}")</span>
+                }
+            </p>
+            @if (hit.Witness is { } shownWitness && hit.Locus is { } locus && WitnessFormat.Chapter(locus) is { } chapter)
+            {
+                @* A transcription is read through its witness (D-118): its chapter opens at this verse, selected, and keeps the
+                   way back to these results. *@
+                <MudLink Href="@WitnessFormat.ChapterHref(shownWitness.Key, hit.WorkKey, chapter, locus, CurrentBack)" Class="rt-link"
+                         aria-label="@T["Search.Hit.OpenTranscriptionLabel", shownWitness.Siglum, $"{hit.WorkTitle.Value} {reference}"]">@T["Search.Hit.OpenTranscription"]</MudLink>
+            }
+            else
+            {
+                <MudLink Href="@VersionSelection.ReaderHref(hit.TextVersionKey, hit.Division, 1, null, hit.SegmentKey)" Class="rt-link"
+                         aria-label="@T["Search.Hit.OpenLabel", $"{hit.WorkTitle.Value} {reference}", hit.PublicationTitle]">@T["Search.Hit.Open"]</MudLink>
+            }
+        </MudPaper>
+    };
+
+    // John.3.16 → 3:16; 183 → 183; without a locus, the division and passage labels of the source.
+    private static string HitReference(TextSearchHitDto hit)
+    {
+        if (hit.Locus is { } locus)
+        {
+            var parts = locus.Split('.');
+            return parts.Length == 3 ? $"{parts[1]}:{parts[2]}" : locus;
+        }
+
+        return hit.DivisionLabel is { } division && hit.SegmentLabel is { } label ? $"{division}:{label}" : hit.SegmentLabel ?? hit.SegmentKey;
+    }
+
+    // The snippet in order, split into plain parts and matches. Offsets from the API never split a character.
+    private static IEnumerable<(string Part, bool Match)> Parts(SearchSnippetDto snippet)
+    {
+        var at = 0;
+        foreach (var highlight in snippet.Highlights.OrderBy(h => h.Start))
+        {
+            if (highlight.Start < at || highlight.Start + highlight.Length > snippet.Text.Length)
+            {
+                continue;
+            }
+
+            if (highlight.Start > at)
+            {
+                yield return (snippet.Text[at..highlight.Start], false);
+            }
+
+            yield return (snippet.Text.Substring(highlight.Start, highlight.Length), true);
+            at = highlight.Start + highlight.Length;
+        }
+
+        if (at < snippet.Text.Length)
+        {
+            yield return (snippet.Text[at..], false);
+        }
+    }
+
+    private string ProblemText(string prefix, string? problem, string? mode = null)
+    {
+        // Every problem code the API documents has a message (a mode may word it its own way); an unknown one is shown as
+        // its code, never guessed.
+        if (problem is null)
+        {
+            return "";
+        }
+
+        var text = mode is null ? null : T[$"{prefix}.{mode}.{problem}"];
+        text = text is { ResourceNotFound: false } ? text : T[$"{prefix}.{problem}"];
+        return text is { ResourceNotFound: false } ? text.Value : problem;
+    }
+
+    // One configuration of a full-text query: its languages, how words are matched there, and the terms searched for.
+    private string ConfigurationText(FullTextConfigurationDto configuration)
+    {
+        var languages = string.Join(", ", configuration.Languages.Select(l => LanguageBadge.LanguageLabel(S, l)));
+        if (configuration.Terms.Count == 0)
+        {
+            return T["Search.FullText.StopWordsOnly", languages, configuration.Configuration].Value;
+        }
+
+        var terms = string.Join(", ", configuration.Terms);
+        return configuration.Stemming
+            ? T["Search.FullText.Stemmed", languages, configuration.Configuration, terms].Value
+            : T["Search.FullText.Simple", languages, terms].Value;
+    }
+
+    private string KindLabel(string kind)
+    {
+        var label = S[$"Kind.{kind}"];
+        return label.ResourceNotFound ? kind : label.Value;
+    }
+
+    private Task Retry() => _shown is { } shown ? LoadAsync(shown) : Task.CompletedTask;
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _load?.Dispose();
+    }
+}

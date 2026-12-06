@@ -19,6 +19,16 @@
     -ComposeFile and -EnvFile, so an isolated stack's own files, image, password and source store are used; without
     them it uses backend/docker-compose.yml and backend/.env, the live stack's files. Everything else is read-only.
 
+    With -Performance (INF-16; M10, Bridge run 20261129-001) it also measures warm latency, one request at a time: the
+    reader page of every readable version (first, middle and last division, as the Reader asks for it) and a fixed set
+    of lexical searches (exact, phrase and full text, with scopes, language filters, the preferred language and deep
+    pages, across the initial corpus' languages, Ancient Greek witness transcriptions included). Each request is sent
+    -PerformanceWarmup times unmeasured (cold start excluded), then -PerformanceRounds times measured, round-robin; the
+    time is the client's wall time from the request to the last byte. It checks the p95 of the reader pages against
+    -ReaderP95Ms (default 500) and the p95 of the lexical searches against -LexicalP95Ms (default 1500), and that every
+    lexical search answers Ok (a stack whose sources allow no text search indexing cannot meet the lexical criterion,
+    and the check says so).
+
     Windows PowerShell 5.1 or PowerShell 7. Exit code 0 when every check passes, 1 otherwise.
 
 .EXAMPLE
@@ -26,6 +36,7 @@
     ./scripts/smoke.ps1 -Import
     ./scripts/smoke.ps1 -BaseUrl http://127.0.0.1:18080 -ComposeProject religiontexts-verify -SourceFilesRoot D:\scratch\files `
         -ComposeFile backend\docker-compose.yml, D:\scratch\verify.override.yml -EnvFile D:\scratch\verify.env -Import
+    ./scripts/smoke.ps1 -BaseUrl http://127.0.0.1:18697 -SourceFilesRoot D:\scratch\store -Performance
 #>
 param(
     [string]$BaseUrl = 'http://127.0.0.1:8080',
@@ -40,7 +51,12 @@ param(
     [string]$TraditionKey = 'christianity',
     [string]$CollectionKey = 'new-testament',
     [string]$SchemeKey = 'nt-verse',
-    [switch]$Import
+    [switch]$Import,
+    [switch]$Performance,
+    [int]$PerformanceWarmup = 5,
+    [int]$PerformanceRounds = 20,
+    [double]$ReaderP95Ms = 500,
+    [double]$LexicalP95Ms = 1500
 )
 
 $ErrorActionPreference = 'Stop'
@@ -90,7 +106,9 @@ Check 'details: answers 200' ($details.Status -eq 200) $details.Status
 $d = $details.Json
 $p = $d.provenance
 $allowed = @($p.uses | Where-Object { $_.allowed } | ForEach-Object { $_.use }) -join ','
-Check 'rights: only LocalStorage and PrivateReading are allowed' ($allowed -eq 'LocalStorage,PrivateReading') $allowed
+# D-103: LocalStorage and PrivateReading. D-117 (M10, 2026-11-29) adds LexicalIndexing for the local index once its curated
+# authorization is recorded; no other use (embeddings, AI processing, redistribution) is authorized, so none may be allowed.
+Check 'rights: LocalStorage and PrivateReading are allowed; beyond them only LexicalIndexing (D-117), no other use' ($allowed -in @('LocalStorage,PrivateReading', 'LocalStorage,PrivateReading,LexicalIndexing')) $allowed
 Check 'details: translation of a ru text with basis Unknown' ($d.summary.kind -eq 'Translation' -and $d.summary.language -eq 'ru' -and $d.translationBasis.kind -eq 'Unknown') "$($d.summary.kind) $($d.summary.language) $($d.translationBasis.kind)"
 
 # ---------------------------------------------------------------- error responses
@@ -327,6 +345,75 @@ foreach ($case in @(
         @('/api/text-versions/no-such-version/locators', 404))) {
     $r = Get-Api $case[0]
     Check "errors: $($case[0]) answers $($case[1]) problem details" ($r.Status -eq $case[1] -and $r.Body -like '*"status":*') $r.Status
+}
+
+# ---------------------------------------------------------------- optional: INF-16 warm latency
+if ($Performance) {
+    function Measure-Get([string]$Path) {
+        $watch = [Diagnostics.Stopwatch]::StartNew()
+        $response = $http.GetAsync("$($BaseUrl.TrimEnd('/'))$Path").GetAwaiter().GetResult()
+        $body = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+        $watch.Stop()
+        [pscustomobject]@{ Ms = $watch.Elapsed.TotalMilliseconds; Status = [int]$response.StatusCode; Body = $body }
+    }
+    function Get-Percentile([double[]]$Values, [double]$P) {
+        if ($Values.Count -eq 0) { return $null }
+        $sorted = @($Values | Sort-Object)
+        $index = [Math]::Min($sorted.Count - 1, [Math]::Max(0, [int][Math]::Ceiling($P / 100 * $sorted.Count) - 1))
+        [Math]::Round($sorted[$index], 1)
+    }
+
+    # Reader pages: every readable version, first, middle and last division, the first page of 30 as the Reader asks.
+    $reader = New-Object System.Collections.Generic.List[string]
+    foreach ($version in @((Get-Api '/api/text-versions?lang=en').Json)) {
+        $details = (Get-Api "/api/text-versions/$($version.key)?lang=en").Json
+        $divisions = @($details.divisions)
+        foreach ($i in (@(0, [int][Math]::Floor($divisions.Count / 2), ($divisions.Count - 1)) | Select-Object -Unique)) {
+            $division = $divisions[$i]
+            $reader.Add("/api/text-versions/$($version.key)/reader?division=$($division.ordinal)&after=$($division.firstSequence - 1)&size=30&lang=en")
+        }
+    }
+    # Lexical searches across the initial corpus' languages, modes, scopes, filters, the preferred language and pages.
+    $lexical = @(
+        'q=love&mode=fulltext&prefer=en', 'q=light%20darkness&mode=fulltext&prefer=en', 'q=the&mode=exact&languages=en&page=5',
+        'q=%22In%20the%20beginning%22&mode=phrase', 'q=%D1%81%D0%BB%D0%BE%D0%B2%D0%BE&mode=fulltext&prefer=ru',
+        'q=%D0%91%D0%BE%D0%B3&mode=exact&languages=ru,uk&prefer=uk', 'q=mind&mode=fulltext&tradition=buddhism&prefer=en',
+        'q=Dhamma&mode=exact&fold=true&work=dhammapada', 'q=%CE%BB%CE%BF%CE%B3%CE%BF%CF%83&mode=exact&prefer=en',
+        'q=%CE%BA%CE%B1%CE%B9&mode=fulltext&languages=grc&page=10', 'q=%CE%B5%CE%BD%20%CE%B1%CF%81%CF%87%CE%B7&mode=phrase&work=john',
+        'q=Jesus&mode=fulltext&tradition=christianity&prefer=uk&page=2'
+    ) | ForEach-Object { "/api/search/text?$_&lang=en&size=20" }
+
+    $all = @($reader) + @($lexical)
+    $samples = @{}
+    foreach ($path in $all) { $samples[$path] = New-Object System.Collections.Generic.List[double] }
+    $status = @{}
+    for ($round = 0; $round -lt $PerformanceWarmup; $round++) {
+        foreach ($path in $all) {
+            $m = Measure-Get $path
+            $outcome = $null
+            if ($m.Body -match '"outcome":"([A-Za-z]+)"') { $outcome = $Matches[1] }
+            $status[$path] = [pscustomobject]@{ Status = $m.Status; Outcome = $outcome }
+        }
+    }
+    for ($round = 0; $round -lt $PerformanceRounds; $round++) {
+        foreach ($path in $all) { $samples[$path].Add((Measure-Get $path).Ms) }
+    }
+
+    $readerMs = [double[]]@($reader | ForEach-Object { $samples[$_] } | ForEach-Object { $_ })
+    $readerFailed = @($reader | Where-Object { $status[$_].Status -ne 200 }).Count
+    $readerP95 = Get-Percentile $readerMs 95
+    $readerName = "performance: reader pages warm p95 <= $ReaderP95Ms ms ($($reader.Count) pages x $PerformanceRounds rounds after $PerformanceWarmup warm-up, one at a time)"
+    $readerDetail = "p50 $(Get-Percentile $readerMs 50) ms, p95 $readerP95 ms, max $(Get-Percentile $readerMs 100) ms; non-200: $readerFailed"
+    Check $readerName ($readerFailed -eq 0 -and $readerMs.Count -gt 0 -and $readerP95 -le $ReaderP95Ms) $readerDetail
+
+    $ok = @($lexical | Where-Object { $status[$_].Status -eq 200 -and $status[$_].Outcome -eq 'Ok' })
+    $other = @($lexical | Where-Object { -not ($status[$_].Status -eq 200 -and $status[$_].Outcome -eq 'Ok') } | ForEach-Object { "$($status[$_].Status) $($status[$_].Outcome)" })
+    Check 'performance: every lexical search answers Ok (text search indexing allowed and built)' ($ok.Count -eq $lexical.Count) "$($ok.Count) of $($lexical.Count) Ok; others: $($other -join ', ')"
+    $lexicalMs = [double[]]@($ok | ForEach-Object { $samples[$_] } | ForEach-Object { $_ })
+    $lexicalP95 = Get-Percentile $lexicalMs 95
+    $lexicalName = "performance: lexical searches warm p95 <= $LexicalP95Ms ms ($($ok.Count) searches x $PerformanceRounds rounds after $PerformanceWarmup warm-up, one at a time)"
+    $lexicalDetail = "p50 $(Get-Percentile $lexicalMs 50) ms, p95 $lexicalP95 ms, max $(Get-Percentile $lexicalMs 100) ms"
+    Check $lexicalName ($lexicalMs.Count -gt 0 -and $lexicalP95 -le $LexicalP95Ms) $lexicalDetail
 }
 
 # ---------------------------------------------------------------- optional: repeat import

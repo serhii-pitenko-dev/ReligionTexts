@@ -183,4 +183,5 @@
   <data name="Value.Extent.Whole" xml:space="preserve"><value>увесь рукопис</value></data>
   <data name="Value.Extent.Part" xml:space="preserve"><value>частина рукопису</value></data>
   <data name="Value.Extent.Fragment" xml:space="preserve"><value>фрагмент</value></data>
+  <data name="Page.BackToSearch" xml:space="preserve"><value>Назад до результатів пошуку</value></data>
 </root>

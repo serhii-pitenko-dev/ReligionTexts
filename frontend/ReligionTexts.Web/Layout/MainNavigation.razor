@@ -1,0 +1,239 @@
+@implements IAsyncDisposable
+@inject IStringLocalizer<ShellText> T
+@inject IStringLocalizer<StateText> States
+@inject TraditionDirectory Traditions
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+@* The main navigation (UI_UX_GUIDELINES §7; owner-approved header layout, Bridge run 20261129-002, task 001): the Menu
+   button, whose list holds Collections, Library and Search in that order, then each tradition of the catalogue as a direct
+   link with its line symbol, Christianity before Buddhism. Home is the wordmark before it. The layout places one instance
+   in the app bar (from 1280 px) and one in the row under it (below 1280 px); only one of them is displayed.
+
+   The Menu is a disclosure (a button with aria-expanded that shows a list of links), not an ARIA menu: Enter or Space
+   opens and closes it, Tab moves through its links in order, and Escape closes it and returns focus to the button. Focus
+   or a press outside it closes it, and so does choosing a destination. *@
+<nav id="@Id" class="@($"rt-mainnav {Class}")" aria-label="@T["Shell.Navigation"]">
+    <ul class="rt-mainnav-list">
+        <li class="rt-navmenu" @ref="_menuBox" @onkeydown="OnMenuKeyDown">
+            @* The button shows the current state of Collections, Library and Search (a page in them or inside them). Settings
+               is not counted: from 600 px its own icon in the app bar shows it. *@
+            @{
+                var menuCurrent = CollectionsCurrent ?? LibraryCurrent ?? SearchCurrent;
+            }
+            <button type="button" @ref="_menuButton" id="@($"{Id}-menu-button")"
+                    class="@(menuCurrent is null ? "rt-mainnav-item rt-navmenu-button" : "rt-mainnav-item rt-navmenu-button rt-mainnav-item-active")"
+                    aria-expanded="@(_menuOpen ? "true" : "false")" aria-controls="@MenuListId" @onclick="ToggleMenuAsync">
+                <span>@T["Shell.Menu"]</span>
+                <MudIcon Icon="@(_menuOpen ? Icons.Material.Outlined.ExpandLess : Icons.Material.Outlined.ExpandMore)" Size="Size.Small"
+                         Class="rt-navmenu-chevron" aria-hidden="true" />
+            </button>
+            <ul id="@MenuListId" class="rt-navmenu-list" hidden="@(!_menuOpen)">
+                <li>@MenuLink("collections", T["Shell.Collections"], CollectionsCurrent)</li>
+                <li>@MenuLink("library", T["Shell.Library"], LibraryCurrent)</li>
+                <li>@MenuLink("search", T["Shell.Search"], SearchCurrent)</li>
+                @if (PhoneSettings)
+                {
+                    @* Settings is an icon in the app bar from 600 px; on phones the app bar has no room for it, so it is here. *@
+                    <li class="rt-navmenu-phone-only">@MenuLink("settings", T["Shell.Settings"], SettingsCurrent)</li>
+                }
+            </ul>
+        </li>
+        <li class="rt-mainnav-group">
+            <span class="rt-visually-hidden" id="@($"{Id}-traditions")">@T["Shell.Traditions"]</span>
+            @* The traditions come from the catalogue API (M07-A), shared with the home page; there is no built-in list to fall
+               back on. While they load, and when they cannot be loaded, the group says so. *@
+            <ul class="rt-mainnav-list" aria-labelledby="@($"{Id}-traditions")">
+                @switch (Traditions.Current)
+                {
+                    case null:
+                        <li class="rt-mainnav-status" role="status">
+                            <span class="mud-sr-only">@States["State.Loading"]</span>
+                            <MudSkeleton SkeletonType="SkeletonType.Text" Width="9rem" Height="1.5rem" aria-hidden="true" />
+                        </li>
+                        break;
+                    case { Outcome: ApiOutcome.Ok, Value: { Count: 0 } }:
+                        <li class="rt-mainnav-status rt-meta">@T["Shell.Traditions.None"]</li>
+                        break;
+                    case { Outcome: ApiOutcome.Ok, Value: { } traditions }:
+                        foreach (var tradition in TraditionPresentation.InHeaderOrder(traditions))
+                        {
+                            <li>@TraditionLink(tradition)</li>
+                        }
+                        break;
+                    default:
+                        <li class="rt-mainnav-status" role="alert">
+                            <span class="rt-meta">@T["Shell.Traditions.Unavailable"]</span>
+                            <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Inherit" OnClick="RetryTraditionsAsync">@States["State.Error.Retry"]</MudButton>
+                        </li>
+                        break;
+                }
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+@code {
+    private ElementReference _menuBox;
+    private ElementReference _menuButton;
+    private bool _menuOpen;
+    private bool _watching;
+    private DotNetObjectReference<MainNavigation>? _dotNet;
+
+    /// <summary>The id of the nav element; the ids inside it are derived from it, so two instances never share one.</summary>
+    [Parameter, EditorRequired] public string Id { get; set; } = default!;
+
+    /// <summary>The placement class: rt-topnav (in the app bar) or rt-subnav (the row under it).</summary>
+    [Parameter, EditorRequired] public string Class { get; set; } = default!;
+
+    /// <summary>Adds Settings at the end of the Menu list on phones, where the app bar has no Settings icon.</summary>
+    [Parameter] public bool PhoneSettings { get; set; }
+
+    private string MenuListId => $"{Id}-menu";
+
+    private string CurrentPath => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
+
+    // The reader and the step that opens a work in it are inside the library.
+    private bool IsReader => CurrentPath.StartsWith("read/", StringComparison.Ordinal) || CurrentPath.StartsWith("works/", StringComparison.Ordinal);
+
+    // "page" on the destination itself, "true" on a page inside it (the reader inside the library), otherwise null so the
+    // attribute is left out.
+    private string? TraditionCurrent(string key) =>
+        string.Equals(CurrentPath, TraditionPresentation.Href(key), StringComparison.OrdinalIgnoreCase) ? "page" : null;
+
+    private string? CollectionsCurrent =>
+        CurrentPath == "collections" ? "page" : CurrentPath.StartsWith("collections/", StringComparison.Ordinal) ? "true" : null;
+
+    private string? LibraryCurrent => CurrentPath == "library" ? "page" : IsReader ? "true" : null;
+
+    private string? SearchCurrent => CurrentPath == "search" ? "page" : null;
+
+    private string? SettingsCurrent => CurrentPath == "settings" ? "page" : null;
+
+    /// <summary>
+    /// A destination in the Menu list. The current one is marked by aria-current, a Primary bar, a heavier weight and the
+    /// Primary colour, not colour alone (§7).
+    /// </summary>
+    private RenderFragment MenuLink(string href, string label, string? current) => __builder =>
+    {
+        <a href="@href" class="@(current is null ? "rt-navmenu-item" : "rt-navmenu-item rt-navmenu-item-active")" aria-current="@current"
+           @onclick="() => OnMenuLinkClickAsync(current)">@label</a>
+    };
+
+    /// <summary>
+    /// A tradition: its line symbol, decorative and hidden from assistive technology, then its name from the catalogue,
+    /// which is the link's accessible name. The current one is marked as in the Menu list.
+    /// </summary>
+    private RenderFragment TraditionLink(TraditionSummaryDto tradition) => __builder =>
+    {
+        var current = TraditionCurrent(tradition.Key);
+        <a href="@TraditionPresentation.Href(tradition.Key)" class="@(current is null ? "rt-mainnav-item" : "rt-mainnav-item rt-mainnav-item-active")"
+           aria-current="@current" lang="@tradition.Name.Language">
+            @if (TraditionPresentation.SymbolFor(tradition.Key) is { } kind)
+            {
+                <TraditionSymbol Kind="kind" Size="20" />
+            }
+            <span>@tradition.Name.Value</span>
+        </a>
+    };
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+        Traditions.Changed += OnTraditionsChanged;
+        _ = Traditions.GetAsync();
+    }
+
+    private Task RetryTraditionsAsync() => Traditions.RetryAsync();
+
+    private void OnTraditionsChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private async Task ToggleMenuAsync()
+    {
+        if (_menuOpen)
+        {
+            await CloseMenuCoreAsync();
+            return;
+        }
+
+        _menuOpen = true;
+        _dotNet ??= DotNetObjectReference.Create(this);
+        _watching = true;
+        await JS.InvokeVoidAsync("rtShell.watchMenu", _menuBox, _dotNet);
+    }
+
+    /// <summary>Called by the shell script when focus or a press goes outside the open Menu, or the layout changes.</summary>
+    [JSInvokable]
+    public async Task CloseMenu()
+    {
+        if (_menuOpen)
+        {
+            await CloseMenuCoreAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async Task CloseMenuCoreAsync()
+    {
+        _menuOpen = false;
+        if (_watching)
+        {
+            _watching = false;
+            await JS.InvokeVoidAsync("rtShell.unwatchMenu", _menuBox);
+        }
+    }
+
+    // Escape on the button or in the list closes the Menu and returns focus to the button (§15). Nothing else is handled
+    // here, so the layout is not re-rendered for other keys.
+    private Func<KeyboardEventArgs, Task> OnMenuKeyDown =>
+        this.AsNonRenderingEventHandler<KeyboardEventArgs>(async e =>
+        {
+            if (e.Key == "Escape" && _menuOpen)
+            {
+                await CloseMenuCoreAsync();
+                StateHasChanged();
+                await _menuButton.FocusAsync();
+            }
+        });
+
+    // A destination chosen in the list closes it; the new page's heading then gets focus (HeadingFocus). The current page's
+    // own link changes no route, so its heading is focused here instead of the hidden link.
+    private async Task OnMenuLinkClickAsync(string? current)
+    {
+        await CloseMenuCoreAsync();
+        if (current == "page")
+        {
+            await JS.InvokeVoidAsync("rtShell.focusHeading", "main h1");
+        }
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        if (_menuOpen)
+        {
+            _ = CloseMenuCoreAsync();
+        }
+
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+        Traditions.Changed -= OnTraditionsChanged;
+        if (_watching)
+        {
+            _watching = false;
+            try
+            {
+                await JS.InvokeVoidAsync("rtShell.unwatchMenu", _menuBox);
+            }
+            catch (JSDisconnectedException)
+            {
+                // The page is going away; there is nothing left to watch.
+            }
+        }
+
+        _dotNet?.Dispose();
+    }
+}

@@ -14,9 +14,9 @@
     "licence": "Project Gutenberg License (included in the eBook file); local law governs outside the United States",
     "termsUrl": "https://gutenberg.pglaf.org/cache/epub/2017/pg2017.txt",
     "termsVerbatim": "This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. / §1.D: \"The copyright laws of the place where you are located also govern what you can do with this work. … If you are outside the United States, check the laws of your country in addition to the terms of this agreement before downloading, copying, displaying, performing, distributing or creating derivative works based on this work or any other Project Gutenberg work. The Foundation makes no representations concerning the copyright status of any work in any country other than the United States.\"",
-    "evaluatedOn": "2026-11-17",
-    "evaluator": "Claude Code, Bridge run 20261116-002, task 002",
-    "notes": "Read-only checks on 2026-11-17 (generic client identity source-check/1.0; evidence in data/verification/20261116-002/task002/sources/pg, gitignored). www.gutenberg.org answered 503 (maintenance) at 10:41Z and 10:53Z (two tries each for the eBook page, the licence page and the permissions page), so the official PGLAF mirror was used. pg2017.txt (88,619 bytes, SHA-256 f2d09ebf28af0bf87ae7be7635d485b142e6526cb2cc164ba01c74586ff547bb, Last-Modified 2026-10-01): header Title \"Dhammapada, a Collection of Verses; Being One of the Canonical Books of the Buddhists\", Translator \"F. Max Müller\", \"Release date: December 1, 1999 [eBook #2017]\", \"Most recently updated: December 11, 2024\", Language English, Credits \"Tom Weiss, and David Widger\"; the full Project Gutenberg License follows the END marker. Its body is byte-identical to files/2017/2017-0.txt (68,652 bytes, 5cc41919…, Last-Modified 2024-12-11) except for two more blank lines. The body names its source as \"The Sacred Books of the East … Edited by F. Max Muller, Volume X, Part I\" without a year, and notes \"[Note: The introduction, notes and index have been omitted.]\"; whether it follows the 1881 edition or a later revision is not stated, so no date is recorded. The translator's dates 1823–1900 (Wikipedia REST summary, fetched 2026-11-17) are context only, not a legal determination. Project Gutenberg's terms govern the eBook file and its trademark; they are not a statement about the copyright of the historical translation outside the United States (§1.D), and nothing here claims free use of any digital edition because of the work's age. The stored file keeps the full licence. The assessments below are the rights evaluation only. The owner's authorizations are recorded separately below (D-107); they cover local storage and private reading of this eBook only.",
+    "evaluatedOn": "2026-11-29",
+    "evaluator": "Claude Code, Bridge run 20261129-001, task 001",
+    "notes": "Read-only checks on 2026-11-17 (generic client identity source-check/1.0; evidence in data/verification/20261116-002/task002/sources/pg, gitignored). www.gutenberg.org answered 503 (maintenance) at 10:41Z and 10:53Z (two tries each for the eBook page, the licence page and the permissions page), so the official PGLAF mirror was used. pg2017.txt (88,619 bytes, SHA-256 f2d09ebf28af0bf87ae7be7635d485b142e6526cb2cc164ba01c74586ff547bb, Last-Modified 2026-10-01): header Title \"Dhammapada, a Collection of Verses; Being One of the Canonical Books of the Buddhists\", Translator \"F. Max Müller\", \"Release date: December 1, 1999 [eBook #2017]\", \"Most recently updated: December 11, 2024\", Language English, Credits \"Tom Weiss, and David Widger\"; the full Project Gutenberg License follows the END marker. Its body is byte-identical to files/2017/2017-0.txt (68,652 bytes, 5cc41919…, Last-Modified 2024-12-11) except for two more blank lines. The body names its source as \"The Sacred Books of the East … Edited by F. Max Muller, Volume X, Part I\" without a year, and notes \"[Note: The introduction, notes and index have been omitted.]\"; whether it follows the 1881 edition or a later revision is not stated, so no date is recorded. The translator's dates 1823–1900 (Wikipedia REST summary, fetched 2026-11-17) are context only, not a legal determination. Project Gutenberg's terms govern the eBook file and its trademark; they are not a statement about the copyright of the historical translation outside the United States (§1.D), and nothing here claims free use of any digital edition because of the work's age. The stored file keeps the full licence. Re-checked for lexical indexing on 2026-11-29 (Bridge run 20261129-001, task 001; generic client identity source-check/1.0; evidence in data/verification/20261129-001/task001/evidence/terms, gitignored): www.gutenberg.org again answered 503 (\"Temporarily Down for Maintenance\", Retry-After 21600) at 10:17Z for the eBook page, the licence page and the permissions page; the official mirror's pg2017.txt was byte-identical (88,619 bytes, SHA-256 f2d09ebf…, Last-Modified 2026-10-01) and still carries the full licence. The licence sets its conditions on copying, distributing, displaying and performing the work and on derivative works (§1.C–§1.E, with the trademark of §1.B); it sets none on a private, local search index of the stored file, which is a re-use of it under the licence. This evaluation supersedes that of 2026-11-17 for lexical indexing only (it was not evaluated then); every other assessment and reason is unchanged. The assessments below are the rights evaluation only. The owner's authorizations are recorded separately below: D-107 covers local storage and private reading of this eBook, D-117 its lexical indexing for the local search index.",
     "decisions": {
       "LocalStorage": {
         "assessment": "Allowed",
@@ -35,8 +35,8 @@
         "reason": "Not evaluated: the licence's redistribution conditions (§1.E) and local law would apply."
       },
       "LexicalIndexing": {
-        "assessment": "Unknown",
-        "reason": "Not evaluated for this use."
+        "assessment": "Allowed",
+        "reason": "A private, local search index of the stored eBook is a re-use of it under the Project Gutenberg License, which is kept with the stored file and sets no condition on it; outside the United States local law also governs (§1.D). A shared index would be distribution (§1.E) and is not evaluated."
       },
       "Embeddings": {
         "assessment": "Unknown",
@@ -54,6 +54,14 @@
         "assessment": "Unknown",
         "reason": "Not evaluated: the licence sets conditions for charging (§1.E.8) and local law would apply."
       }
+    },
+    "supersedes": {
+      "evaluatedOn": "2026-11-17",
+      "evaluator": "Claude Code, Bridge run 20261116-002, task 002",
+      "changedUses": [
+        "LexicalIndexing"
+      ],
+      "decisionReference": "D-117 (owner authorization OA-M10, Bridge run 20261129-001, task 001, 2026-11-29): the owner authorizes local lexical search of the initial corpus and asks that each source's terms be verified and recorded separately; this eBook's lexical indexing had not been evaluated."
     }
   },
   "authorizations": [
@@ -68,6 +76,12 @@
       "basis": "OwnerDecision",
       "decisionReference": "D-107 (owner authorization OA-M08-B, Bridge run 20261116-002, task 002, 2026-11-17): private reading of Project Gutenberg eBook #2017 (Müller's English Dhammapada) only. Not public display, redistribution, indexing, AI or commercial use; not other texts of the distributor. Time is when the task was claimed.",
       "decidedAt": "2026-11-17T10:39:15Z"
+    },
+    {
+      "use": "LexicalIndexing",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-117 (owner authorization OA-M10, Bridge run 20261129-001, task 001, 2026-11-29): lexical indexing of Project Gutenberg eBook #2017 (Müller's English Dhammapada) under the Project Gutenberg License kept with the stored file, for the local search index of this private, local, non-commercial copy only. Not public display, redistribution or sharing of the text or of the index, embeddings, LLM inference, model training or commercial use; not other datasets. Time is when the task was claimed.",
+      "decidedAt": "2026-11-29T10:09:29Z"
     }
   ],
   "imports": [

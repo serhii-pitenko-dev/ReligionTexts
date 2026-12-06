@@ -15,8 +15,8 @@
    the work, the holdings with shelfmarks as the sources give them, and the transcription this copy holds with its source,
    licence and coverage. /witnesses/{key}/{work}/{chapter} shows that transcription for one chapter, every verse with the
    API's status and the reading as marked, at the verse it was opened from (?locus=). Nothing is inferred: no date, holding,
-   shelfmark, status or physical locator (folio, page or line) of the page's own. ?back= returns to the reader, and only
-   to a reader address of this site. *@
+   shelfmark, status or physical locator (folio, page or line) of the page's own. ?back= returns to the reader or (M10,
+   Bridge run 20261129-001) to the search results it was opened from, and only to such an address of this site. *@
 
 @if (_record is null)
 {
@@ -46,7 +46,7 @@ else
             <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
             @if (Back is { } back)
             {
-                <li><a href="@back" class="rt-link" data-link="back">@T["Page.BackToPassage"]</a></li>
+                <li><a href="@back" class="rt-link" data-link="back">@T[WitnessFormat.IsSearchBack(back) ? "Page.BackToSearch" : "Page.BackToPassage"]</a></li>
             }
             @if (IsChapter)
             {
@@ -69,7 +69,7 @@ else
         <p class="rt-wx-header-links">
             @if (Back is { } backLink)
             {
-                <a href="@backLink" class="rt-link"><MudIcon Icon="@Icons.Material.Outlined.ArrowBack" Size="Size.Small" aria-hidden="true" /> @T["Page.BackToPassage"]</a>
+                <a href="@backLink" class="rt-link"><MudIcon Icon="@Icons.Material.Outlined.ArrowBack" Size="Size.Small" aria-hidden="true" /> @T[WitnessFormat.IsSearchBack(backLink) ? "Page.BackToSearch" : "Page.BackToPassage"]</a>
             }
             @if (IsChapter)
             {

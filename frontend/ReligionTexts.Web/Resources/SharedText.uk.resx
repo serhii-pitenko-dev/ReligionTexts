@@ -50,4 +50,6 @@
   <data name="TextVersions.Many" xml:space="preserve"><value>{0} версій тексту</value></data>
   <data name="TextSize.Value" xml:space="preserve"><value>{0} пкс</value></data>
   <data name="TextSize.NotSaved" xml:space="preserve"><value>Цей браузер не зберігає налаштування, тому цей розмір тексту діятиме лише до перезавантаження або закриття сторінки.</value></data>
+  <data name="Kind.Transcription" xml:space="preserve"><value>Транскрипція</value></data>
+  <data name="Language.grc" xml:space="preserve"><value>Давньогрецька</value></data>
 </root>

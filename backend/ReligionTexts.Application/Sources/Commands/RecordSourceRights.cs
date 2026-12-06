@@ -12,7 +12,8 @@ namespace ReligionTexts.Application.Sources.Commands;
 /// <c>rights record &lt;dataset&gt;</c>). It runs exactly the reconciliation that <see cref="AcquireSourcePackage"/> runs
 /// before it downloads: a missing evaluation or authorization is recorded, a restatement is recorded while the approval it
 /// restates is in force, a refused or revoked use is never re-approved, and a curated evaluation that differs from the
-/// recorded one is refused with nothing changed. The verdicts are recomputed in the same transaction. A dataset that is
+/// recorded one is refused with nothing changed unless it names that evaluation under <c>supersedes</c> with the owner
+/// decision that asks for it (M10, Bridge run 20261129-001). The verdicts are recomputed in the same transaction. A dataset that is
 /// not registered is refused: it is registered by acquiring it. Repeating the command changes nothing.
 /// </summary>
 public sealed record RecordSourceRights(string SourceKey) : ICommand<RecordSourceRightsResult>;

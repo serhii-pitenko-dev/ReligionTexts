@@ -29,6 +29,11 @@ public sealed record CuratedSource(
 /// </param>
 public sealed record CuratedPackage(string Url, string FileName, string MediaType, string TermsUrl, string TermsStatement, string? CommitSha = null);
 
+/// <param name="Supersedes">
+/// For an evaluation that replaces the recorded one (M10, Bridge run 20261129-001): the recorded evaluation it supersedes,
+/// the uses whose assessment it changes and the owner decision that asks for the re-evaluation. Left out otherwise; without
+/// it a curated evaluation that differs from the recorded one is refused.
+/// </param>
 public sealed record CuratedRightsEvaluation(
     RightsClassification Classification,
     string Licence,
@@ -37,7 +42,18 @@ public sealed record CuratedRightsEvaluation(
     DateOnly EvaluatedOn,
     string Evaluator,
     string? Notes,
-    IReadOnlyDictionary<UsageType, CuratedUsageDecision> Decisions);
+    IReadOnlyDictionary<UsageType, CuratedUsageDecision> Decisions,
+    CuratedSupersession? Supersedes = null);
+
+/// <summary>
+/// The recorded evaluation a curated evaluation supersedes, named by its evaluation date and evaluator (M10, Bridge run
+/// 20261129-001). <paramref name="ChangedUses"/> lists exactly the uses whose assessment differs between the two; an owner
+/// authorization decided before the new evaluation is never recorded under it for such a use, because that decision was
+/// made on a different assessment. <paramref name="DecisionReference"/> is the owner decision that asks for the
+/// re-evaluation; it authorizes no use.
+/// </summary>
+public sealed record CuratedSupersession(
+    DateOnly EvaluatedOn, string Evaluator, IReadOnlyList<UsageType> ChangedUses, string DecisionReference);
 
 public sealed record CuratedUsageDecision(UsageAssessment Assessment, string Reason);
 

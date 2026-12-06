@@ -38,6 +38,16 @@ public static class TraditionPresentation
             .ThenBy(t => t.Key, StringComparer.Ordinal)
             .ToArray();
 
+    /// <summary>
+    /// The traditions in the order of the header navigation: Christianity, then Buddhism, as the owner set for the header
+    /// (Bridge run 20261129-002, task 001); any other key follows in <see cref="InDisplayOrder"/>. Only the header uses
+    /// this order; the home page and the other lists keep <see cref="InDisplayOrder"/>.
+    /// </summary>
+    public static IReadOnlyList<TraditionSummaryDto> InHeaderOrder(IEnumerable<TraditionSummaryDto> traditions) =>
+        InDisplayOrder(traditions)
+            .OrderBy(t => t.Key switch { "christianity" => 0, "buddhism" => 1, _ => 2 })
+            .ToArray();
+
     /// <summary>The URL of a tradition page, <c>/traditions/{key}</c> (UI_UX_GUIDELINES §7).</summary>
     public static string Href(string key) => $"traditions/{Uri.EscapeDataString(key)}";
 }

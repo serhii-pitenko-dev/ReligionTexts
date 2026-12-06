@@ -3,6 +3,7 @@ using ReligionTexts.Application.Common.Persistence;
 using ReligionTexts.Domain.Corpus;
 using ReligionTexts.Domain.Ingestion;
 using ReligionTexts.Domain.Library;
+using ReligionTexts.Domain.Search;
 using ReligionTexts.Domain.Sources;
 using ReligionTexts.Domain.TextualHistory;
 
@@ -40,6 +41,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<WorkCanonicalScheme> WorkCanonicalSchemes => Set<WorkCanonicalScheme>();
 
+    public DbSet<WorkReferenceName> WorkReferenceNames => Set<WorkReferenceName>();
+
     public DbSet<DatingHypothesis> DatingHypotheses => Set<DatingHypothesis>();
     public DbSet<EditorialText> EditorialTexts => Set<EditorialText>();
 
@@ -76,6 +79,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<WitnessDateClaim> WitnessDateClaims => Set<WitnessDateClaim>();
 
     public DbSet<RevisionCoverage> RevisionCoverages => Set<RevisionCoverage>();
+
+    public DbSet<RevisionSearchData> RevisionSearchData => Set<RevisionSearchData>();
+
+    public DbSet<SegmentSearchData> SegmentSearchData => Set<SegmentSearchData>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

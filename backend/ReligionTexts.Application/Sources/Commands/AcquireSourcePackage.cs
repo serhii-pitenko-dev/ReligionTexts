@@ -146,8 +146,11 @@ internal sealed class AcquireSourcePackageHandler(
 
     // Curated rights records are applied once. They never overwrite what is recorded: a different evaluation, or a
     // refused or revoked authorization, is reported and left for an explicit owner decision. A restatement (M08, run
-    // 20261120-004) is recorded only while the approval it names is in force, and never changes a verdict. Shared with
-    // RecordSourceRights, which applies the same reconciliation without downloading.
+    // 20261120-004) is recorded only while the approval it names is in force, and never changes a verdict. A curated
+    // evaluation that names the recorded one under 'supersedes' (M10, run 20261129-001) replaces it; the domain keeps the
+    // superseded evaluation, and the curated authorizations are recorded again under the new one, except a decision refused
+    // or revoked under any evaluation and a decision older than the new evaluation for a use whose assessment it changed.
+    // Shared with RecordSourceRights, which applies the same reconciliation without downloading.
     internal static void RecordCuratedRights(Dataset dataset, CuratedSource source, DateTimeOffset now, List<string> messages)
     {
         var curated = source.RightsEvaluation;
@@ -168,13 +171,56 @@ internal sealed class AcquireSourcePackageHandler(
         }
         else if (!Matches(current, curated))
         {
-            throw new DomainRuleException(
-                $"The curated rights evaluation of '{dataset.Key}' differs from the recorded one. Recording a superseding " +
-                "evaluation needs an explicit owner decision and is not automated; nothing was changed.");
+            if (curated.Supersedes is not { } supersedes)
+            {
+                throw new DomainRuleException(
+                    $"The curated rights evaluation of '{dataset.Key}' differs from the recorded one. Recording a superseding " +
+                    "evaluation needs an explicit owner decision, named under 'supersedes' in the curated record; nothing was changed.");
+            }
+
+            // M10 (Bridge run 20261129-001): a curated evaluation replaces the recorded one only when it names exactly that
+            // evaluation, is later, and lists exactly the uses whose assessment it changes. The domain keeps the superseded
+            // evaluation; its authorizations no longer apply, so the curated ones are recorded again under the new one below.
+            if (supersedes.EvaluatedOn != current.EvaluatedOn || !string.Equals(supersedes.Evaluator, current.Evaluator, StringComparison.Ordinal))
+            {
+                throw new DomainRuleException(
+                    $"The curated rights evaluation of '{dataset.Key}' supersedes the evaluation of {supersedes.EvaluatedOn:yyyy-MM-dd} by " +
+                    $"'{supersedes.Evaluator}', which is not the recorded current one ({current.EvaluatedOn:yyyy-MM-dd}); nothing was changed.");
+            }
+
+            if (curated.EvaluatedOn <= current.EvaluatedOn)
+            {
+                throw new DomainRuleException(
+                    $"The curated rights evaluation of '{dataset.Key}' is not later than the recorded one it supersedes; nothing was changed.");
+            }
+
+            var differing = Enum.GetValues<UsageType>()
+                .Where(use => !curated.Decisions.TryGetValue(use, out var c) || c.Assessment != current.Decision(use).Assessment)
+                .ToHashSet();
+            if (!differing.SetEquals(supersedes.ChangedUses))
+            {
+                throw new DomainRuleException(
+                    $"The curated rights evaluation of '{dataset.Key}' lists the changed uses {string.Join(", ", supersedes.ChangedUses.Order())}, " +
+                    $"but the assessments differ for {string.Join(", ", differing.Order())}; nothing was changed.");
+            }
+
+            dataset.RecordRightsEvaluation(
+                curated.Classification,
+                curated.Licence,
+                curated.TermsUrl,
+                curated.TermsVerbatim,
+                curated.Decisions.Select(d => new UsageDecision(d.Key, d.Value.Assessment, d.Value.Reason)),
+                curated.EvaluatedOn,
+                curated.Evaluator,
+                curated.Notes,
+                now);
+            messages.Add(
+                $"Recorded the rights evaluation of {curated.EvaluatedOn:yyyy-MM-dd} ({curated.Classification}), superseding the evaluation of " +
+                $"{current.EvaluatedOn:yyyy-MM-dd} ({supersedes.DecisionReference}); changed assessments: {string.Join(", ", differing.Order())}.");
         }
 
         var evaluationId = dataset.CurrentRightsEvaluation!.Id;
-        var changed = current is null;
+        var changed = current is null || current.Id != evaluationId;
         // In decision order (a stable sort keeps the file order of equal times), so that an approval is recorded before
         // the restatement that names it.
         foreach (var authorization in source.Authorizations.OrderBy(a => a.DecidedAt))
@@ -225,6 +271,25 @@ internal sealed class AcquireSourcePackageHandler(
 
             if (recorded is null)
             {
+                // Never revived: the same decision refused or revoked under any evaluation, superseded ones included.
+                if (dataset.Authorizations.FirstOrDefault(a => a.Use == authorization.Use && a.DecidedAt == authorization.DecidedAt
+                        && a.Status is UsageAuthorizationStatus.Refused or UsageAuthorizationStatus.Revoked) is { } ended)
+                {
+                    messages.Add($"{authorization.Use} ({authorization.DecisionReference}) is {ended.Status} in the database; the curated file does not re-approve it.");
+                    continue;
+                }
+
+                // A decision made before a superseding evaluation never covers a use whose assessment that evaluation changed.
+                if (source.RightsEvaluation.Supersedes is { } supersession
+                    && supersession.ChangedUses.Contains(authorization.Use)
+                    && DateOnly.FromDateTime(authorization.DecidedAt.UtcDateTime) < source.RightsEvaluation.EvaluatedOn)
+                {
+                    messages.Add(
+                        $"{authorization.Use} ({authorization.DecisionReference}) was decided before the evaluation of " +
+                        $"{source.RightsEvaluation.EvaluatedOn:yyyy-MM-dd} changed its assessment; it is not recorded under that evaluation.");
+                    continue;
+                }
+
                 dataset.Authorize(authorization.Use, authorization.Basis, authorization.DecisionReference, authorization.DecidedAt);
                 messages.Add($"Recorded the owner authorization of {authorization.Use} ({authorization.DecisionReference}).");
                 changed = true;

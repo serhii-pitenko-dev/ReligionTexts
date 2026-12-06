@@ -56,7 +56,7 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 | Preferred language of texts | Бажана мова текстів | Предпочитаемый язык текстов | same |  |
 | Same as interface language | Як мова інтерфейсу | Как язык интерфейса | same, with the language in brackets |  |
 | About this text | Про цей текст | Об этом тексте | same |  |
-| Search / Settings | Пошук / Налаштування | Поиск / Настройки | Налаштування / Настройки | No search UI (M10) |
+| Search / Settings | Пошук / Налаштування | Поиск / Настройки | Налаштування / Настройки | No search UI (M10). *2026-11-26:* the M10 first increment (Bridge run 20261126-002, task 001, not accepted) names its page and navigation entry *Search / Пошук / Поиск* |
 | Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема | same; *Use system setting*: Використовувати налаштування системи / Использовать настройку системы |  |
 | Textual history | Історія тексту | История текста | not used |  |
 | Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses*. The research panel's section is titled *Textual witnesses* in English since M09 stage 1 (owner's wording, [ROADMAP M09](ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1) item 4); uk/ru already read so |
@@ -182,6 +182,66 @@ Read from the resources by the M05 review (task 049, §3).
 | Reference scheme: ⟨key⟩. | Система посилань: ⟨key⟩. | Система ссылок: ⟨key⟩. | The scheme key (for example `nt-verse`) stays untranslated |
 | Pali, Latin script (pi-Latn) | Палі, латиниця (pi-Latn) | Пали, латиница (pi-Latn) | The language label of the VRI edition; before stage 5 the bare tag `pi-Latn` was shown |
 | Recorded in: English | Записано мовою: Англійська | Записано на языке: Английский | After an approval reference that the catalogue records in English, in a uk or ru interface (L10N-09). Capitalised language names as in *Title in ⟨language⟩* (*Назва мовою:*, *Название на языке:*) |
+
+**Added by the M10 first increment** (Bridge run 20261126-002, task 001, 2026-11-26; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. The Search page's wording of the LexicalIndexing permission reuses the rights-use name above (*Text search indexing / Індексування для пошуку / Индексирование для поиска*).
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| Search for | Що шукати | Что искать | The legend of the three search modes |
+| Passage reference | Посилання на уривок | Ссылка на отрывок | Mode: find a passage by its reference (SRCH-01). *Посилання / Ссылка* in the citation sense ([T4](#t4)) |
+| Exact text | Точний текст | Точный текст | Mode: a literal substring of the stored text (SRCH-02) |
+| Phrase | Фраза | Фраза | Mode: adjacent words in order within one passage (SRCH-03) |
+| Ignore case and diacritics | Не враховувати регістр і діакритичні знаки | Не учитывать регистр и диакритические знаки | The labelled option of both text modes; its help text gives examples (é = e, ё = е, й = и, ї = і, ά = α) |
+| Search results | Результати пошуку | Результаты поиска | The results section's heading (screen readers) |
+| Open in the reader | Відкрити в читачі | Открыть в читателе | A result's link; its accessible name begins with these words, then the work, the reference and the version |
+| match: / end of match | збіг: / кінець збігу | совпадение: / конец совпадения | Screen-reader notes around each marked match, which is also bold and underlined |
+| text left out | текст пропущено | текст пропущен | Screen-reader note at a snippet's visible ellipsis |
+
+**Added by the M10 full-text increment** (Bridge run 20261127-001, task 001, 2026-11-27; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed.
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| All words (any form) | Усі слова (будь-яка форма) | Все слова (любая форма) | Mode: full-text search, every word in any order and, where the language has stemming, in any form (SRCH-04). The fourth option of *Search for* |
+| Words | Слова | Слова | The query box's label in that mode |
+| relevance / ordered by relevance | релевантність / упорядковано за релевантністю | релевантность / упорядочено по релевантности | The order of full-text results; the page explains it (more occurrences, words closer together) |
+| words reduced to their stems | слова зведено до основ | слова сведены к основам | How English and Russian words are compared (stemming); *основа* for "stem" |
+| whole words | цілі слова | целые слова | The fallback of every other language, Ukrainian included: no other grammatical form matches |
+| Searched as | Шукається як | Ищется как | Before the terms a configuration searches for |
+| common words (stop words) | службові слова | служебные слова | Words the English and Russian configurations do not search (*the*, *of*; *и*, *в*) |
+| configuration (PostgreSQL text search) | конфігурація PostgreSQL | конфигурация PostgreSQL | Named with its technical name in quotation marks («english», «russian», «simple») |
+
+**Added by the M10 filters, scopes and ranking increment** (Bridge run 20261127-002, task 001, 2026-11-27; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Preferred language of texts* keeps its register entry above.
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| Search area | Область пошуку | Область поиска | SRCH-10: the whole library, one tradition or one work. The select's label and the applied line (*Search area: tradition …*) |
+| The whole library | Уся бібліотека | Вся библиотека | The global search area |
+| Languages of texts | Мови текстів | Языки текстов | SRCH-08: the content-language filter; *texts* as in *Preferred language of texts*, never the interface language |
+| All languages / Only the languages chosen below | Усі мови / Лише вибрані нижче мови | Все языки / Только выбранные ниже языки | The two choices of *Languages of texts* |
+| Search this tradition | Пошук у цій традиції | Поиск в этой традиции | The tradition page's search section |
+| comparable relevance | порівнянна релевантність | сравнимая релевантность | SRCH-07: another passage at most 25% more relevant; the ranking note says so |
+| You can try: | Можна спробувати: | Можно попробовать: | Before the suggestions of an empty or unavailable result (*Search all languages*, *Search the whole library*) |
+
+**Added by the M10 final candidate** (Bridge run 20261129-001, task 001, 2026-11-29; D-117, D-118; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Witness (textual witness)* and *Transcription* keep their entries above.
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| Search the library | Пошук у бібліотеці | Поиск по библиотеке | The global search field's landmark and hidden label (UI_UX_GUIDELINES §7 item 2) |
+| Reference or words | Посилання або слова | Ссылка или слова | The field's placeholder. *Посилання / Ссылка* here means a passage reference, as on the Search page |
+| Search / Open search / Close search | Шукати / Відкрити пошук / Закрити пошук | Искать / Открыть поиск / Закрыть поиск | The field's submit button and, below 960 px, the button that opens it and the one that closes it |
+| Manuscript witness transcription | Транскрипція рукописного свідка тексту | Транскрипция рукописного свидетеля текста | A searched transcription of one manuscript. The coverage line says *Of them, manuscript witness transcriptions: {0} searched of {1} readable* |
+| Open the transcription at this verse | Відкрити транскрипцію на цьому вірші | Открыть транскрипцию на этом стихе | A transcription hit's link to the witness page. Its accessible name adds the witness siglum and the reference |
+| Manuscript witnesses of this passage | Рукописні свідки тексту цього уривка | Рукописные свидетели текста этого отрывка | The list of witnesses under a reference result, each with its attestation status per verse |
+| Back to the search results | Назад до результатів пошуку | Назад к результатам поиска | The witness page's back link when it was opened from the Search page (otherwise *Back to the passage*) |
+| Sources of the texts on this page / Licence / Terms of the source | Джерела текстів на цій сторінці / Ліцензія / Умови джерела | Источники текстов на этой странице / Лицензия / Условия источника | The attribution block of a result page (D-117) |
+| Ancient Greek | Давньогрецька | Древнегреческий | The language name of `grc` (the CNTR witnesses), with the code in brackets as for other languages. It replaces the bare code `grc` that the badge showed before |
+
+**Added by the header layout** (Bridge run 20261129-002, task 001, 2026-11-29; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Navigation menu / Меню навігації / Меню навигации*, the drawer button's name, is no longer in the UI (its string was removed).
+
+| English | Українська | Русский | Notes |
+|---|---|---|---|
+| Menu | Меню | Меню | The main navigation's button that opens Collections, Library and Search (UI_UX_GUIDELINES §7) |
+| ⟨ReligionTexts⟩: home page | ⟨ReligionTexts⟩: головна сторінка | ⟨ReligionTexts⟩: главная страница | The wordmark link's accessible name; the wordmark itself stays untranslated |
 
 ## 4. Dates and era labels in the UI
 

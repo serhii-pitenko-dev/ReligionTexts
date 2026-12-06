@@ -6,6 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Shell.SkipToContent" xml:space="preserve"><value>Перейти к основному содержимому</value></data>
   <data name="Shell.Library" xml:space="preserve"><value>Библиотека</value></data>
+  <data name="Shell.Search" xml:space="preserve"><value>Поиск</value></data>
   <data name="Shell.Language.Label" xml:space="preserve"><value>Язык интерфейса</value></data>
   <data name="Shell.Language.CompactLabel" xml:space="preserve"><value>{0}, язык интерфейса: {1}</value></data>
   <data name="Shell.Theme.ToDark" xml:space="preserve"><value>Включить тёмную тему</value></data>
@@ -16,7 +17,8 @@
   <data name="Shell.Error.Dismiss" xml:space="preserve"><value>Закрыть</value></data>
   <data name="Shell.Home" xml:space="preserve"><value>Главная</value></data>
   <data name="Shell.Navigation" xml:space="preserve"><value>Основная навигация</value></data>
-  <data name="Shell.NavigationMenu" xml:space="preserve"><value>Меню навигации</value></data>
+  <data name="Shell.Menu" xml:space="preserve"><value>Меню</value></data>
+  <data name="Shell.HomeLink" xml:space="preserve"><value>{0}: главная страница</value></data>
   <data name="Shell.Breadcrumb" xml:space="preserve"><value>Навигационная цепочка</value></data>
   <data name="Shell.Settings" xml:space="preserve"><value>Настройки</value></data>
   <data name="Shell.Language.NotSaved" xml:space="preserve"><value>Этот браузер не позволил сайту сохранить язык интерфейса, поэтому он не изменён.</value></data>
@@ -24,4 +26,11 @@
   <data name="Shell.Traditions.None" xml:space="preserve"><value>В этой копии нет</value></data>
   <data name="Shell.Traditions.Unavailable" xml:space="preserve"><value>Не удалось загрузить традиции.</value></data>
   <data name="Shell.Collections" xml:space="preserve"><value>Собрания</value></data>
+  <data name="Shell.Search.Landmark" xml:space="preserve"><value>Поиск по библиотеке</value></data>
+  <data name="Shell.Search.Label" xml:space="preserve"><value>Поиск по библиотеке</value></data>
+  <data name="Shell.Search.Placeholder" xml:space="preserve"><value>Ссылка или слова</value></data>
+  <data name="Shell.Search.Help" xml:space="preserve"><value>Ищет по всей библиотеке на всех языках. Ссылка вроде John 3:16 открывает отрывок, слова в кавычках ищутся как фраза, остальные слова — в полном тексте. Страница поиска показывает вид поиска и позволяет его изменить.</value></data>
+  <data name="Shell.Search.Submit" xml:space="preserve"><value>Искать</value></data>
+  <data name="Shell.Search.Open" xml:space="preserve"><value>Открыть поиск</value></data>
+  <data name="Shell.Search.Close" xml:space="preserve"><value>Закрыть поиск</value></data>
 </root>

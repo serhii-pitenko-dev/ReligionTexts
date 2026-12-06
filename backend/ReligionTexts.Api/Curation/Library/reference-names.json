@@ -1,0 +1,61 @@
+{
+  "works": [
+    {
+      "work": "john",
+      "decisionReference": "Owner-approved goal of Bridge run 20261126-002 (2026-11-26): reference search (SRCH-01) accepts known localized names and abbreviations where available (block M10).",
+      "names": [
+        { "language": "en", "value": "Jhn", "kind": "Abbreviation", "basis": "eBible engwebp source package, BookNames.xml, book JHN, attribute abbr" },
+        { "language": "en", "value": "John", "kind": "Name", "basis": "eBible engwebp source package, BookNames.xml, book JHN, attribute short" },
+        { "language": "en", "value": "The Good News According to John", "kind": "Name", "basis": "eBible engwebp source package, BookNames.xml, book JHN, attribute long" },
+        { "language": "ru", "value": "Иоанна", "kind": "Abbreviation", "basis": "eBible russyn source package, BookNames.xml, book JHN, attribute abbr" },
+        { "language": "ru", "value": "Ин", "kind": "Abbreviation", "basis": "Owner's example 'Ин 3:16' in the prompt of Bridge run 20261126-002 task 001" },
+        { "language": "uk", "value": "Йоана", "kind": "Abbreviation", "basis": "eBible ukr1871 source package, BookNames.xml, book JHN, attributes abbr and short" },
+        { "language": "uk", "value": "Євангелия від сьв. Йоана", "kind": "Name", "basis": "eBible ukr1871 source package, BookNames.xml, book JHN, attribute long" },
+        { "language": "uk", "value": "Ів", "kind": "Abbreviation", "basis": "Owner's example 'Ів 3:16' in the prompt of Bridge run 20261126-002 task 001" }
+      ]
+    },
+    {
+      "work": "luke",
+      "decisionReference": "Owner-approved goal of Bridge run 20261126-002 (2026-11-26): reference search (SRCH-01) accepts known localized names and abbreviations where available (block M10).",
+      "names": [
+        { "language": "en", "value": "Luk", "kind": "Abbreviation", "basis": "eBible engwebp source package, BookNames.xml, book LUK, attribute abbr" },
+        { "language": "en", "value": "Luke", "kind": "Name", "basis": "eBible engwebp source package, BookNames.xml, book LUK, attribute short" },
+        { "language": "en", "value": "The Good News According to Luke", "kind": "Name", "basis": "eBible engwebp source package, BookNames.xml, book LUK, attribute long" },
+        { "language": "ru", "value": "Луки", "kind": "Abbreviation", "basis": "eBible russyn source package, BookNames.xml, book LUK, attribute abbr" },
+        { "language": "uk", "value": "Луки", "kind": "Abbreviation", "basis": "eBible ukr1871 source package, BookNames.xml, book LUK, attributes abbr and short" },
+        { "language": "uk", "value": "Євангелия від сьв. Луки", "kind": "Name", "basis": "eBible ukr1871 source package, BookNames.xml, book LUK, attribute long" }
+      ]
+    },
+    {
+      "work": "mark",
+      "decisionReference": "Owner-approved goal of Bridge run 20261126-002 (2026-11-26): reference search (SRCH-01) accepts known localized names and abbreviations where available (block M10).",
+      "names": [
+        { "language": "en", "value": "Mrk", "kind": "Abbreviation", "basis": "eBible engwebp source package, BookNames.xml, book MRK, attribute abbr" },
+        { "language": "en", "value": "Mark", "kind": "Name", "basis": "eBible engwebp source package, BookNames.xml, book MRK, attribute short" },
+        { "language": "en", "value": "The Good News According to Mark", "kind": "Name", "basis": "eBible engwebp source package, BookNames.xml, book MRK, attribute long" },
+        { "language": "ru", "value": "Марка", "kind": "Abbreviation", "basis": "eBible russyn source package, BookNames.xml, book MRK, attribute abbr" },
+        { "language": "uk", "value": "Марка", "kind": "Abbreviation", "basis": "eBible ukr1871 source package, BookNames.xml, book MRK, attributes abbr and short" },
+        { "language": "uk", "value": "Євангелия від сьв. Марка", "kind": "Name", "basis": "eBible ukr1871 source package, BookNames.xml, book MRK, attribute long" }
+      ]
+    },
+    {
+      "work": "matthew",
+      "decisionReference": "Owner-approved goal of Bridge run 20261126-002 (2026-11-26): reference search (SRCH-01) accepts known localized names and abbreviations where available (block M10).",
+      "names": [
+        { "language": "en", "value": "Mat", "kind": "Abbreviation", "basis": "eBible engwebp source package, BookNames.xml, book MAT, attribute abbr" },
+        { "language": "en", "value": "Matthew", "kind": "Name", "basis": "eBible engwebp source package, BookNames.xml, book MAT, attribute short" },
+        { "language": "en", "value": "The Good News According to Matthew", "kind": "Name", "basis": "eBible engwebp source package, BookNames.xml, book MAT, attribute long" },
+        { "language": "ru", "value": "Матфея", "kind": "Abbreviation", "basis": "eBible russyn source package, BookNames.xml, book MAT, attribute abbr" },
+        { "language": "uk", "value": "Маттея", "kind": "Abbreviation", "basis": "eBible ukr1871 source package, BookNames.xml, book MAT, attributes abbr and short" },
+        { "language": "uk", "value": "Євангелия від сьв. Маттея", "kind": "Name", "basis": "eBible ukr1871 source package, BookNames.xml, book MAT, attribute long" }
+      ]
+    },
+    {
+      "work": "dhammapada",
+      "decisionReference": "Owner-approved goal of Bridge run 20261126-002 (2026-11-26): reference search (SRCH-01) accepts known localized names and abbreviations where available (block M10).",
+      "names": [
+        { "language": "en", "value": "Dhp", "kind": "Abbreviation", "basis": "Owner's example 'Dhp 183' in the prompt of Bridge run 20261126-002 task 001" }
+      ]
+    }
+  ]
+}

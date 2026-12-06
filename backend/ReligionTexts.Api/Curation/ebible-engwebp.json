@@ -68,6 +68,12 @@
       "basis": "OwnerDecision",
       "decisionReference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002): private reading of the eBible engwebp USFX package for the M08 first real batch; only the Gospel of John is imported from it. Not public display, redistribution, AI or commercial use. Time is when the task was claimed.",
       "decidedAt": "2026-11-16T16:45:46Z"
+    },
+    {
+      "use": "LexicalIndexing",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-117 (owner authorization OA-M10, Bridge run 20261129-001, task 001, 2026-11-29): lexical indexing of the eBible engwebp USFX package (World English Bible, public domain) for the local search index of this private, local, non-commercial copy only. Not public display, redistribution or sharing of the text or of the index, embeddings, LLM inference, model training or commercial use; not other datasets. Time is when the task was claimed.",
+      "decidedAt": "2026-11-29T10:09:29Z"
     }
   ],
   "imports": [

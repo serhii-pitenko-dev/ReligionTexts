@@ -15,6 +15,9 @@ public sealed class TraditionText;
 /// <summary>The library page (<c>/library</c>).</summary>
 public sealed class LibraryText;
 
+/// <summary>The search page (<c>/search</c>, M10): reference, exact text and phrase search.</summary>
+public sealed class SearchText;
+
 /// <summary>The reader and its <i>About this text</i> panel.</summary>
 public sealed class ReaderText;
 

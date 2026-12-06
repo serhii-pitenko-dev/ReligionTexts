@@ -21,6 +21,8 @@ builder.Services.AddScoped<TraditionDirectory>();
 // (ROADMAP M09 stage 5; Pages/*Demo.razor have no route).
 // One instance for the whole app: it holds the theme state that the app bar and the settings page share.
 builder.Services.AddSingleton<Preferences>();
+// M10 (SRCH-10): a search submitted on a tradition page, carried out once by the search page.
+builder.Services.AddSingleton<SearchSubmission>();
 builder.Services.AddLocalization();
 // Menus and select lists fade in within 150 ms (UI_UX_GUIDELINES §5); with reduced motion they do not fade (app.css).
 builder.Services.AddMudServices(config => config.PopoverOptions.Duration = TimeSpan.FromMilliseconds(150));

@@ -48,6 +48,12 @@
       "decisionReference": "D-106 (owner authorization OA-M08, Bridge run 20261116-002), restating the private-reading basis of this dataset: private reading of the books imported from this package under their import scopes, the Gospel of John (D-102, D-103) and the Gospels of Luke, Mark and Matthew (D-106). It restates the PrivateReading authorization of Bridge run 20261026-001, whose text names only the Gospel of John; it is not a new permission and changes no verdict. Recorded in Bridge run 20261120-004 after review REVIEW-001 of run 20261120-003. Time is when the D-106 task was claimed.",
       "decidedAt": "2026-11-16T16:45:46Z",
       "restates": "2026-10-26T08:52:20Z"
+    },
+    {
+      "use": "LexicalIndexing",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-117 (owner authorization OA-M10, Bridge run 20261129-001, task 001, 2026-11-29): lexical indexing of the eBible russyn USFX package (Russian Synodal translation, public domain) for the local search index of this private, local, non-commercial copy only. Not public display, redistribution or sharing of the text or of the index, embeddings, LLM inference, model training or commercial use; not other datasets. Time is when the task was claimed.",
+      "decidedAt": "2026-11-29T10:09:29Z"
     }
   ],
   "imports": [

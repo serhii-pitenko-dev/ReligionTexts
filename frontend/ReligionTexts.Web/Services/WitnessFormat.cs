@@ -159,10 +159,14 @@ public static partial class WitnessFormat
     }
 
     /// <summary>
-    /// A return address to the reader, kept only when it is a relative reader address of this site
-    /// (<c>read/{version}[/{chapter}][?query]</c>), so the parameter can never send the reader elsewhere.
+    /// A return address, kept only when it is a relative reader address of this site (<c>read/{version}[/{chapter}][?query]</c>)
+    /// or, since M10 (Bridge run 20261129-001), a relative search address (<c>search?query</c>) of a search result, so the
+    /// parameter can never send the reader elsewhere.
     /// </summary>
     public static string? SafeBack(string? back) => back is not null && Back().IsMatch(back) ? back : null;
+
+    /// <summary>Whether a kept return address goes back to search results rather than to a passage in the reader.</summary>
+    public static bool IsSearchBack(string? back) => SafeBack(back) is { } safe && safe.StartsWith("search", StringComparison.Ordinal);
 
     /// <summary>The element id of a locus row on the transcription page.</summary>
     public static string RowId(string locus) => "locus-" + locus.Replace('.', '-');
@@ -173,6 +177,6 @@ public static partial class WitnessFormat
     [GeneratedRegex(@"^([A-Za-z0-9]+)\.(\d+)\.(\d+)$")]
     private static partial Regex Locus();
 
-    [GeneratedRegex(@"^read/[A-Za-z0-9._~-]+(/\d+)?(\?[A-Za-z0-9._~%=&-]*)?$")]
+    [GeneratedRegex(@"^(read/[A-Za-z0-9._~-]+(/\d+)?|search)(\?[A-Za-z0-9._~%=&,+-]*)?$")]
     private static partial Regex Back();
 }

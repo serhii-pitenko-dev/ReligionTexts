@@ -2,22 +2,22 @@
 
 # Roadmap — ReligionTexts
 
-**Status:** v1.22. This roadmap is the plan: the milestones, their order, scope and acceptance criteria. Where each milestone stands now, with the open follow-ups, the limits in force and the known discrepancies, is kept in [STATUS](STATUS.md); M05's outcome is recorded in [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md). Phases and order are unchanged. · **Last updated:** 2026-11-26 (M09 accepted, D-115, and released, D-116); 2026-11-22 (M08 accepted, D-113, and released, D-114); 2026-11-20 (D-111: Text relationships block and M08/M09 boundaries)
+**Status:** v1.24. This roadmap is the plan: the milestones, their order, scope and acceptance criteria. Where each milestone stands now, with the open follow-ups, the limits in force and the known discrepancies, is kept in [STATUS](STATUS.md); M05's outcome is recorded in [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md). The 2026-11-27 owner revision below sets the delivery order after M12. · **Last updated:** 2026-12-06 (M10 accepted, D-119, and released, D-120); 2026-11-26 (M09 accepted, D-115, and released, D-116); 2026-11-22 (M08 accepted, D-113, and released, D-114); 2026-11-20 (D-111: Text relationships block and M08/M09 boundaries)
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
 
 - The **product phases are fixed** (D-024). Milestones are **recommendations** that break the phases into small, independently verifiable steps (D-045).
 - Each milestone has a scope, dependencies, outputs, acceptance criteria and verification steps. It is usually started by one owner prompt. **Claude never starts the next milestone automatically.**
-- **Verification is mandatory**: build, startup, migrations and **automated smoke checks**, plus **integration tests where functionality or data-integrity risks justify them** (D-050). **Unit tests are excluded** (D-019). UI end-to-end tests come in Phase 2 (M15).
+- **Verification is mandatory**: build, startup, migrations and **automated smoke checks**, plus **integration tests where functionality or data-integrity risks justify them** (D-050). **Unit tests are excluded** (D-019). UI end-to-end tests come in Phase 2 (M17).
 - All work happens in the official GitHub repository `serhii-pitenko-dev/ReligionTexts`, branch `main` (D-048).
 - **MVP ≠ Phase 1 completion** (D-070). See the note under §2.
 - **Evidence first** (D-058) applies to every milestone. So do the rules on textual history (D-063) and translation comparison (D-064): no inference from absence, no "oldest = original", and no translation accuracy scores.
 - **Phase contents** (Prompt 02A):
   - Phase 1: Christianity and Buddhism (D-059, D-060).
-  - Phase 2: Judaism-related corpus and Hinduism, plus accounts and UI tests (D-061).
+  - Phase 2: Hindu corpus, plus accounts and UI tests (D-061).
   - Phase 3: advanced AI research (D-062).
-- Milestones M01–M12 follow the owner's suggested list items 1–12. The suggested items 13 (advanced comparative features) and 14 (AI Research Assistant) belong to Phase 3, so they become **M16 and M17**. The Phase 2 milestones (M13–M15) sit between them, keeping the approved phase order. **The owner accepted this numbering (D-053)**, on condition that the product phases, goals and dependencies are preserved. The owner may still reorder milestones within the phase rules.
+- Owner revision (2026-11-27): deliver comparative research (M13) and the AI Research Assistant (M14) immediately after M12, then Hindu corpus expansion (M15), accounts (M16) and UI automation (M17). Phase labels identify the existing feature groups. Judaism is deferred.
 
 ## 2. Status overview
 
@@ -34,14 +34,14 @@ This table summarizes the plan's milestones. Their current state, with its basis
 | M07 | Database foundation | P1 | **Complete: accepted on 2026-11-15 ([D-104](DECISIONS.md#d-104)) and released the same day ([D-105](DECISIONS.md#d-105)): deployed to the local stack, committed and pushed.** *Until the release: accepted, not yet deployed or committed; before the acceptance: started, not complete.* The slice's tables exist (`InitialSlice`: sources, rights, import runs, works, publications, text versions, revisions, divisions, segments). Block M07-A (2026-11-09, Bridge run 20261109-004) adds traditions with their names, work–tradition associations and their read APIs (`CatalogueTraditions`), verified in isolation; its review is pending and it is not deployed ([M07_PROGRESS](M07_PROGRESS.md)). *2026-11-10:* reviewed and accepted by the owner as a block. It is not deployed or committed ([deployment plan for review](M07A_DEPLOYMENT_PLAN.md)). *2026-11-12:* deployed to the local stack (run 20261110-001); not committed. References, dating, collections, approved editorial descriptions and the related read APIs do not exist yet. *2026-11-13:* M07-A is committed and pushed (`d5625650`; correction of "not committed"). Blocks M07-B (collections, `CatalogueCollections`) and M07-C (reference schemes and segment locators, `CatalogueReferenceSchemes`) with their read APIs are implemented and verified in isolation (run 20261112-001), ready for independent review, and not deployed or committed ([record](M07BC_DESIGN_VERIFICATION.md)). *Later on 2026-11-13:* accepted by the owner and deployed to the local stack (run 20261113-002), not committed ([M07_PROGRESS §7](M07_PROGRESS.md#7-m07-bc-local-rollout-run-20261113-002)). Dating, classification schemes, bibliography and approved editorial descriptions do not exist yet. *2026-11-14:* block M07-D (bibliographic references and citations, `BibliographicReferences`) with its read API is implemented and verified in isolation (run 20261114-001), ready for independent review, and not deployed or committed ([record](M07D_DESIGN_VERIFICATION.md)). *Later on 2026-11-14:* M07-D was independently reviewed without blocking findings (not accepted or deployed), and block M07-E (historical dates and work dating hypotheses with their citations, `WorkDatingHypotheses`) with its read API is implemented on top of it and verified in isolation (run 20261114-002), ready for independent review, and not deployed or committed ([record](M07E_DESIGN_VERIFICATION.md)); no production dating is recorded, because the research gives John only an RS date. Classification schemes and approved editorial descriptions do not exist yet. *Later on 2026-11-14:* M07-E was independently reviewed without blocking findings (not accepted), and block M07-F (editorial texts of traditions with review evidence, `TraditionEditorialTexts`) with its read API is implemented and verified in isolation (run 20261114-003), ready for independent review, and not deployed or committed ([record](M07F_DESIGN_VERIFICATION.md)). **No description is approved:** six drafts await the owner ([review packet](M07F_REVIEW_PACKET.md)). *Correction:* neither M07's scope nor DOMAIN_MODEL §5.8 names classification schemes; they came from the M07-A goal's exclusion list, and classification is M12. *Final verification (run 20261114-004):* M07-F was independently reviewed without blocking findings; the final integrated verification corrected one M07-F defect (the higher-revision rule) in the candidate `verify-m07g-20261114` and prepared the owner's acceptance ([report](M07_ACCEPTANCE_REPORT.md)): acceptance 1 and 2 pass, 4 passes technically, 3 has one gap (the Synodal publication date), and the owner-approved descriptions are pending. *Remaining work (run 20261115-001, not reviewed or deployed):* the Synodal publication date is stored (RS, never displayed) and the editorial UI shows a reviewed text, a labelled draft or an error state; acceptance 1, 2 and 3 pass and 4 passes technically in the candidate `verify-m07h-20261115`; the owner-approved descriptions are still pending. **M07 is not accepted.** *Owner acceptance (2026-11-15, run 20261115-002):* M07 accepted and the six r1 descriptions approved as written (D-104); recorded as reviewed in the candidate `verify-m07i-20261115`, verified in isolation; deployment, commit and push pending |
 | M08 | Text import pipeline and initial corpus | P1 | **Complete: accepted by the owner on 2026-11-22** within the reviewed scope and limitations ([D-113](DECISIONS.md#d-113)) **and released the same day** ([D-114](DECISIONS.md#d-114)): deployed to the local stack, committed and pushed ([M08_ROLLOUT_RUNBOOK §8](M08_ROLLOUT_RUNBOOK.md#8-execution-record-2026-11-22-bridge-run-20261122-002)). *Until the release:* release pending. |
 | M09 | Initial multilingual library UI (first UI release on real data) | P1 | **Complete: accepted in the verified scope (2026-11-26, [D-115](DECISIONS.md#d-115)) and released to the local stack the same day ([D-116](DECISIONS.md#d-116)).** |
-| M10 | Search | P1 | Not started |
+| M10 | Search | P1 | **Complete: accepted including the header shown on the preview 18710 (2026-12-06, [D-119](DECISIONS.md#d-119)) and released to the local stack the same day ([D-120](DECISIONS.md#d-120)).** *Before the acceptance:* **Started (2026-11-26):** the first increment (SRCH-01–SRCH-03), the second (SRCH-04 full text, 2026-11-27) and the third (SRCH-07, SRCH-08, SRCH-10, 2026-11-27) are implemented and verified in isolation, not accepted. **2026-11-29:** the final acceptance candidate (D-117, D-118: whole-corpus search with witness transcriptions, the app-bar search field) is verified in isolation and awaits the owner's acceptance ([STATUS](STATUS.md)) |
 | M11 | Local embeddings and similar passages | P1 | Not started |
 | M12 | Semantic analysis (classification and explanations) | P1 | Not started |
-| M13 | Phase 2 corpus expansion: Judaism, Christian OT traditions, Qumran, Jewish–Christian comparisons, Hinduism | P2 | Not started |
-| M14 | Authentication, authorization, accounts, preference sync | P2 | Not started |
-| M15 | UI test automation | P2 | Not started |
-| M16 | Advanced comparative features | P3 | Not started |
-| M17 | AI Research Assistant | P3 | Not started |
+| M13 | Advanced comparative features | P3 | Not started |
+| M14 | AI Research Assistant | P3 | Not started |
+| M15 | Corpus expansion: Hinduism | P2 | Not started |
+| M16 | Authentication, authorization, accounts, preference sync | P2 | Not started |
+| M17 | UI test automation | P2 | Not started |
 
 **MVP and Phase 1 completion are separate (D-070).** M01–M12 deliver the **MVP**: the core Phase 1 capabilities on a minimal authentic corpus. **Phase 1 completion** has its own criteria, defined after M02 shows what corpus is realistically available (OQ-38). More Phase 1 corpus work may follow M12. A documented research gap never counts as an implemented work.
 
@@ -51,8 +51,8 @@ This table summarizes the plan's milestones. Their current state, with its basis
 M01 ─► M02 ─► M03 ─► M04 ─► M05 ─► M06 ─► M07 ─► M08 ─► M09 ─► M10
                       │              ▲                    │
                       └──────────────┘ (M06 needs M04)    └─► M11 ─► M12  ══ MVP complete (Phase 1 completion: OQ-38)
-Phase 2:  M13 (needs M08, M09) · M14 (needs M09) · M15 (needs M09; best after M12)
-Phase 3:  M16 (needs M12) ─► M17 (needs M12, builds on M16)
+Phase 3:  M13 (needs M12) ─► M14 (needs M12, builds on M13)
+Phase 2:  M15 (needs M08, M09) · M16 (needs M09) · M17 (needs M09; best after M12)
 ```
 
 **Order change (owner, M04A brief, 2026-10-23):** after M04A, the first implementation task is the **first vertical slice** of the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md). It covers the M06 bootstrap scope plus a thin part of M07 (the first tables) and M09 (a basic reader in en/uk/ru) on demonstration data. M05's full prototype then continues on the same `ReligionTexts.Web` project. The phase order is unchanged (D-024).
@@ -410,6 +410,25 @@ These requirements belong to M09 and do not expand M08 acceptance or start imple
 - **Dependencies:** M08, M09.
 - **Acceptance:** SRCH-01–SRCH-12 pass on the initial corpus. Limitations are documented for languages without stemming. INF-16 performance baseline is met.
 - **Verification:** scripted queries per language; journey J-04.
+- **Progress (2026-11-26, Bridge run 20261126-002, task 001):** the owner-requested first increment: SRCH-01 reference search, SRCH-02 exact text and SRCH-03 phrase search, with the result metadata and version-specific reader navigation they need, and an inventory of the M08 sources' text search indexing permissions. Implemented in the working tree and verified in isolation; **not accepted, not committed, not deployed.** Text search covers only datasets whose LexicalIndexing permission is Allowed: none of the M08 corpus today, so it was verified on synthetic fixtures. Not in this increment: full-text search with stemming and relevance (SRCH-04 onward), semantic search, filters and scopes, `pg_trgm`. Record: `data/verification/20261126-002/task001/report.md` (gitignored).
+- **Progress (2026-11-27, Bridge run 20261127-001, task 001):** the second increment, SRCH-04 full-text search, in the existing API and `/search`: PostgreSQL built-in configurations per language (`english` and `russian` stem; every other language, Ukrainian included, falls back to `simple` whole words, documented in the backend README as the limitation for languages without stemming), relevance ranking with a stable order and database paging, highlighting of every matched form and navigation to the actual version and passage. Implemented in the working tree and verified in isolation; **not accepted, not committed, not deployed.** Like the other text modes it covers no dataset of the real corpus (LexicalIndexing denied), so it was verified on synthetic fixtures. INF-16 was measured only on synthetic volume sets (p95 18.6 ms at the corpus's searchable size, 51.1 ms at five times), not on the initial corpus. Not in this increment: filters, scopes, preferred-language ranking, semantic search. Record: `data/verification/20261127-001/task001/report.md` (gitignored).
+- **Progress (2026-11-27, Bridge run 20261127-002, task 001):** the third increment: SRCH-07 (the preferred language of texts in the order: in full text, relevance × 1.25 for its passages, so they come first at comparable relevance; in exact and phrase, its passages first; nothing left out), SRCH-08 (one or several content languages, or all, always shown) and SRCH-10 (the whole library, one tradition or one work; a search section on each tradition page with that tradition selected and changeable), all applied before counting and database paging, with additive API changes only. Also J-04, a SRCH-01–SRCH-12 matrix with evidence, a dataset-level inventory of the LexicalIndexing and PrivateReading evidence with the decisions that would widen coverage, and INF-16: reader pages on an isolated restore of the initial corpus (warm p95 5.6 ms) and lexical search on synthetic volume sets only (warm p95 51.1 ms; real-corpus lexical INF-16 blocked: no dataset allows LexicalIndexing). Implemented in the working tree and verified in isolation; **not accepted, not committed, not deployed.** Not in this increment: the app-bar global search field (UI_UX_GUIDELINES §7), search in witness transcriptions, semantic search. Record: `data/verification/20261127-002/task001/report.md` (gitignored).
+- **Progress (2026-11-29, Bridge run 20261129-001, task 001): the final M10 acceptance candidate.**
+  - **Owner decisions:** [D-117](DECISIONS.md#d-117) authorizes LexicalIndexing of the nine datasets of the initial corpus for the local index only, for local non-commercial use. The authorization is recorded apart from each dataset's rights assessment; the Project Gutenberg assessment was re-checked and superseded for LexicalIndexing. [D-118](DECISIONS.md#d-118) requires witness-transcription search and the app-bar global search field now.
+  - **Implemented:**
+    - transcriptions in every text mode, scope, language filter, ranking, count and page;
+    - witness navigation from hits and from reference results, with a way back to the search;
+    - the witnesses of a reference with their attestation states;
+    - the sources and licences of each result page;
+    - the global search field in en/uk/ru;
+    - the curated `supersedes` rule for rights evaluations.
+  - **Acceptance criteria:**
+    - SRCH-01–SRCH-12 pass on the initial corpus (matrix in the record). The limitation for languages without stemming is documented in the backend README.
+    - INF-16 is met on the initial corpus: reader page warm p95 5.8 ms, lexical warm p95 21.1 ms, and also in `smoke.ps1 -Performance`.
+    - J-04 was run on real data.
+  - Verified in isolation; **not accepted, not committed, not deployed.** Record: `data/verification/20261129-001/task001/report.md` (gitignored).
+- **Header (2026-11-29, Bridge run 20261129-002, task 001):** the owner-approved header layout (the wordmark as the home link, a *Menu* button with Collections, Library and Search, Christianity and Buddhism as direct links, the unchanged quick-search field, a navigation row under the app bar below 1280 px), verified on the preview 127.0.0.1:18710. Record: `data/verification/20261129-002/task001/report.md` (gitignored).
+- **Accepted and released (2026-12-06, Bridge run 20261206-001, task 001).** The owner accepted M10 including the header shown on 18710 ([D-119](DECISIONS.md#d-119)) and authorized its completion ([D-120](DECISIONS.md#d-120)). Live 8080 runs the accepted integrated image `religiontexts-api:m10-20261206` (`sha256:dbc3a911…310f`) with the two M10 migrations, the curated reference names, the D-117 rights records and the local search data of all 12 versions, the four CNTR transcriptions included, applied with the application's own commands after a verified pre-release backup and a rehearsed release and rollback. On live: SRCH coverage of the 12 versions through the API, smoke `-Performance` 69/69, INF-16 reader page warm p95 6.1 ms and lexical 21.0 ms, every search and read equal to the accepted candidate. Committed and pushed to `origin/main`. Record: [M10_RELEASE_RUNBOOK §6](M10_RELEASE_RUNBOOK.md#6-execution-record-2026-12-06-bridge-run-20261206-001-task-001). The limits recorded in D-119 stay.
 
 ### Dedicated block: Text relationships (M11–M12, D-111)
 
@@ -419,7 +438,7 @@ These requirements belong to M09 and do not expand M08 acceptance or start imple
 
 **Published data workstream:** carry forward the M08 research gap matrix and candidate sources. Check and import suitable published relationships with source-specific permission and provenance; do not infer a right to ingest new datasets. Separate unavailable data from implemented capabilities. Published comparisons can inform evaluation, with evaluation examples kept distinct from examples used to tune the system.
 
-**Delivery:** M11 supplies candidate retrieval and an initial results experience; M12 supplies reviewed classification, explanation, source attribution and the complete relationships experience. Both use local computation; only prepared results need go to a public server. The block includes quality checks for both useful connections and misleading matches. It does not move the advanced concept-level comparative research of M16 into Phase 1.
+**Delivery:** M11 supplies candidate retrieval and an initial results experience; M12 supplies reviewed classification, explanation, source attribution and the complete relationships experience. Both use local computation; only prepared results need go to a public server. The block includes quality checks for both useful connections and misleading matches. It does not move the advanced concept-level comparative research of M13 into Phase 1.
 ### M11 — Local embeddings and similar passages · P1
 - **Scope:**
   - inference runtime and embedding model selection (with an evaluation for ancient languages);
@@ -453,32 +472,7 @@ These requirements belong to M09 and do not expand M08 acceptance or start imple
 - **Deployment direction (D-099–D-101):** M12 stays in Phase 1. Classification and explanation run as local AI processing; the results are published to the public database (OQ-56).
 - **Resolves:** OQ-28 (generation model), OQ-30, OQ-31 (mechanism), OQ-56 for analysis results. **The MVP is complete after M12**, on a minimal authentic corpus. Phase 1 completion is a separate gate, with criteria defined after M02 (D-070, OQ-38).
 
-### M13 — Phase 2 corpus expansion · P2
-- **Scope** (D-061):
-  - **Judaism:** Torah and Tanakh.
-  - **Christian Old Testament traditions.**
-  - **Qumran manuscripts.**
-  - **Comparisons of Jewish and Christian biblical texts,** with versification mapping between traditions.
-  - **Hinduism.**
-
-  Each part needs source and licensing research, reference schemes, Hebrew (RTL) and Devanagari or IAST rendering, adapters, imports, and the Judaism and Hinduism tradition pages and home cards. It may be split into sub-milestones (for example M13a Judaism and biblical comparisons, M13b Hinduism) without renumbering (D-053).
-- **Dependencies:** M08, M09.
-- **Acceptance:**
-  1. The D-061 corpus is browsable and readable, with original-language text, witnesses and translations where licensed.
-  2. Hebrew RTL content is verified (L10N-11).
-  3. **LIB-18 is validated:** no core-model redesign; any change carries a decision record.
-
-### M14 — Authentication, authorization, accounts and preference sync · P2
-- **Scope:** decision on the authentication mechanism, roles, accounts, opt-in preference sync, admin operations behind an admin role, and a personal-data policy.
-- **Dependencies:** M09.
-- **Acceptance:** SEC-07–SEC-09, USR-01, USR-02, L10N-13 and journey J-20 pass. Anonymous local use keeps working.
-
-### M15 — UI test automation · P2
-- **Scope:** evaluate Playwright (.NET) against alternatives, automate the MVP journeys, and document how to run the tests locally.
-- **Dependencies:** M09 (best after M12).
-- **Acceptance:** INF-13 passes. The MVP journeys (J-01–J-07, J-11–J-18, J-21, J-22) run as automated UI tests.
-
-### M16 — Advanced comparative features · P3
+### M13 — Advanced comparative features · P3
 - **Scope** (D-062):
   - thematic analysis and conceptual comparisons (for example cosmology, ethics, afterlife, meaning of life);
   - advanced concept-level cross-religious comparisons and the *Related concepts* section; passage-level cross-tradition retrieval/explanations remain in M11–M12 (D-111);
@@ -489,11 +483,26 @@ These requirements belong to M09 and do not expand M08 acceptance or start imple
 - **Acceptance:** defined when the milestone is planned. Requirements: SRCH-13, SRCH-14, SRCH-16, CAI-14, CAI-16, RDR-12, RDR-19–RDR-21, TXH-06, TRA-03, TRA-04, TL-10, UX-17 (selected).
 - **Open:** semantic and hybrid query search need inference at query time. How a public deployment offers them is OQ-57.
 
-### M17 — AI Research Assistant · P3
+### M14 — AI Research Assistant · P3
 - **Scope:** question answering over the corpus with retrieval, evidence citations, epistemic categories, citation verification and language handling.
-- **Dependencies:** M12 (builds on M16).
+- **Dependencies:** M12 (builds on M13).
 - **Acceptance:** RA-01–RA-11 pass. The example research questions in the brief are answered with verifiable citations, or with an explicit statement that the evidence is insufficient. No answer declares which religion is true or tells users what to believe (INT-09, D-058).
 - **Phase unchanged (D-101):** the conversational assistant stays in Phase 3. How a public deployment offers query-time AI is OQ-57.
+
+### M15 — Hindu corpus expansion · P2
+- **Scope:** select Hindu texts and editions, research sources and licensing, define reference schemes, support Devanagari or IAST as appropriate, implement imports and populate the Hinduism tradition page and home card.
+- **Dependencies:** M08, M09.
+- **Acceptance:** the selected Hindu corpus is browsable and readable, including original-language texts, witnesses and translations where licensed. Verify rendering on imported passages and validate LIB-18 against the existing core model.
+
+### M16 — Authentication, authorization, accounts and preference sync · P2
+- **Scope:** decision on the authentication mechanism, roles, accounts, opt-in preference sync, admin operations behind an admin role, and a personal-data policy.
+- **Dependencies:** M09.
+- **Acceptance:** SEC-07–SEC-09, USR-01, USR-02, L10N-13 and journey J-20 pass. Anonymous local use keeps working.
+
+### M17 — UI test automation · P2
+- **Scope:** evaluate Playwright (.NET) against alternatives, automate the MVP journeys, and document how to run the tests locally.
+- **Dependencies:** M09 (best after M12).
+- **Acceptance:** INF-13 passes. The MVP journeys (J-01–J-07, J-11–J-18, J-21, J-22) run as automated UI tests.
 
 ## 5. Cross-cutting, at any time with owner approval
 

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Search.Title" xml:space="preserve"><value>Пошук</value></data>
+  <data name="Search.Intro" xml:space="preserve"><value>Знайдіть уривок за посиланням або слова в будь-якій формі, точний текст чи фразу в текстах, джерела яких дозволяють пошук.</value></data>
+  <data name="Search.Mode.Label" xml:space="preserve"><value>Що шукати</value></data>
+  <data name="Search.Mode.reference" xml:space="preserve"><value>Посилання на уривок</value></data>
+  <data name="Search.Mode.exact" xml:space="preserve"><value>Точний текст</value></data>
+  <data name="Search.Mode.phrase" xml:space="preserve"><value>Фраза</value></data>
+  <data name="Search.Query.reference" xml:space="preserve"><value>Посилання</value></data>
+  <data name="Search.Query.exact" xml:space="preserve"><value>Текст</value></data>
+  <data name="Search.Query.phrase" xml:space="preserve"><value>Фраза</value></data>
+  <data name="Search.Help.reference" xml:space="preserve"><value>Назва або скорочення твору, потім розділ:вірш або номер вірша. Наприклад: John 3:16, Ин 3:16, Ів 3:16, John 3:16–18, Dhp 183.</value></data>
+  <data name="Search.Help.exact" xml:space="preserve"><value>Знаходить ці символи точно так, як написано, в межах одного уривка. Кожен символ означає сам себе: шаблонів і операторів немає.</value></data>
+  <data name="Search.Help.phrase" xml:space="preserve"><value>Знаходить ці слова поруч і в цьому порядку в межах одного уривка. Лапки навколо фрази необов'язкові; розділові знаки між словами не враховуються.</value></data>
+  <data name="Search.Fold" xml:space="preserve"><value>Не враховувати регістр і діакритичні знаки</value></data>
+  <data name="Search.Fold.Help" xml:space="preserve"><value>Літери збігаються незалежно від регістру, наголосів і огласовки: наприклад A = a, é = e, ё = е, й = и, ї = і, ά = α. Сам текст показано без змін.</value></data>
+  <data name="Search.Submit" xml:space="preserve"><value>Шукати</value></data>
+  <data name="Search.Results" xml:space="preserve"><value>Результати пошуку</value></data>
+  <data name="Search.Query.Shown" xml:space="preserve"><value>Ви шукали: {0}</value></data>
+  <data name="Search.Reference.Empty" xml:space="preserve"><value>Введіть посилання, наприклад Ів 3:16 або John 3:16.</value></data>
+  <data name="Search.Reference.Invalid.Syntax" xml:space="preserve"><value>Це посилання бібліотека не може прочитати. Напишіть назву твору, потім розділ:вірш (John 3:16) або номер вірша (Dhp 183).</value></data>
+  <data name="Search.Reference.Invalid.TooLong" xml:space="preserve"><value>Посилання задовге: щонайбільше 100 символів.</value></data>
+  <data name="Search.Reference.Invalid.UnknownName" xml:space="preserve"><value>Жоден твір у бібліотеці не має такої назви чи скорочення.</value></data>
+  <data name="Search.Reference.Invalid.NumberTooLarge" xml:space="preserve"><value>Номер розділу чи вірша має щонайбільше три цифри.</value></data>
+  <data name="Search.Reference.Invalid.ReversedRange" xml:space="preserve"><value>Діапазон закінчується раніше, ніж починається. Спершу напишіть попередній уривок, наприклад John 3:16–18.</value></data>
+  <data name="Search.Reference.Invalid.RangeTooLong" xml:space="preserve"><value>Діапазон задовгий: одночасно можна відкрити щонайбільше 200 віршів.</value></data>
+  <data name="Search.Reference.Invalid.FormNotInScheme" xml:space="preserve"><value>Цей твір цитують за одним номером вірша, а не за розділом і віршем. Наприклад: Dhp 183.</value></data>
+  <data name="Search.Reference.NotFound" xml:space="preserve"><value>Жоден доступний для читання текст не має цього уривка.</value></data>
+  <data name="Search.Reference.NotFound.Target" xml:space="preserve"><value>Жоден доступний для читання текст не має {0}.</value></data>
+  <data name="Search.Reference.Missing" xml:space="preserve"><value>Немає в жодному доступному тексті: {0}.</value></data>
+  <data name="Search.Reference.Ambiguous" xml:space="preserve"><value>Це посилання підходить до кількох творів. Виберіть один:</value></data>
+  <data name="Search.Reference.Found" xml:space="preserve"><value>Знайдено</value></data>
+  <data name="Search.Reference.MatchedExact" xml:space="preserve"><value>«{0}» — записана назва цього твору: {1}.</value></data>
+  <data name="Search.Reference.MatchedPrefix" xml:space="preserve"><value>«{0}» — початок записаної назви цього твору: {1}.</value></data>
+  <data name="Search.Reference.Range" xml:space="preserve"><value>Діапазон: {0}; відкривається на першому уривку, його виділено.</value></data>
+  <data name="Search.Reference.Opens.Preferred" xml:space="preserve"><value>Відкривається вашою бажаною мовою текстів: {0}.</value></data>
+  <data name="Search.Reference.Opens.English" xml:space="preserve"><value>Жодна версія вашою бажаною мовою текстів ({0}) не має цього уривка, тому він відкривається англійською: {1}.</value></data>
+  <data name="Search.Reference.Opens.Fallback" xml:space="preserve"><value>Жодна версія вашою бажаною мовою текстів ({0}) чи англійською не має цього уривка, тому він відкривається тут: {1}.</value></data>
+  <data name="Search.Reference.Open" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="Search.Reference.OpenLabel" xml:space="preserve"><value>Відкрити {0} у {1}</value></data>
+  <data name="Search.Reference.Versions" xml:space="preserve"><value>Доступні версії з цим уривком</value></data>
+  <data name="Search.Reference.Passages" xml:space="preserve"><value>Уривки: {0}</value></data>
+  <data name="Search.Reference.Shared" xml:space="preserve"><value>Уривок {0} охоплює кілька віршів: {1}.</value></data>
+  <data name="Search.Reference.Lacks" xml:space="preserve"><value>У цій версії немає: {0}.</value></data>
+  <data name="Search.Reference.Opening" xml:space="preserve"><value>Відкриваємо читач…</value></data>
+  <data name="Search.Reference.NotReadable" xml:space="preserve"><value>Цей твір не має доступної версії з цим уривком.</value></data>
+  <data name="Search.Text.Empty" xml:space="preserve"><value>Введіть текст для пошуку.</value></data>
+  <data name="Search.Text.Invalid.TooLong" xml:space="preserve"><value>Текст для пошуку задовгий: щонайбільше 200 символів.</value></data>
+  <data name="Search.Text.Invalid.NoWords" xml:space="preserve"><value>Фраза повинна містити хоча б одне слово.</value></data>
+  <data name="Search.Text.Invalid.TooManyWords" xml:space="preserve"><value>Фраза містить щонайбільше 32 слова.</value></data>
+  <data name="Search.Text.Unavailable" xml:space="preserve"><value>Пошук за текстом недоступний для жодного тексту цієї бібліотеки.</value></data>
+  <data name="Search.Text.Unavailable.Detail" xml:space="preserve"><value>Пошук слів у тексті потребує дозволу джерела на індексування для пошуку, а не лише на читання, і жодне доступне джерело його не має. Версій для читання: {0}. З дозволом на індексування для пошуку: {1}. Готових до пошуку: {2}. Пошук за посиланням працює для кожного доступного тексту.</value></data>
+  <data name="Search.Text.Coverage" xml:space="preserve"><value>Версій у пошуку: {0} з {1} доступних для читання. Інші не переглядаються: їхні джерела не дозволяють індексування для пошуку або вони не готові.</value></data>
+  <data name="Search.Text.None.exact" xml:space="preserve"><value>Жоден уривок, доступний для пошуку, не містить цього тексту.</value></data>
+  <data name="Search.Text.None.phrase" xml:space="preserve"><value>Жоден уривок, доступний для пошуку, не містить цієї фрази.</value></data>
+  <data name="Search.Text.Phrase" xml:space="preserve"><value>Слова фрази по порядку: {0}</value></data>
+  <data name="Search.Text.Method.Exact" xml:space="preserve"><value>Порівнюється точно, символ за символом.</value></data>
+  <data name="Search.Text.Method.Folded" xml:space="preserve"><value>Порівнюється без урахування регістру й діакритичних знаків ({0} {1}).</value></data>
+  <data name="Search.Text.Order" xml:space="preserve"><value>Упорядковано за версією тексту, потім за місцем у тексті.</value></data>
+  <data name="Search.Hits.One" xml:space="preserve"><value>Знайдено {0} уривок</value></data>
+  <data name="Search.Hits.Few" xml:space="preserve"><value>Знайдено {0} уривки</value></data>
+  <data name="Search.Hits.Many" xml:space="preserve"><value>Знайдено {0} уривків</value></data>
+  <data name="Search.Hit.Open" xml:space="preserve"><value>Відкрити в читачі</value></data>
+  <data name="Search.Hit.OpenLabel" xml:space="preserve"><value>Відкрити в читачі: {0}, {1}</value></data>
+  <data name="Search.Hit.Tradition" xml:space="preserve"><value>Традиція: {0}</value></data>
+  <data name="Search.Hit.Witness" xml:space="preserve"><value>Свідок: {0}</value></data>
+  <data name="Search.Hit.Snippet" xml:space="preserve"><value>Текст уривка, збіги позначено</value></data>
+  <data name="Search.Hit.Omitted" xml:space="preserve"><value>текст пропущено</value></data>
+  <data name="Search.Hit.MatchStart" xml:space="preserve"><value>збіг:</value></data>
+  <data name="Search.Hit.MatchEnd" xml:space="preserve"><value>кінець збігу</value></data>
+  <data name="Search.Pages" xml:space="preserve"><value>Сторінки результатів</value></data>
+  <data name="Search.Mode.fulltext" xml:space="preserve"><value>Усі слова (будь-яка форма)</value></data>
+  <data name="Search.Query.fulltext" xml:space="preserve"><value>Слова</value></data>
+  <data name="Search.Help.fulltext" xml:space="preserve"><value>Знаходить уривки, що містять усі ці слова в будь-якому порядку. Англійські й російські слова збігаються також з іншими своїми формами (walked = walk, реки = река); в інших мовах збігаються цілі слова без урахування регістру й діакритичних знаків. Результати впорядковано за релевантністю.</value></data>
+  <data name="Search.Text.None.fulltext" xml:space="preserve"><value>Жоден уривок, доступний для пошуку, не містить усіх цих слів.</value></data>
+  <data name="Search.Text.Method.FullText" xml:space="preserve"><value>Усі слова мають бути в одному уривку, у будь-якому порядку ({0} {1}).</value></data>
+  <data name="Search.Text.Order.Relevance" xml:space="preserve"><value>Упорядковано за релевантністю: спершу уривки, де слова трапляються частіше й ближче одне до одного; за однакової релевантності — за версією тексту, потім за місцем у тексті.</value></data>
+  <data name="Search.FullText.Words" xml:space="preserve"><value>Шукані слова: {0}</value></data>
+  <data name="Search.FullText.Forms" xml:space="preserve"><value>Як слова зіставляються в кожній мові</value></data>
+  <data name="Search.FullText.Stemmed" xml:space="preserve"><value>{0}: слова зведено до основ (конфігурація PostgreSQL «{1}»), тож збігаються й інші форми. Шукається як: {2}.</value></data>
+  <data name="Search.FullText.Simple" xml:space="preserve"><value>{0}: цілі слова без урахування регістру й діакритичних знаків; інші граматичні форми не збігаються. Шукається як: {1}.</value></data>
+  <data name="Search.FullText.StopWordsOnly" xml:space="preserve"><value>{0}: усі слова — службові, яких конфігурація PostgreSQL «{1}» не шукає, тож у цих мовах нічого не знайдено.</value></data>
+  <data name="Search.Text.Invalid.fulltext.NoWords" xml:space="preserve"><value>Введіть хоча б одне слово: самі розділові знаки не шукаються.</value></data>
+  <data name="Search.Text.Invalid.fulltext.TooManyWords" xml:space="preserve"><value>За один раз можна шукати щонайбільше 32 слова.</value></data>
+  <data name="Search.Scope.Label" xml:space="preserve"><value>Область пошуку</value></data>
+  <data name="Search.Scope.Help" xml:space="preserve"><value>Уся бібліотека, одна традиція або один твір.</value></data>
+  <data name="Search.Scope.Global" xml:space="preserve"><value>Уся бібліотека</value></data>
+  <data name="Search.Scope.Tradition" xml:space="preserve"><value>Традиція: {0}</value></data>
+  <data name="Search.Scope.Work" xml:space="preserve"><value>Твір: {0}</value></data>
+  <data name="Search.Languages.Label" xml:space="preserve"><value>Мови текстів</value></data>
+  <data name="Search.Languages.All" xml:space="preserve"><value>Усі мови</value></data>
+  <data name="Search.Languages.Some" xml:space="preserve"><value>Лише вибрані нижче мови</value></data>
+  <data name="Search.Languages.Choose" xml:space="preserve"><value>Мови для пошуку</value></data>
+  <data name="Search.Languages.NoneChosen" xml:space="preserve"><value>Виберіть принаймні одну мову або «Усі мови».</value></data>
+  <data name="Search.Languages.Loading" xml:space="preserve"><value>Завантаження мов текстів…</value></data>
+  <data name="Search.Applied.Global" xml:space="preserve"><value>Область пошуку: уся бібліотека.</value></data>
+  <data name="Search.Applied.Tradition" xml:space="preserve"><value>Область пошуку: традиція {0}.</value></data>
+  <data name="Search.Applied.Work" xml:space="preserve"><value>Область пошуку: твір {0}.</value></data>
+  <data name="Search.Applied.Unknown" xml:space="preserve"><value>Область пошуку: {0} — її немає в цій бібліотеці.</value></data>
+  <data name="Search.Applied.Languages.All" xml:space="preserve"><value>Мови текстів: усі мови.</value></data>
+  <data name="Search.Applied.Languages" xml:space="preserve"><value>Мови текстів: {0}.</value></data>
+  <data name="Search.Ranking.Position" xml:space="preserve"><value>Бажана мова текстів: {0}. Уривки цією мовою показано першими в описаному вище порядку, далі — уривки іншими мовами в тому самому порядку. Жоден не прибрано.</value></data>
+  <data name="Search.Ranking.Relevance" xml:space="preserve"><value>Бажана мова текстів: {0}. За порівнянної релевантності (інший уривок релевантніший не більше ніж на 25%) уривки цією мовою йдуть першими, раніше за описаний вище порядок; уривки іншими мовами не прибрано.</value></data>
+  <data name="Search.Ranking.NoneSearched" xml:space="preserve"><value>Бажана мова текстів — {0}; жоден із текстів, у яких шукали, не написаний цією мовою.</value></data>
+  <data name="Search.Ranking.Change" xml:space="preserve"><value>Змінити бажану мову текстів</value></data>
+  <data name="Search.Suggest.Title" xml:space="preserve"><value>Можна спробувати:</value></data>
+  <data name="Search.Suggest.AllLanguages" xml:space="preserve"><value>Шукати всіма мовами</value></data>
+  <data name="Search.Suggest.WholeLibrary" xml:space="preserve"><value>Шукати в усій бібліотеці</value></data>
+  <data name="Search.Suggest.Fold" xml:space="preserve"><value>Шукати ще раз без урахування регістру й діакритичних знаків</value></data>
+  <data name="Search.Suggest.Spelling" xml:space="preserve"><value>Перевірте написання або спробуйте інший вид пошуку.</value></data>
+  <data name="Search.None.Echo" xml:space="preserve"><value>Ви шукали: {0}</value></data>
+  <data name="Search.Text.Unavailable.Scoped" xml:space="preserve"><value>Пошук за текстом недоступний для жодного тексту в цій області пошуку й цими мовами.</value></data>
+  <data name="Search.Text.Unavailable.Scoped.Detail" xml:space="preserve"><value>Версій для читання тут: {0}. З дозволом на індексацію для пошуку за текстом: {1}. Готових до пошуку: {2}.</value></data>
+  <data name="Search.Text.Invalid.UnknownScope" xml:space="preserve"><value>Вибраної традиції чи твору немає в цій бібліотеці.</value></data>
+  <data name="Search.Reference.Invalid.UnknownScope" xml:space="preserve"><value>Вибраної традиції чи твору немає в цій бібліотеці.</value></data>
+  <data name="Search.Reference.NotFound.NotInScope" xml:space="preserve"><value>Твори з такою назвою чи скороченням є, але жоден не входить до цієї області пошуку.</value></data>
+  <data name="Search.Text.Coverage.Transcriptions" xml:space="preserve"><value>З них транскрипцій рукописних свідків тексту: {0} у пошуку з {1} доступних.</value></data>
+  <data name="Search.Hit.Transcription.Note" xml:space="preserve"><value>Транскрипція одного рукопису: шукається текст першої руки, як його показує транскрипція. Вона описує цей рукопис, а не видання.</value></data>
+  <data name="Search.Hit.OpenTranscription" xml:space="preserve"><value>Відкрити транскрипцію на цьому вірші</value></data>
+  <data name="Search.Hit.OpenTranscriptionLabel" xml:space="preserve"><value>Відкрити транскрипцію на цьому вірші: свідок тексту {0}, {1}</value></data>
+  <data name="Search.Reference.Witnesses" xml:space="preserve"><value>Рукописні свідки тексту цього уривка</value></data>
+  <data name="Search.Reference.Witnesses.Note" xml:space="preserve"><value>Що транскрипція кожного рукопису фіксує тут. Це опис рукопису, а не первісного тексту.</value></data>
+  <data name="Search.Reference.WitnessState" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Search.Reference.OpenWitnessLabel" xml:space="preserve"><value>, відкрити його транскрипцію: {0}</value></data>
+  <data name="Search.Sources.Title" xml:space="preserve"><value>Джерела текстів на цій сторінці</value></data>
+  <data name="Search.Sources.Licence" xml:space="preserve"><value>Ліцензія:</value></data>
+  <data name="Search.Sources.Terms" xml:space="preserve"><value>Умови джерела</value></data>
+</root>

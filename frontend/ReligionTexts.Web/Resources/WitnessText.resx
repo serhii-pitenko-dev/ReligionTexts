@@ -181,4 +181,5 @@
   <data name="Value.Extent.Whole" xml:space="preserve"><value>the whole manuscript</value></data>
   <data name="Value.Extent.Part" xml:space="preserve"><value>a part of the manuscript</value></data>
   <data name="Value.Extent.Fragment" xml:space="preserve"><value>a fragment</value></data>
+  <data name="Page.BackToSearch" xml:space="preserve"><value>Back to the search results</value></data>
 </root>

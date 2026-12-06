@@ -1,11 +1,9 @@
 ﻿@inherits LayoutComponentBase
 @implements IDisposable
 @inject IStringLocalizer<ShellText> T
-@inject IStringLocalizer<StateText> States
-@inject TraditionDirectory Traditions
 @inject Preferences Prefs
 @inject NavigationManager Navigation
-@inject IJSRuntime JS
+@inject SearchSubmission Submission
 
 <MudThemeProvider Theme="_theme" IsDarkMode="Prefs.IsDark" />
 
@@ -13,55 +11,39 @@
 <a class="rt-skip-link" href="@SkipHref" @onclick="SkipToContent" @onclick:preventDefault>@T["Shell.SkipToContent"]</a>
 
 <MudLayout Class="rt-layout">
-    <MudAppBar Elevation="0" Dense="false" Class="rt-appbar" Style="border-bottom: 1px solid var(--mud-palette-divider);">
-        @* Below 1280 px the navigation is a temporary drawer that this button opens and closes (UI_UX_GUIDELINES §7,
-           §14); from 1280 px it is in this app bar and the button is hidden (CSS). *@
-        <div class="rt-nav-trigger mr-1" @ref="_triggerBox" @onkeydown="OnTriggerKeyDown">
-            <MudIconButton @ref="_trigger" Icon="@Icons.Material.Outlined.Menu" Color="Color.Inherit" Edge="Edge.Start"
-                           OnClick="ToggleDrawerAsync" aria-label="@T["Shell.NavigationMenu"]" title="@T["Shell.NavigationMenu"]"
-                           aria-expanded="@(_drawerOpen ? "true" : "false")" aria-controls="rt-navigation" />
-        </div>
-        <a href="" class="rt-wordmark">@T["App.Name"]</a>
-        @* From 1280 px (M09 UI review, 2026-11-26): the main navigation sits in the app bar right after the wordmark, with
-           the same destinations, current state and order as the drawer, so no column is reserved beside the content. Below
-           1280 px it is not displayed and the drawer below holds the navigation; only one of the two is ever displayed. *@
-        <nav id="rt-topnav" class="rt-topnav" aria-label="@T["Shell.Navigation"]">
-            <ul class="rt-topnav-list">
-                <li>@TopLink("", T["Shell.Home"], HomeCurrent)</li>
-                <li class="rt-topnav-group">
-                    <span class="rt-visually-hidden" id="rt-topnav-traditions">@T["Shell.Traditions"]</span>
-                    <ul class="rt-topnav-list" aria-labelledby="rt-topnav-traditions">
-                        @switch (Traditions.Current)
-                        {
-                            case null:
-                                <li class="rt-topnav-status" role="status">
-                                    <span class="mud-sr-only">@States["State.Loading"]</span>
-                                    <MudSkeleton SkeletonType="SkeletonType.Text" Width="9rem" Height="1.5rem" aria-hidden="true" />
-                                </li>
-                                break;
-                            case { Outcome: ApiOutcome.Ok, Value: { Count: 0 } }:
-                                <li class="rt-topnav-status rt-meta">@T["Shell.Traditions.None"]</li>
-                                break;
-                            case { Outcome: ApiOutcome.Ok, Value: { } traditions }:
-                                foreach (var tradition in TraditionPresentation.InDisplayOrder(traditions))
-                                {
-                                    <li>@TopLink(TraditionPresentation.Href(tradition.Key), tradition.Name.Value, TraditionCurrent(tradition.Key), tradition.Name.Language)</li>
-                                }
-                                break;
-                            default:
-                                <li class="rt-topnav-status" role="alert">
-                                    <span class="rt-meta">@T["Shell.Traditions.Unavailable"]</span>
-                                    <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Inherit" OnClick="RetryTraditionsAsync">@States["State.Error.Retry"]</MudButton>
-                                </li>
-                                break;
-                        }
-                    </ul>
-                </li>
-                <li>@TopLink("collections", T["Shell.Collections"], CollectionsCurrent)</li>
-                <li>@TopLink("library", T["Shell.Library"], LibraryCurrent)</li>
-            </ul>
-        </nav>
+    <MudAppBar Elevation="0" Dense="false" Class="@(_searchOpen ? "rt-appbar rt-appbar-search-open" : "rt-appbar")" Style="border-bottom: 1px solid var(--mud-palette-divider);">
+        @* The wordmark links home from every route; there is no separate Home item (owner-approved header layout, Bridge run
+           20261129-002, task 001). Its name begins with the visible wordmark (WCAG 2.5.3) and says where it leads; on the
+           home page it is marked as the current page. *@
+        <a href="" class="rt-wordmark" aria-label="@T["Shell.HomeLink", T["App.Name"]]" aria-current="@HomeCurrent">@T["App.Name"]</a>
+        @* From 1280 px the main navigation sits in the app bar right after the wordmark; below 1280 px the same navigation is
+           the row under the app bar (after this app bar). Only one of the two is ever displayed. *@
+        <MainNavigation Id="rt-topnav" Class="rt-topnav" />
+        @* M10 (UI_UX_GUIDELINES §7 item 2; D-118, Bridge run 20261129-001): the global search field. From 960 px it is in the
+           app bar; below, the Search button before the language menu opens it in place of the app bar's other items, and
+           Escape or its close button closes it and returns focus to that button. It searches the whole library in every
+           language. The mode follows the form of the query only (GlobalSearch: quoted words a phrase, a reference such as
+           John 3:16 the passage, anything else the full text); the search page shows it and can change it, and the query is
+           sent exactly as typed (SRCH-09). A reference found once opens the reader at once, as on a tradition page. *@
+        <form id="rt-global-search" class="@(_searchOpen ? "rt-global-search rt-global-search-open" : "rt-global-search")" role="search"
+              aria-label="@T["Shell.Search.Landmark"]" @onsubmit="SubmitGlobalSearchAsync" @onsubmit:preventDefault="true"
+              @onkeydown="OnGlobalSearchKeyDown">
+            <label for="rt-global-search-input" class="rt-visually-hidden">@T["Shell.Search.Label"]</label>
+            <input id="rt-global-search-input" @ref="_searchInput" type="search" class="rt-global-search-input" @bind="_globalQuery" @bind:event="oninput"
+                   placeholder="@T["Shell.Search.Placeholder"]" maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search"
+                   aria-describedby="rt-global-search-help" />
+            <span id="rt-global-search-help" class="rt-visually-hidden">@T["Shell.Search.Help"]</span>
+            <MudIconButton ButtonType="ButtonType.Submit" Icon="@Icons.Material.Outlined.Search" Color="Color.Inherit" Class="rt-global-search-submit"
+                           aria-label="@T["Shell.Search.Submit"]" title="@T["Shell.Search.Submit"]" />
+            <MudIconButton Icon="@Icons.Material.Outlined.Close" Color="Color.Inherit" Class="rt-global-search-close" OnClick="CloseGlobalSearchAsync"
+                           aria-label="@T["Shell.Search.Close"]" title="@T["Shell.Search.Close"]" />
+        </form>
         <MudSpacer />
+        <div class="rt-global-search-toggle">
+            <MudIconButton @ref="_searchToggle" Icon="@Icons.Material.Outlined.Search" Color="Color.Inherit" OnClick="OpenGlobalSearchAsync"
+                           aria-label="@T["Shell.Search.Open"]" title="@T["Shell.Search.Open"]"
+                           aria-expanded="@(_searchOpen ? "true" : "false")" aria-controls="rt-global-search" />
+        </div>
 
         @* The trigger shows the current language's native name; on phones a language icon and the short code (§18), which
            also starts that button's name, so the name contains the visible label (WCAG 2.5.3). They are two instances of
@@ -90,11 +72,12 @@
         @* Switches between light and dark and stores that choice, which ends "Use system setting" (§3). Settings explains
            this next to the theme options. *@
         <MudIconButton Icon="@(Prefs.IsDark ? Icons.Material.Outlined.LightMode : Icons.Material.Outlined.DarkMode)" Color="Color.Inherit"
-                       OnClick="ToggleThemeAsync" aria-label="@(Prefs.IsDark ? T["Shell.Theme.ToLight"] : T["Shell.Theme.ToDark"])"
+                       Class="rt-theme-toggle" OnClick="ToggleThemeAsync" aria-label="@(Prefs.IsDark ? T["Shell.Theme.ToLight"] : T["Shell.Theme.ToDark"])"
                        title="@(Prefs.IsDark ? T["Shell.Theme.ToLight"] : T["Shell.Theme.ToDark"])" />
 
-        @* Settings, last in the app bar (§7). On phones it is in the navigation drawer instead, which keeps the app bar
-           within 360 px. When current, the icon is filled and a Primary bar sits under it, not colour alone. *@
+        @* Settings, last in the app bar (§7). On phones it is the last entry of the Menu in the navigation row instead, which
+           keeps the app bar within 360 px. When current, the icon is filled and a Primary bar sits under it, not colour
+           alone. *@
         @{
             var settingsCurrent = SettingsCurrent;
         }
@@ -105,53 +88,10 @@
         </div>
     </MudAppBar>
 
-    @* Below 1280 px (§7, §14): a temporary drawer under the app bar; closed, it is hidden, so it is not in the tab order.
-       From 1280 px it is not displayed: the app bar holds the same navigation. Only implemented destinations are listed
-       (D-038). *@
-    <nav id="rt-navigation" class="@NavClass" aria-label="@T["Shell.Navigation"]" @ref="_nav" @onkeydown="OnNavKeyDown">
-        <ul class="rt-nav-list">
-            <li>@NavLink("", T["Shell.Home"], HomeCurrent, Icons.Material.Outlined.Home)</li>
-            <li class="rt-nav-group">
-                <span class="rt-nav-group-label" id="rt-nav-traditions">@T["Shell.Traditions"]</span>
-                @* The traditions come from the catalogue API (M07-A), shared with the home page; there is no built-in list to
-                   fall back on. While they load, and when they cannot be loaded, the group says so. *@
-                <ul class="rt-nav-list" aria-labelledby="rt-nav-traditions">
-                    @switch (Traditions.Current)
-                    {
-                        case null:
-                            <li class="rt-nav-status" role="status">
-                                <span class="mud-sr-only">@States["State.Loading"]</span>
-                                <MudSkeleton SkeletonType="SkeletonType.Text" Height="2rem" aria-hidden="true" />
-                                <MudSkeleton SkeletonType="SkeletonType.Text" Height="2rem" aria-hidden="true" />
-                            </li>
-                            break;
-                        case { Outcome: ApiOutcome.Ok, Value: { Count: 0 } }:
-                            <li class="rt-nav-status rt-meta">@T["Shell.Traditions.None"]</li>
-                            break;
-                        case { Outcome: ApiOutcome.Ok, Value: { } traditions }:
-                            foreach (var tradition in TraditionPresentation.InDisplayOrder(traditions))
-                            {
-                                <li>@NavLink(TraditionPresentation.Href(tradition.Key), tradition.Name.Value, TraditionCurrent(tradition.Key), null,
-                                        TraditionPresentation.SymbolFor(tradition.Key), tradition.Name.Language)</li>
-                            }
-                            break;
-                        default:
-                            <li class="rt-nav-status" role="alert">
-                                <span class="rt-meta">@T["Shell.Traditions.Unavailable"]</span>
-                                <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Class="rt-nav-retry"
-                                           OnClick="RetryTraditionsAsync">@States["State.Error.Retry"]</MudButton>
-                            </li>
-                            break;
-                    }
-                </ul>
-            </li>
-            <li>@NavLink("collections", T["Shell.Collections"], CollectionsCurrent, Icons.Material.Outlined.CollectionsBookmark)</li>
-            <li>@NavLink("library", T["Shell.Library"], LibraryCurrent, Icons.Material.Outlined.LocalLibrary)</li>
-            <li class="rt-nav-phone-only">@NavLink("settings", T["Shell.Settings"], SettingsCurrent, Icons.Material.Outlined.Settings)</li>
-        </ul>
-    </nav>
-    @* Below 1280 px, while the drawer is open. A click closes it; it is not a control, so it is not focusable. *@
-    <div class="@(_drawerOpen ? "rt-nav-backdrop rt-nav-backdrop-open" : "rt-nav-backdrop")" aria-hidden="true" @onclick="CloseFromBackdropAsync"></div>
+    @* Below 1280 px (§7, §14): the main navigation is a second row under the app bar, fixed with it, with the same
+       destinations, order and current state as the app bar navigation from 1280 px. It replaces the temporary drawer and
+       its menu button. On phones its Menu also lists Settings, which has no room in the app bar there. *@
+    <MainNavigation Id="rt-subnav" Class="rt-subnav" PhoneSettings="true" />
 
     <MudMainContent>
         <main id="main-content" tabindex="-1" @ref="_main">
@@ -193,15 +133,53 @@
 
     private readonly MudTheme _theme = Theme.AppTheme.Create();
     private bool _languageNotSaved;
-    private bool _drawerOpen;
-    private bool _focusDrawer;
     private ElementReference _main;
-    private ElementReference _nav;
-    private ElementReference _triggerBox;
-    private MudIconButton? _trigger;
     private MudMenu? _languageMenu;
     private MudMenu? _compactLanguageMenu;
-    private DotNetObjectReference<MainLayout>? _dotNet;
+    private bool _searchOpen;
+    private bool _focusSearch;
+    private string _globalQuery = "";
+    private ElementReference _searchInput;
+    private MudIconButton? _searchToggle;
+
+    // Below 960 px: the Search button opens the field in place of the app bar's other items and focus moves into it.
+    private Task OpenGlobalSearchAsync()
+    {
+        _searchOpen = true;
+        _focusSearch = true;
+        return Task.CompletedTask;
+    }
+
+    private async Task CloseGlobalSearchAsync()
+    {
+        _searchOpen = false;
+        StateHasChanged();
+        await Task.Yield();
+        if (_searchToggle is not null)
+        {
+            await _searchToggle.FocusAsync();
+        }
+    }
+
+    // Escape in the opened field closes it and returns focus to the Search button (§15). From 960 px nothing is opened.
+    private Func<KeyboardEventArgs, Task> OnGlobalSearchKeyDown =>
+        this.AsNonRenderingEventHandler<KeyboardEventArgs>(e => e.Key == "Escape" && _searchOpen ? CloseGlobalSearchAsync() : Task.CompletedTask);
+
+    // An empty query only moves focus to the field. Otherwise the search page opens with the query exactly as typed, in the
+    // whole library and every language, in the mode its form suggests; a reference found once opens the reader at once.
+    private async Task SubmitGlobalSearchAsync()
+    {
+        var query = _globalQuery.Trim();
+        if (query.Length == 0)
+        {
+            await _searchInput.FocusAsync();
+            return;
+        }
+
+        _searchOpen = false;
+        Submission.Submit();
+        Navigation.NavigateTo($"search?mode={GlobalSearch.Mode(query)}&q={Uri.EscapeDataString(query)}");
+    }
 
     private RenderFragment LanguageItems => __builder =>
     {
@@ -215,39 +193,6 @@
         }
     };
 
-    /// <summary>
-    /// A destination in the drawer: icon and label side by side. The current one is marked by aria-current,
-    /// a Primary bar, a heavier weight and the Primary colour, not colour alone (§7).
-    /// </summary>
-    private RenderFragment NavLink(string href, string label, string? current, string? icon, TraditionSymbolKind? symbol = null,
-        string? labelLanguage = null) => __builder =>
-    {
-        <a href="@href" class="@(current is null ? "rt-nav-item" : "rt-nav-item rt-nav-item-active")" aria-current="@current"
-           @onclick="() => OnNavLinkClickAsync(current)">
-            <span class="rt-nav-icon" aria-hidden="true">
-                @if (symbol is { } kind)
-                {
-                    <TraditionSymbol Kind="kind" Size="24" />
-                }
-                else if (icon is not null)
-                {
-                    <MudIcon Icon="@icon" />
-                }
-            </span>
-            <span class="rt-nav-label" lang="@labelLanguage">@label</span>
-        </a>
-    };
-
-    /// <summary>
-    /// A destination in the app bar (from 1280 px): its label only. The current one is marked by aria-current, a Primary
-    /// bar under it, a heavier weight and the Primary colour, not colour alone (§7).
-    /// </summary>
-    private RenderFragment TopLink(string href, string label, string? current, string? labelLanguage = null) => __builder =>
-    {
-        <a href="@href" class="@(current is null ? "rt-topnav-item" : "rt-topnav-item rt-topnav-item-active")" aria-current="@current"
-           lang="@labelLanguage">@label</a>
-    };
-
     private string SkipHref => $"{Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0]}#main-content";
 
     private string CurrentPath => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
@@ -259,33 +204,17 @@
 
     private string PageClass => IsReader ? "rt-page rt-page-reader" : "rt-page";
 
-    private string NavClass => _drawerOpen ? "rt-sidenav rt-sidenav-open" : "rt-sidenav";
-
-    // "page" on the destination itself, "true" on a page inside it (the reader inside the library), otherwise null so
-    // the attribute is left out.
+    // "page" on the home page, so the wordmark is marked as the current page there; otherwise null, so the attribute is
+    // left out. The states of the other destinations are in MainNavigation.
     private string? HomeCurrent => CurrentPath.Length == 0 ? "page" : null;
 
-    private string? TraditionCurrent(string key) =>
-        string.Equals(CurrentPath, TraditionPresentation.Href(key), StringComparison.OrdinalIgnoreCase) ? "page" : null;
-
-    private string? LibraryCurrent => CurrentPath == "library" ? "page" : IsReader ? "true" : null;
-
     private string? SettingsCurrent => CurrentPath == "settings" ? "page" : null;
-
-    private string? CollectionsCurrent =>
-        CurrentPath == "collections" ? "page" : CurrentPath.StartsWith("collections/", StringComparison.Ordinal) ? "true" : null;
 
     protected override void OnInitialized()
     {
         Navigation.LocationChanged += OnLocationChanged;
         Prefs.Changed += OnPreferencesChanged;
-        Traditions.Changed += OnTraditionsChanged;
-        _ = Traditions.GetAsync();
     }
-
-    private Task RetryTraditionsAsync() => Traditions.RetryAsync();
-
-    private void OnTraditionsChanged() => _ = InvokeAsync(StateHasChanged);
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -294,84 +223,10 @@
             await Prefs.RestoreFocusAsync();
         }
 
-        if (_focusDrawer)
+        if (_focusSearch)
         {
-            _focusDrawer = false;
-            await JS.InvokeVoidAsync("rtShell.focusFirstLink", _nav);
-        }
-    }
-
-    private async Task ToggleDrawerAsync()
-    {
-        if (_drawerOpen)
-        {
-            await CloseDrawerCoreAsync();
-            return;
-        }
-
-        _drawerOpen = true;
-        _focusDrawer = true;
-        _dotNet ??= DotNetObjectReference.Create(this);
-        await JS.InvokeVoidAsync("rtShell.watchDrawer", _nav, _triggerBox, _dotNet);
-    }
-
-    /// <summary>Called by the shell script when focus leaves the open drawer or the window widens to the header navigation.</summary>
-    [JSInvokable]
-    public async Task CloseDrawer()
-    {
-        if (_drawerOpen)
-        {
-            await CloseDrawerCoreAsync();
-            StateHasChanged();
-        }
-    }
-
-    private async Task CloseDrawerCoreAsync()
-    {
-        _drawerOpen = false;
-        await JS.InvokeVoidAsync("rtShell.unwatchDrawer");
-    }
-
-    private async Task CloseAndFocusTriggerAsync()
-    {
-        await CloseDrawerCoreAsync();
-        StateHasChanged();
-        if (_trigger is not null)
-        {
-            await _trigger.FocusAsync();
-        }
-    }
-
-    private Task CloseFromBackdropAsync() => _drawerOpen ? CloseAndFocusTriggerAsync() : Task.CompletedTask;
-
-    // Escape in the open drawer closes it and returns focus to the button that opened it (§7, §15).
-    private Func<KeyboardEventArgs, Task> OnNavKeyDown =>
-        this.AsNonRenderingEventHandler<KeyboardEventArgs>(e => e.Key == "Escape" && _drawerOpen ? CloseAndFocusTriggerAsync() : Task.CompletedTask);
-
-    // Escape on the button itself, when the drawer was opened with the mouse and focus is still on the button.
-    private Func<KeyboardEventArgs, Task> OnTriggerKeyDown =>
-        this.AsNonRenderingEventHandler<KeyboardEventArgs>(async e =>
-        {
-            if (e.Key == "Escape" && _drawerOpen)
-            {
-                await CloseDrawerCoreAsync();
-                StateHasChanged();
-            }
-        });
-
-    // A destination chosen in the open drawer closes it; the new page's heading then gets focus (HeadingFocus). The
-    // current page's own link changes no route, so its heading is focused here instead of the hidden link.
-    private async Task OnNavLinkClickAsync(string? current)
-    {
-        if (!_drawerOpen)
-        {
-            return;
-        }
-
-        await CloseDrawerCoreAsync();
-        if (current == "page")
-        {
-            await JS.InvokeVoidAsync("rtShell.focusHeading", "main h1");
+            _focusSearch = false;
+            await _searchInput.FocusAsync();
         }
     }
 
@@ -395,12 +250,6 @@
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
     {
         _languageNotSaved = false;
-        if (_drawerOpen)
-        {
-            _drawerOpen = false;
-            _ = JS.InvokeVoidAsync("rtShell.unwatchDrawer");
-        }
-
         StateHasChanged();
     }
 
@@ -411,8 +260,6 @@
     {
         Navigation.LocationChanged -= OnLocationChanged;
         Prefs.Changed -= OnPreferencesChanged;
-        Traditions.Changed -= OnTraditionsChanged;
-        _dotNet?.Dispose();
     }
 
     private Task ToggleThemeAsync() => Prefs.SetThemeAsync(Prefs.IsDark ? ThemePreference.Light : ThemePreference.Dark);

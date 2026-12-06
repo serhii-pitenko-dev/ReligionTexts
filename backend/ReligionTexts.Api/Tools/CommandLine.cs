@@ -14,6 +14,7 @@ using ReligionTexts.Application.Ingestion.Commands;
 using ReligionTexts.Application.Library.Commands;
 using ReligionTexts.Application.Library.Curation;
 using ReligionTexts.Application.Library.Queries;
+using ReligionTexts.Application.Search.Commands;
 using ReligionTexts.Application.Sources.Commands;
 using ReligionTexts.Application.Sources.Curation;
 using ReligionTexts.Application.TextualHistory.Commands;
@@ -31,7 +32,7 @@ namespace ReligionTexts.Api.Tools;
 /// </summary>
 internal static partial class CommandLine
 {
-    private static readonly string[] Verbs = ["migrate", "acquire", "import", "jobs", "batch", "catalogue", "bibliography", "dating", "editorial", "counts", "align", "witnesses", "rights", "probe", "help"];
+    private static readonly string[] Verbs = ["migrate", "acquire", "import", "jobs", "batch", "catalogue", "bibliography", "dating", "editorial", "counts", "align", "witnesses", "rights", "search", "probe", "help"];
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
@@ -94,11 +95,11 @@ internal static partial class CommandLine
         ["jobs", "status" or "cancel", var job, ..] when !Guid.TryParse(job, out _) =>
             "The <job-id> argument of 'jobs status|cancel' is not a GUID.",
         ["jobs", "status", _] or ["jobs", "cancel", _, "--reason", _] => null,
-        ["migrate"] or ["acquire", _] or ["import", _] or ["catalogue", "traditions" or "associations" or "collections" or "schemes" or "locators"]
+        ["migrate"] or ["acquire", _] or ["import", _] or ["catalogue", "traditions" or "associations" or "collections" or "schemes" or "locators" or "reference-names"]
             or ["bibliography", "record"] or ["dating", "record" or "publications"] or ["editorial", "record"]
             or ["import", "validate", _] or ["import", "publish" or "reject", _, _, "--decision", _]
             or ["jobs", "enqueue", _] or ["jobs", "work"] or ["jobs", "work", "--until-stopped"] or ["jobs", "status"]
-            or ["batch", "readiness" or "run"] or ["counts", "record"] => null,
+            or ["batch", "readiness" or "run"] or ["counts", "record"] or ["search", "index"] => null,
         ["align", _, .. var options] => AlignOptions(options, out _, out _),
         ["witnesses", _, "--from", _, "--to", _] or ["witnesses", "record"] or ["witnesses", "show"] or ["witnesses", "show", _] => null,
         ["rights", "record", _] => null,
@@ -230,6 +231,8 @@ internal static partial class CommandLine
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedCollections(), cancellationToken));
             case ["catalogue", "schemes"]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedReferenceSchemes(), cancellationToken));
+            case ["catalogue", "reference-names"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedReferenceNames(), cancellationToken));
             case ["catalogue", "locators"]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordSegmentLocators(), cancellationToken));
             case ["bibliography", "record"]:
@@ -240,6 +243,8 @@ internal static partial class CommandLine
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedDatings(), cancellationToken));
             case ["editorial", "record"]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCuratedEditorialTexts(), cancellationToken));
+            case ["search", "index"]:
+                return Print(await provider.GetRequiredService<IMediator>().Send(new BuildSearchData(), cancellationToken));
             case ["counts", "record"]:
                 return Print(await provider.GetRequiredService<IMediator>().Send(new RecordCharacterCounts(), cancellationToken));
             case ["align", var work, .. var options] when AlignOptions(options, out var scheme, out var revisions) is null:
@@ -295,6 +300,8 @@ internal static partial class CommandLine
         ["catalogue", "collections"] => "catalogue collections",
         ["catalogue", "schemes"] => "catalogue schemes",
         ["catalogue", "locators"] => "catalogue locators",
+        ["catalogue", "reference-names"] => "catalogue reference-names",
+        ["search", "index"] => "search index",
         ["bibliography", "record"] => "bibliography record",
         ["dating", "record"] => "dating record",
         ["dating", "publications"] => "dating publications",
@@ -425,10 +432,15 @@ internal static partial class CommandLine
           catalogue collections                          record the curated collections and their ordered members; every work must exist; repeatable
           catalogue schemes                              record the curated reference schemes and the works' canonical schemes; every work must exist; repeatable
           catalogue locators                             derive and record segment locators of published revisions (after schemes); repeatable
+          catalogue reference-names                      record the curated reference names and abbreviations of works (M10); every work must
+                                                         exist; never changes a recorded name; repeatable
           bibliography record                            record the curated bibliographic references; never overwrites a recorded one; repeatable
           dating record                                  record the curated dating hypotheses of works; every work and cited reference must exist; never overwrites; repeatable
           dating publications                            record the curated date claims of publications (translation, publication, revision dates); every publication, evidence dataset and cited reference must exist; never overwrites; repeatable
           editorial record                               record the curated editorial texts of traditions (drafts, or reviewed with evidence); never rewrites a recorded text; repeatable
+          search index                                   build the lexical search data (M10) of every current published edition, translation or
+                                                         witness transcription whose dataset allows LexicalIndexing and reading, and remove it
+                                                         where it no longer does; never reads the text of any other revision; repeatable
           counts record                                  store the base-layer character count of every complete revision that has none (D-096); never replaces one; repeatable
           align <work> [--scheme <key>] [--revision <id>]...
                                                          the reference-based alignment of the work's readable versions (IMP-10), of their

@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using NpgsqlTypes;
 using ReligionTexts.Infrastructure.Persistence;
 
 #nullable disable
@@ -1366,6 +1367,74 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Library.WorkReferenceName", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Basis")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("basis");
+
+                    b.Property<string>("DecisionReference")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision_reference");
+
+                    b.Property<string>("FoldedValue")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("folded_value");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("language");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("value");
+
+                    b.Property<Guid>("WorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_work_reference_name");
+
+                    b.HasIndex("FoldedValue")
+                        .HasDatabaseName("ix_work_reference_name_folded_value");
+
+                    b.HasIndex("WorkId", "Language", "Value")
+                        .IsUnique()
+                        .HasDatabaseName("ix_work_reference_name_work_id_language_value");
+
+                    b.ToTable("work_reference_name", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_work_reference_name_folded", "char_length(folded_value) >= 1");
+
+                            t.HasCheckConstraint("ck_work_reference_name_kind", "kind IN ('name', 'abbreviation')");
+
+                            t.HasCheckConstraint("ck_work_reference_name_value", "char_length(value) BETWEEN 1 AND 100 AND value = btrim(value)");
+                        });
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Library.WorkTraditionAssociation", b =>
                 {
                     b.Property<Guid>("WorkId")
@@ -1399,6 +1468,113 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.ToTable("work_tradition_association", "public", t =>
                         {
                             t.HasCheckConstraint("ck_work_tradition_association_origin", "origin IN ('editorial')");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Search.RevisionSearchData", b =>
+                {
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.Property<DateTimeOffset>("BuiltAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("built_at");
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("method");
+
+                    b.Property<int>("MethodVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("method_version");
+
+                    b.Property<int>("SegmentCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("segment_count");
+
+                    b.Property<string>("VerdictReason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("verdict_reason");
+
+                    b.HasKey("RevisionId")
+                        .HasName("pk_revision_search_data");
+
+                    b.ToTable("revision_search_data", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_revision_search_data_method", "method ~ '^[a-z][a-z0-9-]{0,31}$'");
+
+                            t.HasCheckConstraint("ck_revision_search_data_method_version", "method_version >= 1");
+
+                            t.HasCheckConstraint("ck_revision_search_data_segment_count", "segment_count >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Search.SegmentSearchData", b =>
+                {
+                    b.Property<long>("SegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("segment_id");
+
+                    b.Property<string>("Folded")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("folded");
+
+                    b.Property<string>("FoldedTokens")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("folded_tokens");
+
+                    b.Property<NpgsqlTsVector>("FullText")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("tsvector")
+                        .HasColumnName("full_text")
+                        .HasComputedColumnSql("CASE text_search_config WHEN 'english' THEN to_tsvector('english'::regconfig, full_text_input) WHEN 'russian' THEN to_tsvector('russian'::regconfig, full_text_input) ELSE to_tsvector('simple'::regconfig, full_text_input) END", true);
+
+                    b.Property<string>("FullTextInput")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("full_text_input");
+
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.Property<string>("TextSearchConfig")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("text_search_config");
+
+                    b.Property<string>("Tokens")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("tokens");
+
+                    b.HasKey("SegmentId")
+                        .HasName("pk_segment_search_data");
+
+                    b.HasIndex("FullText")
+                        .HasDatabaseName("ix_segment_search_data_full_text");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("FullText"), "gin");
+
+                    b.HasIndex("RevisionId")
+                        .HasDatabaseName("ix_segment_search_data_revision_id");
+
+                    b.HasIndex("SegmentId", "RevisionId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_segment_search_data_segment_id_revision_id");
+
+                    b.ToTable("segment_search_data", "public", t =>
+                        {
+                            t.HasCheckConstraint("ck_segment_search_data_full_text_input", "left(full_text_input, 1) = ' '");
+
+                            t.HasCheckConstraint("ck_segment_search_data_text_search_config", "text_search_config IN ('english', 'russian', 'simple')");
+
+                            t.HasCheckConstraint("ck_segment_search_data_token_lines", "left(tokens, 1) = ' ' AND left(folded_tokens, 1) = ' '");
                         });
                 });
 
@@ -3211,6 +3387,16 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_work_canonical_scheme_works_work_id");
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Library.WorkReferenceName", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithMany()
+                        .HasForeignKey("WorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_reference_name_work_work_id");
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Library.WorkTraditionAssociation", b =>
                 {
                     b.HasOne("ReligionTexts.Domain.Library.Tradition", null)
@@ -3226,6 +3412,34 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_work_tradition_association_work_work_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Search.RevisionSearchData", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
+                        .WithOne()
+                        .HasForeignKey("ReligionTexts.Domain.Search.RevisionSearchData", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_revision_search_data_text_version_revision_revision_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Search.SegmentSearchData", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Search.RevisionSearchData", null)
+                        .WithMany()
+                        .HasForeignKey("RevisionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_search_data_revision_search_data_revision_id");
+
+                    b.HasOne("ReligionTexts.Domain.Corpus.Segment", null)
+                        .WithOne()
+                        .HasForeignKey("ReligionTexts.Domain.Search.SegmentSearchData", "SegmentId", "RevisionId")
+                        .HasPrincipalKey("ReligionTexts.Domain.Corpus.Segment", "Id", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_search_data_segment_segment_id_revision_id");
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Sources.BibliographicReference", b =>

@@ -111,6 +111,13 @@ internal sealed class JsonCuratedWitnessRecordsSource(string path) : ICuratedWit
         path, "The curated manuscript record (Curation/Library/witnesses.json, next to the application)");
 }
 
+/// <summary>Reads the curated reference-name record (<c>Curation/Library/reference-names.json</c>, M10).</summary>
+internal sealed class JsonCuratedReferenceNamesSource(string path) : ICuratedReferenceNamesSource
+{
+    public CuratedReferenceNames Load() => CuratedJsonFile.Load<CuratedReferenceNames>(
+        path, "The curated reference-name record (Curation/Library/reference-names.json, next to the application)");
+}
+
 /// <summary>Reads the curated publication date record (<c>Curation/Corpus/publication-dates.json</c>, M07, run 20261115-001).</summary>
 internal sealed class JsonCuratedPublicationDatesSource(string path) : ICuratedPublicationDatesSource
 {

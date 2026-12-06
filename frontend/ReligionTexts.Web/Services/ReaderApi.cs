@@ -5,6 +5,7 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using ReligionTexts.Application.Contracts.Corpus;
 using ReligionTexts.Application.Contracts.Library;
+using ReligionTexts.Application.Contracts.Search;
 using ReligionTexts.Application.Contracts.Sources;
 using ReligionTexts.Application.Contracts.TextualHistory;
 
@@ -86,6 +87,23 @@ public sealed class ReaderApi(HttpClient http)
 
     public Task<ApiResult<CollectionDetailsDto>> GetCollectionAsync(string key, string lang, CancellationToken cancellationToken) =>
         GetAsync($"api/collections/{Uri.EscapeDataString(key)}?lang={Uri.EscapeDataString(lang)}", ApiJson.Default.CollectionDetailsDto, cancellationToken);
+
+    // M10 (SRCH-01): a passage reference, read against the works' reference schemes and the recorded locators; SRCH-08 and
+    // SRCH-10: only in the given scope and content languages.
+    public Task<ApiResult<ReferenceSearchDto>> SearchReferenceAsync(string query, string lang, SearchFilter filter, CancellationToken cancellationToken) =>
+        GetAsync($"api/search/reference?q={Uri.EscapeDataString(query)}&lang={Uri.EscapeDataString(lang)}{filter.Query()}", ApiJson.Default.ReferenceSearchDto, cancellationToken);
+
+    // M10 (SRCH-02–04): exact text, a phrase or all words, only in versions whose dataset allows LexicalIndexing and
+    // reading; SRCH-08 and SRCH-10: only in the given scope and content languages; SRCH-07: ranked for the preferred
+    // content language (never filtered by it). The UI language (lang) only localizes metadata.
+    public Task<ApiResult<TextSearchResultDto>> SearchTextAsync(
+        string query, string mode, bool ignoreCaseAndDiacritics, int page, int size, string lang, SearchFilter filter, string? preferred,
+        CancellationToken cancellationToken) =>
+        GetAsync(
+            $"api/search/text?q={Uri.EscapeDataString(query)}&mode={Uri.EscapeDataString(mode)}&fold={(ignoreCaseAndDiacritics ? "true" : "false")}&page={page}&size={size}&lang={Uri.EscapeDataString(lang)}{filter.Query()}"
+                + (preferred is null ? "" : $"&prefer={Uri.EscapeDataString(preferred)}"),
+            ApiJson.Default.TextSearchResultDto,
+            cancellationToken);
 
     private async Task<ApiResult<T>> GetAsync<T>(string url, JsonTypeInfo<T> type, CancellationToken cancellationToken)
     {
@@ -170,5 +188,7 @@ public sealed record ProblemInfo(string? Title, int? Status, string? TraceId);
 [JsonSerializable(typeof(WitnessPassageDto))]
 [JsonSerializable(typeof(WitnessRecordsDto))]
 [JsonSerializable(typeof(IReadOnlyList<BibliographicReferenceDto>))]
+[JsonSerializable(typeof(ReferenceSearchDto))]
+[JsonSerializable(typeof(TextSearchResultDto))]
 [JsonSerializable(typeof(ProblemInfo))]
 internal sealed partial class ApiJson : JsonSerializerContext;

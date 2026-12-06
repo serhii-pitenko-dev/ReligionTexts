@@ -142,7 +142,7 @@ internal sealed partial class GetWitnessPassageHandler(IAppDbContext db) : IRequ
     }
 
     // Gregory–Aland order: papyri (P) first, then the numbered majuscules, each by number.
-    private static (int, int) SiglumOrder(string siglum) =>
+    internal static (int, int) SiglumOrder(string siglum) =>
         siglum.StartsWith('P') && int.TryParse(siglum.AsSpan(1), NumberStyles.None, CultureInfo.InvariantCulture, out var papyrus) ? (0, papyrus)
         : int.TryParse(siglum, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? (1, number)
         : (2, 0);

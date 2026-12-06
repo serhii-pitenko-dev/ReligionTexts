@@ -287,6 +287,22 @@ The active item uses a Primary indicator bar together with a weight change, not 
 
 **As built after the M09 UI review (owner request of 2026-11-26; Bridge run 20261124-002, task 005; not yet accepted):** from 1280 px there is no left panel. The same destinations (Home, the traditions of the catalogue, Collections, Library), in the same order and with the same current state, sit in the app bar right after the wordmark, as a named `<nav>` landmark: text links at least 44 px high, the current one bold with a 3 px Primary bar under it. Nothing is reserved beside the content. Below 1280 px the temporary drawer opened by the menu button is unchanged; only one of the two is ever displayed. The language, theme and Settings controls keep their place at the end of the app bar.
 
+**As built for the header layout the owner approved on 2026-11-29 (Bridge run 20261129-002, task 001; implemented and verified in isolation, not yet accepted):**
+- **Home:** there is no Home item. The wordmark links home from every route, with the accessible name *ReligionTexts: home page* (localized) and `aria-current="page"` on the home page.
+- **Menu:** in Home's former place, a localized *Menu* button opens a list of Collections, Library and Search, in that order; on phones Settings follows, after a divider, because the app bar has no room for its icon there. It is a disclosure (`aria-expanded`, `aria-controls`), not an ARIA menu: Enter or Space opens it, Tab moves through the links, Escape closes it and returns focus to the button, and focus or a press outside closes it. The button shows the current state when one of its destinations is current.
+- **Traditions:** after Menu, Christianity, then Buddhism, as direct text links with their localized names, each after its monochrome line symbol (a simple cross; an eight-spoked Dharma wheel) at 20 px with the same stroke. The symbols are decorative (`aria-hidden`); the name is the link's name. This order is the owner's for the header; the home page keeps the OQ-23 alphabetical order.
+- **Placement:** from 1280 px in the app bar between the wordmark and the global search field. Below 1280 px the same navigation is a second row fixed under the app bar; it replaced the temporary drawer and its menu button. Focused elements scroll clear of both rows. The row fits at 320 px in en, uk and ru.
+- **Quick search** keeps its place and behaviour (item 2 below), independent of the Menu.
+
+**As built for item 2, the global search field (M10; owner requirement [D-118](DECISIONS.md#d-118); Bridge run 20261129-001, task 001; not yet accepted):**
+- **Wide screens:** from 960 px the field sits in the app bar after the navigation, as a `role="search"` landmark (*Search the library*). It has a visible placeholder (*Reference or words*), a hidden label and help text, and a labelled Search button. It is at least 44 px high, with the focus outline of §15.
+- **Narrow screens:** below 960 px a labelled Search icon button before the language menu opens the field in place of the app bar's other items, with focus in the field. Escape or the close button closes it and returns focus to the button. With the field open there was no horizontal scroll at 390 px, the narrow width checked in en, uk and ru.
+- **What it searches:** the whole library in every content language.
+- **Choosing the mode:** the form of the query chooses the kind of search. Words in quotation marks are a phrase, a reference such as *John 3:16* opens the passage, and anything else is a full-text search. The Search page shows the kind of search and can change it.
+- **Empty query:** submitting with no words only moves focus to the field.
+- **Language:** the field is localized in en, uk and ru.
+- **Shown before search existed:** never (D-038 holds).
+
 **Breadcrumbs** on tradition, work and reader pages: Tradition › (Collection) › Work › Division (RDR-06).
 
 **Responsive behavior:**
@@ -607,7 +623,7 @@ Desktop-first, usable on tablets and phones (D-036). Breakpoints follow MudBlazo
 
 | Screen | ≥1280 (lg+) | 960–1279 (md) | 600–959 (sm) | <600 (xs) |
 |---|---|---|---|---|
-| Shell | Nav drawer + content (+ right panel on home). *As built after the M09 UI review (not yet accepted): navigation in the app bar, no drawer* | Nav rail. *As built: temporary drawer, menu button* | Temporary drawer | Temporary drawer, menu button |
+| Shell | Nav drawer + content (+ right panel on home). *As built after the M09 UI review (not yet accepted): navigation in the app bar, no drawer* | Nav rail. *As built: temporary drawer, menu button. 2026-11-29 (owner-approved header, not yet accepted): a navigation row under the app bar* | Temporary drawer. *2026-11-29: the navigation row* | Temporary drawer, menu button. *2026-11-29: the navigation row; Settings in its Menu* |
 | Home | 3 columns | 2 columns; right panel below | Cards in 2 columns | Single column |
 | Tradition | Full timeline + list | Same, compact | Timeline zoomable; list toggle | List view default |
 | Reader | Two panels side by side (60/40). *As built after the M09 UI review (2026-11-26, not yet accepted): the page is at most 1600 px wide, with no minimum; the reading column keeps its measure (70 characters of the reading font) and Research, at least 340 px, takes the rest, so most extra width goes to Research* | Reading full width; research panel as toggleable right sheet | Same as md | Reading full width; a **bottom bar** *⟨ref⟩ · Research ▸* opens a full-height sheet with tabs (Original · Translations · Similar · AI) |

@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Npgsql;
 using ReligionTexts.Application.Common.Files;
 using ReligionTexts.Application.Common.Locking;
+using ReligionTexts.Application.Search;
 using ReligionTexts.Application.Common.Persistence;
 using ReligionTexts.Application.Corpus.Curation;
 using ReligionTexts.Application.Ingestion;
@@ -52,6 +53,10 @@ namespace ReligionTexts.Infrastructure;
 /// The version-controlled manuscript record (<c>Curation/Library/witnesses.json</c>, M08, Bridge run 20261120-004): holdings
 /// and production date claims of recorded witnesses.
 /// </param>
+/// <param name="CuratedReferenceNamesFile">
+/// The version-controlled reference-name record (<c>Curation/Library/reference-names.json</c>, M10): names and abbreviations
+/// that reference search accepts for works, each with its basis.
+/// </param>
 /// <param name="CuratedFirstBatchFile">The version-controlled first corpus batch manifest (<c>Curation/Corpus/first-batch.json</c>, M08).</param>
 /// <param name="CuratedPublicationDatesFile">
 /// The version-controlled publication date record (<c>Curation/Corpus/publication-dates.json</c>, M07, Bridge run 20261115-001).
@@ -68,7 +73,8 @@ public sealed record InfrastructureOptions(
     string CuratedEditorialTextsFile,
     string CuratedPublicationDatesFile,
     string CuratedFirstBatchFile,
-    string CuratedWitnessRecordsFile);
+    string CuratedWitnessRecordsFile,
+    string CuratedReferenceNamesFile);
 
 public static class DependencyInjection
 {
@@ -99,6 +105,7 @@ public static class DependencyInjection
         services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
 
         services.AddSingleton<IExclusiveLock, PostgresAdvisoryLock>();
+        services.AddScoped<IFullTextSearch, PostgresFullTextSearch>();
         services.AddSingleton<IFileStore>(_ => new LocalFileStore(options.SourceFilesRoot ?? throw new InvalidOperationException(
             "No original-file store is configured. Only acquire and import use it, and they require SourceFiles:Root.")));
         services.AddSingleton<ICuratedSourceCatalog>(_ => new JsonCuratedSourceCatalog(options.CuratedSourcesDirectory));
@@ -110,6 +117,7 @@ public static class DependencyInjection
         services.AddSingleton<ICuratedEditorialTextsSource>(_ => new JsonCuratedEditorialTextsSource(options.CuratedEditorialTextsFile));
         services.AddSingleton<ICuratedPublicationDatesSource>(_ => new JsonCuratedPublicationDatesSource(options.CuratedPublicationDatesFile));
         services.AddSingleton<ICuratedWitnessRecordsSource>(_ => new JsonCuratedWitnessRecordsSource(options.CuratedWitnessRecordsFile));
+        services.AddSingleton<ICuratedReferenceNamesSource>(_ => new JsonCuratedReferenceNamesSource(options.CuratedReferenceNamesFile));
         services.AddSingleton<ICuratedBatchManifest>(_ => new JsonCuratedBatchManifest(options.CuratedFirstBatchFile));
         services.AddSingleton<IUsfxSourceAdapter, EbibleUsfxAdapter>();
         services.AddSingleton<IUsfxSourceAdapter, VriCstAdapter>();

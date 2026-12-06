@@ -7,6 +7,7 @@
   <data name="App.Name" xml:space="preserve"><value>ReligionTexts</value></data>
   <data name="Shell.SkipToContent" xml:space="preserve"><value>Skip to main content</value></data>
   <data name="Shell.Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Shell.Search" xml:space="preserve"><value>Search</value></data>
   <data name="Shell.Language.Label" xml:space="preserve"><value>Interface language</value></data>
   <data name="Shell.Language.CompactLabel" xml:space="preserve"><value>{0}, interface language: {1}</value></data>
   <data name="Shell.Language.en" xml:space="preserve"><value>English</value></data>
@@ -20,7 +21,8 @@
   <data name="Shell.Error.Dismiss" xml:space="preserve"><value>Dismiss</value></data>
   <data name="Shell.Home" xml:space="preserve"><value>Home</value></data>
   <data name="Shell.Navigation" xml:space="preserve"><value>Main navigation</value></data>
-  <data name="Shell.NavigationMenu" xml:space="preserve"><value>Navigation menu</value></data>
+  <data name="Shell.Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Shell.HomeLink" xml:space="preserve"><value>{0}: home page</value></data>
   <data name="Shell.Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
   <data name="Shell.Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="Shell.Language.NotSaved" xml:space="preserve"><value>This browser did not let the site save the interface language, so it was not changed.</value></data>
@@ -28,4 +30,11 @@
   <data name="Shell.Traditions.None" xml:space="preserve"><value>None in this copy</value></data>
   <data name="Shell.Traditions.Unavailable" xml:space="preserve"><value>Could not load the traditions.</value></data>
   <data name="Shell.Collections" xml:space="preserve"><value>Collections</value></data>
+  <data name="Shell.Search.Landmark" xml:space="preserve"><value>Search the library</value></data>
+  <data name="Shell.Search.Label" xml:space="preserve"><value>Search the library</value></data>
+  <data name="Shell.Search.Placeholder" xml:space="preserve"><value>Reference or words</value></data>
+  <data name="Shell.Search.Help" xml:space="preserve"><value>Searches the whole library in every language. A reference such as John 3:16 opens the passage, words in quotation marks are searched as a phrase, and other words in the full text. The search page shows the kind of search and can change it.</value></data>
+  <data name="Shell.Search.Submit" xml:space="preserve"><value>Search</value></data>
+  <data name="Shell.Search.Open" xml:space="preserve"><value>Open search</value></data>
+  <data name="Shell.Search.Close" xml:space="preserve"><value>Close search</value></data>
 </root>

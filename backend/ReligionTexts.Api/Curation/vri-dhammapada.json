@@ -69,6 +69,12 @@
       "basis": "OwnerDecision",
       "decisionReference": "D-107 (owner authorization OA-M08-B, Bridge run 20261116-002, task 002, 2026-11-17): private reading of the VRI Pali Dhammapada file romn/s0502m.mul.xml only. Not public display, redistribution, indexing, AI or commercial use; not other texts of the distributor. Time is when the task was claimed.",
       "decidedAt": "2026-11-17T10:39:15Z"
+    },
+    {
+      "use": "LexicalIndexing",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-117 (owner authorization OA-M10, Bridge run 20261129-001, task 001, 2026-11-29): lexical indexing of the VRI Pali Dhammapada file romn/s0502m.mul.xml, with the attribution to the Vipassana Research Institute shown with search results; the owner confirms the use is non-commercial, as VRI's terms require. For the local search index of this private, local, non-commercial copy only. Not public display, redistribution or sharing of the text or of the index, embeddings, LLM inference, model training or commercial use; not other datasets. Time is when the task was claimed.",
+      "decidedAt": "2026-11-29T10:09:29Z"
     }
   ],
   "imports": [

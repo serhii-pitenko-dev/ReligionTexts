@@ -6,6 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Shell.SkipToContent" xml:space="preserve"><value>Перейти до основного вмісту</value></data>
   <data name="Shell.Library" xml:space="preserve"><value>Бібліотека</value></data>
+  <data name="Shell.Search" xml:space="preserve"><value>Пошук</value></data>
   <data name="Shell.Language.Label" xml:space="preserve"><value>Мова інтерфейсу</value></data>
   <data name="Shell.Language.CompactLabel" xml:space="preserve"><value>{0}, мова інтерфейсу: {1}</value></data>
   <data name="Shell.Theme.ToDark" xml:space="preserve"><value>Увімкнути темну тему</value></data>
@@ -16,7 +17,8 @@
   <data name="Shell.Error.Dismiss" xml:space="preserve"><value>Закрити</value></data>
   <data name="Shell.Home" xml:space="preserve"><value>Головна</value></data>
   <data name="Shell.Navigation" xml:space="preserve"><value>Основна навігація</value></data>
-  <data name="Shell.NavigationMenu" xml:space="preserve"><value>Меню навігації</value></data>
+  <data name="Shell.Menu" xml:space="preserve"><value>Меню</value></data>
+  <data name="Shell.HomeLink" xml:space="preserve"><value>{0}: головна сторінка</value></data>
   <data name="Shell.Breadcrumb" xml:space="preserve"><value>Навігаційний ланцюжок</value></data>
   <data name="Shell.Settings" xml:space="preserve"><value>Налаштування</value></data>
   <data name="Shell.Language.NotSaved" xml:space="preserve"><value>Цей браузер не дозволив сайту зберегти мову інтерфейсу, тому її не змінено.</value></data>
@@ -24,4 +26,11 @@
   <data name="Shell.Traditions.None" xml:space="preserve"><value>У цій копії немає</value></data>
   <data name="Shell.Traditions.Unavailable" xml:space="preserve"><value>Не вдалося завантажити традиції.</value></data>
   <data name="Shell.Collections" xml:space="preserve"><value>Збірки</value></data>
+  <data name="Shell.Search.Landmark" xml:space="preserve"><value>Пошук у бібліотеці</value></data>
+  <data name="Shell.Search.Label" xml:space="preserve"><value>Пошук у бібліотеці</value></data>
+  <data name="Shell.Search.Placeholder" xml:space="preserve"><value>Посилання або слова</value></data>
+  <data name="Shell.Search.Help" xml:space="preserve"><value>Шукає в усій бібліотеці всіма мовами. Посилання на кшталт John 3:16 відкриває уривок, слова в лапках шукаються як фраза, інші слова — у повному тексті. Сторінка пошуку показує вид пошуку й дає змогу його змінити.</value></data>
+  <data name="Shell.Search.Submit" xml:space="preserve"><value>Шукати</value></data>
+  <data name="Shell.Search.Open" xml:space="preserve"><value>Відкрити пошук</value></data>
+  <data name="Shell.Search.Close" xml:space="preserve"><value>Закрити пошук</value></data>
 </root>

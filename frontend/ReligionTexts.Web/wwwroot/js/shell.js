@@ -3,10 +3,10 @@
 (function () {
     "use strict";
 
-    // Wider than this, the navigation is in the header; narrower, it is a temporary drawer (§14).
+    // From this width the main navigation is in the app bar; narrower, it is the row under the app bar (§14).
     var docked = window.matchMedia("(min-width: 1280px)");
     var pendingHeading = null;
-    var drawerWatch = null;
+    var menuWatches = new Map();
 
     function displayed(element) {
         return element.isConnected && element.getClientRects().length > 0;
@@ -68,52 +68,55 @@
         observer.observe(document.body, { childList: true, subtree: true });
     }
 
-    // While the temporary drawer is open: focus that leaves it for another element (Tab past either end) closes it, and
-    // so does widening the window to the layout with the navigation in the header. The trigger is excluded, because its
-    // own click toggles the drawer. Focus that goes nowhere (a click on the backdrop, the window losing focus) is left
-    // to the click handlers.
-    function watchDrawer(nav, trigger, dotNet) {
-        unwatchDrawer();
+    // While the main navigation's Menu is open: focus that leaves it for another element (Tab past its last link, or
+    // Shift+Tab before its button) closes it, and so does a press anywhere outside it or a change between the app-bar
+    // navigation and the row under the app bar. The press is only observed: it is not cancelled, so it still acts where it
+    // lands. A press on the Menu button is inside, so the button's own click toggles the list. Focus that goes nowhere
+    // (the window losing focus) leaves the list open.
+    function watchMenu(box, dotNet) {
+        unwatchMenu(box);
+
+        function close() {
+            unwatchMenu(box);
+            dotNet.invokeMethodAsync("CloseMenu");
+        }
 
         function onFocusOut(e) {
             var next = e.relatedTarget;
-            if (next && !nav.contains(next) && !(trigger && trigger.contains(next))) {
-                dotNet.invokeMethodAsync("CloseDrawer");
+            if (next && !box.contains(next)) {
+                close();
             }
         }
 
-        function onDocked(e) {
-            if (e.matches) {
-                dotNet.invokeMethodAsync("CloseDrawer");
+        function onPointerDown(e) {
+            if (!box.contains(e.target)) {
+                close();
             }
         }
 
-        nav.addEventListener("focusout", onFocusOut);
-        docked.addEventListener("change", onDocked);
-        drawerWatch = function () {
-            nav.removeEventListener("focusout", onFocusOut);
-            docked.removeEventListener("change", onDocked);
-        };
+        box.addEventListener("focusout", onFocusOut);
+        document.addEventListener("pointerdown", onPointerDown, true);
+        docked.addEventListener("change", close);
+        menuWatches.set(box, function () {
+            box.removeEventListener("focusout", onFocusOut);
+            document.removeEventListener("pointerdown", onPointerDown, true);
+            docked.removeEventListener("change", close);
+        });
     }
 
-    function unwatchDrawer() {
-        if (drawerWatch) {
-            drawerWatch();
-            drawerWatch = null;
+    function unwatchMenu(box) {
+        var stop = menuWatches.get(box);
+        if (stop) {
+            menuWatches.delete(box);
+            stop();
         }
     }
 
     window.rtShell = {
         focusHeading: focusHeading,
         cancelHeadingFocus: cancelHeadingFocus,
-        watchDrawer: watchDrawer,
-        unwatchDrawer: unwatchDrawer,
-        focusFirstLink: function (nav) {
-            var link = nav.querySelector("a[href]");
-            if (link) {
-                link.focus();
-            }
-        },
+        watchMenu: watchMenu,
+        unwatchMenu: unwatchMenu,
         // Moves focus to an element and brings it into view at the given block position ("start" or "center"), not
         // just to the edge of the window as focus() alone does. Used by the notes of the demonstration page.
         focusAt: function (element, block) {

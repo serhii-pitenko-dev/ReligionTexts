@@ -33,4 +33,9 @@
   <data name="Tradition.Timeline.Unavailable" xml:space="preserve"><value>Хронологию показать невозможно: в этой локальной копии нет данных о датировке произведений этой коллекции.</value></data>
   <data name="Tradition.Timeline.NotAClaim" xml:space="preserve"><value>Это касается только этой копии. Это не означает, что произведения этой традиции невозможно датировать или что исторических свидетельств о них недостаточно.</value></data>
   <data name="Tradition.Timeline.Undated" xml:space="preserve"><value>Тексты, перечисленные ниже, не имеют данных о датировке в этой копии, поэтому ни один из них не размещён на хронологии.</value></data>
+  <data name="Tradition.Search.Title" xml:space="preserve"><value>Поиск в этой традиции</value></data>
+  <data name="Tradition.Search.Mode" xml:space="preserve"><value>Что искать</value></data>
+  <data name="Tradition.Search.Query" xml:space="preserve"><value>Ссылка, текст или слова</value></data>
+  <data name="Tradition.Search.Help" xml:space="preserve"><value>Ищем только в произведениях этой традиции; на странице результатов область поиска можно изменить.</value></data>
+  <data name="Tradition.Search.Submit" xml:space="preserve"><value>Искать</value></data>
 </root>

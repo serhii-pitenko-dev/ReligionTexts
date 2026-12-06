@@ -69,6 +69,12 @@
       "basis": "OwnerDecision",
       "decisionReference": "D-108 (owner authorization OA-M08-C, Bridge run 20261120-001, task 001, 2026-11-20): private reading of the CNTR Class 1 file class 1/P66.txt for this pilot; not public display, redistribution, indexing, AI or commercial use; not other CNTR files or other datasets. The owner-approved task prompt states: «Считать поручение разрешением LocalStorage/PrivateReading именно четырёх файлов-транскрипций для этого пилота с соблюдением проверенных CC BY-SA условий». Time is when the task was claimed.",
       "decidedAt": "2026-11-20T11:20:44Z"
+    },
+    {
+      "use": "LexicalIndexing",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-117 (owner authorization OA-M10, Bridge run 20261129-001, task 001, 2026-11-29): lexical indexing of the CNTR transcription class 1/P66.txt (John), with the attribution to Alan Bunning and CNTR and the CC BY-SA 4.0 licence shown with search results; the index is not shared, so no adaptation is distributed. For the local search index of this private, local, non-commercial copy only. Not public display, redistribution or sharing of the text or of the index, embeddings, LLM inference, model training or commercial use; not other datasets. Time is when the task was claimed.",
+      "decidedAt": "2026-11-29T10:09:29Z"
     }
   ],
   "imports": [

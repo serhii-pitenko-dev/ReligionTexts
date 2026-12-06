@@ -45,4 +45,6 @@
   <data name="TextVersions.Other" xml:space="preserve"><value>{0} text versions</value></data>
   <data name="TextSize.Value" xml:space="preserve"><value>{0} px</value></data>
   <data name="TextSize.NotSaved" xml:space="preserve"><value>This browser is not saving settings, so this text size applies only until the page is reloaded or closed.</value></data>
+  <data name="Kind.Transcription" xml:space="preserve"><value>Transcription</value></data>
+  <data name="Language.grc" xml:space="preserve"><value>Ancient Greek</value></data>
 </root>

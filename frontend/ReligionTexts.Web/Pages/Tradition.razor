@@ -6,11 +6,14 @@
 @inject IStringLocalizer<SharedText> S
 @inject IStringLocalizer<StateText> States
 @inject Preferences Prefs
+@inject IStringLocalizer<SearchText> SearchT
+@inject NavigationManager Navigation
+@inject SearchSubmission Submission
 
 @* A tradition page: name, the editorial introduction, the timeline area and the works of this collection. The tradition,
    its name and its works come from the catalogue API (GET /api/traditions/{key}, M07-A), which lists only works with a
-   readable text version and only their readable versions. Tradition search (UI_UX_GUIDELINES §9) does not exist yet; no
-   placeholder for it is shown. *@
+   readable text version and only their readable versions. M10 (SRCH-10, UI_UX_GUIDELINES §9): the search box searches
+   this tradition; the search page opens with it as the search area, which can be changed there. *@
 @if (_result is null)
 {
     <PageTitle>ReligionTexts</PageTitle>
@@ -62,6 +65,27 @@ else
            shown as a draft. *@
         <TraditionIntroduction TraditionKey="@tradition.Key" Description="_description" OnRetry="RetryDescriptionAsync" Detailed="true" />
     </header>
+
+    @* M10 (SRCH-10): a reference, exact text, a phrase or all words, in this tradition's works. A reference that resolves to
+       one passage opens the reader at once, as on the search page; Back then returns to the result on the search page. *@
+    <section aria-labelledby="tradition-search" class="mb-8">
+        <MudText Typo="Typo.h2" id="tradition-search" Class="rt-heading mb-2">@T["Tradition.Search.Title"]</MudText>
+        <form class="rt-tradition-search" role="search" aria-labelledby="tradition-search" @onsubmit="() => Search(tradition.Key)" @onsubmit:preventDefault="true">
+            <div class="rt-search-row">
+                <MudSelect T="string" @bind-Value="_searchMode" Label="@T["Tradition.Search.Mode"]" Variant="Variant.Outlined" Class="rt-tradition-search-mode">
+                    @foreach (var mode in SearchModes)
+                    {
+                        <MudSelectItem T="string" Value="mode">@SearchT[$"Search.Mode.{mode}"]</MudSelectItem>
+                    }
+                </MudSelect>
+                <MudTextField T="string" @bind-Value="_searchQuery" Immediate="true" Variant="Variant.Outlined" Class="rt-search-input"
+                              Label="@T["Tradition.Search.Query"]" HelperText="@T["Tradition.Search.Help"]" MaxLength="200"
+                              spellcheck="false" autocomplete="off" />
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="rt-search-submit"
+                           StartIcon="@Icons.Material.Outlined.Search">@T["Tradition.Search.Submit"]</MudButton>
+            </div>
+        </form>
+    </section>
 
     @* UI_UX_GUIDELINES §9, §10 (UX-07, TL-01). Neither the catalogue nor any other API holds dating data for any work,
        so there is no axis, event, date, range or control: only the no-data state, worded for this copy. Undated works
@@ -133,7 +157,10 @@ else
 }
 
 @code {
+    private static readonly string[] SearchModes = ["reference", "exact", "phrase", "fulltext"];
     private CancellationTokenSource _cancellation = new();
+    private string _searchMode = "reference";
+    private string _searchQuery = "";
     private CancellationTokenSource? _descriptionRetry;
     private string? _shownKey;
     private ApiResult<TraditionDetailsDto>? _result;
@@ -142,6 +169,14 @@ else
     [Parameter] public string Key { get; set; } = "";
 
     private string PreferredLabel => LanguageBadge.LanguageLabel(S, Prefs.PreferredContentLanguage);
+
+    // The search page carries out the search in this tradition (SRCH-10), as if it had been submitted there.
+    private void Search(string traditionKey)
+    {
+        var query = _searchQuery.Trim().Length == 0 ? "" : _searchQuery;
+        Submission.Submit();
+        Navigation.NavigateTo($"search?mode={_searchMode}&q={Uri.EscapeDataString(query)}{new SearchFilter("tradition", traditionKey, "").Query()}");
+    }
 
     // The same component instance serves every /traditions/{key} route, so a change of key cancels the previous request
     // and clears its result: data of one tradition never appears under another or under an unknown key.
