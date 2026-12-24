@@ -1,194 +1,71 @@
-# Open Questions — ReligionTexts
+# Open questions
 
-**Status:** v1.10 (M03, owner decision "Simplify the Monolith"; M04A blueprint baseline reconciled; database and deployment decisions D-098–D-101; OQ-48 noted for blueprint step 3) · **Last updated:** 2026-12-24, OQ-58–OQ-62 added and a dated note on OQ-55 (D-127, M12.1; OQ-55 partly resolved for the M11 results). Before that: 2026-12-08, dated notes on OQ-55 and OQ-56 (D-122, D-123; no question resolved). Before that: 2026-11-07, navigation only (documentation reorganization: register pointers of 2026-11-06 and dated notes of 2026-11-07; no question added, resolved or answered). The v1.10 summary is of 2026-10-25; two later entry notes are dated 2026-10-26 (OQ-54) and 2026-10-30 (OQ-22)
-Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
+What is not decided. A recommended default is a proposal, not a decision. A delegated default is in force only within its scope until the owner confirms it ([DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions)). Only the owner closes a question: the answer goes into an [ADR](adr/README.md), the spec of the feature or, for rights, into [DECISIONS](DECISIONS.md), and the question moves to §3.
 
-## 1. How to use this document
+The order of features and the decisions that block them are in the [queue](../specs/queue.md#open-owner-decisions).
 
-- Each question lists a **description**, **why it matters**, **alternatives**, a **recommended default** and **when** a decision is needed.
-- Recommended defaults are **not decisions**. When the owner decides, record the outcome in [DECISIONS.md](DECISIONS.md) and mark the question *Resolved → D-xxx*.
-- *Dated note (2026-11-07):* a **recommended default** in a question is a proposal. A **delegated default** is a working choice that the owner delegated for a stated scope, such as the M05 defaults for OQ-21–OQ-24; it is in force within that scope until the owner confirms or changes it, and it is listed in [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions). Neither is an owner decision, and neither resolves a question. The bullets below, from Prompt 01A to the decisions of 2026-10-25, are this register's change history, each as of its date.
-- **Prompt 01A resolved** OQ-15 (→ D-051), OQ-31 in principle (→ D-049), OQ-32 (→ D-050), OQ-33 (→ D-048), and the deployment part of OQ-14 (→ D-054).
-- **Prompt 02A changed the scope** (D-058–D-067). It added OQ-35–OQ-37, revised OQ-08, OQ-13, OQ-20, OQ-21 and OQ-23, and added tensions T-21–T-26.
-- **The final clarifications before M02** (D-068–D-075) resolved:
-  - OQ-14 (licensing research policy → D-074);
-  - OQ-35 in principle (→ D-071; modeling in M03);
-  - OQ-36 in principle (→ D-072; data in M02, rules in M03);
-  - OQ-37 (→ D-073).
+<a id="1-how-to-use-this-document"></a><a id="2-summary"></a>
 
-  They also added OQ-38 (Phase 1 completion criteria) and OQ-39 (terminology review).
-- **The owner decision of 2026-10-23** (D-076) excludes SuttaCentral and Bilara datasets. OQ-13 now carries this source constraint.
-- **The end of M02 (Prompt 02E, 2026-10-23):**
-  - OQ-13 has a recommendation awaiting approval.
-  - OQ-20 and OQ-36 have their data findings recorded.
-  - OQ-38 has its availability input.
-  - The licensing and acquisition decisions are OQ-40–OQ-44.
-- **M03, Prompt 03A (2026-10-23):**
-  - OQ-04 is resolved by the owner's architecture requirements (D-081, D-079).
-  - Model recommendations are ready for OQ-06–OQ-12, OQ-16, OQ-17, OQ-25, OQ-30, OQ-35 and OQ-36 (R-20–R-30, [docs/architecture/](architecture/DOMAIN_MODEL.md)). They are **not decided** until the owner signs off M03.
-  - OQ-45–OQ-51 were added.
-- **Owner decision "Simplify the Monolith" (2026-10-23, D-085–D-097):**
-  - Resolved: OQ-13 (→ D-097, target MVP scope only), OQ-45 (→ D-094), OQ-46 (→ D-095), OQ-47 (→ D-096), OQ-51 (→ D-085); OQ-06 in principle (→ D-089).
-  - Partly resolved: OQ-50 (→ D-092: migrations from the application image, never at API startup).
-  - Added: OQ-52 (integration-test project) and OQ-53 (EF Core in Application).
-- **Documentation reconciliation (2026-10-25):** the owner approved the [M04A blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B), and blueprint steps 1–2 are implemented on it. OQ-01, OQ-02, OQ-03 and OQ-48 were to become final with that acceptance, so their blueprint choices are now the implementation baseline. **No decision entry records them yet.** Recording them in DECISIONS.md is the owner's step; until then they are not marked *Resolved → D-xxx*.
-- **Owner decision on the database and deployment (2026-10-25, D-098–D-101):**
-  - Annotated: OQ-05, OQ-06, OQ-14, OQ-29 and OQ-31. OQ-28 is partly answered: AI processing runs on the owner's local computer (D-100). OQ-31 needs its localization mechanism reconciled with a public server that has no AI runtime (D-101).
-  - Added: OQ-54 (PostgreSQL image and deployment files, step 6), OQ-55 (storage of local AI processing), OQ-56 (publication of prepared results), OQ-57 (query-time AI in a public deployment).
-  - No question is marked resolved by these decisions.
-- What blocks the next work, and the near-term shortlist, are in §2.1–§2.3.
+## 1. Summary
 
-## 2. Summary
-
-| ID | Topic | Decide by |
+| Id | Question | Needed by |
 |---|---|---|
-| OQ-01 | Exact .NET version (M04A blueprint baseline: .NET 10) | **Resolved → ADR 0001** |
-| OQ-02 | Blazor hosting model (M04A blueprint baseline: WebAssembly served by the Api) | **Resolved → ADR 0003** |
-| OQ-03 | API contract sharing (M04A blueprint baseline: linked contract source files, no extra project) | **Resolved → ADR 0003** |
-| OQ-04 | Data access approach (**resolved → D-081, D-079**) | Done |
-| OQ-05 | Background job mechanism (recommendation: R-37) | M04 |
-| OQ-06 | Database schema organization (**resolved in principle → D-089**; recommendation R-33) | M04 (confirm) |
-| OQ-07 | Work granularity and collections (**M03 recommendation: R-23**) | M03 sign-off |
-| OQ-08 | Canon and community modeling scope (**M03 recommendation: R-23**) | M03 sign-off |
-| OQ-09 | Reference schemes, stable IDs, versification (**M03 recommendation: R-27**) | M03 sign-off |
-| OQ-10 | Historical date representation (**M03 recommendation: R-07, R-30**) | M03 sign-off |
-| OQ-11 | Character count definition (R-08; per projection, see OQ-47) | M03 sign-off |
-| OQ-12 | Text alignment strategy (**M03 model recommendation: R-27**) | M03 sign-off (model), M08 |
-| OQ-13 | Initial corpus selection (**resolved → D-097**: target MVP scope, not a blanket import authorization) | Done; per-dataset authorization at import (M08) |
-| OQ-14 | Licensing policy and deployment mode (**resolved → D-054, D-074**) | Done. Exposure rules are applied before any public deployment. |
-| OQ-15 | Editorial content: authorship and sourcing (**resolved → D-051**) | Done |
-| OQ-16 | Localized bibliographic metadata (model in DOMAIN_MODEL §5.1) | M03 sign-off (model), M07 |
-| OQ-17 | Translation fallback details (model in DOMAIN_MODEL §5.4) | M03 sign-off (model), M09 |
-| OQ-18 | Options for the preferred content language | M05/M09 |
-| OQ-19 | Persistence and sync of preferences | M04 (P1), M14 (P2) |
-| OQ-20 | Ancient language processing (**data inventory done in M02**) | M10 |
-| OQ-21 | Original-language script handling in the UI | M05 |
-| OQ-22 | Fonts and font licensing | M05 |
-| OQ-23 | Tradition symbols and presentation order | M05 |
-| OQ-24 | UI prototype scope and demonstration data | Before M05 |
-| OQ-25 | Reader pagination unit and URL scheme (model in TEXT_STORAGE_STRATEGY §4, §7) | M03 sign-off (model), M04 |
-| OQ-26 | Search implementation details | M10 |
-| OQ-27 | Multilingual search behavior | M10/M11 |
-| OQ-28 | Hardware profile and AI model selection (AI host: the owner's local computer, D-100) | M04 (hardware), M11/M12 (models) |
-| OQ-29 | Local inference runtime (local AI processing only, never the public deployment: D-099, D-100) | M04 (topology), M11 |
-| OQ-30 | Relationship taxonomy and review workflow (model in DOMAIN_MODEL §5.6) | M03 sign-off (model), M12 |
-| OQ-31 | AI output and response language (**resolved in principle → D-049**; mechanism still open and must be reconciled with a public server without an AI runtime, D-101) | M12 (mechanism), M17 (assistant) |
-| OQ-32 | Verification without unit tests (**resolved → D-050**, unit tests allowed since D-141) | Done |
-| OQ-33 | Version control and repository hygiene (**resolved → D-048**) | Done |
-| OQ-34 | Project code license and public availability | Before any public release |
-| OQ-35 | Parallel discourses and textual traditions (**resolved in principle → D-071**; **M03 modelling recommendation: R-24**) | M03 sign-off |
-| OQ-36 | Attestation data sources and status rules (**resolved in principle → D-072**; sources identified in M02; **M03 rules recommendation: R-25**) | M03 sign-off |
-| OQ-37 | Timing of word-level translation analysis (**resolved → D-073**) | Done |
-| OQ-38 | Phase 1 completion criteria (M02 availability report ready) | Owner, after M02 |
-| OQ-39 | Review of provisional uk/ru textual-criticism terminology | Before M09 sign-off |
-| OQ-40 | PTS edition on GRETIL: conflicting terms | Before importing PTS text (M08) |
-| OQ-41 | SLTP / BJT text: rights basis | Before importing BJT text |
-| OQ-42 | AI processing of non-commercial sources (VRI, CBETA, …) | Before Buddhist AI processing (M11) |
-| OQ-43 | INTF contact for NTVMR retrieval | Before M08 imports |
-| OQ-44 | Commercial outlook | Before any business-model change or public deployment |
-| OQ-45 | Which use governs private local reading (**resolved → D-094**) | Done |
-| OQ-46 | Display of rule-derived *absent where text survives* before review (**resolved → D-095**) | Done |
-| OQ-47 | Character count for transcriptions with several reading layers (**resolved → D-096**) | Done |
-| OQ-48 | Database key types (M04A blueprint baseline: the recommended default) | **Resolved → ADR 0004** |
-| OQ-49 | Host storage locations for source files and backups | M06 |
-| OQ-50 | Migration execution in local development; database roles (**partly resolved → D-092**) | M04 / M06 |
-| OQ-51 | Backend solution granularity (**resolved → D-085**: five production projects) | Done |
-| OQ-52 | Where justified integration tests live (**answered by the owner, M04A**: one optional test project, outside the five) | **Resolved → ADR 0001** |
-| OQ-53 | May Application reference the provider-independent EF Core package? (**answered by the owner, M04A**: yes, through `IAppDbContext`) | **Resolved → ADR 0002** |
-| OQ-54 | PostgreSQL image and deployment files of the application database under `backend/` (D-098, D-099). *2026-10-26 note:* the deployment files exist under `backend/`. As the OD-RT task prompt specified, blueprint step 6 uses the official `postgres:18` image pinned by digest (PostgreSQL 18.6; `pg_trgm` 1.6 and `btree_gist` 1.8 available, `vector` absent). No decision entry records the image yet, so the owner's confirmation keeps this question open ([DOCKER_DEPLOYMENT §12](architecture/DOCKER_DEPLOYMENT.md)) | **Resolved → ADR 0007** |
-| OQ-55 | Storage and hosting of future local AI processing (D-100) | M11 |
-| OQ-56 | Publication of prepared analysis results to the public database (D-099, D-100) | M11 (similar passages), M12 (analysis) |
-| OQ-57 | Query-time AI features in a public deployment (semantic search, AI Research Assistant) | When M16 and M17 are planned |
-| OQ-58 | Which use authorizes the M11 NLI results (D-121, D-131) | Before the M12.1 transfer |
-| OQ-59 | Recording D-121 on the main database | Before the main-site stage of the M12.1 runbook |
-| OQ-60 | pgvector in the unified database for future local computation (D-127, D-135) | With the executor design |
-| OQ-61 | A read-only role for the analysis reader | Optional, M12.1 cutover |
-| OQ-62 | Retiring the separate M11 store | After the stand's switch is accepted |
+| [OQ-05](#oq-05--background-job-mechanism) | Background job mechanism | feature 0004 |
+| [OQ-07](#oq-07--work-granularity-and-collections) | Work granularity and collections | the owner's sign-off of the M03 recommendations |
+| [OQ-08](#oq-08--canon-and-community-modeling-scope) | Canon and community modeling scope | the owner's sign-off of the M03 recommendations |
+| [OQ-09](#oq-09--reference-schemes-stable-identifiers-versification) | Reference schemes, stable identifiers, versification | the owner's sign-off of the M03 recommendations |
+| [OQ-10](#oq-10--historical-date-representation) | Historical date representation | the owner's sign-off of the M03 recommendations |
+| [OQ-11](#oq-11--character-count-definition) | Character count definition | the owner's sign-off of the M03 recommendations |
+| [OQ-12](#oq-12--text-alignment-strategy) | Text alignment strategy | the owner's sign-off of the M03 recommendations |
+| [OQ-16](#oq-16--localized-bibliographic-metadata) | Localized bibliographic metadata | the owner's sign-off of the M03 recommendations |
+| [OQ-17](#oq-17--translation-fallback-details) | Translation fallback details | the owner's sign-off of the M03 recommendations |
+| [OQ-19](#oq-19--persistence-and-sync-of-preferences) | Persistence and sync of preferences | the owner's confirmation; account sync with M16 |
+| [OQ-21](#oq-21--original-language-script-handling-in-the-ui) | Original-language script handling in the UI | the owner's confirmation of the M05 defaults |
+| [OQ-22](#oq-22--fonts-and-font-licensing) | Fonts and font licensing | the owner's confirmation of the M05 defaults |
+| [OQ-23](#oq-23--tradition-symbols-and-presentation-order) | Tradition symbols and presentation order | the owner's confirmation of the M05 defaults |
+| [OQ-25](#oq-25--reader-pagination-unit-and-url-scheme) | Reader pagination unit and URL scheme | the owner's sign-off of the M03 recommendations |
+| [OQ-28](#oq-28--hardware-profile-and-ai-model-selection) | Hardware profile and AI model selection | features 0003 and 0006 (model choice) |
+| [OQ-29](#oq-29--local-inference-runtime) | Local inference runtime | features 0003 and 0004 |
+| [OQ-30](#oq-30--relationship-taxonomy-and-review-workflow) | Relationship taxonomy and review workflow | feature 0006 |
+| [OQ-31](#oq-31--ai-output-and-response-language) | AI output and response language | feature 0007 |
+| [OQ-34](#oq-34--project-code-license-and-public-availability) | Project code license and public availability | any public release |
+| [OQ-35](#oq-35--parallel-discourses-and-textual-traditions) | Parallel discourses and textual traditions | the owner's sign-off of the M03 recommendations |
+| [OQ-36](#oq-36--attestation-data-sources-and-status-rules) | Attestation data sources and status rules | the owner's sign-off of the M03 recommendations |
+| [OQ-38](#oq-38--phase-1-completion-criteria) | Phase 1 completion criteria | Phase 1 completion, after the MVP |
+| [OQ-40](#oq-40--pali-text-society-edition-on-gretil) | Pali Text Society edition on GRETIL | import of the affected dataset (PTS) |
+| [OQ-41](#oq-41--sri-lanka-tripitaka-project-bjt-text) | Sri Lanka Tripitaka Project (BJT) text | import of the affected dataset (BJT) |
+| [OQ-42](#oq-42--ai-processing-of-non-commercial-sources-vri-cbeta-bingenheimer-ṭhānissaro-barkovskyi) | AI processing of non-commercial sources (VRI, CBETA, Bingenheimer, Ṭhānissaro, … | AI processing of Buddhist sources |
+| [OQ-43](#oq-43--intf-contact-for-ntvmr-retrieval) | INTF contact for NTVMR retrieval | import of the affected dataset (NTVMR) |
+| [OQ-44](#oq-44--commercial-outlook) | Commercial outlook | a change of the business model or public deployment |
+| [OQ-49](#oq-49--host-storage-locations-for-source-files-and-backups) | Host storage locations for source files and backups | the next release or backup change |
+| [OQ-50](#oq-50--migration-execution-in-local-development-database-roles) | Migration execution in local development; database roles | the next release; database roles with N5 of feature 0003 |
+| [OQ-55](#oq-55--storage-and-hosting-of-future-local-ai-processing) | Storage and hosting of future local AI processing | features 0003 and 0004 |
+| [OQ-56](#oq-56--publication-of-prepared-analysis-results-to-the-public-database) | Publication of prepared analysis results to the public database | feature 0003 for similar passages, public deployment for the rest |
+| [OQ-57](#oq-57--query-time-ai-features-in-a-public-deployment) | Query-time AI features in a public deployment | planning of semantic search or the assistant (M13, M14) |
+| [OQ-58](#oq-58--which-use-authorizes-the-m11-nli-results) | Which use authorizes the M11 NLI results | feature 0003 |
+| [OQ-59](#oq-59--recording-d-121-on-the-main-database) | Recording D-121 on the main database | feature 0003 |
+| [OQ-60](#oq-60--pgvector-in-the-unified-database) | pgvector in the unified database | feature 0004 (executor design) |
+| [OQ-61](#oq-61--a-read-only-role-for-the-analysis-reader) | A read-only role for the analysis reader | feature 0003 |
+| [OQ-62](#oq-62--retiring-the-separate-m11-store) | Retiring the separate M11 store | feature 0003 |
 
-### 2.1 What blocks the next work (updated at the end of M02, 2026-10-23)
+**State not clear.** These six were due, their milestone was accepted, and no text says whether they are answered. They stay open.
 
-> *Dated note (2026-11-07):* §2.1–§2.3 are planning lists as of the end of M02 (2026-10-23), with later reconciliation edits (2026-10-25), kept as written. They are not the current state: since then, M05 was accepted within its approved prototype scope on 2026-11-05 ([M05_FINAL_REVIEW](M05_FINAL_REVIEW.md)). The current state, the open follow-ups and the known discrepancies are in [STATUS](STATUS.md); a question's standing is its entry in §3 and its row in §2. This note resolves, answers or approves nothing. The M03 sign-off named in §2.1 and §2.3 is still unconfirmed ([STATUS §5](STATUS.md#5-known-discrepancies-between-documents), item 1); OQ-21–OQ-24 have M05 delegated defaults, which are not owner decisions ([DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions)); and the blueprint-baseline choices without a decision record, OQ-01–OQ-03 and OQ-48 among them, are listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record).
+| Id | Question | What is not clear | Needed by |
+|---|---|---|---|
+| [OQ-18](#oq-18--options-for-the-preferred-content-language) | Options for the preferred content language | due by M09, which was accepted (D-115); no text says whether it is answered | no feature in the queue; the next change of the language preference |
+| [OQ-20](#oq-20--ancient-language-processing) | Ancient language processing | due by M10, which was accepted (D-119); no text says whether it is answered | no feature in the queue; the first analysis of an ancient text |
+| [OQ-24](#oq-24--ui-prototype-scope-and-demonstration-data) | UI prototype scope and demonstration data | the prototype it asks about is finished; still listed as awaiting confirmation | no feature; the owner's confirmation of the M05 defaults |
+| [OQ-26](#oq-26--search-implementation-details) | Search implementation details | due by M10, which was accepted (D-119); no text says whether it is answered | no feature in the queue; the next change of search |
+| [OQ-27](#oq-27--multilingual-search-behavior) | Multilingual search behavior | the lexical part was due by M10, the semantic part by M11; neither is recorded as answered | no feature in the queue; semantic search is planned with M13 |
+| [OQ-39](#oq-39--review-of-provisional-ukru-textual-criticism-terminology) | Review of provisional uk/ru textual-criticism terminology | due before M09 sign-off; D-115 accepted the wording, every term is still provisional | 0003 and 0007, the next features with new UI wording |
 
-| Next work | Blocking questions | What the owner needs to provide |
-|---|---|---|
-| ~~M02: source and licensing research~~ | **Completed** (Prompts 02A–02E) | — |
-| **M03**: domain model | **Design delivered and simplified** (D-085–D-097, [docs/architecture/](architecture/DOMAIN_MODEL.md)). OQ-45–OQ-47 resolved. Remaining recommendations: R-23, R-24, R-25 (with D-095), R-27, R-30, R-31–R-39 | **Final owner sign-off** of those recommendations (M03 acceptance criterion 4). **Licensing questions do not block M03** |
-| **M04/M05**: architecture and prototype | OQ-19, OQ-24 (and OQ-21–OQ-23 for M05). OQ-01–OQ-03 follow the accepted blueprint baseline; OQ-53 is answered (reconciled 2026-10-25) | Approval of the remaining M04 proposals; decision entries for the blueprint baseline (OQ-01–OQ-03, OQ-48) |
-| **M08**: imports of the initial corpus | Corpus scope fixed by **D-097**; per-dataset rights records and authorizations; for restricted datasets **OQ-40, OQ-41, OQ-42, OQ-43** | Authorization of each dataset when it is imported. Restricted datasets stay blocked until their questions are settled |
+The dates under "Decide by" in §2 are the old plan by milestones (D-145).
 
-**M02 is complete as research.** Unresolved permissions are recorded and block only the ingestion of the affected datasets (Prompt 02E §8).
+## 2. Questions
 
-### 2.2 Questions not blocking yet, grouped by when they are needed
-
-| Needed by | Questions |
-|---|---|
-| M04 (architecture) | OQ-03, OQ-05, OQ-06 (confirm), OQ-25, OQ-28 (target hardware), OQ-29 (topology), OQ-48, OQ-50, OQ-53 |
-| M06 (bootstrap; blueprint step 6) | OQ-49, OQ-50 (roles), OQ-52, OQ-54 |
-| M05 (prototype) | OQ-18, OQ-21, OQ-22, OQ-23 |
-| M10 (search) | OQ-26, OQ-27 |
-| M11–M12 (AI) | OQ-28 (models), OQ-29 (runtime), OQ-30, OQ-31 (localization mechanism), OQ-55, OQ-56 |
-| M16–M17 (Phase 3) | OQ-57 |
-| After M02 (data availability now known) | OQ-38 (Phase 1 completion criteria), OQ-44 (commercial outlook) |
-| Before M09 sign-off | OQ-39 (terminology review) |
-| M17 (assistant) | OQ-31 (answer language) |
-| Before any public or multi-user deployment | OQ-34. Applying the exposure rules (D-074, SEC-04) is a deployment task, not an open question. |
-
-### 2.3 Near-term shortlist (priority order)
-
-1. **M03 sign-off:** R-23, R-24, R-25, R-27, R-30 and R-31–R-39 (covering OQ-07, OQ-09, OQ-10, OQ-12, OQ-35, OQ-36).
-2. ~~**OQ-53**: EF Core in Application (M04).~~ Answered by the owner in M04A.
-3. **OQ-02, OQ-03**: Web hosting and API contracts within the five projects (M04). The blueprint baseline is accepted; only the decision entries are pending.
-4. **OQ-42**: AI processing of VRI and CBETA texts (decide, or ask the rights holders).
-5. **OQ-43**: contact the INTF before NTVMR retrieval.
-6. **OQ-40**: PTS clarification (or locators only).
-7. **OQ-38**: Phase 1 completion criteria, based on the M02 availability report.
-8. **OQ-48, OQ-50, OQ-52**: keys, database roles, integration-test project (M04–M06).
-
-Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (localized metadata), OQ-39 (terminology review), OQ-49 (host paths).
-
-## 3. Questions
+The wording is unchanged.
 
 ### Platform and architecture
-
-#### OQ-01 · Exact .NET version
-- **Resolved → [ADR 0001](adr/0001-modular-monolith-five-projects.md)** (confirmed by the owner on 2026-12-24): .NET 10 as in use; the move to .NET 11 is feature 0009. The text below is history.
-- **M04A blueprint (2026-10-23):** .NET 10 (R-01), SDK 10.0.302. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B), and the solution targets `net10.0`. No decision entry records this yet.
-- **Why it matters:** sets the support lifetime, the available Blazor and ASP.NET Core features, and package compatibility (MudBlazor, Npgsql).
-- **Alternatives:**
-  - .NET 10 (LTS, released November 2025, three-year support);
-  - .NET 11 (expected in November 2026; standard-term support).
-- **Recommended default:** **.NET 10 LTS** (R-01). SDK 10.0.302 is already installed. Re-evaluate at the next LTS.
-- **Decide by:** M04.
-- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
-
-#### OQ-02 · Blazor hosting model
-- **Resolved → [ADR 0003](adr/0003-blazor-webassembly-mudblazor.md)** (confirmed by the owner on 2026-12-24): WebAssembly served by the Api. The text below is history.
-- **M04A blueprint (2026-10-23):** standalone Blazor WebAssembly served by the Api from the same origin (one backend image, D-092); fallback: a small static-file container. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B); the hosting calls are confirmed in blueprint step 7. No decision entry records this yet.
-- **Why it matters:** affects how strictly the API boundary holds, first-load time, how culture switching and local-storage preferences work, theme flicker, and hosting in Compose.
-- **Alternatives:** standalone Blazor WebAssembly; Blazor Web App with Interactive Server; Blazor Web App with WebAssembly or Auto plus prerendering (see TECHNICAL_CONSTRAINTS §4).
-- **Recommended default:** **standalone WebAssembly** (R-02). A culture change reloads the app and the URL keeps the reading context.
-- **Decide by:** M04, before the M05 prototype, so the prototype is not throwaway.
-- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
-
-#### OQ-03 · API contract sharing
-- **Resolved → [ADR 0003](adr/0003-blazor-webassembly-mudblazor.md)** (confirmed by the owner on 2026-12-24): linked contract files. The text below is history.
-- **Current choice: M04A blueprint baseline (2026-10-23).** Contract records live in `ReligionTexts.Application/Contracts` and are compiled into Web as linked source files (BCL types only, enforced by the Web build). This replaces the earlier "models inside Web" recommendation. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B), and contracts are introduced in blueprint step 5. No decision entry records this yet. The two recommendations below predate this baseline and are kept for context only.
-- **Constraint (D-085, D-087):** a shared `Contracts` assembly would be a sixth production project and needs owner approval. Before M04A, the remaining options were request and response models inside Web (hand-written, or generated from the Api's OpenAPI document), or Web referencing Application, which would put Domain types and EF Core into the browser bundle. **Pre-blueprint recommendation (M03), superseded by the M04A baseline above:** models inside Web, checked against the OpenAPI document ([ONION_CQRS_MODULES §2.2](architecture/ONION_CQRS_MODULES.md)).
-- **Why it matters:** keeps the frontend and backend contracts in sync without leaking domain logic into the frontend.
-- **Alternatives (as compared before M04A):**
-  - a shared `Contracts` assembly (DTOs only);
-  - a client generated from OpenAPI (for example NSwag or Kiota);
-  - hand-written client models.
-- **Original recommended default (M01), superseded:** a shared DTO-only contracts assembly, plus an OpenAPI document as the published contract (R-16). The M04A baseline above replaces the contracts assembly, which D-085 would also require the owner to approve as a sixth project. The OpenAPI document (R-16) remains part of the blueprint (§4).
-- **Decide by:** M04. The blueprint baseline is accepted; only the decision entry is pending (owner).
-- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
-
-#### OQ-04 · Data access approach
-- **Status: Resolved → D-081** (EF Core Code First with the official Npgsql provider, migrations in Git) **and D-079** (optimized read models, direct SQL or Dapper for reads). Owner requirements in Prompt 03A. The analysis below is kept for context.
-- **Why it matters:** migrations, productivity and efficient search or vector SQL.
-- **Alternatives:** EF Core with Npgsql only; EF Core plus hand-written SQL for search and vectors; Dapper or plain Npgsql only.
-- **Recommended default:** **EF Core with Npgsql** for the domain model and migrations. Parameterized hand-written SQL for full-text, trigram and vector queries. Verify the pgvector integration package for EF Core at bootstrap (R-04).
-- **Decide by:** M04.
 
 #### OQ-05 · Background job mechanism
 - **Why it matters:** imports, embeddings and analysis need durability, retries and recovery (D-032) without new infrastructure (D-035).
@@ -200,14 +77,6 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 - **Recommended default:** a **project-owned job table** claimed with `FOR UPDATE SKIP LOCKED`, leases or heartbeats for crash recovery, and hosted workers in the API process (R-05). Consider a separate worker host only if load demands it, with a decision record.
 - **Note (D-100, 2026-10-25):** embedding and analysis work runs later as local AI processing on the owner's computer. Its job state may live in that processing's own storage (OQ-55). This question still covers the application's own background work, starting with the M08 imports.
 - **Decide by:** M04. Needed by M08.
-
-#### OQ-06 · Database schema organization
-- **Status: Resolved in principle → D-089.** One database and one initial DbContext; schemas only when useful, never one per module by rule; no views or cross-schema indirection to simulate boundaries. **Recommended (R-33):** a single `public` schema. The earlier recommendations below (schema per module, R-21) are superseded and kept for context. **D-098 (2026-10-25)** keeps the `public` schema baseline for the dedicated ReligionTexts database and rules out `religiontexts` and `aibridge` schemas for a shared database.
-- **Why it matters:** module boundaries in a modular monolith and the clarity of migrations.
-- **Alternatives:** one PostgreSQL schema per module; a single schema with table prefixes; a single schema without prefixes.
-- **Recommended default:** **one schema per module** (for example `catalog`, `texts`, `ingestion`, `search`, `analysis`, `jobs`), with snake_case naming and cross-module references by identifier only.
-- **M03 recommendation (Prompt 03A, R-21):** one application DbContext; schemas `sources`, `library`, `corpus`, `history`, `ingestion`, `search`, `analysis`, `platform`; foreign keys only from downstream to upstream modules; cross-module reads through published views ([PERSISTENCE_DESIGN §3–§4](architecture/PERSISTENCE_DESIGN.md)).
-- **Decide by:** M03 sign-off; confirm in M04.
 
 ### Domain and data
 
@@ -260,73 +129,6 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 - **Decide by:** M03 sign-off (model), M08 (first implementation).
 
 ### Sources and content
-
-#### OQ-13 · Initial corpus selection
-- **Status: Resolved → D-097.** The M02 corpus is approved as the **target MVP scope**, not as a blanket authorization to import every dataset. Each dataset is imported only after its rights evaluation and usage authorizations are recorded; OQ-40–OQ-44 still block the affected datasets; D-076 stays in force.
-- **M02 outcome (2026-10-23): recommendation ready, awaiting owner approval.** See [research/INITIAL_CORPUS.md](research/INITIAL_CORPUS.md).
-  - Christianity: Gospel of John (P66, P75, 01, 03, 05; SBLGNT; RP2018; WEB, Synodal, Kulish/Puluj) and Gospel of Thomas (Coptic SCRIPTORIUM; Mattison).
-  - Buddhism: MN 10 (VRI) ↔ MA 98 (CBETA), with SN 56.11 ↔ SA 379 as the fallback.
-  - The candidate table below is the pre-M02 list, kept for the record. No dataset is authorized for ingestion until the owner approves the corpus and the permissions in OQ-40–OQ-43 are settled for the restricted datasets.
-- **Why it matters:** the corpus validates the domain model and the import pipeline (A-09). It must be authentic, licensed and structurally diverse, and it must stay **within the Phase 1 scope (D-059) and outside the excluded categories (D-060)**. *Revised in Prompt 02A:* the earlier candidates Genesis and Pirkei Avot move to Phase 2 (D-061), and the Didache is out of the initial scope (D-060).
-- **Candidates for M02 to evaluate.** None has been verified. Every license and every data availability is unconfirmed:
-
-| Candidate | D-059 category | Structure tested | Why |
-|---|---|---|---|
-| Gospel of Mark: a freely licensed Greek critical text, machine-readable witness transcriptions, and published translations (en/uk/ru where rights permit) | Canonical Gospel; witnesses and transcriptions; editions; translations | Book → chapter → verse; physical locators in transcriptions | Polytonic Greek; critical reconstruction versus witnesses; a well-known textual-history case (its ending) |
-| Gospel of Thomas: the Coptic text plus the Greek papyrus fragments, with a translation | Non-canonical Gospel; fragmentary witnesses | Numbered sayings; fragmentary witnesses in two languages | Coptic script; fragmentary transcriptions; one work across two textual traditions |
-| Synoptic parallel data for the canonical Gospels, from a sourced dataset | Parallels (LIB-17) | Passage ↔ passage | Exercises the *Parallels* section (RDR-25) |
-| A foundational Pali discourse with segment-level structure (for example one on non-self), its Chinese Āgama parallel or parallels, and Sanskrit or Gāndhārī witnesses where they exist | Pali Sutta Piṭaka; Chinese Āgamas; Sanskrit and Gāndhārī witnesses | Collection → sutta → segment; canon numbering for Chinese texts | Romanized Pali; Classical Chinese; parallels across transmissions (OQ-35) |
-| Dhammapada (Pali), with the Gāndhārī Dharmapada and other parallel collections where available | Sutta Piṭaka (Khuddaka Nikāya); Gāndhārī witness | Collection → vagga → verse | A verse collection; Gāndhārī in romanized or Kharoṣṭhī form |
-| A short foundational Mahāyāna sūtra in Sanskrit and Chinese (for example the Heart Sutra), after the first slice works | Selected Mahāyāna sūtra (introduced incrementally) | Short text; several ancient versions | Sanskrit and Chinese versions side by side |
-
-- **Source constraint (D-076, 2026-10-23):** SuttaCentral and Bilara datasets are excluded. This covers their root texts, the translations they distribute, their parallel mappings and `sc-data`, and mirrors of these datasets. Pali, Āgama and parallels data for these candidates must come from independent sources with verified provenance, licence and AI-use permissions. Parallels must be supported by independent scholarly references.
-- **Sub-questions for the owner:**
-  - Which non-canonical Gospels count as "Gospels" and are "available"? For example: sayings and narrative gospels, infancy gospels, Nag Hammadi texts titled "Gospel", fragmentary unknown gospels. **Recommended:** texts that are traditionally titled or scholarly classified as gospels, with the classification source recorded.
-  - Which witnesses come first? **Recommended:** those with machine-readable transcriptions under usable licenses, starting with witnesses relevant to the chosen passages.
-  - Which Mahāyāna sūtras, and when? **Recommended:** one short sūtra once the Pali–Āgama slice works.
-- **Recommended default:**
-  - **First slice:** one canonical Gospel with witnesses, one non-canonical Gospel, one or two Pali discourses with their Āgama parallels, and the Dhammapada. Expand category by category after that.
-  - ~~Phase 1 counts as complete when each D-059 category has at least one authentic representative, or a documented availability gap.~~ **Rejected by D-070.** A minimal authentic corpus is enough for the MVP. A documented gap never counts as implemented. The Phase 1 completion criteria are decided after M02 (OQ-38).
-  - uk/ru translations may be missing for some works. That also exercises the fallback policy.
-- **Decide by:** M02.
-
-#### OQ-14 · Licensing policy and deployment mode
-- **Status: Resolved.**
-  - Deployment → **D-054**: Phase 1 is local-first and initially private, and the architecture must not prevent multi-user deployment.
-  - Licensing research policy → **D-074**:
-    - public domain, CC0 and CC BY have priority, under their conditions;
-    - CC BY-SA, CC BY-NC and special licenses are evaluated individually;
-    - sources with unclear rights may be catalogued but are not ingested without a sufficient legal basis;
-    - AI processing, storage, public display and redistribution are assessed separately.
-  - Future public deployment direction → **D-099** (2026-10-25): a low-cost European VM without an AI runtime. The exposure rules still apply before it.
-
-  The analysis below is kept for context.
-- **Why it matters:** non-commercial status does not grant redistribution rights (D-028). Whether the site is public determines what may be displayed.
-- **Alternatives:**
-  - (a) private, local research use only;
-  - (b) a public website;
-  - (c) local now, public later with license-aware exposure.
-- **Recommended default:** **(c)**.
-  - Phase 1 is local and private (A-01).
-  - Ingest only sources that are public domain (with a recorded justification) or that have explicit licenses.
-  - Record exposure permissions per version (SEC-04).
-  - Respect repository terms of use: no scraping where it is forbidden.
-  - Revisit before any public deployment.
-- **Decide by:** M02 (policy). Before any public deployment (exposure rules).
-
-#### OQ-15 · Editorial content: authorship and sourcing
-- **Status: Resolved → D-051** (Prompt 01A). Claude may draft tradition descriptions and introductory text from verifiable sources. The text stays distinguishable from primary texts, contains no fabricated references or facts, and is reviewed before it is treated as authoritative (LIB-19). The analysis below is kept for context.
-- **Why it matters:** the home page and tradition pages need introductions and descriptions. The right panel is reserved for facts and quotations. This text is not imported source material, but it must still be neutral and must not be fabricated (INT-01, INT-03, A-08).
-- **Alternatives:**
-  - (a) the owner writes or approves every editorial text;
-  - (b) Claude drafts, the owner reviews, and the text is published as editorial with *AI-assisted* recorded in provenance;
-  - (c) descriptions imported from licensed reference sources.
-- **Recommended default:** **(a) or (b)**.
-  - Mark texts as *editorial*, and give sources for factual claims.
-  - AI-assisted drafts are never published without owner review. Whether the UI shows an *AI-assisted* marker is the owner's call; the strict reading of D-029 suggests it should.
-  - Right-panel quotations come only from authentic corpus passages, linked to the reader.
-  - Facts come only with sources.
-- **Decide by:** before M05 (demo wording), M07 (seed data).
 
 #### OQ-16 · Localized bibliographic metadata
 - **Why it matters:** titles, descriptions and names in en, uk and ru (L10N-09) must come from somewhere legitimate and be labeled honestly.
@@ -519,36 +321,6 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 
 ### Process and repository
 
-#### OQ-32 · Verification without unit tests
-- **Status: Resolved → D-050** (Prompt 01A), changed by [D-141](DECISIONS.md#d-141) on 2026-12-24: unit tests are allowed. The rest of this entry is the history of the question. Integration tests are allowed when functionality or data-integrity risks justify them. Automated smoke checks are used for technical verification, and UI end-to-end tests follow in Phase 2 (INF-12).
-- **Why it matters:** unit tests are excluded (D-019), yet verification is mandatory. Whether automated *integration* tests count as excluded is unclear.
-- **Alternatives:**
-  - (a) manual checks plus scripted smoke checks (`.http` files, PowerShell or `curl` scripts, health checks), with no test projects;
-  - (b) also allow integration test projects (API plus a real PostgreSQL in Docker);
-  - (c) automated tests only from Phase 2 (UI tests).
-- **Recommended default:** **(a)** until the owner decides otherwise. Ask the owner whether (b) is acceptable before M08, when import pipelines get complex.
-- **Decide by:** M04/M06.
-
-#### OQ-33 · Version control and repository hygiene
-- **Status: Resolved → D-048** (Prompt 01A). The official repository is `https://github.com/serhii-pitenko-dev/ReligionTexts.git` on GitHub.
-- **Configuration verified on 2026-10-22:**
-  - Before setup, the remote was reachable with the owner's stored credentials, **empty** (no refs) and private (not visible anonymously).
-  - `D:\ReligionTexts` was not yet a repository. It was initialized on branch `main` without changing any existing file.
-  - `origin` points to the official URL.
-  - A `.gitignore` covering the D-048 categories was added.
-  - The result of the initial push is reported in the Prompt 01A task report.
-- **Why it matters:** `D:\ReligionTexts` is **not a Git repository**. Documentation and decisions have no history, and later milestones need safe rollback.
-- **Alternatives:**
-  - a local Git repository only;
-  - plus a private remote (for example GitHub);
-  - plus a public remote later.
-- **Recommended default:**
-  - **Initialize local Git now** (R-15).
-  - Ignore rules for source files, model weights, Docker volumes, build output and secrets (`.env`).
-  - Add a private remote at the owner's discretion.
-  - Claude commits only when asked.
-- **Decide by:** now (before M02).
-
 #### OQ-34 · Project code license and public availability
 - **Why it matters:** this governs whether and how the code can be shared. It is independent of the content licenses, which are recorded per source.
 - **Alternatives:** private (no license); a permissive license (MIT, Apache-2.0); a copyleft license (GPL-3.0, AGPL-3.0).
@@ -593,16 +365,6 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
   - See [research/SOURCE_FORMAT_ANALYSIS.md](research/SOURCE_FORMAT_ANALYSIS.md) and [research/TEXTUAL_VARIANTS_CASE_STUDIES.md](research/TEXTUAL_VARIANTS_CASE_STUDIES.md).
   - The precedence rules remain for M03.
 - **M03 recommendation (Prompt 03A, R-25):** default (d), made concrete: per-locus attestation records with evidence items; derivation rules per status (for example *physically missing* needs gap markup or a cited loss of material, not just missing transcription); disagreeing evidence resolves to *insufficient evidence* with a conflict flag unless a cited, reviewed resolution exists; three coverage concepts (transcription coverage, extant coverage, original extent) ([DOMAIN_MODEL §6.5–§6.6](architecture/DOMAIN_MODEL.md)). Display of unreviewed rule-derived absence: OQ-46.
-
-#### OQ-37 · Timing of word-level translation analysis
-- **Status: Resolved → D-073.** Word-level translation analysis stays in the domain and architectural requirements (M03, M04). The full functionality is built **after** the foundational witness and translation comparison capabilities. An earlier, limited version happens only if later planning justifies it. The analysis below is kept for context.
-- **Why it matters:** D-064 makes translation analysis central and asks to *plan* linguistic analysis, translation alignment and alternative word meanings (TRA-03, TRA-04). Building them needs licensed lexical, morphological and alignment data. The timing also affects how large the MVP is.
-- **Alternatives:**
-  - (a) late Phase 1, after M10;
-  - (b) Phase 2, alongside the M13 expansion;
-  - (c) Phase 3, in M16.
-- **Recommended default:** model it in M03. Decide the timing once M02 has reported what data is available. The earliest candidate is right after M12, as a Phase 1 extension; the latest is M16.
-- **Decide by:** after M02.
 
 ### Added before M02 (final clarifications)
 
@@ -667,40 +429,6 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 
 ### Added in M03 (Prompt 03A): domain, persistence and deployment details
 
-#### OQ-45 · Which use governs private local reading
-- **Status: Resolved → D-094.** *PrivateReading* is a usage type separate from *PublicDisplay* and requires the appropriate storage and private-reading rights. D-084 now has nine uses. The scope of "private" is recommended in R-39 (the local operator only). The analysis below is kept for context.
-- **Why it matters:** D-084 lists eight uses but no separate "private reading". In the Phase 1 profile (local, private, D-054), reading a stored text is private research use. If it also required *public display*, datasets whose display terms are unclear could not even be read locally.
-- **Alternatives:**
-  - (a) private reading requires *local storage* only; *public display* applies only to a public or multi-user profile;
-  - (b) private reading requires both *local storage* and *public display*.
-- **Recommended default:** (a) ([PROVENANCE_AND_RIGHTS §5](architecture/PROVENANCE_AND_RIGHTS.md)).
-- **Decide by:** M03 sign-off; needed by M07.
-
-#### OQ-46 · Display of rule-derived *absent where text survives* before review
-- **Status: Resolved → D-095.** Attestation status and review status are separate; unreviewed inferred findings are labelled **provisional**; *insufficient evidence* stays an evidence outcome. This replaces the earlier recommendation (b) below. The definition of "inferred" against direct observations is recommended in R-38.
-- **Why it matters:** M02 found that an empty verse container means *absent where corresponding text survives* only if the page context supports it, and that "automatic rules can propose it; a reviewer confirms" (TEXTUAL_VARIANTS_CASE_STUDIES §2.4, D-072).
-- **Alternatives:**
-  - (a) show the proposed status with a visible *derived, not yet reviewed* marker and its evidence;
-  - (b) show *insufficient evidence (review pending)* until a reviewer confirms;
-  - (c) show nothing until review.
-- **Recommended default:** (b) for *absent where text survives*, because it is the status most easily over-read as removal. *Present* and lacuna-based *physically missing or damaged* are shown when derived.
-- **Decide by:** M03 sign-off; needed by M08.
-
-#### OQ-47 · Character count for transcriptions with several reading layers
-- **Status: Resolved → D-096.** Counts are specific to a text version and a reading layer; user-facing counts include displayed whitespace and punctuation; no complex counting infrastructure. Mechanism: TEXT_STORAGE_STRATEGY §3.5. The default layer per source is confirmed in M08.
-- **Why it matters:** a witness with corrections has more than one text (first hand, corrected). LIB-14 shows one count per text version.
-- **Alternatives:** the first-hand projection; the final (corrected) projection; both.
-- **Recommended default:** show the **first-hand** count (supplied text excluded), labelled with its layer, and offer the corrected count on request. Single-layer versions show their `base` count.
-- **Decide by:** M03 sign-off; needed by M08.
-
-#### OQ-48 · Database key types
-- **Resolved → [ADR 0004](adr/0004-one-postgresql-database.md)** (confirmed by the owner on 2026-12-24): UUIDv7 for aggregate roots, `bigint` for high-volume rows. The text below is history.
-- **M04A blueprint (2026-10-23):** applies the recommended default (UUIDv7 for aggregate roots, `bigint` for segments and divisions). The owner accepted the blueprint as the implementation baseline (Prompt 04B). Since blueprint step 3 (2026-10-25) the domain types use it: UUIDv7 assigned in the domain factories for aggregate roots (and for `DatasetVersion`), `long` keys for divisions and segments, assigned by the database from step 4. No decision entry records this yet.
-- **Alternatives:** UUIDv7 everywhere; `bigint` identity everywhere; UUIDv7 for aggregates plus `bigint` for high-volume rows inside a revision.
-- **Recommended default:** the mixed option ([PERSISTENCE_DESIGN §5](architecture/PERSISTENCE_DESIGN.md)). Public identifiers are stable keys in every case (LIB-07).
-- **Decide by:** M04; needed by M07.
-- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
-
 #### OQ-49 · Host storage locations for source files and backups
 - **Why it matters:** D-083 requires source archives to stay apart from the PostgreSQL data directory and out of the application image. On Windows, a named volume is fast but less visible from the host; a host directory is easy to inspect and back up but slower through Docker's file sharing.
 - **Recommended default:** a host directory outside the repository (for example under `D:\ReligionTexts-data\`) for source files and backups, mounted into the API container; a named volume for PostgreSQL data ([DOCKER_DEPLOYMENT §4](architecture/DOCKER_DEPLOYMENT.md)). Paths outside `D:\Development\ReligionTexts` (the repository; earlier `D:\ReligionTexts`) need the owner's approval.
@@ -713,52 +441,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Roles:** an owner role for migrations (DDL) and an application role for the API (DML only).
 - **Decide by:** M04; implemented in M06.
 
-#### OQ-51 · Backend solution granularity
-- **Status: Resolved → D-085.** Exactly five production projects (Domain, Application, Infrastructure, Api, Web); modules are folders (D-086). The analysis below is kept for context.
-- **Alternatives:** Domain, Application and Infrastructure projects per module (compiler-enforced Onion rules); one project per module with folders (fewer projects, rules enforced only by review and scripts); a separate Contracts project per module in addition.
-- **Recommended default (superseded by D-085):** three projects per module, contracts as the public namespace of Application.
-- **Decide by:** done.
-
-### Added with the owner decision "Simplify the Monolith" (2026-10-23)
-
-#### OQ-52 · Where justified integration tests live
-- **Resolved → [ADR 0001](adr/0001-modular-monolith-five-projects.md)** (confirmed by the owner on 2026-12-24): one integration test project. The text below is history.
-- **Status: Answered by the owner in the M04A brief (2026-10-23).** A single optional integration-test project does not count toward the five-production-project limit. It is created only when a risk justifies it (D-050).
-- **Why it matters:** D-085 allows exactly five **production** projects. D-050 allows integration tests where a functionality or data-integrity risk justifies them (for example imports, attestation derivation, the rights policy). An integration test needs code that runs against a real PostgreSQL. Unit-test projects were excluded then (D-019, superseded by D-141).
-- **Alternatives:**
-  - (a) one non-production integration-test project, created only when the first justified test is written;
-  - (b) integration checks as scripts against the running stack (`.http` files, PowerShell), with no test project;
-  - (c) test commands inside the Api host (not recommended: test code in production).
-- **Recommended default:** (b) until a risk needs assertions that scripts cannot express well; then (a), with the owner's approval and with every test naming the risk it covers (INF-12).
-- **Decide by:** M06 (approach), M08 (first data-integrity risks).
-- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
-
-#### OQ-53 · May Application reference the provider-independent EF Core package?
-- **Resolved → [ADR 0002](adr/0002-cqrs-own-mediator.md)** (confirmed by the owner on 2026-12-24): EF Core types through `IAppDbContext`. The text below is history.
-- **Status: Answered by the owner in the M04A brief (2026-10-23).** Yes: provider-independent EF Core types may be used in Application through `IAppDbContext` where this avoids unnecessary abstraction; Domain stays persistence-independent. INF-03 acceptance updated accordingly.
-- **Why it matters:** D-088 says that EF Core is already an appropriate persistence abstraction and that there should be no repository per entity, and the handlers live in Application (D-085). The simplest way to satisfy both is an `IAppDbContext` interface in Application exposing `DbSet<T>`, which needs the `Microsoft.EntityFrameworkCore` package in Application. D-078 says that Application stays independent of infrastructure **implementations**. The provider (Npgsql), PostgreSQL SQL and Dapper would stay in Infrastructure. INF-03's acceptance criterion says "Domain and Application projects reference no infrastructure or web packages", and its wording would need an update.
-- **Alternatives:**
-  - (a) Application references `Microsoft.EntityFrameworkCore` only; handlers use `IAppDbContext` (R-32);
-  - (b) Application defines a few task-specific persistence interfaces, implemented with EF Core in Infrastructure; no EF Core package in Application;
-  - (c) command and query handlers that touch the database live in Infrastructure (conflicts with D-085's placement of handlers in Application).
-- **Recommended default:** (a), the least code for the first slice. If (a) is chosen, INF-03's acceptance wording is updated to "Domain references no infrastructure, web or AI packages; Application references no database provider, web framework or AI SDK".
-- **Decide by:** M04.
-- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
-
 ### Added with the owner decision on the database and deployment (2026-10-25)
-
-#### OQ-54 · PostgreSQL image and deployment files of the application database
-- **Resolved → [ADR 0007](adr/0007-docker-compose-and-deployment.md)** (confirmed by the owner on 2026-12-24): the official `postgres:18` image by digest and the files in `backend/`; database roles stay OQ-50. The text below is history.
-- **Context (D-098, D-099):** the application database is a dedicated PostgreSQL database in its own container, with its deployment configuration under `backend/`, and the initial public deployment does not need pgvector. The blueprint baseline ([§2, §4, §9](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#4-key-technical-choices)) uses PostgreSQL 18 from a `pgvector/pgvector` image, checks `vector`, `pg_trgm` and `btree_gist`, and places `docker-compose.yml`, `docker-compose.dev.yml` and `.env.example` at the repository root.
-- **Open:**
-  - the image: keep a pgvector-bundled image or use a PostgreSQL image without pgvector; the tag and digest. The extension check no longer has to include `vector`; `pg_trgm` (M10) and `btree_gist` (from M08) are still needed;
-  - the exact file names and paths under `backend/`, and the path changes listed in [blueprint §12.1](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#121-implementation-notes) for step 6;
-  - the database name, role, ports and credentials handling: the blueprint values (`religiontexts`, `127.0.0.1` bindings, password from `.env`) are the implementation baseline, not decisions. D-098 does not approve them. Database roles stay OQ-50.
-- **Why it matters:** step 6 creates these files. The image determines which extensions are available to the application database.
-- **Recommended default:** none yet. It is chosen in step 6 after the extension check. PostgreSQL 18 stays the baseline major version (blueprint §4).
-- **Current observation (2026-11-09):** the local stack runs the official `postgres:18` image pinned by digest (`sha256:edb0c08d…`, PostgreSQL 18.6), as the §2 note of 2026-10-26 and [M06_ACCEPTANCE_REPORT §10.3](M06_ACCEPTANCE_REPORT.md#103-owner-questions) record. This is the as-built state only. The choice of image and deployment files above stays open.
-- **Decide by:** blueprint step 6.
-- **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-55 · Storage and hosting of future local AI processing
 - **Context (D-100):** AI preparation and analysis run on the owner's local computer as background or batch work, and may eventually use their own storage for embeddings, intermediate results, job state and model metadata. Nothing of it is created at the current stage.
@@ -818,34 +501,34 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Context:** the M11 store `rt_m11_analysis` stays running and unchanged; it is the rollback path during the cutover.
 - **Open:** when to stop it, and how long to keep its backup (runbook N4). Never before the stand's switch is accepted.
 
-## 4. Tensions found in the brief and how the documents resolve them
+## 3. Answered
 
-| # | Tension | Resolution in the documentation |
+The old text of each question, with alternatives and notes, is in the [archived register](history/OPEN_QUESTIONS.md).
+
+| Id | Question | Answer |
 |---|---|---|
-| T-01 | "Three equally important pillars", yet the AI Research Assistant only arrives in Phase 3 | Equal importance applies to **design**: the Phase 1 data model must support citations, epistemic categories and provenance (RA-10). Delivery stays phased (D-002, D-024). |
-| T-02 | "All available translations" vs. copyright limits | Long-term goal, subject to rights evaluation before ingestion (D-028, IMP-03). |
-| T-03 | "No unit tests" vs. mandatory verification and Phase 2 UI tests | **Resolved → D-050 and D-141.** Unit tests are allowed since 2026-12-24. Integration tests are allowed when risks justify them, smoke checks are automated, and UI end-to-end tests come in Phase 2. |
-| T-04 | Preferred content language "follows UI language", but useful content languages include non-UI languages | The preference can be any corpus language, defaulting to *follow UI* (A-04, OQ-18). |
-| T-05 | Phase 1 AI explanations must be persisted, but users read in three languages | **Resolved → D-049.** Structured results stay language-independent. Explanations are localized on demand with persistent caching (to be considered, R-18), or pre-generated as an optional optimization. *Reopened in part by D-099 and D-101: a public server without an AI runtime cannot localize on demand (OQ-31).* |
-| T-06 | Right panel "reserved for future content" vs. "no misleading controls" | Static, non-interactive panel in P1; quotations only from authentic, sourced passages later (UI_UX_GUIDELINES §8, OQ-15). |
-| T-07 | Tradition introductions and descriptions are needed, but nothing may be fabricated | **Resolved → D-051.** Claude drafts from verifiable sources. The text is marked as editorial and reviewed before it becomes authoritative (LIB-19). |
-| T-08 | Each tradition "should have a symbol" vs. neutrality and "avoid excessive iconography" | Generic, monochrome, equal-weight symbols (OQ-23, INT-01). |
-| T-09 | "Character count" listed per work, but counts differ by version | Counts are per text version and always shown with their version (LIB-14, OQ-11). |
-| T-10 | "Prioritize the preferred content language" vs. "don't exclude other languages" in search | A ranking boost, not a filter; the language filter is explicit and visible (SRCH-07, SRCH-08). |
-| T-11 | Normalization for search vs. preserving authentic text | Normalized forms are derived data only. No destructive Unicode normalization of authoritative text (INT-08, TECHNICAL_CONSTRAINTS §7.6). |
-| T-12 | "Change the UI language at any time" vs. WebAssembly culture switching that needs a reload | The URL carries the reading context, so a reload loses nothing (R-12, OQ-02). |
-| T-13 | BCE dates required, but .NET date types cannot represent them | Custom historical date model (OQ-10, DATA-12). |
-| T-14 | "Translation fallback" vs. a work whose original language does not survive | Labels for *earliest attested language*. Never call a translation "original" (CLP-09). |
-| T-15 | No authentication in Phase 1, but import and admin operations exist | Admin operations are local-only, CLI or disabled by configuration until Phase 2 (SEC-01, R-13). |
-| T-16 | Approved Secondary Highlight `#B3925D` vs. accessible contrast | **Resolved → D-052.** `#B3925D` is decorative (measured 2.3–2.9:1). `#8A6A35` serves functional non-text elements (at least 3.96:1 on all light backgrounds and states). Gold text uses `#7E6030` (R-19). See UI_UX_GUIDELINES §2.4. |
-| T-17 | "Do not import texts yet" vs. a prototype that needs sample content | Neutral placeholders and only authentic, provenance-recorded excerpts (OQ-24). |
-| T-18 | "A UI language change must not replace a manual selection", but what about a default selection on an open work? | Recommended: an open reading context keeps its version; a notice offers to switch (OQ-17, UI_UX_GUIDELINES §18). |
-| T-19 | Phase 1 is local-first and private, yet the architecture must not prevent multi-user deployment | **Resolved → D-054.** Multi-user readiness criteria (INF-18) and license-aware exposure (SEC-04). Authentication remains Phase 2. |
-| T-20 | Localization is mandatory from the first functional UI (the M05 prototype), but some L10N-14 criteria need real data | **Resolved → D-055.** M05 demonstrates every criterion that applies with labeled demonstration data. All ten are verified on real data from M09 (L10N-14). |
-| T-21 | The original brief put Judaism in Phase 1; Prompt 02A moves it to Phase 2 | **Resolved → D-059, D-061.** D-023 is marked *Superseded* rather than deleted. Requirements, journeys, UI and roadmap were updated (UX-06 shows two traditions in Phase 1). |
-| T-22 | "Ancient manuscript witnesses" are in Phase 1, but there is no manuscript image viewer in Phases 1–3 | **Resolved → D-066.** Machine-readable transcriptions plus external archive links for verification (TXH-04, LIB-11). |
-| T-23 | AI explanations of textual differences could suggest removal, addition or originality | **Resolved → D-063.** TXH-03 applies to the UI, the API and AI (CAI-09, CAI-17 evaluation). |
-| T-24 | Translation comparison is central, but numerical accuracy rankings are forbidden | **Resolved → D-064.** Differences are described with evidence (TRA-01, TRA-02). AI never rules which translation is correct. |
-| T-25 | RTL support is a mandatory Phase 1 capability (L10N-11), but Hebrew content moves to Phase 2 | **Confirmed by the owner (D-069).** RTL stays mandatory in Phase 1. It is verified with authentic RTL samples, for example Syriac or Kharoṣṭhī witnesses if included, or labeled prototype samples. Full verification with Hebrew content comes in M13. |
-| T-26 | The Phase 1 scope gained textual depth (witnesses, Āgamas, Sanskrit, Gāndhārī, Mahāyāna sūtras), which risks a larger MVP | **Resolved → D-070.** The MVP runs on a minimal authentic corpus. Phase 1 completion has separate criteria, set after M02 (OQ-38), and documented gaps never count as implemented. Categories are introduced incrementally (A-09, D-059). The first slice is small (OQ-13). The variant apparatus, the attestation timeline and word-level analysis stay Future (TXH-06, TL-10, OQ-37). |
-| T-27 | Phase 1 includes local embeddings, similar passages and AI explanations (M11, M12), but the initial public deployment has no AI runtime, GPU, embeddings, vector indexes or pgvector (D-099) | **Direction set → D-100, D-101.** Computation runs as local AI processing on the owner's computer, and prepared results are published to the public database. The phases are unchanged. Open details: OQ-55 (local storage), OQ-56 (publication), OQ-31 (explanation localization), OQ-57 (query-time AI in later phases). |
+| <a id="oq-01--exact-net-version"></a>OQ-01 | Exact .NET version | [ADR 0001](adr/0001-modular-monolith-five-projects.md); the move to .NET 11 is feature 0009 |
+| <a id="oq-02--blazor-hosting-model"></a>OQ-02 | Blazor hosting model | [ADR 0003](adr/0003-blazor-webassembly-mudblazor.md) |
+| <a id="oq-03--api-contract-sharing"></a>OQ-03 | API contract sharing | [ADR 0003](adr/0003-blazor-webassembly-mudblazor.md) |
+| <a id="oq-04--data-access-approach"></a>OQ-04 | Data access approach | [D-081](DECISIONS.md#d-081), [D-079](DECISIONS.md#d-079) |
+| <a id="oq-06--database-schema-organization"></a>OQ-06 | Database schema organization | [D-089](DECISIONS.md#d-089), [D-127](DECISIONS.md#d-127) |
+| <a id="oq-13--initial-corpus-selection"></a>OQ-13 | Initial corpus selection | [D-097](DECISIONS.md#d-097) |
+| <a id="oq-14--licensing-policy-and-deployment-mode"></a>OQ-14 | Licensing policy and deployment mode | [D-054](DECISIONS.md#d-054), [D-074](DECISIONS.md#d-074) |
+| <a id="oq-15--editorial-content-authorship-and-sourcing"></a>OQ-15 | Editorial content: authorship and sourcing | [D-051](DECISIONS.md#d-051) |
+| <a id="oq-32--verification-without-unit-tests"></a>OQ-32 | Verification without unit tests | [D-050](DECISIONS.md#d-050), [D-141](DECISIONS.md#d-141) |
+| <a id="oq-33--version-control-and-repository-hygiene"></a>OQ-33 | Version control and repository hygiene | [D-048](DECISIONS.md#d-048) |
+| <a id="oq-37--timing-of-word-level-translation-analysis"></a>OQ-37 | Timing of word-level translation analysis | [D-073](DECISIONS.md#d-073) |
+| <a id="oq-45--which-use-governs-private-local-reading"></a>OQ-45 | Which use governs private local reading | [D-094](DECISIONS.md#d-094) |
+| <a id="oq-46--display-of-rule-derived-absent-where-text-survives-before-review"></a>OQ-46 | Display of rule-derived absent where text survives before review | [D-095](DECISIONS.md#d-095) |
+| <a id="oq-47--character-count-for-transcriptions-with-several-reading-layers"></a>OQ-47 | Character count for transcriptions with several reading layers | [D-096](DECISIONS.md#d-096) |
+| <a id="oq-48--database-key-types"></a>OQ-48 | Database key types | [ADR 0004](adr/0004-one-postgresql-database.md) |
+| <a id="oq-51--backend-solution-granularity"></a>OQ-51 | Backend solution granularity | [D-085](DECISIONS.md#d-085) |
+| <a id="oq-52--where-justified-integration-tests-live"></a>OQ-52 | Where justified integration tests live | [ADR 0001](adr/0001-modular-monolith-five-projects.md) |
+| <a id="oq-53--may-application-reference-the-provider-independent-ef-core-package"></a>OQ-53 | May Application reference the provider-independent EF Core package? | [ADR 0002](adr/0002-cqrs-own-mediator.md) |
+| <a id="oq-54--postgresql-image-and-deployment-files-of-the-application-database"></a>OQ-54 | PostgreSQL image and deployment files of the application database | [ADR 0007](adr/0007-docker-compose-and-deployment.md) |
+
+<a id="4-tensions-found-in-the-brief-and-how-the-documents-resolve-them"></a>
+
+## 4. Tensions of the brief
+
+T-01 to T-27 explain how contradictions of the first brief were resolved. They are no questions and stay in the [archived register, §4](history/OPEN_QUESTIONS.md#4-tensions-found-in-the-brief-and-how-the-documents-resolve-them). Two point to questions that are still open: T-25 (right-to-left text, [L10N-11](REQUIREMENTS.md#l10n-11--unicode-scripts-and-right-to-left-text)) and T-27 (local analysis and a public server without AI: OQ-31, OQ-55 to OQ-57).

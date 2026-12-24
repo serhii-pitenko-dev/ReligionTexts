@@ -48,6 +48,33 @@ Each requirement has a stable ID (`GROUP-NN`), a short title, a meta line and ac
 
 Requirement IDs are stable. The section numbers shifted by two in Prompt 02A, when the TXH and TRA groups were inserted.
 
+### Recommended and never approved
+
+These 20 were proposed in M01 and the owner has not decided on them, although some are built. They stay *Recommended* until the feature that touches them asks the owner (added 2026-12-24).
+
+| Id | Requirement | Needed by |
+|---|---|---|
+| IMP-06 | Re-import stability and revisions | the next change of the import; built in M08 |
+| IMP-10 | Reference-based alignment | the next import of a version with another scheme; built in M08 |
+| TL-07 | Accessible list alternative | the first real timeline; no feature in the queue |
+| CAI-17 | Quality evaluation before exposure | 0006, 0007 |
+| INF-09 | Configuration and secrets | 0002; built in M06 |
+| INF-10 | Health checks | 0002; built in M06 |
+| INF-11 | Structured logging | 0002; built in M06 |
+| INF-16 | Local performance baseline | the next release; measured for M10 |
+| DATA-08 | Versioned migrations | 0008, 0009; in use |
+| DATA-09 | Backup and restore | the next release; scripts exist, no copy outside the computer (OQ-49) |
+| L10N-15 | Terminology consistency | 0003, 0007 (OQ-39) |
+| SEC-01 | Administrative operations protected before authentication | a public server; today everything that writes is a local command |
+| SEC-02 | Secrets management | a public server |
+| SEC-03 | Input validation and injection safety | 0002 |
+| SEC-04 | License-aware exposure | a public server |
+| SEC-05 | Safe processing of imported files | the next new source format |
+| SEC-06 | AI prompt hygiene | 0005, 0006 |
+| SEC-09 | Personal data minimization | M16 |
+| SEC-10 | Dependency hygiene | 0009 |
+| USR-06 | Bookmarks and saved searches | no feature in the queue |
+
 ## 2. Assumptions
 
 These assumptions are reasonable and reversible. Each is open to owner correction. Prompt 01A confirmed or replaced A-01, A-02, A-03 and A-08. Prompt 02A updated A-07 and A-09.
