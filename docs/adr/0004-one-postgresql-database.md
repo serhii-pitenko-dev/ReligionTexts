@@ -26,6 +26,6 @@ One mature database for relational data, search and relationships keeps the proj
 ## Consequences
 - **The M11 results are not in this database yet.** They remain in their own database until feature 0003 is released. The schemas and the transfer scripts exist in the source; the transfer has not been run on the main site or the stand.
 - Until then the reader can use either store: `ConnectionStrings:Analysis` selects the separate one.
-- The deletion operation, citation tables and `verification` do not exist.
+- The deletion operation, the citation tables for analysis results and `verification` do not exist.
 - Row triggers protect published text, but `TRUNCATE ... CASCADE` bypasses them (feature 0008).
 - Database roles stay open (OQ-50), as does the future of pgvector (OQ-60).
