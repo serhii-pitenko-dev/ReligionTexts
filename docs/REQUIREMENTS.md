@@ -1,9 +1,9 @@
 # Requirements — ReligionTexts
 
 **Status:** v1.7 (M03: LIB-13 and IMP-03 aligned with D-084 and D-094; LIB-14 with D-096; TXH-02 with D-095; DATA-01, DATA-02, INF-05, CAI-06 and CAI-18 annotated for D-098–D-101) · **Last updated:** 2026-11-07, navigation only: the dated notes below and in §21, and the TERMINOLOGY link in L10N-15. No requirement was changed then; the v1.7 summary above is of 2026-10-25
-Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md)
+Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](history/DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](history/ROADMAP.md)
 
-> **Reading this document** *(dated note, 2026-11-07)*. §3–§19 are the current requirements, with the conventions in §1 and the assumptions in §2; §20 counts them. §21–§27 are dated review notes: the change history of this document, each recorded at its review and kept as written. They say what changed then and why, and they add no requirement. Where a review note and a requirement now read differently, the requirement in §3–§19 is the current text. The decisions they cite are in [DECISIONS](DECISIONS.md), and the project's current state is in [STATUS](STATUS.md).
+> **Reading this document** *(dated note, 2026-11-07)*. §3–§19 are the current requirements, with the conventions in §1 and the assumptions in §2; §20 counts them. §21–§27 are dated review notes: the change history of this document, each recorded at its review and kept as written. They say what changed then and why, and they add no requirement. Where a review note and a requirement now read differently, the requirement in §3–§19 is the current text. The decisions they cite are in [DECISIONS](DECISIONS.md), and the project's current state is in [STATUS](history/STATUS.md).
 
 ## 1. Conventions
 
@@ -19,7 +19,7 @@ Each requirement has a stable ID (`GROUP-NN`), a short title, a meta line and ac
 | Status | **Approved**: stated or directly required by the owner's brief · **Recommended**: proposed in M01, needs owner approval |
 
 - IDs are never reused. Removed requirements are marked *Withdrawn*.
-- Which milestone delivers which requirement is listed in [ROADMAP.md](ROADMAP.md).
+- Which milestone delivers which requirement is listed in [ROADMAP.md](history/ROADMAP.md).
 - A phase in a requirement means "must be available by the end of that phase", not "built in one milestone".
 - **Priority and acceptance criteria are Claude's proposals**, derived from the brief and open to owner adjustment.
 - *Status* says where the requirement itself comes from:
@@ -47,6 +47,33 @@ Each requirement has a stable ID (`GROUP-NN`), a short title, a meta line and ac
 - §19 Future User Features (`USR`)
 
 Requirement IDs are stable. The section numbers shifted by two in Prompt 02A, when the TXH and TRA groups were inserted.
+
+### Recommended and never approved
+
+These 20 were proposed in M01 and the owner has not decided on them, although some are built. They stay *Recommended* until the feature that touches them asks the owner (added 2026-12-24).
+
+| Id | Requirement | Needed by |
+|---|---|---|
+| IMP-06 | Re-import stability and revisions | the next change of the import; built in M08 |
+| IMP-10 | Reference-based alignment | the next import of a version with another scheme; built in M08 |
+| TL-07 | Accessible list alternative | the first real timeline; no feature in the queue |
+| CAI-17 | Quality evaluation before exposure | 0006, 0007 |
+| INF-09 | Configuration and secrets | 0002; built in M06 |
+| INF-10 | Health checks | 0002; built in M06 |
+| INF-11 | Structured logging | 0002; built in M06 |
+| INF-16 | Local performance baseline | the next release; measured for M10 |
+| DATA-08 | Versioned migrations | 0008, 0009; in use |
+| DATA-09 | Backup and restore | the next release; scripts exist, no copy outside the computer (OQ-49) |
+| L10N-15 | Terminology consistency | 0003, 0007 (OQ-39) |
+| SEC-01 | Administrative operations protected before authentication | a public server; today everything that writes is a local command |
+| SEC-02 | Secrets management | a public server |
+| SEC-03 | Input validation and injection safety | 0002 |
+| SEC-04 | License-aware exposure | a public server |
+| SEC-05 | Safe processing of imported files | the next new source format |
+| SEC-06 | AI prompt hygiene | 0005, 0006 |
+| SEC-09 | Personal data minimization | M16 |
+| SEC-10 | Dependency hygiene | 0009 |
+| USR-06 | Bookmarks and saved searches | no feature in the queue |
 
 ## 2. Assumptions
 
@@ -88,7 +115,7 @@ AI-generated content is visually and semantically distinct from authentic text i
 
 #### INT-05 · Epistemic categories
 `F` · Must · P1 (model) / P3 (assistant) · Approved
-AI analysis and the Research Assistant classify statements into five categories (see [glossary](DOMAIN_GLOSSARY.md) §3.8):
+AI analysis and the Research Assistant classify statements into five categories (see [glossary](history/DOMAIN_GLOSSARY.md) §3.8):
 - primary source (primary evidence);
 - traditional interpretation;
 - academic interpretation (scholarly hypothesis);
@@ -266,7 +293,7 @@ Different textual editions, manuscript transcriptions and translation editions e
 
 ## 5. Textual History — `TXH`
 
-Textual History is a **core product capability** (D-063). The terms are defined in the [glossary](DOMAIN_GLOSSARY.md) §3.12.
+Textual History is a **core product capability** (D-063). The terms are defined in the [glossary](history/DOMAIN_GLOSSARY.md) §3.12.
 
 #### TXH-01 · Distinct textual-history entities
 `F` · Must · P1 · Approved (D-063)
@@ -727,7 +754,7 @@ Analysis units can be passage ranges or context windows, not only single verses 
 
 #### CAI-08 · Relationship classification
 `F` · Must · P1 · Approved
-Additional models or methods evaluate candidates and classify them using the provisional taxonomy ([glossary](DOMAIN_GLOSSARY.md) §3.8). Similarity alone never produces *equivalent*, *contradiction* or *influence*.
+Additional models or methods evaluate candidates and classify them using the provisional taxonomy ([glossary](history/DOMAIN_GLOSSARY.md) §3.8). Similarity alone never produces *equivalent*, *contradiction* or *influence*.
 **Acceptance:** (1) Each classified relationship stores its type, confidence level, explanation, method and provenance. (2) Unclassified candidates are shown as *similar by embedding only*, never as a typed relationship.
 
 #### CAI-09 · Explanations with evidence
@@ -1360,7 +1387,7 @@ Covers font size, panel layout and theme.
 
 - **No IDs added or removed** (still 221).
 - **Changed by owner decision D-084:** LIB-13 and IMP-03 now record **eight usage decisions** (local storage, public display, redistribution, lexical indexing, embeddings, RAG/LLM inference, AI model training, commercial use) instead of four permissions, and state that an unknown permission is never granted. This refines D-074; it does not relax it.
-- The other Prompt 03A decisions (D-077–D-083) concern architecture, persistence and deployment. They match INF-03, INF-04, INF-05, DATA-01–DATA-09 and SEC-02 without changing their wording. The M03 domain model is in [architecture/DOMAIN_MODEL.md](architecture/DOMAIN_MODEL.md).
+- The other Prompt 03A decisions (D-077–D-083) concern architecture, persistence and deployment. They match INF-03, INF-04, INF-05, DATA-01–DATA-09 and SEC-02 without changing their wording. The M03 domain model is in [architecture/DOMAIN_MODEL.md](history/architecture/DOMAIN_MODEL.md).
 
 ## 26. Review notes (owner decision "Simplify the Monolith", M03)
 

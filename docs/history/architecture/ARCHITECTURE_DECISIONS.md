@@ -537,7 +537,7 @@ Each record was extracted by a script from its row in [DECISIONS.md §1](../DECI
 - **Decision:** **The executor stops the whole run on the first technical failure (2026-12-24).**<br>• **The owner's decision**, item 10: «Stop entire current run on first technical failure: preflight resources; on exception, hang, OOM, DB error, malformed output or integrity failure, no automatic retry, skip or switch models. Preserve completed work, release resources. Local diagnostics even when DB unavailable, including context, stack, parameters, memory, GPU, disk, logs without secrets. Manual resume after correction. Content uncertainty goes to review; pause/deadline are normal.»<br>• **State (2026-12-24):** planned; not implemented. It replaces the "allow retrying failed items separately" reading of ROADMAP M12: a run has no list of failed items to retry, because it stops at the first one; the owner resumes it after the correction. The M12.1 transfer follows the same rule: any gate failure stops and rolls back the whole load.
 - **Category:** Architecture / AI
 - **Rationale:** A silent retry, skip or model switch would make results incomparable and hide faults
-- **Status:** Approved
+- **Status:** Approved; its ban on automatic retries, and the stop at the first failure where that failure is transient, are **superseded by [D-144](../DECISIONS.md#d-144)** (2026-12-24)
 - **Source:** Stored task prompt of Bridge run 20261224-001, task 001 (2026-12-24), item 10; recorded by the worker in that task
 - *Recorded in the register:* 2026-12-24 (change-log reason: Owner decisions, Bridge run 20261224-001, task 001).
 - *Owner decision date:* 2026-12-24, the date of the stored task prompt.

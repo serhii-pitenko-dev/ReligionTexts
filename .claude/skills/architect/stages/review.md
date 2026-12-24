@@ -26,3 +26,4 @@ Goal: an independent review against spec, plan and policy, then done.
 2. Set `state.md`: `stage: done`, `status: complete`, minor findings left; commit on the feature branch.
 3. Right after that commit run the three commands of step 1 again. Anything but 0: the feature is not done, set it back to a blocker.
 4. Give the user the final summary (result, branch, minor findings, manual checks) and propose merging the feature branch into `main`. Merge, push, release and database migration are separate steps, each on the user's own word.
+5. The user's yes to the merge is the acceptance of the feature (D-145). Before merging, record it in `state.md` (`accepted: <date>`) and commit on the feature branch. It approves no release, push or migration.

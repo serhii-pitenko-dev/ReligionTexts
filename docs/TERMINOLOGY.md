@@ -1,6 +1,6 @@
 # Terminology — ReligionTexts (en / uk / ru)
 
-**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](DOMAIN_GLOSSARY.md) · [M05 terminology review](M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
+**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](history/DOMAIN_GLOSSARY.md) · [M05 terminology review](history/M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
 
 This is the working register of the interface's terms in English, Ukrainian and Russian. For each term it gives the English label, the proposed Ukrainian and Russian forms, the form the UI applies, and the open questions.
 
@@ -9,15 +9,15 @@ This is the working register of the interface's terms in English, Ukrainian and 
   - The review is due before M09 sign-off ([OQ-39](OPEN_QUESTIONS.md#oq-39--review-of-provisional-ukru-textual-criticism-terminology)); OQ-39 recommends the owner plus a specialist. UI_UX §17 says the owner reviews the term table, §1 below, before M09 ([L10N-15](REQUIREMENTS.md#l10n-15--terminology-consistency)).
   - Proposed Ukrainian and Russian textual-criticism terms stay reviewable and are never presented as final (D-075).
 - **Where the neighbouring information lives:**
-  - **What a concept means:** the [domain glossary](DOMAIN_GLOSSARY.md). It defines the English concepts only and has no uk or ru forms.
+  - **What a concept means:** the [domain glossary](history/DOMAIN_GLOSSARY.md). It defines the English concepts only and has no uk or ru forms.
   - **Localization mechanics and the historical-date patterns:** [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization). They are not repeated here.
-  - **The dated audit:** [M05_TERMINOLOGY_REVIEW](M05_TERMINOLOGY_REVIEW.md) (run 20261027-001, task 049, updated in task 050, 2026-11-01). Its per-term consistency counts and its evidence references are a snapshot of that build and stay there.
+  - **The dated audit:** [M05_TERMINOLOGY_REVIEW](history/M05_TERMINOLOGY_REVIEW.md) (run 20261027-001, task 049, updated in task 050, 2026-11-01). Its per-term consistency counts and its evidence references are a snapshot of that build and stay there.
 - **Scope:** UI terms only. Bibliographic metadata, source text and religious-text translations are separate (L10N-08) and are not listed. The scope therefore excludes:
   - work and version titles from the API;
   - HGV's German phrases;
   - licence names;
   - the names of people and projects.
-- **Local IDs.** T1–T10 are the terminology questions of the M05 review, §5, with their numbers kept. Cited outside this file, they are written "M05 terminology T3". That keeps them apart from the tensions T-01–T-27 in [OPEN_QUESTIONS §4](OPEN_QUESTIONS.md#4-tensions-found-in-the-brief-and-how-the-documents-resolve-them) and from findings T1 and T2 of [M05_PROGRESS §2.41](M05_PROGRESS.md#241-short-passages-and-note-markers-run-20261027-001-task-045).
+- **Local IDs.** T1–T10 are the terminology questions of the M05 review, §5, with their numbers kept. Cited outside this file, they are written "M05 terminology T3". That keeps them apart from the tensions T-01–T-27 in [OPEN_QUESTIONS §4](OPEN_QUESTIONS.md#4-tensions-found-in-the-brief-and-how-the-documents-resolve-them) and from findings T1 and T2 of [M05_PROGRESS §2.41](history/M05_PROGRESS.md#241-short-passages-and-note-markers-run-20261027-001-task-045).
 
 > **Migration note (2026-11-06).** Step 1 of the migration copied these strings without changing either source. Step 2 replaced the term table in UI_UX §17 with a link to this file and added a navigation banner to the M05 review. The term table is now kept only in §1 here; the review keeps its dated snapshot of the terms.
 
@@ -51,7 +51,7 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 | Disputed | Дискусійне | Дискуссионное | not used |  |
 | Similar passages | Подібні уривки | Похожие отрывки | not used as a UI title: M11 shows the candidates as **Пропозиції моделі (ШІ) / Предложения модели (ИИ)** (*Model suggestions (AI)*) inside *Parallels* ([D-123](DECISIONS.md#d-123)) | M11 (run 20261208-001, not yet accepted) |
 | AI analysis / AI-generated | ШІ-аналіз / Згенеровано ШІ | ИИ-анализ / Сгенерировано ИИ | ШІ-аналіз / ИИ-анализ, only as the name of a rights use; **Згенеровано ШІ · схожість тексту / Сгенерировано ИИ · сходство текста** on the M11 AI container, and the chip **ШІ · схожість / ИИ · сходство** with the score (task 001); since task 003 the chip is **Пропозиція ШІ / Предложение ИИ** (*AI suggestion*), without a score | M11 model suggestions (run 20261208-001, not yet accepted) |
-| Similar meaning | Схожий зміст | Похожий смысл | same, as the title of the first M11 group in each model tab: passages that express the same idea; shared wording alone is not enough | M11 task 003 (run 20261208-001, not yet accepted), the owner's request in [ROADMAP M11](ROADMAP.md#m11--local-embeddings-and-similar-passages--p1) |
+| Similar meaning | Схожий зміст | Похожий смысл | same, as the title of the first M11 group in each model tab: passages that express the same idea; shared wording alone is not enough | M11 task 003 (run 20261208-001, not yet accepted), the owner's request in [ROADMAP M11](history/ROADMAP.md#m11--local-embeddings-and-similar-passages--p1) |
 | Opposite meaning | Протилежний зміст | Противоположный смысл | same, as the title of the second M11 group: a directly opposing claim about the same subject. Always an AI suggestion with the caveat *not a finding that the texts contradict each other*; *Potential contradiction* (CAI-13) stays the term for a classified relation type (M12) | M11 task 003 (run 20261208-001, not yet accepted) |
 | No credible match / opposite | Достовірних збігів / протилежностей немає | Достоверных совпадений / противоположностей нет | same, as the state of an analyzed group with no passage that passed its checks; kept distinct from *Not yet analyzed* and *Not available in this copy* | M11 task 003 (run 20261208-001, not yet accepted) |
 | Not yet analyzed | Ще не проаналізовано | Ещё не проанализировано | same, in the Parallels status line, and as a sentence (*This passage has not been analyzed yet …*); kept distinct from the empty result (*The model analyzed this passage but found no candidates …*) | M11 (run 20261208-001, not yet accepted); M12 |
@@ -62,7 +62,7 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 | Search / Settings | Пошук / Налаштування | Поиск / Настройки | Налаштування / Настройки | No search UI (M10). *2026-11-26:* the M10 first increment (run 20261126-002, task 001, not accepted) names its page and navigation entry *Search / Пошук / Поиск* |
 | Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема | same; *Use system setting*: Використовувати налаштування системи / Использовать настройку системы |  |
 | Textual history | Історія тексту | История текста | not used |  |
-| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses*. The research panel's section is titled *Textual witnesses* in English since M09 stage 1 (owner's wording, [ROADMAP M09](ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1) item 4); uk/ru already read so |
+| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses*. The research panel's section is titled *Textual witnesses* in English since M09 stage 1 (owner's wording, [ROADMAP M09](history/ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1) item 4); uk/ru already read so |
 | Transcription | Транскрипція | Транскрипция | same |  |
 | Textual variant | Різночитання | Разночтение | not used |  |
 | Lacuna | Лакуна | Лакуна | same |  |
@@ -76,7 +76,7 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 
 ## 2. Provisional terms added by M05 tasks
 
-Recorded per task in [M05_PROGRESS §6.1](M05_PROGRESS.md#61-requirements), row "Outputs: terminology review list", and consolidated in the M05 review §2.
+Recorded per task in [M05_PROGRESS §6.1](history/M05_PROGRESS.md#61-requirements), row "Outputs: terminology review list", and consolidated in the M05 review §2.
 
 | English | Українська | Русский | Task | Notes |
 |---|---|---|---|---|
@@ -253,7 +253,7 @@ The historical-date patterns are defined in [UI_UX_GUIDELINES §17](UI_UX_GUIDEL
 | Use | en | uk | ru | Notes |
 |---|---|---|---|---|
 | Year range | between 275 and 226 BCE | між 275 і 226 рр. до н. е. | между 275 и 226 гг. до н. э. | As §17; no-break spaces (task 032) |
-| Century | middle of the 3rd century BCE | середина III ст. до н. е. | середина III в. до н. э. | As §17. The timeline's `Tl.Date.Gloss` and, since task 050, the Witnesses demonstration's `Wd.Date.Gloss` bind the era to its century with no-break spaces (M05 finding F2, [M05_PROGRESS §2.46](M05_PROGRESS.md#246-localization-cleanup-and-its-recovery-run-20261027-001-tasks-050-and-051)) |
+| Century | middle of the 3rd century BCE | середина III ст. до н. е. | середина III в. до н. э. | As §17. The timeline's `Tl.Date.Gloss` and, since task 050, the Witnesses demonstration's `Wd.Date.Gloss` bind the era to its century with no-break spaces (M05 finding F2, [M05_PROGRESS §2.46](history/M05_PROGRESS.md#246-localization-cleanup-and-its-recovery-run-20261027-001-tasks-050-and-051)) |
 | Band end labels | Start of / End of 275 BCE | Початок / Кінець 275 р. до н. е. | Начало / Конец 275 г. до н. э. |  |
 | Axis tick | 275 BCE | 275 до н. е. | 275 до н. э. | No *р.* / *г.* on ticks; see [T8](#t8) |
 

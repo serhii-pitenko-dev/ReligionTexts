@@ -1,7 +1,7 @@
 # Product Vision — ReligionTexts
 
 **Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
-Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md)
+Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](history/ROADMAP.md)
 
 ---
 

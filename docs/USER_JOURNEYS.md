@@ -1,7 +1,7 @@
 # User Journeys — ReligionTexts
 
 **Status:** v1.2 (scope updated in Prompt 02A; J-08 localization note for D-101, 2026-10-25) · **Last updated:** 2026-10-25
-Related: [REQUIREMENTS](REQUIREMENTS.md) · [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md) · [ROADMAP](ROADMAP.md)
+Related: [REQUIREMENTS](REQUIREMENTS.md) · [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md) · [ROADMAP](history/ROADMAP.md)
 
 ## 1. Purpose
 
