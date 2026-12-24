@@ -9,7 +9,7 @@ Cost, privacy and independence matter for a non-commercial project (D-018). Anal
 
 ## Decision
 - The core application supports local AI. Paid cloud AI is never mandatory for basic functionality.
-- AI capabilities sit behind application-level interfaces. No orchestration framework without justification; Ollama is optional.
+- AI capabilities sit behind application-level interfaces; none exists yet. No orchestration framework without justification; Ollama is optional.
 - Large analysis runs asynchronously on the owner's computer, separate from public serving. Results are stored, not computed when a page opens.
 - Background processing starts inside the monolith, with progress, status, retries, failure reporting and recovery after a restart.
 - Long analysis runs get an autonomous local executor, independent of Codex, Claude and Bridge:
@@ -31,6 +31,6 @@ Cost, privacy and independence matter for a non-commercial project (D-018). Anal
 ## Consequences
 - **The executor is not built.** It is feature 0004. Today only `processing.analysis_run` exists for the provenance of its runs.
 - No application interface to an AI model exists in the code yet, because the site only reads prepared results.
-- Import jobs exist and retry transient errors, three attempts by default; permanent errors fail at once. They also retry unknown errors, which D-144 treats as systemic; the code is not adapted yet.
+- Import jobs exist and retry transient errors, three attempts by default; permanent errors fail at once. They also retry unknown errors, which D-144 treats as systemic; feature 0010 is proposed for this.
 - The number of retries and the exact error classes for the executor are open and belong into the spec of feature 0004.
 - Where executor state is hosted (OQ-55) and how results are published (OQ-56) stay open.

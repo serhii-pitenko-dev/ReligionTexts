@@ -113,6 +113,7 @@ Curated records (sources, rights, catalogue, datings, editorial texts) are JSON 
 ## 9. Search ([ADR 0006](../adr/0006-search-inside-postgresql.md))
 
 - By reference: normalized names of works and the syntax of the reference scheme.
+- By exact text or phrase: compared with the stored or folded text, without wildcards.
 - By words: PostgreSQL Full-Text Search, with stemming for English and Russian, whole words for other languages.
 - Only versions whose dataset allows lexical indexing are searched.
 

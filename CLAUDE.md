@@ -15,7 +15,7 @@ Keep under 5,000 characters.
 
 ## Stack
 - .NET 10, ASP.NET Core, modular monolith in five layer projects, CQRS with an own small Mediator (never MediatR), EF Core with Npgsql.
-- PostgreSQL 18, one database and one `AppDbContext`; Full-Text Search and `pg_trgm`.
+- PostgreSQL 18, one database and one `AppDbContext`; Full-Text Search (`pg_trgm` is decided, not enabled).
 - Blazor WebAssembly with MudBlazor, UI in en, uk and ru, served by the Api.
 - Analysis models run locally; the site needs no AI runtime.
 - MSTest on Microsoft.Testing.Platform, Testcontainers. Docker Compose for the running site.

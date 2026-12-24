@@ -10,6 +10,7 @@ The plan: order of features and their dependencies. This table is the only place
 | 0001 | Rename to Religious Texts in the code: solution, projects, namespaces, UI texts, current documents. Database, role, volume and Compose project keep their names. Pilot of the workflow | | Folder and GitHub repository are renamed by the owner |
 | 0002 | Test foundation: wider unit and integration tests, useful checks from `data/verification` ported, analyzers | 0001 | |
 | 0008 | Block TRUNCATE on published text: `TRUNCATE ... CASCADE` on `segment` or `text_version_revision` bypasses the row triggers. **Proposed**, order to be confirmed | 0002 | O-1 |
+| 0010 | Import retries follow D-144: an unknown error stops the import instead of being retried. **Proposed**, order to be confirmed | 0002 | |
 | 0009 | Move to .NET 11. **Proposed**, place to be confirmed | 0002 | |
 | 0003 | Similar passages (M11) and the unified database (M12.1): acceptance, transfer, release. [Draft spec](0003-similar-passages-unified-database/spec.md); the [runbook](../docs/M12_1_MIGRATION_RUNBOOK.md) must not be executed as written | 0002 | N1, N2, N3, N4, N5; OQ-56 |
 | 0004 | Local executor for long analysis runs (D-135, D-136) | 0003 | O-3 |
@@ -40,7 +41,7 @@ Scope and criteria that the old roadmap held for 0004 to 0007 and the later goal
 - **D-004** (pgvector preferred) is unclear since D-127 stores vectors without it: [OQ-60](../docs/OPEN_QUESTIONS.md#oq-60--pgvector-in-the-unified-database), needed by 0004.
 - **0009:** the owner decided the move on 2026-12-24 (ADR 0001). Checked that day: .NET 11.0.1 is current; .NET 10 (LTS) and .NET 11 (STS) both end support on 2028-11-14 (dotnet/core `releases-index.json`). Stable on nuget.org: Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0, EFCore.NamingConventions 11.0.0, EF Core 11.0.1. MudBlazor is at 9.17.0; whether it fits .NET 11 is not checked. The spec has to cover the breaking changes of EF Core 11, unchanged migration SQL and model snapshot, the Docker images, and the rule of one servicing release in `backend/README.md`.
 - **0004:** the number of retries and the exact error classes of [D-144](../docs/DECISIONS.md#d-144) are open and belong into this spec.
-- **Import against D-144** (seen in the code on 2026-12-24, not changed): `ImportJobFailure` treats an unknown error as retryable, the rule treats it as systemic. No feature covers this yet.
+- **0010** (seen in the code on 2026-12-24, not changed): `backend/ReligionTexts.Application/Ingestion/Jobs/ImportJobFailure.cs` treats an unknown exception as retryable (line 36), and an unknown database error too (line 57). D-144 treats both as systemic. The retry of a unique violation (line 51) is deliberate: two imports can create the same work. The spec decides whether it stays.
 
 ## Later goals
 
