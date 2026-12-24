@@ -52,7 +52,7 @@ It does the following, and the steps can be done by hand in this order:
 5. Tag the M09 image as `religiontexts-api:local`. In `backend/`: `docker compose up -d --no-deps --no-build --pull never --force-recreate --wait api`.
 6. Check that the container runs the M09 image by id, that `/health/ready` answers 200 and that every API read equals the capture taken before the release.
 
-Full record: [M10_RELEASE_RUNBOOK §4](M10_RELEASE_RUNBOOK.md#4-rollback). The text of the tag `m10-released` names this file by its path at that commit.
+Full record: [M10_RELEASE_RUNBOOK §4](history/M10_RELEASE_RUNBOOK.md#4-rollback). The text of the tag `m10-released` names this file by its path at that commit.
 
 ## 3. If the database is damaged
 
@@ -71,11 +71,11 @@ The restore of `pre` was checked on an isolated stand (33 of 33 checks). `post` 
 
 | Version | Accepted | Released | Commit | Image | Record |
 |---|---|---|---|---|---|
-| M10 search | 2026-12-06, D-119 | 2026-12-06, D-120 | `1161106` | `m10-20261206` | [runbook](M10_RELEASE_RUNBOOK.md) |
-| M09 multilingual library | 2026-11-26, D-115 | 2026-11-26, D-116 | `9a8a8cb` | `m09-20261126` | [runbook](M09_RELEASE_RUNBOOK.md) |
-| M08 import and first corpus | 2026-11-22, D-113 | 2026-11-22, D-114 | `3aec313` | `m08-20261122`, not on this computer | [runbook](M08_ROLLOUT_RUNBOOK.md) |
-| M07 database foundation | 2026-11-15, D-104 | 2026-11-15, D-105 | `7bc6e2b` | `m07def-20261115`, not on this computer | [runbook](M07DEF_ROLLOUT_RUNBOOK.md) |
-| M06 bootstrap | 2026-11-09 | 2026-11-09 | `59bd98b` | `m06-20261109`, not on this computer | [report](M06_ACCEPTANCE_REPORT.md) |
+| M10 search | 2026-12-06, D-119 | 2026-12-06, D-120 | `1161106` | `m10-20261206` | [runbook](history/M10_RELEASE_RUNBOOK.md) |
+| M09 multilingual library | 2026-11-26, D-115 | 2026-11-26, D-116 | `9a8a8cb` | `m09-20261126` | [runbook](history/M09_RELEASE_RUNBOOK.md) |
+| M08 import and first corpus | 2026-11-22, D-113 | 2026-11-22, D-114 | `3aec313` | `m08-20261122`, not on this computer | [runbook](history/M08_ROLLOUT_RUNBOOK.md) |
+| M07 database foundation | 2026-11-15, D-104 | 2026-11-15, D-105 | `7bc6e2b` | `m07def-20261115`, not on this computer | [runbook](history/M07DEF_ROLLOUT_RUNBOOK.md) |
+| M06 bootstrap | 2026-11-09 | 2026-11-09 | `59bd98b` | `m06-20261109`, not on this computer | [report](history/M06_ACCEPTANCE_REPORT.md) |
 
 Two older records promise things that are gone: the image `religiontexts-api:rollback-m08-20261126`, which the M09 and M10 runbooks call kept, is not in Docker, and neither are the M06 to M08 images. A way back beyond M09 would need a build from Git. The database `religiontexts_m07_20261122` and the backups `m08-20261122-1` and `m09-20261126-1` still exist. M05 was accepted on 2026-11-05 as a prototype and was never a release of its own.
 
@@ -83,7 +83,7 @@ Earlier steps, checks and times: [STATUS §2](STATUS.md#2-repository-and-applica
 
 ## 5. Known limits of the interface
 
-From the acceptance of M05, still in force. Details: [M05_ACCEPTANCE_REPORT §5 and §6](M05_ACCEPTANCE_REPORT.md#5-scope-questions-as-accepted-by-the-review-of-task-052).
+From the acceptance of M05, still in force. Details: [M05_ACCEPTANCE_REPORT §5 and §6](history/M05_ACCEPTANCE_REPORT.md#5-scope-questions-as-accepted-by-the-review-of-task-052).
 
 | Limit | State |
 |---|---|

@@ -1,6 +1,6 @@
 # Self-hosted fonts
 
-**Status:** a register of the font files the Web app serves itself, kept by run 20261027-001. **Nothing here is an owner decision.** Adding an ordinary, verified, self-hosted OFL font is delegated under UX-04 ([M05_PROGRESS](../M05_PROGRESS.md)). A non-OFL or paid font, or a font CDN, would need the owner. The governing rules:
+**Status:** a register of the font files the Web app serves itself, kept by run 20261027-001. **Nothing here is an owner decision.** Adding an ordinary, verified, self-hosted OFL font is delegated under UX-04 ([M05_PROGRESS](../history/M05_PROGRESS.md)). A non-OFL or paid font, or a font CDN, would need the owner. The governing rules:
 - [D-037](../DECISIONS.md): only fonts confirmed as legally distributable;
 - R-10 and [OQ-22](../OPEN_QUESTIONS.md#oq-22--fonts-and-font-licensing): self-hosted OFL candidates, each licence verified before adoption;
 - [UI_UX_GUIDELINES §4](../UI_UX_GUIDELINES.md): `:lang()` font stacks, no third-party CDN, no aggressive subsetting.
@@ -96,7 +96,7 @@ Nothing was subsetted or converted. WOFF2 would be smaller, but it would no long
 - **Not tested:** other browsers and systems. Bundling makes the same file available everywhere, but it does not prove how other engines position the marks.
 - **Review (task 015 accepted, with these limits kept):** Review inspected the CSS and the font register, downloaded Google Fonts' official font and OFL copies and matched their hashes to the shipped files, inspected the line-9 close-up, and checked the live page notice, the three exact DOM lines (single text nodes) and the declared font stack. Its own API and source smoke passed 29/29, all 879 verses unchanged. The full pixel matrix and the CDP platform-font results are Claude's reported evidence, not rerun by review.
 
-See [manifest §11](../demo-samples/coptic/MANIFEST.md#11-self-hosted-font-task-015-accepted) and [M05_PROGRESS §2.16](../M05_PROGRESS.md). Evidence: `data/verification/20261027-001/task-015/` (local, not committed). It includes the downloaded archive, the Google Fonts copy, the OFL text from openfontlicense.org and the inspection script.
+See [manifest §11](../demo-samples/coptic/MANIFEST.md#11-self-hosted-font-task-015-accepted) and [M05_PROGRESS §2.16](../history/M05_PROGRESS.md). Evidence: `data/verification/20261027-001/task-015/` (local, not committed). It includes the downloaded archive, the Google Fonts copy, the OFL text from openfontlicense.org and the inspection script.
 
 ## Noto Serif CJK TC 2.003 (Regular)
 
@@ -194,7 +194,7 @@ From the file's own tables, read by `font-inspect.js`:
 - **Not tested:** other browsers and systems. Bundling makes the same file available everywhere, but it does not prove how other engines render it.
 - **Size:** 24.5 MB (16.7 MB compressed) is large for one page. A smaller delivery, such as a WOFF2 packaging of the same font, would be its own reviewed task. Subsetting is not proposed (UI_UX_GUIDELINES §4).
 
-See [manifest §12](../demo-samples/classical-chinese/MANIFEST.md#12-self-hosted-serif-font-task-019-accepted) and [M05_PROGRESS §2.19](../M05_PROGRESS.md#219-classical-chinese-serif-font-run-20261027-001-task-019). Evidence: `data/verification/20261027-001/task-019/` (local, not committed). It includes the downloaded archives, the tagged files, the release metadata and the inspection script.
+See [manifest §12](../demo-samples/classical-chinese/MANIFEST.md#12-self-hosted-serif-font-task-019-accepted) and [M05_PROGRESS §2.19](../history/M05_PROGRESS.md#219-classical-chinese-serif-font-run-20261027-001-task-019). Evidence: `data/verification/20261027-001/task-019/` (local, not committed). It includes the downloaded archives, the tagged files, the release metadata and the inspection script.
 
 ## Noto Serif Hebrew 2.004 (Regular)
 
@@ -286,4 +286,4 @@ Nothing was subsetted or converted.
 - **Not tested:** other browsers and systems. Bundling makes the same file available everywhere, but it does not prove how other engines position the marks.
 - **Not covered by the sample:** cantillation and numerals inside Hebrew text. The font maps the cantillation marks, but their rendering was not checked.
 
-See [manifest §12](../demo-samples/hebrew/MANIFEST.md#12-self-hosted-font-task-023-accepted) and [M05_PROGRESS §2.22](../M05_PROGRESS.md#222-pointed-hebrew-serif-font-run-20261027-001-task-023). Evidence: `data/verification/20261027-001/task-023/` (local, not committed). It includes the downloaded archive and metadata, the extracted entries, the inspection output and the browser check.
+See [manifest §12](../demo-samples/hebrew/MANIFEST.md#12-self-hosted-font-task-023-accepted) and [M05_PROGRESS §2.22](../history/M05_PROGRESS.md#222-pointed-hebrew-serif-font-run-20261027-001-task-023). Evidence: `data/verification/20261027-001/task-023/` (local, not committed). It includes the downloaded archive and metadata, the extracted entries, the inspection output and the browser check.

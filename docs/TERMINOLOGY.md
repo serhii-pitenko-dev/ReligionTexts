@@ -1,6 +1,6 @@
 # Terminology — ReligionTexts (en / uk / ru)
 
-**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](DOMAIN_GLOSSARY.md) · [M05 terminology review](M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
+**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](DOMAIN_GLOSSARY.md) · [M05 terminology review](history/M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
 
 This is the working register of the interface's terms in English, Ukrainian and Russian. For each term it gives the English label, the proposed Ukrainian and Russian forms, the form the UI applies, and the open questions.
 
@@ -11,13 +11,13 @@ This is the working register of the interface's terms in English, Ukrainian and 
 - **Where the neighbouring information lives:**
   - **What a concept means:** the [domain glossary](DOMAIN_GLOSSARY.md). It defines the English concepts only and has no uk or ru forms.
   - **Localization mechanics and the historical-date patterns:** [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization). They are not repeated here.
-  - **The dated audit:** [M05_TERMINOLOGY_REVIEW](M05_TERMINOLOGY_REVIEW.md) (run 20261027-001, task 049, updated in task 050, 2026-11-01). Its per-term consistency counts and its evidence references are a snapshot of that build and stay there.
+  - **The dated audit:** [M05_TERMINOLOGY_REVIEW](history/M05_TERMINOLOGY_REVIEW.md) (run 20261027-001, task 049, updated in task 050, 2026-11-01). Its per-term consistency counts and its evidence references are a snapshot of that build and stay there.
 - **Scope:** UI terms only. Bibliographic metadata, source text and religious-text translations are separate (L10N-08) and are not listed. The scope therefore excludes:
   - work and version titles from the API;
   - HGV's German phrases;
   - licence names;
   - the names of people and projects.
-- **Local IDs.** T1–T10 are the terminology questions of the M05 review, §5, with their numbers kept. Cited outside this file, they are written "M05 terminology T3". That keeps them apart from the tensions T-01–T-27 in [OPEN_QUESTIONS §4](OPEN_QUESTIONS.md#4-tensions-found-in-the-brief-and-how-the-documents-resolve-them) and from findings T1 and T2 of [M05_PROGRESS §2.41](M05_PROGRESS.md#241-short-passages-and-note-markers-run-20261027-001-task-045).
+- **Local IDs.** T1–T10 are the terminology questions of the M05 review, §5, with their numbers kept. Cited outside this file, they are written "M05 terminology T3". That keeps them apart from the tensions T-01–T-27 in [OPEN_QUESTIONS §4](OPEN_QUESTIONS.md#4-tensions-found-in-the-brief-and-how-the-documents-resolve-them) and from findings T1 and T2 of [M05_PROGRESS §2.41](history/M05_PROGRESS.md#241-short-passages-and-note-markers-run-20261027-001-task-045).
 
 > **Migration note (2026-11-06).** Step 1 of the migration copied these strings without changing either source. Step 2 replaced the term table in UI_UX §17 with a link to this file and added a navigation banner to the M05 review. The term table is now kept only in §1 here; the review keeps its dated snapshot of the terms.
 
@@ -76,7 +76,7 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 
 ## 2. Provisional terms added by M05 tasks
 
-Recorded per task in [M05_PROGRESS §6.1](M05_PROGRESS.md#61-requirements), row "Outputs: terminology review list", and consolidated in the M05 review §2.
+Recorded per task in [M05_PROGRESS §6.1](history/M05_PROGRESS.md#61-requirements), row "Outputs: terminology review list", and consolidated in the M05 review §2.
 
 | English | Українська | Русский | Task | Notes |
 |---|---|---|---|---|
@@ -253,7 +253,7 @@ The historical-date patterns are defined in [UI_UX_GUIDELINES §17](UI_UX_GUIDEL
 | Use | en | uk | ru | Notes |
 |---|---|---|---|---|
 | Year range | between 275 and 226 BCE | між 275 і 226 рр. до н. е. | между 275 и 226 гг. до н. э. | As §17; no-break spaces (task 032) |
-| Century | middle of the 3rd century BCE | середина III ст. до н. е. | середина III в. до н. э. | As §17. The timeline's `Tl.Date.Gloss` and, since task 050, the Witnesses demonstration's `Wd.Date.Gloss` bind the era to its century with no-break spaces (M05 finding F2, [M05_PROGRESS §2.46](M05_PROGRESS.md#246-localization-cleanup-and-its-recovery-run-20261027-001-tasks-050-and-051)) |
+| Century | middle of the 3rd century BCE | середина III ст. до н. е. | середина III в. до н. э. | As §17. The timeline's `Tl.Date.Gloss` and, since task 050, the Witnesses demonstration's `Wd.Date.Gloss` bind the era to its century with no-break spaces (M05 finding F2, [M05_PROGRESS §2.46](history/M05_PROGRESS.md#246-localization-cleanup-and-its-recovery-run-20261027-001-tasks-050-and-051)) |
 | Band end labels | Start of / End of 275 BCE | Початок / Кінець 275 р. до н. е. | Начало / Конец 275 г. до н. э. |  |
 | Axis tick | 275 BCE | 275 до н. е. | 275 до н. э. | No *р.* / *г.* on ticks; see [T8](#t8) |
 
