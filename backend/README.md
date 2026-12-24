@@ -48,7 +48,7 @@ Business areas (Sources, Library, Corpus, …) are folders and namespaces inside
 
 Every NuGet version is pinned in [`Directory.Packages.props`](../Directory.Packages.props), and the `dotnet-ef` tool in [`.config/dotnet-tools.json`](../.config/dotnet-tools.json). Those two files are the one record of the versions; the table above says which project uses which package. The constraints that hold for them:
 - **Transitive pinning:** a pinned version also applies to transitive references, so the EF Core and ASP.NET Core families resolve to one servicing release. That is why `Microsoft.EntityFrameworkCore.Relational` is pinned although no project references it directly.
-- **One servicing release:** the Microsoft packages and the `dotnet-ef` tool use one .NET 10 servicing release from nuget.org, 10.0.13 in both files on 2026-11-06. `Npgsql.EntityFrameworkCore.PostgreSQL` and `EFCore.NamingConventions` are not Microsoft packages and have their own versions.
+- **One servicing release:** the Microsoft packages and the `dotnet-ef` tool use one .NET 10 servicing release from nuget.org, 10.0.16 in both files since 2026-12-24. `Npgsql.EntityFrameworkCore.PostgreSQL` and `EFCore.NamingConventions` are not Microsoft packages and have their own versions.
 - **`Microsoft.EntityFrameworkCore.Design`** is a private (tooling) asset of the Api only.
 
 Frontend packages are listed in [`../frontend/README.md`](../frontend/README.md). To add or update a package, see [Package checks](#package-checks-sec-10-inf-03-inf-04). The SDK and Docker images observed are in [Development environment](#development-environment-dated-observations).
@@ -692,8 +692,9 @@ These are dated observations. On 2026-11-06 they were moved here, from the root 
 - **Host and project root:** Windows 11, with PowerShell and Git Bash. The project root is `D:\Development\ReligionTexts`, moved from `D:\ReligionTexts`, the path recorded in D-048.
 - **Observed on 2026-10-22:** Windows 11 Pro, .NET SDK 10.0.302, Docker 29.2.1, Docker Compose v5.1.0, NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX with about 32 GB RAM, Git 2.53 with Git Credential Manager. The repository was initialized on `main`, with `origin` = `https://github.com/serhii-pitenko-dev/ReligionTexts.git` (D-048). `gh` (GitHub CLI) was not installed.
 - **Observed on 2026-10-26:** local SDK 10.0.402. The Docker build uses SDK 10.0.403 and runtime 10.0.14, both images pinned by digest in the `Dockerfile`.
+- **Observed on 2026-12-24:** local SDK 11.0.101 with the .NET 10.0.16 runtimes. The Docker build uses SDK 10.0.405 and runtime 10.0.16, both images pinned by digest in the `Dockerfile`.
 
-The two local SDK versions are observations on different dates, not a contradiction.
+The local SDK versions are observations on different dates, not a contradiction.
 
 ## Further reading
 

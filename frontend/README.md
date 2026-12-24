@@ -49,10 +49,10 @@ All UI strings are in en/uk/ru. It runs inside the Api at <http://127.0.0.1:8080
 
 | Package | Version | Purpose |
 |---|---|---|
-| Microsoft.AspNetCore.Components.WebAssembly | 10.0.13 | Blazor WebAssembly runtime |
-| Microsoft.AspNetCore.Components.WebAssembly.DevServer | 10.0.13 | `dotnet run` of the frontend alone (private asset; from the template) |
+| Microsoft.AspNetCore.Components.WebAssembly | 10.0.16 | Blazor WebAssembly runtime |
+| Microsoft.AspNetCore.Components.WebAssembly.DevServer | 10.0.16 | `dotnet run` of the frontend alone (private asset; from the template) |
 | MudBlazor | 9.11.0 (MIT) | Component library (D-008) |
-| Microsoft.Extensions.Localization | 10.0.13 | `IStringLocalizer` with `.resx` resources |
+| Microsoft.Extensions.Localization | 10.0.16 | `IStringLocalizer` with `.resx` resources |
 
 The SDK also adds implicit packages at its own bundled version (10.0.10 with SDK 10.0.302): `Microsoft.NET.Sdk.WebAssembly.Pack`, `Microsoft.AspNetCore.App.Internal.Assets` and `Microsoft.NET.ILLink.Tasks`. The app was checked to boot with this combination.
 
