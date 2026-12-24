@@ -10,6 +10,7 @@ The plan: order of features and their dependencies. This table is the only place
 | 0001 | Rename to Religious Texts in the code: solution, projects, namespaces, UI texts, current documents. Database, role, volume and Compose project keep their names. Pilot of the workflow | | Folder and GitHub repository are renamed by the owner |
 | 0002 | Test foundation: wider unit and integration tests, useful checks from `data/verification` ported, analyzers | 0001 | |
 | 0008 | Block TRUNCATE on published text: `TRUNCATE ... CASCADE` on `segment` or `text_version_revision` bypasses the row triggers. **Proposed**, order to be confirmed | 0002 | O-1 |
+| 0009 | Move to .NET 11. **Proposed**, place to be confirmed | 0002 | |
 | 0003 | Similar passages (M11) and the unified database (M12.1): acceptance, transfer, release. Input: [M12_1_MIGRATION_RUNBOOK](../docs/M12_1_MIGRATION_RUNBOOK.md) | 0002 | N1, N2, N3, N4, N5; OQ-56 |
 | 0004 | Local executor for long analysis runs (D-135, D-136) | 0003 | O-3 |
 | 0005 | Speaker determination and its verification (D-128) | 0004 | O-2 |
@@ -30,6 +31,24 @@ Until one is decided the strict reading applies: no use without a recorded permi
 | N3 | 0003 | Approval of the release itself: the new image on the stand, later on the main site |
 | N4 | 0003 | When the separate M11 store is retired (D-122, D-127; [OQ-62](../docs/OPEN_QUESTIONS.md#oq-62--retiring-the-separate-m11-store)) |
 | N5 | 0003 | D-123 approved a read-only role for reading analysis results, the unified reader uses the normal connection: whether that is accepted or a read-only role is added ([OQ-61](../docs/OPEN_QUESTIONS.md#oq-61--a-read-only-role-for-the-analysis-reader)) |
+
+## Notes for the specs
+
+- **0009:** the owner decided the move on 2026-12-24 (ADR 0001). Checked that day: .NET 11.0.1 is current; .NET 10 (LTS) and .NET 11 (STS) both end support on 2028-11-14 (dotnet/core `releases-index.json`). Stable on nuget.org: Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0, EFCore.NamingConventions 11.0.0, EF Core 11.0.1. MudBlazor is at 9.17.0; whether it fits .NET 11 is not checked. The spec has to cover the breaking changes of EF Core 11, unchanged migration SQL and model snapshot, the Docker images, and the rule of one servicing release in `backend/README.md`.
+- **0004:** the number of retries and the exact error classes of [D-144](../docs/DECISIONS.md#d-144) are open and belong into this spec.
+- **Import against D-144** (seen in the code on 2026-12-24, not changed): `ImportJobFailure` treats an unknown error as retryable, the rule treats it as systemic. No feature covers this yet.
+
+## Later goals
+
+The owner's order after M12 (planning revision of 2026-11-27). These are names of goals, not features; each becomes one or more features when it is planned (D-145).
+
+1. M13 comparative research
+2. M14 AI Research Assistant
+3. M15 Hindu corpus expansion, Hinduism only
+4. M16 accounts and preference sync
+5. M17 UI test automation
+
+Deferred: Judaism, and the biblical and Qumran expansion that was grouped with it.
 
 ## Notes for phase 2 (documentation)
 

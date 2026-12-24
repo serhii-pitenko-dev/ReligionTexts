@@ -9,6 +9,7 @@ reviewed commit:       # commit of the last complete review; empty before round 
 test round: 0          # max 6
 review round: 0        # max 6
 baseline:              # unit tests before the feature, e.g. "64 passed, all green"
+accepted:              # <date> of the user's yes to the merge; not a release approval
 updated: <date>
 
 ## Next step
