@@ -90,6 +90,11 @@ The baseline is `main` at the feature's base commit. "Isolated" means own contai
   - `religiontexts-api:local` must keep pointing to the M10 image. `docker compose build` or `up --build` in `backend/` would replace it with an image that also expects the migration of M12.1. Neither is run before a release.
   - `rollback.sh` of the M10 release uses `scripts/backup/fingerprint.sql` and `api-compare.js`. Both keep their place and output.
   - The stand on port 18730 has its own images and is not touched.
+- **Outside Git and files Claude may not edit** (read on 2026-12-24):
+  - `.claude/settings.json`, `.claude/settings.local.json` and `.claude/hooks/` do not contain the old name. The hooks find the solution and the unit test projects by pattern. The owner has nothing to change there.
+  - `backend/.env` holds the folder path in `SOURCE_FILES_DIR`; the containers of the running site carry the folder path in their mount and Compose labels; the Claude and Codex project entries are bound to the folder path. All of this belongs to phase 3a and stays now.
+  - The projects have no user secrets id. The launch profiles are tracked files and are renamed with the code.
+  - Visual Studio keeps its window layout under `.vs/ReligionTexts`; a renamed solution starts with a new layout.
 - Old build outputs (`bin`, `obj`, `*.csproj.user`) stay in the old project folders, because Git ignores them. They are listed for the owner and deleted only after a yes.
 - Git finds the history of a moved file by similarity. In the trial it recognized every moved file except `_Imports.razor` of the Web project.
 - Decisions that apply: D-001 (superseded with this spec), D-048, D-082, D-085, D-087, D-092, D-098, D-104, D-141; ADR 0001, 0003, 0004, 0007.
