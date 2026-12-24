@@ -72,6 +72,14 @@ It has no row above but lives in documents that are cut or archived, so it needs
 | Recommendations R-01 to R-39 | DECISIONS §2.1 | stay; those of M03 still await the owner's sign-off |
 | Assumptions A-01 to A-09, journeys J-01 to J-24 | REQUIREMENTS §2, USER_JOURNEYS | stay |
 
+**Added on 2026-12-24, after the map was accepted**
+
+| Content | Today | Destination |
+|---|---|---|
+| The owner's planning revision of 2026-11-27: after M12 come M13, M14, M15, M16, M17; M15 adds only Hinduism; Judaism and the biblical and Qumran expansion are deferred | Header of DECISIONS, ROADMAP §1; no D-ID | `specs/queue.md`, Later goals |
+| D-144 (retries by kind of failure) and D-145 (features instead of milestones), added after the count of §1 | DECISIONS §1 | DECISIONS (stays) |
+| OQ-01, OQ-02, OQ-03, OQ-48, OQ-52, OQ-53, OQ-54, confirmed by the owner | OPEN_QUESTIONS | ADRs 0001, 0002, 0003, 0004, 0007; they leave OPEN_QUESTIONS |
+
 ## 5. What limits a move: links from outside `docs/`
 
 A move or a rename breaks these. Found with `git grep` over all tracked files outside `docs/`: 137 files, of them 125 source files.

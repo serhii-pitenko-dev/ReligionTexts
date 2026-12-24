@@ -42,9 +42,9 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 
 | ID | Topic | Decide by |
 |---|---|---|
-| OQ-01 | Exact .NET version (M04A blueprint baseline: .NET 10) | Blueprint accepted as baseline (Prompt 04B); decision entry pending (owner) |
-| OQ-02 | Blazor hosting model (M04A blueprint baseline: WebAssembly served by the Api) | Blueprint accepted as baseline (Prompt 04B); decision entry pending (owner) |
-| OQ-03 | API contract sharing (M04A blueprint baseline: linked contract source files, no extra project) | Blueprint accepted as baseline (Prompt 04B); decision entry pending (owner) |
+| OQ-01 | Exact .NET version (M04A blueprint baseline: .NET 10) | **Resolved → ADR 0001** |
+| OQ-02 | Blazor hosting model (M04A blueprint baseline: WebAssembly served by the Api) | **Resolved → ADR 0003** |
+| OQ-03 | API contract sharing (M04A blueprint baseline: linked contract source files, no extra project) | **Resolved → ADR 0003** |
 | OQ-04 | Data access approach (**resolved → D-081, D-079**) | Done |
 | OQ-05 | Background job mechanism (recommendation: R-37) | M04 |
 | OQ-06 | Database schema organization (**resolved in principle → D-089**; recommendation R-33) | M04 (confirm) |
@@ -89,13 +89,13 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-45 | Which use governs private local reading (**resolved → D-094**) | Done |
 | OQ-46 | Display of rule-derived *absent where text survives* before review (**resolved → D-095**) | Done |
 | OQ-47 | Character count for transcriptions with several reading layers (**resolved → D-096**) | Done |
-| OQ-48 | Database key types (M04A blueprint baseline: the recommended default) | Blueprint accepted as baseline (Prompt 04B); decision entry pending (owner) |
+| OQ-48 | Database key types (M04A blueprint baseline: the recommended default) | **Resolved → ADR 0004** |
 | OQ-49 | Host storage locations for source files and backups | M06 |
 | OQ-50 | Migration execution in local development; database roles (**partly resolved → D-092**) | M04 / M06 |
 | OQ-51 | Backend solution granularity (**resolved → D-085**: five production projects) | Done |
-| OQ-52 | Where justified integration tests live (**answered by the owner, M04A**: one optional test project, outside the five) | Done |
-| OQ-53 | May Application reference the provider-independent EF Core package? (**answered by the owner, M04A**: yes, through `IAppDbContext`) | Done |
-| OQ-54 | PostgreSQL image and deployment files of the application database under `backend/` (D-098, D-099). *2026-10-26 note:* the deployment files exist under `backend/`. As the OD-RT task prompt specified, blueprint step 6 uses the official `postgres:18` image pinned by digest (PostgreSQL 18.6; `pg_trgm` 1.6 and `btree_gist` 1.8 available, `vector` absent). No decision entry records the image yet, so the owner's confirmation keeps this question open ([DOCKER_DEPLOYMENT §12](architecture/DOCKER_DEPLOYMENT.md)) | Blueprint step 6 |
+| OQ-52 | Where justified integration tests live (**answered by the owner, M04A**: one optional test project, outside the five) | **Resolved → ADR 0001** |
+| OQ-53 | May Application reference the provider-independent EF Core package? (**answered by the owner, M04A**: yes, through `IAppDbContext`) | **Resolved → ADR 0002** |
+| OQ-54 | PostgreSQL image and deployment files of the application database under `backend/` (D-098, D-099). *2026-10-26 note:* the deployment files exist under `backend/`. As the OD-RT task prompt specified, blueprint step 6 uses the official `postgres:18` image pinned by digest (PostgreSQL 18.6; `pg_trgm` 1.6 and `btree_gist` 1.8 available, `vector` absent). No decision entry records the image yet, so the owner's confirmation keeps this question open ([DOCKER_DEPLOYMENT §12](architecture/DOCKER_DEPLOYMENT.md)) | **Resolved → ADR 0007** |
 | OQ-55 | Storage and hosting of future local AI processing (D-100) | M11 |
 | OQ-56 | Publication of prepared analysis results to the public database (D-099, D-100) | M11 (similar passages), M12 (analysis) |
 | OQ-57 | Query-time AI features in a public deployment (semantic search, AI Research Assistant) | When M16 and M17 are planned |
@@ -151,6 +151,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 ### Platform and architecture
 
 #### OQ-01 · Exact .NET version
+- **Resolved → [ADR 0001](adr/0001-modular-monolith-five-projects.md)** (confirmed by the owner on 2026-12-24): .NET 10 as in use; the move to .NET 11 is feature 0009. The text below is history.
 - **M04A blueprint (2026-10-23):** .NET 10 (R-01), SDK 10.0.302. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B), and the solution targets `net10.0`. No decision entry records this yet.
 - **Why it matters:** sets the support lifetime, the available Blazor and ASP.NET Core features, and package compatibility (MudBlazor, Npgsql).
 - **Alternatives:**
@@ -161,6 +162,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 - **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-02 · Blazor hosting model
+- **Resolved → [ADR 0003](adr/0003-blazor-webassembly-mudblazor.md)** (confirmed by the owner on 2026-12-24): WebAssembly served by the Api. The text below is history.
 - **M04A blueprint (2026-10-23):** standalone Blazor WebAssembly served by the Api from the same origin (one backend image, D-092); fallback: a small static-file container. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B); the hosting calls are confirmed in blueprint step 7. No decision entry records this yet.
 - **Why it matters:** affects how strictly the API boundary holds, first-load time, how culture switching and local-storage preferences work, theme flicker, and hosting in Compose.
 - **Alternatives:** standalone Blazor WebAssembly; Blazor Web App with Interactive Server; Blazor Web App with WebAssembly or Auto plus prerendering (see TECHNICAL_CONSTRAINTS §4).
@@ -169,6 +171,7 @@ Next in line: OQ-41 (SLTP), OQ-44 (commercial outlook), OQ-19 (M04), OQ-16 (loca
 - **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-03 · API contract sharing
+- **Resolved → [ADR 0003](adr/0003-blazor-webassembly-mudblazor.md)** (confirmed by the owner on 2026-12-24): linked contract files. The text below is history.
 - **Current choice: M04A blueprint baseline (2026-10-23).** Contract records live in `ReligionTexts.Application/Contracts` and are compiled into Web as linked source files (BCL types only, enforced by the Web build). This replaces the earlier "models inside Web" recommendation. The owner accepted the [blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) as the implementation baseline (Prompt 04B), and contracts are introduced in blueprint step 5. No decision entry records this yet. The two recommendations below predate this baseline and are kept for context only.
 - **Constraint (D-085, D-087):** a shared `Contracts` assembly would be a sixth production project and needs owner approval. Before M04A, the remaining options were request and response models inside Web (hand-written, or generated from the Api's OpenAPI document), or Web referencing Application, which would put Domain types and EF Core into the browser bundle. **Pre-blueprint recommendation (M03), superseded by the M04A baseline above:** models inside Web, checked against the OpenAPI document ([ONION_CQRS_MODULES §2.2](architecture/ONION_CQRS_MODULES.md)).
 - **Why it matters:** keeps the frontend and backend contracts in sync without leaking domain logic into the frontend.
@@ -691,6 +694,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Decide by:** M03 sign-off; needed by M08.
 
 #### OQ-48 · Database key types
+- **Resolved → [ADR 0004](adr/0004-one-postgresql-database.md)** (confirmed by the owner on 2026-12-24): UUIDv7 for aggregate roots, `bigint` for high-volume rows. The text below is history.
 - **M04A blueprint (2026-10-23):** applies the recommended default (UUIDv7 for aggregate roots, `bigint` for segments and divisions). The owner accepted the blueprint as the implementation baseline (Prompt 04B). Since blueprint step 3 (2026-10-25) the domain types use it: UUIDv7 assigned in the domain factories for aggregate roots (and for `DatasetVersion`), `long` keys for divisions and segments, assigned by the database from step 4. No decision entry records this yet.
 - **Alternatives:** UUIDv7 everywhere; `bigint` identity everywhere; UUIDv7 for aggregates plus `bigint` for high-volume rows inside a revision.
 - **Recommended default:** the mixed option ([PERSISTENCE_DESIGN §5](architecture/PERSISTENCE_DESIGN.md)). Public identifiers are stable keys in every case (LIB-07).
@@ -718,6 +722,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 ### Added with the owner decision "Simplify the Monolith" (2026-10-23)
 
 #### OQ-52 · Where justified integration tests live
+- **Resolved → [ADR 0001](adr/0001-modular-monolith-five-projects.md)** (confirmed by the owner on 2026-12-24): one integration test project. The text below is history.
 - **Status: Answered by the owner in the M04A brief (2026-10-23).** A single optional integration-test project does not count toward the five-production-project limit. It is created only when a risk justifies it (D-050).
 - **Why it matters:** D-085 allows exactly five **production** projects. D-050 allows integration tests where a functionality or data-integrity risk justifies them (for example imports, attestation derivation, the rights policy). An integration test needs code that runs against a real PostgreSQL. Unit-test projects were excluded then (D-019, superseded by D-141).
 - **Alternatives:**
@@ -729,6 +734,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Register (2026-11-06):** listed in [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record), the one list of choices without a decision record. It has no D-ID.
 
 #### OQ-53 · May Application reference the provider-independent EF Core package?
+- **Resolved → [ADR 0002](adr/0002-cqrs-own-mediator.md)** (confirmed by the owner on 2026-12-24): EF Core types through `IAppDbContext`. The text below is history.
 - **Status: Answered by the owner in the M04A brief (2026-10-23).** Yes: provider-independent EF Core types may be used in Application through `IAppDbContext` where this avoids unnecessary abstraction; Domain stays persistence-independent. INF-03 acceptance updated accordingly.
 - **Why it matters:** D-088 says that EF Core is already an appropriate persistence abstraction and that there should be no repository per entity, and the handlers live in Application (D-085). The simplest way to satisfy both is an `IAppDbContext` interface in Application exposing `DbSet<T>`, which needs the `Microsoft.EntityFrameworkCore` package in Application. D-078 says that Application stays independent of infrastructure **implementations**. The provider (Npgsql), PostgreSQL SQL and Dapper would stay in Infrastructure. INF-03's acceptance criterion says "Domain and Application projects reference no infrastructure or web packages", and its wording would need an update.
 - **Alternatives:**
@@ -742,6 +748,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 ### Added with the owner decision on the database and deployment (2026-10-25)
 
 #### OQ-54 · PostgreSQL image and deployment files of the application database
+- **Resolved → [ADR 0007](adr/0007-docker-compose-and-deployment.md)** (confirmed by the owner on 2026-12-24): the official `postgres:18` image by digest and the files in `backend/`; database roles stay OQ-50. The text below is history.
 - **Context (D-098, D-099):** the application database is a dedicated PostgreSQL database in its own container, with its deployment configuration under `backend/`, and the initial public deployment does not need pgvector. The blueprint baseline ([§2, §4, §9](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#4-key-technical-choices)) uses PostgreSQL 18 from a `pgvector/pgvector` image, checks `vector`, `pg_trgm` and `btree_gist`, and places `docker-compose.yml`, `docker-compose.dev.yml` and `.env.example` at the repository root.
 - **Open:**
   - the image: keep a pgvector-bundled image or use a PostgreSQL image without pgvector; the tag and digest. The extension check no longer has to include `vector`; `pg_trgm` (M10) and `btree_gist` (from M08) are still needed;
