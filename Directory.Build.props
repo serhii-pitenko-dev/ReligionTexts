@@ -1,5 +1,5 @@
 <Project>
-  <!-- Settings shared by all five projects (M04 implementation blueprint §2). -->
+  <!-- Settings shared by all projects (M04 implementation blueprint §2). -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

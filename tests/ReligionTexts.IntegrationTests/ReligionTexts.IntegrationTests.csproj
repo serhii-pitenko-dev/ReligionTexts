@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Both are needed by dotnet test in Microsoft.Testing.Platform mode (global.json). -->
+    <OutputType>Exe</OutputType>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Not the MSTest metapackage: it also brings a code coverage extension that is not open source. -->
+    <PackageReference Include="MSTest.Analyzers" PrivateAssets="all" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\backend\ReligionTexts.Infrastructure\ReligionTexts.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The tests start the PostgreSQL image that this file names, so the version is written in one place. -->
+    <AssemblyMetadata Include="ComposeFile" Value="$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)..\..\backend\docker-compose.yml'))" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+</Project>

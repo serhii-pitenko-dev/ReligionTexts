@@ -1,6 +1,6 @@
 # Unified database schema (M12.1)
 
-**Status (2026-12-24, Bridge run 20261224-001, task 001).** Implemented **in source code only**: EF Core configurations
+**Status (2026-12-24, run 20261224-001, task 001).** Implemented **in source code only**: EF Core configurations
 and the migration `20261224092632_UnifiedAnalysisSchemas`, tested on isolated, disposable, synthetic databases. **The
 migration has not been applied to any existing database, no data has been transferred, and no deployment uses this
 schema.** The transfer of the M11 results is prepared, not executed: [M12_1_MIGRATION_RUNBOOK](../M12_1_MIGRATION_RUNBOOK.md).

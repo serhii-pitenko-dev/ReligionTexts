@@ -51,7 +51,7 @@ The Web-to-API integration (standalone WebAssembly served by the Api or by its o
 
 ```
 ReligionTexts.sln
-backend/                        README.md + CLAUDE.md (D-044)
+backend/                        README.md
   ReligionTexts.Domain/
     Common/                     LanguageTag, HistoricalDate, DateClaim, Citation, LocusRange, …
     Sources/  Library/  Corpus/  TextualHistory/
@@ -67,7 +67,7 @@ backend/                        README.md + CLAUDE.md (D-044)
     Files/  Background/         (Search/ M10, Ai/ M11)
   ReligionTexts.Api/
     Endpoints/<Area>/  Configuration/  Program.cs
-frontend/                       README.md + CLAUDE.md (D-044)
+frontend/                       README.md
   ReligionTexts.Web/
     Pages/  Components/  Services/  Resources/
 ```
@@ -214,9 +214,10 @@ public interface IMediator
 - **[R] R-37:** a PostgreSQL job table (claimed with `FOR UPDATE SKIP LOCKED`, with a lease for crash recovery) and one hosted worker inside the Api process (Infrastructure `Background/`). The first job type is the checkpointed import (acquire → parse → validate → write → publish → derive). Further job types (embeddings in M11) are added when needed. A separate worker host would be a sixth project or a second deployable and needs a decision (D-085).
 - **D-100 (2026-10-25):** embedding and analysis work runs as local AI processing on the owner's computer, as background or batch work. Its prepared results are published to the public database (D-099). How that processing is hosted, where its job state lives, and how many DbContexts it needs are open (OQ-55). The D-085 limit still applies.
 
-## 11. Keeping the rules honest (no unit tests, D-019)
+## 11. Keeping the rules honest
 
-- **Project references** enforce the Onion direction between the five projects.
+- **Project references** enforce the Onion direction between the five projects; `engineering/check-references.ps1` checks them.
+- **Unit tests** are allowed ([D-141](../DECISIONS.md#d-141)).
 - **A package check** in the verification script fails if Domain references EF Core, Npgsql, ASP.NET Core or an AI SDK; if Application references Npgsql, Dapper, ASP.NET Core or an AI SDK; or if MediatR appears anywhere (INF-04).
 - **Code review** keeps the area guidance of §3.2.
 - **Integration tests** where a risk justifies them (D-050): imports, attestation derivation, reference resolution, alignment and the rights policy. Each names its risk (OQ-52 for where they live).
