@@ -1,5 +1,12 @@
 # M12.1 runbook — moving the M11 results into the unified database
 
+> **Do not execute this runbook as written (2026-12-24).** An external review found, and a check of the files confirmed:
+> - **The order cannot pass.** `preflight.sh` requires the migration, the tables and the rights in stages 1 and 3; the migration comes in stage 6. The rehearsal of stage 5 restores a backup without the rights of stage 3. Stage 3 names the wrong image for new permissions: an image reads only the curated records published inside it.
+> - **The API comparison can pass falsely.** `api-sweep.sh` accepts the same address twice, a short list and identical "unavailable" answers, and deletes the bodies that stage 8 needs.
+> - The reviewer of stage 0 no longer exists.
+>
+> The corrected sequence is part of feature 0003: [known defects](../specs/0003-similar-passages-unified-database/spec.md#known-defects-of-the-runbook). The text below is unchanged. Its facts and criteria (§1 to §3) are the input of that feature.
+
 **Status: prepared, NOT executed. It authorizes nothing.** Written in Bridge run 20261224-001, task 001 (2026-12-24).
 No stage below has been run against a live container, database or deployment. Each stage that writes needs the owner's
 separate approval after the coordinator's review (goal of run 20261224-001: «No live cutover until owner separately
