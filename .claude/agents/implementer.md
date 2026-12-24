@@ -24,6 +24,7 @@ You implement feature `<feature>` (folder name, e.g. `0002-test-foundation`). Th
 - Before implementing behaviour of a third-party component (e.g. MudBlazor), find the official example for that scenario and follow it. A workaround needs a reason in your report.
 - If a finding concerns code that uses a third-party library, run web-research before you fix it.
 - Write or update unit tests for the logic you add when the plan says so; integration and acceptance tests belong to the tester. Run at most the integration test classes your change touches (`.claude/rules/tests.md`).
+- New compiler warnings are fixed or explained in your report.
 - Do not commit, push, switch branches or touch the running site.
 - When you stop, the `verify-build` hook runs `dotnet build`, the reference checker and the unit tests. If it fails, fix the errors and finish again. If you cannot make it green, the first line of your report is `BUILD RED`; never report done with a red build.
 

@@ -7,6 +7,7 @@ Goal: what to implement, test and review, so subagents do not guess.
 3. Write `specs/<feature>/plan.md` from `templates/plan.md`:
    - implementation tasks by layer and area (`T-1`...): files to change, existing files to read first (only what the task needs; for a long document the section), acceptance criteria served, dependencies;
    - verification per acceptance criterion by the method of the spec: `test` tasks for the tester, `one-off` checks with who runs them and the exact command or steps, `manual` checks with steps for the user;
+   - the section of `backend/README.md` or `frontend/README.md` that must change with the behaviour;
    - which smoke checks (`scripts/smoke.ps1`) apply, on an own container stack, never on the running site;
    - every new package, project reference or migration, named explicitly;
    - every source of text the feature uses, with use and D-ID;
