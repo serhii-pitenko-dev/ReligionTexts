@@ -113,9 +113,78 @@
   <data name="Research.Witnesses.Title" xml:space="preserve"><value>Textual witnesses</value></data>
   <data name="Research.Witnesses.Help" xml:space="preserve"><value>What do the witnesses show?</value></data>
   <data name="Research.Parallels.Title" xml:space="preserve"><value>Parallels</value></data>
-  <data name="Research.Parallels.Empty" xml:space="preserve"><value>No parallel data is available for this passage yet.</value></data>
   <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>This describes only this copy. It does not mean that this passage has no parallels.</value></data>
   <data name="Research.Parallels.Help" xml:space="preserve"><value>What does this mean?</value></data>
+  <data name="Research.Parallels.Attested.Title" xml:space="preserve"><value>From sources</value></data>
+  <data name="Research.Parallels.Attested.Empty" xml:space="preserve"><value>This copy holds no source-attested parallels for this passage.</value></data>
+  <data name="Research.Parallels.Status.Suggestions" xml:space="preserve"><value>From sources: none · Model suggestions</value></data>
+  <data name="Research.Parallels.Status.NotAnalyzed" xml:space="preserve"><value>From sources: none · Not yet analyzed</value></data>
+  <data name="Research.Parallels.SimilarHelp" xml:space="preserve"><value>Model suggestions were computed in advance on this computer by embedding models and are stored with the model, its configuration and the run. A high score means that two vector representations are close. It does not establish a parallel, a dependency or a shared source.</value></data>
+  <data name="Research.Similar.Title" xml:space="preserve"><value>Model suggestions (AI)</value></data>
+  <data name="Research.Similar.Intro" xml:space="preserve"><value>For each model, two separate groups: passages with the same meaning, and passages that make an opposite claim about the same subject. Every verse was read together with its neighbors. These are AI model suggestions, not parallels established by research, and not a conclusion that the texts are related or contradict each other.</value></data>
+  <data name="Research.Similar.Loading" xml:space="preserve"><value>Loading model suggestions…</value></data>
+  <data name="Research.Similar.LoadFailed" xml:space="preserve"><value>Model suggestions could not be loaded.</value></data>
+  <data name="Research.Similar.Unavailable.NotConfigured" xml:space="preserve"><value>Model suggestions are not available in this copy.</value></data>
+  <data name="Research.Similar.Unavailable.NotAuthorized" xml:space="preserve"><value>Analysis by a model is not authorized for the source of this text, so no suggestions are shown.</value></data>
+  <data name="Research.Similar.Unavailable.Error" xml:space="preserve"><value>The analysis results could not be read right now. Everything else works as usual.</value></data>
+  <data name="Research.Similar.NotAnalyzed" xml:space="preserve"><value>This passage has not been analyzed yet. That does not mean there are no similar passages.</value></data>
+  <data name="Research.Similar.NotAnalyzedModel" xml:space="preserve"><value>The model {0} has not analyzed this passage yet. That does not mean there are no similar passages.</value></data>
+  <data name="Research.Similar.Models" xml:space="preserve"><value>Model</value></data>
+  <data name="Research.Similar.Label" xml:space="preserve"><value>AI-generated · text similarity</value></data>
+  <data name="Research.Similar.Provenance" xml:space="preserve"><value>{0} · revision {1} · dimension {2} · run of {3}</value></data>
+  <data name="Research.Similar.ProvenanceNoRun" xml:space="preserve"><value>{0} · revision {1} · dimension {2}</value></data>
+  <data name="Research.Similar.Scope" xml:space="preserve"><value>Searched in: {0}. Scores are comparable only within one model.</value></data>
+  <data name="Research.Similar.How" xml:space="preserve"><value>How was this generated?</value></data>
+  <data name="Research.Similar.How.Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Research.Similar.How.Prompt" xml:space="preserve"><value>Text before each input</value></data>
+  <data name="Research.Similar.How.NoPrompt" xml:space="preserve"><value>none</value></data>
+  <data name="Research.Similar.How.Pooling" xml:space="preserve"><value>Pooling</value></data>
+  <data name="Research.Similar.How.Precision" xml:space="preserve"><value>Encoding</value></data>
+  <data name="Research.Similar.How.PrecisionValue" xml:space="preserve"><value>{0} weights · vectors of dimension {1}, L2-normalized · up to {2} tokens per input</value></data>
+  <data name="Research.Similar.How.Unit" xml:space="preserve"><value>Unit of analysis</value></data>
+  <data name="Research.Similar.How.UnitValue" xml:space="preserve"><value>a verse together with its context: the neighboring verses of the same section, at most {0} on each side and never across a chapter start; sections found from the cohesion of neighboring verses (TextTiling)</value></data>
+  <data name="Research.Similar.How.Method" xml:space="preserve"><value>Method</value></data>
+  <data name="Research.Similar.How.MethodValue" xml:space="preserve"><value>similarity = {0} × cosine of the verses + {1} × cosine of their contexts, within one model; exact search in the other Gospels</value></data>
+  <data name="Research.Similar.How.Input" xml:space="preserve"><value>Analyzed texts</value></data>
+  <data name="Research.Similar.How.Run" xml:space="preserve"><value>Run</value></data>
+  <data name="Research.Similar.Chip" xml:space="preserve"><value>AI suggestion</value></data>
+  <data name="Research.Similar.ChipTitle" xml:space="preserve"><value>Suggested by an AI model; not an established relationship.</value></data>
+  <data name="Research.Similar.Rank" xml:space="preserve"><value>Rank {0}</value></data>
+  <data name="Research.Similar.Withheld" xml:space="preserve"><value>Not shown: {0} (their text is not available for reading in this copy).</value></data>
+  <data name="Research.Similar.How.Groups" xml:space="preserve"><value>Groups</value></data>
+  <data name="Research.Similar.How.GroupsValue" xml:space="preserve"><value>similar meaning: chosen from the {0} most similar passages; opposite meaning: from the {1} most similar; at most {2} per group; the groups never overlap</value></data>
+  <data name="Research.Similar.How.Classifier" xml:space="preserve"><value>Agreement and contradiction check (NLI models): the first decides, the second must support an opposite</value></data>
+  <data name="Research.Similar.How.Determined" xml:space="preserve"><value>How this was determined</value></data>
+  <data name="Research.Similar.Group.Full" xml:space="preserve"><value>{0} found.</value></data>
+  <data name="Research.Similar.Similar.Title" xml:space="preserve"><value>Similar meaning</value></data>
+  <data name="Research.Similar.Similar.Intro" xml:space="preserve"><value>Passages that express the same idea. Shared wording alone is not enough.</value></data>
+  <data name="Research.Similar.Similar.Partial" xml:space="preserve"><value>{0} of {1} found: the other candidates did not pass the checks.</value></data>
+  <data name="Research.Similar.Similar.None" xml:space="preserve"><value>No credible match: none of the {0} most similar passages passed the checks.</value></data>
+  <data name="Research.Similar.Similar.Caveat" xml:space="preserve"><value>An AI model suggestion: it does not claim that the texts are related or depend on each other.</value></data>
+  <data name="Research.Similar.Opposite.Title" xml:space="preserve"><value>Opposite meaning</value></data>
+  <data name="Research.Similar.Opposite.Intro" xml:space="preserve"><value>Passages that make a directly opposing claim about the same subject. Low similarity, another topic or a single negative word does not count as opposition.</value></data>
+  <data name="Research.Similar.Opposite.Partial" xml:space="preserve"><value>{0} of {1} found: the other candidates did not pass the contradiction checks.</value></data>
+  <data name="Research.Similar.Opposite.None" xml:space="preserve"><value>No credible opposite: none of the {0} passages closest in topic passed the contradiction checks.</value></data>
+  <data name="Research.Similar.Opposite.Caveat" xml:space="preserve"><value>An AI model suggestion, not a finding that the texts contradict each other. Speakers, audiences and circumstances were checked only by the model, through the contexts shown above.</value></data>
+  <data name="Research.Similar.Why" xml:space="preserve"><value>Context and how this was determined</value></data>
+  <data name="Research.Similar.Context.Selected" xml:space="preserve"><value>Selected passage</value></data>
+  <data name="Research.Similar.Context.Found" xml:space="preserve"><value>Found passage</value></data>
+  <data name="Research.Similar.Context.SelectedVerse" xml:space="preserve"><value>selected verse</value></data>
+  <data name="Research.Similar.Context.FoundVerse" xml:space="preserve"><value>found verse</value></data>
+  <data name="Research.Similar.Context.Unavailable" xml:space="preserve"><value>The context is not available in this copy.</value></data>
+  <data name="Research.Similar.Check.Pool" xml:space="preserve"><value>{0}: place {1} among the most similar passages (verse similarity {2}, context similarity {3}).</value></data>
+  <data name="Research.Similar.Check.no-contradiction-verse" xml:space="preserve"><value>The NLI model finds no contradiction between the verses in either direction.</value></data>
+  <data name="Research.Similar.Check.no-contradiction-context" xml:space="preserve"><value>Nor when each verse is read in its own context.</value></data>
+  <data name="Research.Similar.Check.agreement-verse" xml:space="preserve"><value>The NLI model finds that one verse follows from the other (agreement).</value></data>
+  <data name="Research.Similar.Check.contradiction-verse-both" xml:space="preserve"><value>The NLI model finds a contradiction between the verses in both directions.</value></data>
+  <data name="Research.Similar.Check.contradiction-context-both" xml:space="preserve"><value>The contradiction remains when each verse is read in its own context (both sides).</value></data>
+  <data name="Research.Similar.Check.not-question" xml:space="preserve"><value>Neither verse is a question without an answer.</value></data>
+  <data name="Research.Similar.Check.same-statement" xml:space="preserve"><value>At least two of the three models place these verses much closer to each other than to their usual nearest verses: they say the same thing in nearly the same way.</value></data>
+  <data name="Research.Similar.Check.mutual-closest" xml:space="preserve"><value>For at least two of the three models, each verse is among the three closest to the other in its Gospel.</value></data>
+  <data name="Research.Similar.Check.context-one-side" xml:space="preserve"><value>Read in context, the NLI model sees a contradiction on one side only, so it does not count against the match.</value></data>
+  <data name="Research.Similar.Check.same-episode" xml:space="preserve"><value>The contexts match: for at least two of the three models they are as close as corresponding episodes of two Gospels.</value></data>
+  <data name="Research.Similar.Check.counterpart" xml:space="preserve"><value>These verses correspond to each other within the episode: no neighboring verse is closer.</value></data>
+  <data name="Research.Similar.Check.second-judge" xml:space="preserve"><value>The second NLI model also sees a contradiction in at least one of the four readings.</value></data>
   <data name="Reader.Version.Select" xml:space="preserve"><value>Text version</value></data>
   <data name="Reader.Version.NoPassage" xml:space="preserve"><value>In this copy’s alignment by reference, no passage of “{0}” stands at the reference of the selected passage ({1}), so the reading stays here.</value></data>
   <data name="Reader.Version.NotAligned" xml:space="preserve"><value>This copy has no alignment by reference between this version and “{0}”, so the selected passage ({1}) cannot be found there; the reading stays here.</value></data>

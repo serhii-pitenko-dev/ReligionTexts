@@ -1,0 +1,43 @@
+# M12.1 M11 analysis transfer: configuration TEMPLATE. Copy it to a new file outside the repository's tracked tree
+# (for example data/m12.1-transfer/<UTC>/transfer.conf), fill it, and pass it with --config. Names only: no password is
+# ever needed (every connection is `docker exec <container> psql` over the container's local socket).
+#
+# NOT APPLIED. Nothing here has been run against these containers; see docs/M12_1_MIGRATION_RUNBOOK.md for the
+# owner-approved order. Values marked "observed" were read on 2026-12-24 (Bridge run 20261224-001) and must be read
+# again in the runbook's preflight stage.
+
+# ---- source: the M11 analysis store (read-only) ----------------------------------------------------------------------
+SRC_CONTAINER=rt-m11-analysis-db-1
+SRC_DB=rt_m11_analysis
+SRC_ROLE=rt_m11_reader                    # default_transaction_read_only=on (observed)
+SRC_DUMP_ROLE=rt_m11                      # backup-source.sh only: the owner; the reader cannot read the sequences
+EXPECT_SRC_SYSTEM_ID=7716885870668607531  # observed
+
+# ---- target: the ReligionTexts database that receives the analysis schemas -------------------------------------------
+# First target (runbook stage 5): the M11 stand, which already serves these results and holds the D-121 embeddings
+# authorization.
+DST_CONTAINER=rt20261208-m11-postgres-1
+DST_DB=religiontexts
+DST_ROLE=religiontexts
+EXPECT_DST_SYSTEM_ID=7716884935005020203  # observed
+# Main site (runbook stage 8, only after the owner records the embeddings authorization there: today the main database
+# has none, so the G5 gate stops the load):
+# DST_CONTAINER=religiontexts-postgres-1
+# EXPECT_DST_SYSTEM_ID=7700905535366242347  # observed
+
+# ---- transfer --------------------------------------------------------------------------------------------------------
+WORK_DIR=D:/Development/ReligionTexts/data/m12.1-transfer/CHANGE-ME-UTC/export   # new and empty; export.sh creates it
+SOURCE_KEY=rt_m11_analysis
+# Owner decision N1: the usage whose approved authorization covers the NLI judgments and the relations derived from
+# them ('embeddings' or 'llm_inference'). Empty = not decided: preflight FAILs and the load stops at G6.
+NLI_USE=
+# Semantic parity sample (verify.sh): revision uuid:segment key. Matt.5.44 and one passage of each other Gospel.
+SAMPLE_KEYS=01a1fb2d-f95f-7d53-87af-303c2aeeaa40:Matt.5.44,01a1fb2d-f6eb-7f28-a295-2b6896b5b3d4:Mark.12.31,01a1fb2d-f467-7c35-8ab0-281c19a15c19:Luke.6.27,01a17789-6188-7a2a-a058-084f2f3523e7:John.13.34
+
+# ---- verify-source-backup.sh: an EMPTY database in a DISPOSABLE container of the source image (never the source) ------
+# docker run -d --name rt-m121-restore-check --label rt.purpose=m12.1-restore-check \
+#   --mount type=tmpfs,destination=/var/lib/postgresql -e POSTGRES_PASSWORD=<generated, not stored> \
+#   sha256:73832c22d8f5e02f31b6f8087e7912ad3716a8434790ddcfec19a440a1edda09
+RESTORE_CONTAINER=rt-m121-restore-check
+RESTORE_DB=rt_m11_restore_check
+RESTORE_ROLE=postgres

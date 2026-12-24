@@ -1,6 +1,7 @@
 using ReligionTexts.Application.Common.Mediator;
 using ReligionTexts.Application.Corpus.Queries;
 using ReligionTexts.Application.Library.Queries;
+using ReligionTexts.Application.SimilarPassages.Queries;
 
 namespace ReligionTexts.Api.Endpoints;
 
@@ -29,6 +30,11 @@ internal static class TextVersionEndpoints
         // M08 (D-096, LIB-14): the stored character counts of the published revision, with layer and method.
         group.MapGet("/{key}/character-counts", (string key, IMediator mediator, CancellationToken ct) =>
             mediator.Send(new GetCharacterCounts(key), ct));
+
+        // M11 (D-122, D-123): the prepared similarity results of one passage, read from the local analysis database; no
+        // model runs. Unavailable, not analysed and analysed with or without candidates are told apart.
+        group.MapGet("/{key}/similar", (string key, string? segment, string? lang, IMediator mediator, CancellationToken ct) =>
+            mediator.Send(new GetSimilarPassages(key, segment, lang), ct));
 
         return app;
     }

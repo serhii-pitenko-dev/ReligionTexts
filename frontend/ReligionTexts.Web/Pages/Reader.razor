@@ -283,7 +283,7 @@ else
         <span class="rt-visually-hidden" role="status">@ResearchAnnouncement</span>
         <ResearchPanel State="ResearchState" Passage="SelectedPassage" Reference="@ResearchReference" VersionTitle="@summary.PublicationTitle"
                        VersionLanguage="@summary.Language" KindText="@KindLabel(summary.Kind)" TextLanguage="@(_page?.Language ?? summary.Language)"
-                       TextDirection="@TextDirection(_page?.Language ?? summary.Language)" VersionKind="@summary.Kind"
+                       TextDirection="@TextDirection(_page?.Language ?? summary.Language)" VersionKind="@summary.Kind" SourceDatasetKey="@summary.Source.DatasetKey"
                        CatalogueOutcome="CatalogueOutcome" OtherVersions="OtherVersions" OnRetryCatalogue="RetryCatalogueAsync"
                        AlignmentOutcome="AlignmentOutcome" Alignment="Alignment" ShownVersionKey="@VersionKey" WorkKey="@summary.WorkKey" ReturnHref="@ReturnHref"
                        ClosedSections="_closedSections" OnToggle="ToggleSection" IdPrefix="research-panel" />
@@ -311,7 +311,7 @@ else
         <div class="rt-research-sheet-body">
             <ResearchPanel State="ResearchState" Passage="SelectedPassage" Reference="@ResearchReference" VersionTitle="@summary.PublicationTitle"
                            VersionLanguage="@summary.Language" KindText="@KindLabel(summary.Kind)" TextLanguage="@(_page?.Language ?? summary.Language)"
-                           TextDirection="@TextDirection(_page?.Language ?? summary.Language)" VersionKind="@summary.Kind"
+                           TextDirection="@TextDirection(_page?.Language ?? summary.Language)" VersionKind="@summary.Kind" SourceDatasetKey="@summary.Source.DatasetKey"
                            CatalogueOutcome="CatalogueOutcome" OtherVersions="OtherVersions" OnRetryCatalogue="RetryCatalogueAsync"
                            AlignmentOutcome="AlignmentOutcome" Alignment="Alignment" ShownVersionKey="@VersionKey" WorkKey="@summary.WorkKey" ReturnHref="@ReturnHref"
                            ClosedSections="_closedSections" OnToggle="ToggleSection" IdPrefix="research-sheet" />

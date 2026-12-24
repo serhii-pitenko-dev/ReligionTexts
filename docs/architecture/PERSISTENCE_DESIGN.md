@@ -1,6 +1,6 @@
 # Persistence Design — EF Core Code First on PostgreSQL (M03)
 
-**Status:** revised after the owner decision "Simplify the Monolith" (D-085–D-093); reconciled with the database and deployment decisions D-098–D-101 (2026-10-25) · **Date:** 2026-10-23
+**Status:** revised after the owner decision "Simplify the Monolith" (D-085–D-093); reconciled with the database and deployment decisions D-098–D-101 (2026-10-25) · **Date:** 2026-10-23 · **M12.1 (2026-12-24):** §4 and §7.6 describe the analysis schemas of D-127 (in source, not applied)
 Related: [DOMAIN_MODEL](DOMAIN_MODEL.md) · [TEXT_STORAGE_STRATEGY](TEXT_STORAGE_STRATEGY.md) · [ONION_CQRS_MODULES](ONION_CQRS_MODULES.md) · [DOCKER_DEPLOYMENT](DOCKER_DEPLOYMENT.md) · [TECHNICAL_CONSTRAINTS §7](../TECHNICAL_CONSTRAINTS.md) · [DECISIONS](../DECISIONS.md)
 
 **Markers:** **[A]** approved (D-xxx) · **[R]** recommendation (R-xx) · **[O]** open (OQ-xx). Table lists are **logical** designs. Tables are created by reviewed migrations **only when a feature needs them** (D-093); the "First needed" column says when.
@@ -64,6 +64,7 @@ A summary only: each row is a short reminder, and the linked record is canonical
 ## 4. Schema organization and naming **[R] R-33**
 
 - **One schema** (`public`) for all application tables. The logical areas are visible in table names and in the configuration folders, not in schemas. Revisit only if the number of tables makes the database hard to navigate. **D-098** keeps this baseline: the database is not shared, so no `religiontexts` or `aibridge` schemas are introduced.
+- **M12.1 (D-127, 2026-12-24):** the analysis tables are organized in three functional schemas, `processing`, `embeddings` and `semantics`, because they separate ownership (inputs and provenance, vectors and retrieval, contexts, NLI and relations). `public` is unchanged. The constants live in `Persistence/Configurations/Analysis/AnalysisSchemas.cs`; the design is [UNIFIED_DATABASE_SCHEMA](UNIFIED_DATABASE_SCHEMA.md). *Implemented in source; not applied to a live database.*
 - **snake_case** names for tables, columns, constraints and indexes. Use the `EFCore.NamingConventions` package or explicit names in configurations; the package is a dependency to confirm in M06 (SEC-10).
 - **Foreign keys are used normally**, in whatever direction the domain relationship has (D-089). Cross-area foreign keys use `ON DELETE RESTRICT`; nothing cascades into authentic content or provenance.
 - **No views to simulate boundaries** (D-089). A view is created only when it simplifies a specific query.
@@ -177,6 +178,16 @@ One schema; "→" marks a foreign key; owned collections are separate tables.
 | `job` | type, payload (`jsonb`), status, lease_until, attempts, progress, idempotency_key, last_error | M08 (R-37) |
 
 Search (M10) and Analysis (M11–M12) tables are designed in those milestones. In this database, Analysis tables hold the **published, prepared results** (D-099). Embeddings, intermediate results, job state and model metadata of local AI processing may live in its own storage (D-100, OQ-55). Neither that storage nor any vector storage is created at the current stage.
+
+### 7.6 Analysis (M12.1, D-127) — implemented in source, not applied
+
+| Schema | Tables | First needed |
+|---|---|---|
+| `processing` | `input_revision`, `input_authorization`, `analysis_unit`, `analysis_run`, `analysis_import` | M12.1 |
+| `embeddings` | `encoding_config`, `segment_embedding`, `context_embedding`, `retrieval_method`, `similarity_candidate`, `similarity_candidate_source`, `segment_neighbor`, `span_neighborhood` | M12.1 |
+| `semantics` | `context_method`, `context_span`, `context_span_member`, `unit_context`, `classifier_config`, `pair_judgment`, `relation_method`, `context_candidate`, `passage_relation`, `relation_source` | M12.1 |
+
+Every analysis row refers to a canonical segment through `processing.analysis_unit`, whose composite foreign key to `segment (id, revision_id)` uses the existing alternate key `ak_segment_id_revision_id` (now named explicitly in `SegmentConfiguration` so the model keeps that name). Vectors are `real[]` with a CHECK on length, NULL and non-finite elements and a composite foreign key (`encoding_config_id`, `dimension`, `unit_kind`) to the configuration; no pgvector. Columns, keys and the M11 mapping: [UNIFIED_DATABASE_SCHEMA](UNIFIED_DATABASE_SCHEMA.md). This supersedes the paragraph above for analysis storage (D-127 supersedes D-122).
 
 ## 8. PostgreSQL features and where they are used
 

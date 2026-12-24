@@ -624,6 +624,481 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.ContextEmbedding", b =>
+                {
+                    b.Property<short>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<long>("ContextSpanId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("context_span_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Dimension")
+                        .HasColumnType("integer")
+                        .HasColumnName("dimension");
+
+                    b.PrimitiveCollection<float[]>("Embedding")
+                        .IsRequired()
+                        .HasColumnType("real[]")
+                        .HasColumnName("embedding");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<string>("UnitKind")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasColumnName("unit_kind")
+                        .HasDefaultValueSql("'context_span'");
+
+                    b.HasKey("EncodingConfigId", "ContextSpanId")
+                        .HasName("pk_context_embedding");
+
+                    b.HasIndex("ContextSpanId")
+                        .HasDatabaseName("ix_context_embedding_context_span_id");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_context_embedding_run_id");
+
+                    b.HasIndex("EncodingConfigId", "Dimension", "UnitKind")
+                        .HasDatabaseName("ix_context_embedding_encoding_config_id_dimension_unit_kind");
+
+                    b.ToTable("context_embedding", "embeddings", t =>
+                        {
+                            t.HasCheckConstraint("ck_context_embedding_unit_kind", "unit_kind = 'context_span'");
+
+                            t.HasCheckConstraint("ck_context_embedding_vector", "array_ndims(embedding) = 1 AND cardinality(embedding) = dimension AND array_position(embedding, NULL) IS NULL AND NOT (embedding && ARRAY['NaN', 'Infinity', '-Infinity']::real[])");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.EncodingConfig", b =>
+                {
+                    b.Property<short>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<short>("Id"));
+
+                    b.Property<string>("Config")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("config");
+
+                    b.Property<string>("ConfigSha256")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("config_sha256");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Dimension")
+                        .HasColumnType("integer")
+                        .HasColumnName("dimension");
+
+                    b.Property<string>("InputForm")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("input_form");
+
+                    b.Property<int>("MaxSequenceLength")
+                        .HasColumnType("integer")
+                        .HasColumnName("max_sequence_length");
+
+                    b.Property<string>("ModelKey")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("model_key");
+
+                    b.Property<string>("ModelRepository")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("model_repository");
+
+                    b.Property<string>("ModelRevision")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("model_revision");
+
+                    b.Property<bool>("Normalized")
+                        .HasColumnType("boolean")
+                        .HasColumnName("normalized");
+
+                    b.Property<string>("Pooling")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("pooling");
+
+                    b.Property<string>("Precision")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("precision");
+
+                    b.Property<string>("Prompt")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("prompt");
+
+                    b.Property<string>("UnitKind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("unit_kind");
+
+                    b.HasKey("Id")
+                        .HasName("pk_encoding_config");
+
+                    b.HasAlternateKey("Id", "Dimension", "UnitKind")
+                        .HasName("ak_encoding_config_id_dimension_unit_kind");
+
+                    b.HasIndex("ConfigSha256")
+                        .IsUnique()
+                        .HasDatabaseName("ix_encoding_config_config_sha256");
+
+                    b.ToTable("encoding_config", "embeddings", t =>
+                        {
+                            t.HasCheckConstraint("ck_encoding_config_config", "jsonb_typeof(config) = 'object'");
+
+                            t.HasCheckConstraint("ck_encoding_config_config_sha256", "config_sha256 ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_encoding_config_dimension", "dimension BETWEEN 1 AND 16000");
+
+                            t.HasCheckConstraint("ck_encoding_config_max_sequence_length", "max_sequence_length >= 1");
+
+                            t.HasCheckConstraint("ck_encoding_config_model_revision", "char_length(model_revision) >= 7");
+
+                            t.HasCheckConstraint("ck_encoding_config_unit_kind", "unit_kind IN ('segment', 'context_span')");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.RetrievalMethod", b =>
+                {
+                    b.Property<short>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<short>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("MethodSha256")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("method_sha256");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Params")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("params");
+
+                    b.HasKey("Id")
+                        .HasName("pk_retrieval_method");
+
+                    b.HasIndex("MethodSha256")
+                        .IsUnique()
+                        .HasDatabaseName("ix_retrieval_method_method_sha256");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_retrieval_method_name");
+
+                    b.ToTable("retrieval_method", "embeddings", t =>
+                        {
+                            t.HasCheckConstraint("ck_retrieval_method_method_sha256", "method_sha256 ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_retrieval_method_params", "jsonb_typeof(params) = 'object'");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SegmentEmbedding", b =>
+                {
+                    b.Property<short>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<long>("SegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("segment_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Dimension")
+                        .HasColumnType("integer")
+                        .HasColumnName("dimension");
+
+                    b.PrimitiveCollection<float[]>("Embedding")
+                        .IsRequired()
+                        .HasColumnType("real[]")
+                        .HasColumnName("embedding");
+
+                    b.Property<string>("InputSha256")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("input_sha256");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<string>("UnitKind")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasColumnName("unit_kind")
+                        .HasDefaultValueSql("'segment'");
+
+                    b.HasKey("EncodingConfigId", "SegmentId")
+                        .HasName("pk_segment_embedding");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_segment_embedding_run_id");
+
+                    b.HasIndex("SegmentId")
+                        .HasDatabaseName("ix_segment_embedding_segment_id");
+
+                    b.HasIndex("EncodingConfigId", "Dimension", "UnitKind")
+                        .HasDatabaseName("ix_segment_embedding_encoding_config_id_dimension_unit_kind");
+
+                    b.ToTable("segment_embedding", "embeddings", t =>
+                        {
+                            t.HasCheckConstraint("ck_segment_embedding_input_sha256", "input_sha256 ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_segment_embedding_unit_kind", "unit_kind = 'segment'");
+
+                            t.HasCheckConstraint("ck_segment_embedding_vector", "array_ndims(embedding) = 1 AND cardinality(embedding) = dimension AND array_position(embedding, NULL) IS NULL AND NOT (embedding && ARRAY['NaN', 'Infinity', '-Infinity']::real[])");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SegmentNeighbor", b =>
+                {
+                    b.Property<short>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<long>("SourceSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("source_segment_id");
+
+                    b.Property<Guid>("TargetWorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("target_work_id");
+
+                    b.Property<short>("RankInWork")
+                        .HasColumnType("smallint")
+                        .HasColumnName("rank_in_work");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<double>("Score")
+                        .HasColumnType("double precision")
+                        .HasColumnName("score");
+
+                    b.Property<long>("TargetSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("target_segment_id");
+
+                    b.HasKey("EncodingConfigId", "SourceSegmentId", "TargetWorkId", "RankInWork")
+                        .HasName("pk_segment_neighbor");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_segment_neighbor_run_id");
+
+                    b.HasIndex("SourceSegmentId")
+                        .HasDatabaseName("ix_segment_neighbor_source_segment_id");
+
+                    b.HasIndex("TargetSegmentId")
+                        .HasDatabaseName("ix_segment_neighbor_target_segment_id");
+
+                    b.HasIndex("TargetWorkId")
+                        .HasDatabaseName("ix_segment_neighbor_target_work_id");
+
+                    b.HasIndex("EncodingConfigId", "SourceSegmentId", "TargetSegmentId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_segment_neighbor_pair");
+
+                    b.ToTable("segment_neighbor", "embeddings", t =>
+                        {
+                            t.HasCheckConstraint("ck_segment_neighbor_rank_in_work", "rank_in_work BETWEEN 1 AND 3");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SimilarityCandidate", b =>
+                {
+                    b.Property<short>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<short>("RetrievalMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("retrieval_method_id");
+
+                    b.Property<long>("SourceSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("source_segment_id");
+
+                    b.Property<long>("TargetSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("target_segment_id");
+
+                    b.Property<short?>("OverallRank")
+                        .HasColumnType("smallint")
+                        .HasColumnName("overall_rank");
+
+                    b.Property<short>("RankInWork")
+                        .HasColumnType("smallint")
+                        .HasColumnName("rank_in_work");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<double>("Score")
+                        .HasColumnType("double precision")
+                        .HasColumnName("score");
+
+                    b.Property<Guid>("TargetWorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("target_work_id");
+
+                    b.HasKey("EncodingConfigId", "RetrievalMethodId", "SourceSegmentId", "TargetSegmentId")
+                        .HasName("pk_similarity_candidate");
+
+                    b.HasIndex("RetrievalMethodId")
+                        .HasDatabaseName("ix_similarity_candidate_retrieval_method_id");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_similarity_candidate_run_id");
+
+                    b.HasIndex("SourceSegmentId")
+                        .HasDatabaseName("ix_similarity_candidate_source_segment_id");
+
+                    b.HasIndex("TargetSegmentId")
+                        .HasDatabaseName("ix_similarity_candidate_target_segment_id");
+
+                    b.HasIndex("TargetWorkId")
+                        .HasDatabaseName("ix_similarity_candidate_target_work_id");
+
+                    b.HasIndex("EncodingConfigId", "RetrievalMethodId", "SourceSegmentId", "OverallRank")
+                        .IsUnique()
+                        .HasDatabaseName("ux_similarity_candidate_overall_rank")
+                        .HasFilter("overall_rank IS NOT NULL");
+
+                    b.HasIndex("EncodingConfigId", "RetrievalMethodId", "SourceSegmentId", "TargetWorkId", "RankInWork")
+                        .IsUnique()
+                        .HasDatabaseName("ux_similarity_candidate_rank_in_work");
+
+                    b.ToTable("similarity_candidate", "embeddings", t =>
+                        {
+                            t.HasCheckConstraint("ck_similarity_candidate_pair", "source_segment_id <> target_segment_id");
+
+                            t.HasCheckConstraint("ck_similarity_candidate_ranks", "rank_in_work >= 1 AND (overall_rank IS NULL OR overall_rank >= 1)");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SimilarityCandidateSource", b =>
+                {
+                    b.Property<short>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<short>("RetrievalMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("retrieval_method_id");
+
+                    b.Property<long>("SourceSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("source_segment_id");
+
+                    b.Property<int>("CandidateCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("candidate_count");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.HasKey("EncodingConfigId", "RetrievalMethodId", "SourceSegmentId")
+                        .HasName("pk_similarity_candidate_source");
+
+                    b.HasIndex("RetrievalMethodId")
+                        .HasDatabaseName("ix_similarity_candidate_source_retrieval_method_id");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_similarity_candidate_source_run_id");
+
+                    b.HasIndex("SourceSegmentId")
+                        .HasDatabaseName("ix_similarity_candidate_source_source_segment_id");
+
+                    b.ToTable("similarity_candidate_source", "embeddings", t =>
+                        {
+                            t.HasCheckConstraint("ck_similarity_candidate_source_count", "candidate_count >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SpanNeighborhood", b =>
+                {
+                    b.Property<short>("ContextEncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("context_encoding_config_id");
+
+                    b.Property<short>("ContextMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("context_method_id");
+
+                    b.Property<long>("ContextSpanId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("context_span_id");
+
+                    b.Property<short>("K")
+                        .HasColumnType("smallint")
+                        .HasColumnName("k");
+
+                    b.Property<double>("MeanScore")
+                        .HasColumnType("double precision")
+                        .HasColumnName("mean_score");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.HasKey("ContextEncodingConfigId", "ContextMethodId", "ContextSpanId")
+                        .HasName("pk_span_neighborhood");
+
+                    b.HasIndex("ContextMethodId")
+                        .HasDatabaseName("ix_span_neighborhood_context_method_id");
+
+                    b.HasIndex("ContextSpanId")
+                        .HasDatabaseName("ix_span_neighborhood_context_span_id");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_span_neighborhood_run_id");
+
+                    b.ToTable("span_neighborhood", "embeddings", t =>
+                        {
+                            t.HasCheckConstraint("ck_span_neighborhood_k", "k >= 1");
+                        });
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Ingestion.ImportJob", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1471,6 +1946,231 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisImport", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("details");
+
+                    b.Property<DateTimeOffset>("ImportedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("imported_at");
+
+                    b.Property<string>("ManifestSha256")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("manifest_sha256");
+
+                    b.Property<string>("RowCounts")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("row_counts");
+
+                    b.Property<string>("SourceKey")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source_key");
+
+                    b.Property<int>("SourceSchemaVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("source_schema_version");
+
+                    b.Property<string>("SourceSystemIdentifier")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source_system_identifier");
+
+                    b.HasKey("Id")
+                        .HasName("pk_analysis_import");
+
+                    b.HasIndex("SourceKey")
+                        .IsUnique()
+                        .HasDatabaseName("ix_analysis_import_source_key");
+
+                    b.ToTable("analysis_import", "processing", t =>
+                        {
+                            t.HasCheckConstraint("ck_analysis_import_json", "jsonb_typeof(row_counts) = 'object' AND jsonb_typeof(details) = 'object'");
+
+                            t.HasCheckConstraint("ck_analysis_import_manifest_sha256", "manifest_sha256 ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_analysis_import_source_key", "source_key ~ '^[a-z][a-z0-9_-]{0,62}$'");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisInputAuthorization", b =>
+                {
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.Property<string>("Use")
+                        .HasColumnType("text")
+                        .HasColumnName("use");
+
+                    b.Property<Guid>("AuthorizationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("authorization_id");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.HasKey("RevisionId", "Use")
+                        .HasName("pk_input_authorization");
+
+                    b.HasIndex("AuthorizationId")
+                        .HasDatabaseName("ix_input_authorization_authorization_id");
+
+                    b.ToTable("input_authorization", "processing", t =>
+                        {
+                            t.HasCheckConstraint("ck_input_authorization_use", "use IN ('local_storage', 'private_reading', 'public_display', 'redistribution', 'lexical_indexing', 'embeddings', 'llm_inference', 'model_training', 'commercial_use')");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisInputRevision", b =>
+                {
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.Property<DateTimeOffset>("AdmittedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("admitted_at");
+
+                    b.Property<string>("ContentDigest")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("content_digest");
+
+                    b.Property<int>("ScopeOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("scope_order");
+
+                    b.Property<int>("SegmentCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("segment_count");
+
+                    b.HasKey("RevisionId")
+                        .HasName("pk_input_revision");
+
+                    b.ToTable("input_revision", "processing", t =>
+                        {
+                            t.HasCheckConstraint("ck_input_revision_content_digest", "content_digest ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_input_revision_scope_order", "scope_order >= 1");
+
+                            t.HasCheckConstraint("ck_input_revision_segment_count", "segment_count >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisRun", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("details");
+
+                    b.Property<short?>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<string>("ExternalReference")
+                        .HasColumnType("text")
+                        .HasColumnName("external_reference");
+
+                    b.Property<DateTimeOffset?>("FinishedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("finished_at");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
+
+                    b.Property<short?>("RelationMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("relation_method_id");
+
+                    b.Property<short?>("RetrievalMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("retrieval_method_id");
+
+                    b.Property<int?>("RowsPlanned")
+                        .HasColumnType("integer")
+                        .HasColumnName("rows_planned");
+
+                    b.Property<int>("RowsWritten")
+                        .HasColumnType("integer")
+                        .HasColumnName("rows_written");
+
+                    b.Property<DateTimeOffset>("StartedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("started_at");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_analysis_run");
+
+                    b.HasIndex("EncodingConfigId")
+                        .HasDatabaseName("ix_analysis_run_encoding_config_id");
+
+                    b.HasIndex("RelationMethodId")
+                        .HasDatabaseName("ix_analysis_run_relation_method_id");
+
+                    b.HasIndex("RetrievalMethodId")
+                        .HasDatabaseName("ix_analysis_run_retrieval_method_id");
+
+                    b.ToTable("analysis_run", "processing", t =>
+                        {
+                            t.HasCheckConstraint("ck_analysis_run_details", "jsonb_typeof(details) = 'object'");
+
+                            t.HasCheckConstraint("ck_analysis_run_finished_at", "(status <> 'running' OR finished_at IS NULL) AND (status NOT IN ('completed', 'failed') OR finished_at IS NOT NULL) AND (finished_at IS NULL OR finished_at >= started_at)");
+
+                            t.HasCheckConstraint("ck_analysis_run_kind", "kind IN ('encode', 'retrieve', 'retrieve_context', 'judge', 'relate', 'neighbors')");
+
+                            t.HasCheckConstraint("ck_analysis_run_rows", "rows_written >= 0 AND (rows_planned IS NULL OR rows_planned >= 0)");
+
+                            t.HasCheckConstraint("ck_analysis_run_status", "status IN ('running', 'completed', 'failed', 'interrupted')");
+
+                            t.HasCheckConstraint("ck_analysis_run_subject", "CASE kind WHEN 'encode' THEN encoding_config_id IS NOT NULL AND retrieval_method_id IS NULL AND relation_method_id IS NULL WHEN 'retrieve' THEN encoding_config_id IS NOT NULL AND retrieval_method_id IS NOT NULL AND relation_method_id IS NULL WHEN 'judge' THEN encoding_config_id IS NULL AND retrieval_method_id IS NULL AND relation_method_id IS NOT NULL ELSE encoding_config_id IS NOT NULL AND retrieval_method_id IS NULL AND relation_method_id IS NOT NULL END");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisUnit", b =>
+                {
+                    b.Property<long>("SegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("segment_id");
+
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.HasKey("SegmentId")
+                        .HasName("pk_analysis_unit");
+
+                    b.HasAlternateKey("SegmentId", "RevisionId")
+                        .HasName("ak_analysis_unit_segment_revision");
+
+                    b.HasIndex("RevisionId")
+                        .HasDatabaseName("ix_analysis_unit_revision_id");
+
+                    b.ToTable("analysis_unit", "processing");
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Search.RevisionSearchData", b =>
                 {
                     b.Property<Guid>("RevisionId")
@@ -1575,6 +2275,612 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("ck_segment_search_data_text_search_config", "text_search_config IN ('english', 'russian', 'simple')");
 
                             t.HasCheckConstraint("ck_segment_search_data_token_lines", "left(tokens, 1) = ' ' AND left(folded_tokens, 1) = ' '");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.ClassifierConfig", b =>
+                {
+                    b.Property<short>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<short>("Id"));
+
+                    b.Property<string>("Config")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("config");
+
+                    b.Property<string>("ConfigSha256")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("config_sha256");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.PrimitiveCollection<string[]>("Labels")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("labels");
+
+                    b.Property<string>("License")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("license");
+
+                    b.Property<int>("MaxSequenceLength")
+                        .HasColumnType("integer")
+                        .HasColumnName("max_sequence_length");
+
+                    b.Property<string>("ModelKey")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("model_key");
+
+                    b.Property<string>("ModelRepository")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("model_repository");
+
+                    b.Property<string>("ModelRevision")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("model_revision");
+
+                    b.Property<string>("Precision")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("precision");
+
+                    b.HasKey("Id")
+                        .HasName("pk_classifier_config");
+
+                    b.HasIndex("ConfigSha256")
+                        .IsUnique()
+                        .HasDatabaseName("ix_classifier_config_config_sha256");
+
+                    b.HasIndex("ModelKey")
+                        .IsUnique()
+                        .HasDatabaseName("ix_classifier_config_model_key");
+
+                    b.ToTable("classifier_config", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_classifier_config_config", "jsonb_typeof(config) = 'object'");
+
+                            t.HasCheckConstraint("ck_classifier_config_config_sha256", "config_sha256 ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_classifier_config_labels", "cardinality(labels) >= 2");
+
+                            t.HasCheckConstraint("ck_classifier_config_max_sequence_length", "max_sequence_length >= 1");
+
+                            t.HasCheckConstraint("ck_classifier_config_model_revision", "char_length(model_revision) >= 7");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.ContextCandidate", b =>
+                {
+                    b.Property<short>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<short>("RelationMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("relation_method_id");
+
+                    b.Property<long>("SourceSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("source_segment_id");
+
+                    b.Property<long>("TargetSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("target_segment_id");
+
+                    b.Property<double>("ContextScore")
+                        .HasColumnType("double precision")
+                        .HasColumnName("context_score");
+
+                    b.Property<double>("FusedScore")
+                        .HasColumnType("double precision")
+                        .HasColumnName("fused_score");
+
+                    b.Property<short>("PoolRank")
+                        .HasColumnType("smallint")
+                        .HasColumnName("pool_rank");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<Guid>("TargetWorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("target_work_id");
+
+                    b.Property<double>("VerseScore")
+                        .HasColumnType("double precision")
+                        .HasColumnName("verse_score");
+
+                    b.HasKey("EncodingConfigId", "RelationMethodId", "SourceSegmentId", "TargetSegmentId")
+                        .HasName("pk_context_candidate");
+
+                    b.HasIndex("RelationMethodId")
+                        .HasDatabaseName("ix_context_candidate_relation_method_id");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_context_candidate_run_id");
+
+                    b.HasIndex("SourceSegmentId")
+                        .HasDatabaseName("ix_context_candidate_source_segment_id");
+
+                    b.HasIndex("TargetSegmentId")
+                        .HasDatabaseName("ix_context_candidate_target_segment_id");
+
+                    b.HasIndex("TargetWorkId")
+                        .HasDatabaseName("ix_context_candidate_target_work_id");
+
+                    b.HasIndex("EncodingConfigId", "RelationMethodId", "SourceSegmentId", "PoolRank")
+                        .IsUnique()
+                        .HasDatabaseName("ux_context_candidate_pool_rank");
+
+                    b.ToTable("context_candidate", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_context_candidate_pair", "source_segment_id <> target_segment_id");
+
+                            t.HasCheckConstraint("ck_context_candidate_pool_rank", "pool_rank >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.ContextMethod", b =>
+                {
+                    b.Property<short>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<short>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("MethodSha256")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("method_sha256");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Params")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("params");
+
+                    b.HasKey("Id")
+                        .HasName("pk_context_method");
+
+                    b.HasIndex("MethodSha256")
+                        .IsUnique()
+                        .HasDatabaseName("ix_context_method_method_sha256");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_context_method_name");
+
+                    b.ToTable("context_method", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_context_method_method_sha256", "method_sha256 ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_context_method_params", "jsonb_typeof(params) = 'object'");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.ContextSpan", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("FirstSequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("first_sequence");
+
+                    b.Property<string>("InputSha256")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("input_sha256");
+
+                    b.Property<int>("LastSequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("last_sequence");
+
+                    b.Property<int>("MemberCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("member_count");
+
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_context_span");
+
+                    b.HasAlternateKey("Id", "RevisionId")
+                        .HasName("ak_context_span_id_revision");
+
+                    b.HasIndex("RevisionId", "FirstSequence", "LastSequence")
+                        .IsUnique()
+                        .HasDatabaseName("ux_context_span_range");
+
+                    b.ToTable("context_span", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_context_span_input_sha256", "input_sha256 ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_context_span_member_count", "member_count = last_sequence - first_sequence + 1");
+
+                            t.HasCheckConstraint("ck_context_span_range", "first_sequence >= 1 AND last_sequence >= first_sequence");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.ContextSpanMember", b =>
+                {
+                    b.Property<long>("ContextSpanId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("context_span_id");
+
+                    b.Property<short>("Ordinal")
+                        .HasColumnType("smallint")
+                        .HasColumnName("ordinal");
+
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.Property<long>("SegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("segment_id");
+
+                    b.HasKey("ContextSpanId", "Ordinal")
+                        .HasName("pk_context_span_member");
+
+                    b.HasIndex("ContextSpanId", "RevisionId")
+                        .HasDatabaseName("ix_context_span_member_context_span_id_revision_id");
+
+                    b.HasIndex("ContextSpanId", "SegmentId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_context_span_member_segment");
+
+                    b.HasIndex("SegmentId", "RevisionId")
+                        .HasDatabaseName("ix_context_span_member_segment_id_revision_id");
+
+                    b.ToTable("context_span_member", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_context_span_member_ordinal", "ordinal >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.PairJudgment", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<short>("ClassifierConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("classifier_config_id");
+
+                    b.Property<float>("Contradiction")
+                        .HasColumnType("real")
+                        .HasColumnName("contradiction");
+
+                    b.Property<float>("Entailment")
+                        .HasColumnType("real")
+                        .HasColumnName("entailment");
+
+                    b.Property<long>("HypothesisSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("hypothesis_segment_id");
+
+                    b.Property<float>("Neutral")
+                        .HasColumnType("real")
+                        .HasColumnName("neutral");
+
+                    b.Property<short?>("PremiseContextMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("premise_context_method_id");
+
+                    b.Property<long>("PremiseSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("premise_segment_id");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_pair_judgment");
+
+                    b.HasIndex("HypothesisSegmentId")
+                        .HasDatabaseName("ix_pair_judgment_hypothesis_segment_id");
+
+                    b.HasIndex("PremiseContextMethodId")
+                        .HasDatabaseName("ix_pair_judgment_premise_context_method_id");
+
+                    b.HasIndex("PremiseSegmentId")
+                        .HasDatabaseName("ix_pair_judgment_premise_segment_id");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_pair_judgment_run_id");
+
+                    b.HasIndex("ClassifierConfigId", "PremiseContextMethodId", "PremiseSegmentId", "HypothesisSegmentId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_pair_judgment_pair");
+
+                    NpgsqlIndexBuilderExtensions.AreNullsDistinct(b.HasIndex("ClassifierConfigId", "PremiseContextMethodId", "PremiseSegmentId", "HypothesisSegmentId"), false);
+
+                    b.ToTable("pair_judgment", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_pair_judgment_pair", "premise_segment_id <> hypothesis_segment_id");
+
+                            t.HasCheckConstraint("ck_pair_judgment_probabilities", "entailment BETWEEN 0 AND 1 AND neutral BETWEEN 0 AND 1 AND contradiction BETWEEN 0 AND 1");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.PassageRelation", b =>
+                {
+                    b.Property<short>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<short>("RelationMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("relation_method_id");
+
+                    b.Property<long>("SourceSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("source_segment_id");
+
+                    b.Property<long>("TargetSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("target_segment_id");
+
+                    b.Property<double>("ContextScore")
+                        .HasColumnType("double precision")
+                        .HasColumnName("context_score");
+
+                    b.Property<string>("Evidence")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("evidence");
+
+                    b.Property<double>("FusedScore")
+                        .HasColumnType("double precision")
+                        .HasColumnName("fused_score");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
+
+                    b.Property<short>("PoolRank")
+                        .HasColumnType("smallint")
+                        .HasColumnName("pool_rank");
+
+                    b.Property<short>("Rank")
+                        .HasColumnType("smallint")
+                        .HasColumnName("rank");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<Guid>("TargetWorkId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("target_work_id");
+
+                    b.Property<double>("VerseScore")
+                        .HasColumnType("double precision")
+                        .HasColumnName("verse_score");
+
+                    b.HasKey("EncodingConfigId", "RelationMethodId", "SourceSegmentId", "TargetSegmentId")
+                        .HasName("pk_passage_relation");
+
+                    b.HasIndex("RelationMethodId")
+                        .HasDatabaseName("ix_passage_relation_relation_method_id");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_passage_relation_run_id");
+
+                    b.HasIndex("SourceSegmentId")
+                        .HasDatabaseName("ix_passage_relation_source_segment_id");
+
+                    b.HasIndex("TargetSegmentId")
+                        .HasDatabaseName("ix_passage_relation_target_segment_id");
+
+                    b.HasIndex("TargetWorkId")
+                        .HasDatabaseName("ix_passage_relation_target_work_id");
+
+                    b.HasIndex("EncodingConfigId", "RelationMethodId", "SourceSegmentId", "Kind", "Rank")
+                        .IsUnique()
+                        .HasDatabaseName("ux_passage_relation_rank");
+
+                    b.ToTable("passage_relation", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_passage_relation_evidence", "jsonb_typeof(evidence) = 'object'");
+
+                            t.HasCheckConstraint("ck_passage_relation_kind", "kind IN ('similar', 'opposite')");
+
+                            t.HasCheckConstraint("ck_passage_relation_pair", "source_segment_id <> target_segment_id");
+
+                            t.HasCheckConstraint("ck_passage_relation_pool_rank", "pool_rank >= 1");
+
+                            t.HasCheckConstraint("ck_passage_relation_rank", "rank BETWEEN 1 AND 3");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.RelationMethod", b =>
+                {
+                    b.Property<short>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<short>("Id"));
+
+                    b.Property<short>("ClassifierConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("classifier_config_id");
+
+                    b.Property<short>("ContextMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("context_method_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("MethodSha256")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("method_sha256");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Params")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("params");
+
+                    b.HasKey("Id")
+                        .HasName("pk_relation_method");
+
+                    b.HasIndex("ClassifierConfigId")
+                        .HasDatabaseName("ix_relation_method_classifier_config_id");
+
+                    b.HasIndex("ContextMethodId")
+                        .HasDatabaseName("ix_relation_method_context_method_id");
+
+                    b.HasIndex("MethodSha256")
+                        .IsUnique()
+                        .HasDatabaseName("ix_relation_method_method_sha256");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_relation_method_name");
+
+                    b.ToTable("relation_method", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_relation_method_method_sha256", "method_sha256 ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_relation_method_params", "jsonb_typeof(params) = 'object'");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.RelationSource", b =>
+                {
+                    b.Property<short>("EncodingConfigId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("encoding_config_id");
+
+                    b.Property<short>("RelationMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("relation_method_id");
+
+                    b.Property<long>("SourceSegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("source_segment_id");
+
+                    b.Property<int>("OppositeCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("opposite_count");
+
+                    b.Property<int>("OppositeExamined")
+                        .HasColumnType("integer")
+                        .HasColumnName("opposite_examined");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<int>("SimilarCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("similar_count");
+
+                    b.Property<int>("SimilarExamined")
+                        .HasColumnType("integer")
+                        .HasColumnName("similar_examined");
+
+                    b.HasKey("EncodingConfigId", "RelationMethodId", "SourceSegmentId")
+                        .HasName("pk_relation_source");
+
+                    b.HasIndex("RelationMethodId")
+                        .HasDatabaseName("ix_relation_source_relation_method_id");
+
+                    b.HasIndex("RunId")
+                        .HasDatabaseName("ix_relation_source_run_id");
+
+                    b.HasIndex("SourceSegmentId")
+                        .HasDatabaseName("ix_relation_source_source_segment_id");
+
+                    b.ToTable("relation_source", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_relation_source_counts", "similar_count BETWEEN 0 AND 3 AND opposite_count BETWEEN 0 AND 3");
+
+                            t.HasCheckConstraint("ck_relation_source_examined", "similar_examined >= 0 AND opposite_examined >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.UnitContext", b =>
+                {
+                    b.Property<short>("ContextMethodId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("context_method_id");
+
+                    b.Property<long>("SegmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("segment_id");
+
+                    b.Property<long>("ContextSpanId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("context_span_id");
+
+                    b.Property<Guid>("RevisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revision_id");
+
+                    b.Property<int>("UnitsAfter")
+                        .HasColumnType("integer")
+                        .HasColumnName("units_after");
+
+                    b.Property<int>("UnitsBefore")
+                        .HasColumnType("integer")
+                        .HasColumnName("units_before");
+
+                    b.HasKey("ContextMethodId", "SegmentId")
+                        .HasName("pk_unit_context");
+
+                    b.HasIndex("ContextSpanId", "RevisionId")
+                        .HasDatabaseName("ix_unit_context_context_span_id_revision_id");
+
+                    b.HasIndex("SegmentId", "RevisionId")
+                        .HasDatabaseName("ix_unit_context_segment_id_revision_id");
+
+                    b.ToTable("unit_context", "semantics", t =>
+                        {
+                            t.HasCheckConstraint("ck_unit_context_sides", "units_before >= 0 AND units_after >= 0");
                         });
                 });
 
@@ -2783,6 +4089,201 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_text_version_revision_text_version_text_version_id");
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.ContextEmbedding", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Semantics.ContextSpan", null)
+                        .WithMany()
+                        .HasForeignKey("ContextSpanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_embedding_context_span");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_embedding_analysis_run");
+
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId", "Dimension", "UnitKind")
+                        .HasPrincipalKey("Id", "Dimension", "UnitKind")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_embedding_encoding_config");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SegmentEmbedding", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_embedding_analysis_run");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_embedding_analysis_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId", "Dimension", "UnitKind")
+                        .HasPrincipalKey("Id", "Dimension", "UnitKind")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_embedding_encoding_config");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SegmentNeighbor", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_neighbor_encoding_config");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_neighbor_analysis_run");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SourceSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_neighbor_source_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("TargetSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_neighbor_target_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithMany()
+                        .HasForeignKey("TargetWorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_segment_neighbor_work");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SimilarityCandidate", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_encoding_config");
+
+                    b.HasOne("ReligionTexts.Domain.Embeddings.RetrievalMethod", null)
+                        .WithMany()
+                        .HasForeignKey("RetrievalMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_retrieval_method");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_analysis_run");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SourceSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_source_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("TargetSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_target_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithMany()
+                        .HasForeignKey("TargetWorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_work");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SimilarityCandidateSource", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_source_encoding_config");
+
+                    b.HasOne("ReligionTexts.Domain.Embeddings.RetrievalMethod", null)
+                        .WithMany()
+                        .HasForeignKey("RetrievalMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_source_retrieval_method");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_source_analysis_run");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SourceSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_similarity_candidate_source_unit");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Embeddings.SpanNeighborhood", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("ContextEncodingConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_span_neighborhood_encoding_config");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.ContextMethod", null)
+                        .WithMany()
+                        .HasForeignKey("ContextMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_span_neighborhood_context_method");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.ContextSpan", null)
+                        .WithMany()
+                        .HasForeignKey("ContextSpanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_span_neighborhood_context_span");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_span_neighborhood_analysis_run");
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Ingestion.ImportJob", b =>
                 {
                     b.HasOne("ReligionTexts.Domain.Sources.DatasetVersion", null)
@@ -3414,6 +4915,72 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_work_tradition_association_work_work_id");
                 });
 
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisInputAuthorization", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Sources.UsageAuthorization", null)
+                        .WithMany()
+                        .HasForeignKey("AuthorizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_input_authorization_usage_authorization");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisInputRevision", null)
+                        .WithMany()
+                        .HasForeignKey("RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_input_authorization_input_revision");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisInputRevision", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
+                        .WithOne()
+                        .HasForeignKey("ReligionTexts.Domain.Processing.AnalysisInputRevision", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_input_revision_text_version_revision");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisRun", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_analysis_run_encoding_config");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.RelationMethod", null)
+                        .WithMany()
+                        .HasForeignKey("RelationMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_analysis_run_relation_method");
+
+                    b.HasOne("ReligionTexts.Domain.Embeddings.RetrievalMethod", null)
+                        .WithMany()
+                        .HasForeignKey("RetrievalMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_analysis_run_retrieval_method");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Processing.AnalysisUnit", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisInputRevision", null)
+                        .WithMany()
+                        .HasForeignKey("RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_analysis_unit_input_revision");
+
+                    b.HasOne("ReligionTexts.Domain.Corpus.Segment", null)
+                        .WithOne()
+                        .HasForeignKey("ReligionTexts.Domain.Processing.AnalysisUnit", "SegmentId", "RevisionId")
+                        .HasPrincipalKey("ReligionTexts.Domain.Corpus.Segment", "Id", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_analysis_unit_segment");
+                });
+
             modelBuilder.Entity("ReligionTexts.Domain.Search.RevisionSearchData", b =>
                 {
                     b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
@@ -3440,6 +5007,236 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_segment_search_data_segment_segment_id_revision_id");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.ContextCandidate", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_candidate_encoding_config");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.RelationMethod", null)
+                        .WithMany()
+                        .HasForeignKey("RelationMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_candidate_relation_method");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_candidate_analysis_run");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SourceSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_candidate_source_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("TargetSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_candidate_target_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithMany()
+                        .HasForeignKey("TargetWorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_candidate_work");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.ContextSpan", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisInputRevision", null)
+                        .WithMany()
+                        .HasForeignKey("RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_span_input_revision");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.ContextSpanMember", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Semantics.ContextSpan", null)
+                        .WithMany()
+                        .HasForeignKey("ContextSpanId", "RevisionId")
+                        .HasPrincipalKey("Id", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_span_member_context_span");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SegmentId", "RevisionId")
+                        .HasPrincipalKey("SegmentId", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_context_span_member_analysis_unit");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.PairJudgment", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Semantics.ClassifierConfig", null)
+                        .WithMany()
+                        .HasForeignKey("ClassifierConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_pair_judgment_classifier_config");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("HypothesisSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_pair_judgment_hypothesis_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.ContextMethod", null)
+                        .WithMany()
+                        .HasForeignKey("PremiseContextMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_pair_judgment_context_method");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("PremiseSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_pair_judgment_premise_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_pair_judgment_analysis_run");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.PassageRelation", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_passage_relation_encoding_config");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.RelationMethod", null)
+                        .WithMany()
+                        .HasForeignKey("RelationMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_passage_relation_relation_method");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_passage_relation_analysis_run");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SourceSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_passage_relation_source_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("TargetSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_passage_relation_target_unit");
+
+                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                        .WithMany()
+                        .HasForeignKey("TargetWorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_passage_relation_work");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.RelationMethod", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Semantics.ClassifierConfig", null)
+                        .WithMany()
+                        .HasForeignKey("ClassifierConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_relation_method_classifier_config");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.ContextMethod", null)
+                        .WithMany()
+                        .HasForeignKey("ContextMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_relation_method_context_method");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.RelationSource", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Embeddings.EncodingConfig", null)
+                        .WithMany()
+                        .HasForeignKey("EncodingConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_relation_source_encoding_config");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.RelationMethod", null)
+                        .WithMany()
+                        .HasForeignKey("RelationMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_relation_source_relation_method");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_relation_source_analysis_run");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SourceSegmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_relation_source_source_unit");
+                });
+
+            modelBuilder.Entity("ReligionTexts.Domain.Semantics.UnitContext", b =>
+                {
+                    b.HasOne("ReligionTexts.Domain.Semantics.ContextMethod", null)
+                        .WithMany()
+                        .HasForeignKey("ContextMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_unit_context_context_method");
+
+                    b.HasOne("ReligionTexts.Domain.Semantics.ContextSpan", null)
+                        .WithMany()
+                        .HasForeignKey("ContextSpanId", "RevisionId")
+                        .HasPrincipalKey("Id", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_unit_context_context_span");
+
+                    b.HasOne("ReligionTexts.Domain.Processing.AnalysisUnit", null)
+                        .WithMany()
+                        .HasForeignKey("SegmentId", "RevisionId")
+                        .HasPrincipalKey("SegmentId", "RevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_unit_context_analysis_unit");
                 });
 
             modelBuilder.Entity("ReligionTexts.Domain.Sources.BibliographicReference", b =>

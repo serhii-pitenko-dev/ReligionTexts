@@ -24,7 +24,7 @@ This page says where each kind of information is kept, what to read before a tas
 | How a UI term is rendered in en/uk/ru | [TERMINOLOGY](TERMINOLOGY.md) | Every term is provisional (D-075) |
 | UI rules: design, typography, accessibility, behaviour, localization mechanics, date patterns | [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md) | |
 | Technical constraints at a glance | [TECHNICAL_CONSTRAINTS](TECHNICAL_CONSTRAINTS.md) | A summary that points to D, R and OQ records |
-| How the system is designed | The documents in [§2.3](#23-architecture-designs-8-files) | A design explains a decision; the decision itself is recorded in the registers |
+| How the system is designed | The documents in [§2.3](#23-architecture-designs-9-files) | A design explains a decision; the decision itself is recorded in the registers |
 | How the backend or frontend is built, run and checked now | [backend/README](../backend/README.md), [frontend/README](../frontend/README.md) | As built, with dated observations |
 | Rules for an agent working in the repository | [CLAUDE.md](../CLAUDE.md), [backend/CLAUDE.md](../backend/CLAUDE.md), [frontend/CLAUDE.md](../frontend/CLAUDE.md) | Rules give their decision IDs where one exists |
 | Sources, rights and the target corpus | [SOURCE_CATALOG](research/SOURCE_CATALOG.md), [INITIAL_CORPUS](research/INITIAL_CORPUS.md), [RIGHTS_EVALUATION_TEMPLATE](research/RIGHTS_EVALUATION_TEMPLATE.md); the dated research behind them in [§2.4](#24-research-and-sources-15-files) | Findings keep their verification dates |
@@ -45,6 +45,7 @@ This page says where each kind of information is kept, what to read before a tas
 | What M08 delivered and how it was checked: the accepted candidate, each criterion with its verdict, the limits, the open items and the owner's decisions (2026-11-21; owner accepted 2026-11-22, [D-113](DECISIONS.md#d-113)) | [M08_ACCEPTANCE_REPORT](M08_ACCEPTANCE_REPORT.md) | Written by the worker; the acceptance is recorded in D-113 |
 | How M08 was deployed to the local stack and how it is rolled back (prepared 2026-11-21; rehearsed in isolation and executed on live on 2026-11-22, [D-114](DECISIONS.md#d-114)) | [M08_ROLLOUT_RUNBOOK](M08_ROLLOUT_RUNBOOK.md) | Executed; the execution record is §8; authorizes nothing further |
 | How M09 was released to the local stack and how it is rolled back (executed on live on 2026-11-26, [D-116](DECISIONS.md#d-116)) | [M09_RELEASE_RUNBOOK](M09_RELEASE_RUNBOOK.md) | Executed; the execution record is §6; authorizes nothing further |
+| How the M11 results would move into the unified database, and what the owner must decide first (prepared 2026-12-24) | [M12_1_MIGRATION_RUNBOOK](M12_1_MIGRATION_RUNBOOK.md), [UNIFIED_DATABASE_SCHEMA](architecture/UNIFIED_DATABASE_SCHEMA.md) | Prepared by the worker; not executed; authorizes nothing |
 | What M06 delivered and how it was checked, for its review | [M06_ACCEPTANCE_REPORT](M06_ACCEPTANCE_REPORT.md) | Written by the worker. Its §13 records the final independent review of 2026-11-08, which recommends acceptance. The owner's acceptance of 2026-11-09 is recorded in its dated opening note |
 | Stored source and evidence files | `docs/demo-samples/*/source/` and `data/verification/` | Byte-frozen |
 
@@ -80,7 +81,7 @@ Paths are relative to the repository root. **Lifecycle** is defined in [§3](#3-
 | [`docs/OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) | Open questions, the tensions in the brief, and the basis on which each was resolved | Current; the dated log in §1 and the planning lists in §2.1–§2.3 are history |
 | [`docs/ROADMAP.md`](ROADMAP.md) | Milestones, dependencies, order, scope and completion criteria | Current; its dated milestone status entries are history, and the current state is in STATUS |
 
-### 2.3 Architecture designs (8 files)
+### 2.3 Architecture designs (9 files)
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -88,6 +89,7 @@ Paths are relative to the repository root. **Lifecycle** is defined in [§3](#3-
 | [`docs/architecture/DOMAIN_MODEL.md`](architecture/DOMAIN_MODEL.md) | The domain model: entities, relationships and invariants | Current |
 | [`docs/architecture/ONION_CQRS_MODULES.md`](architecture/ONION_CQRS_MODULES.md) | Projects, dependencies, logical areas, CQRS and the Mediator | Current; its account of the first M03 design is history |
 | [`docs/architecture/PERSISTENCE_DESIGN.md`](architecture/PERSISTENCE_DESIGN.md) | How the model maps to PostgreSQL and EF Core: keys, migrations, data access | Current |
+| [`docs/architecture/UNIFIED_DATABASE_SCHEMA.md`](architecture/UNIFIED_DATABASE_SCHEMA.md) | The unified database of D-127 (M12.1): schema ownership, ER diagram, tables, enforced invariants, vectors as `real[]`, the M11 mapping and the Matt.5.44 example. Implemented in source, not applied | Current (2026-12-24) |
 | [`docs/architecture/TEXT_STORAGE_STRATEGY.md`](architecture/TEXT_STORAGE_STRATEGY.md) | Original text, structural markup, derived layers, segments, identifiers and reading | Current |
 | [`docs/architecture/PROVENANCE_AND_RIGHTS.md`](architecture/PROVENANCE_AND_RIGHTS.md) | The provenance and rights model, how permissions are enforced, and the implemented `russyn` example (§10) | Current |
 | [`docs/architecture/DOCKER_DEPLOYMENT.md`](architecture/DOCKER_DEPLOYMENT.md) | Deployment topology and design, storage and recovery; dated implementation notes. The current commands are in backend/README | Current design with dated history |
@@ -266,6 +268,14 @@ Added on 2026-11-26 (Bridge run 20261124-002, task 006), with the M09 release un
 |---|---|---|
 | [`docs/M09_RELEASE_RUNBOOK.md`](M09_RELEASE_RUNBOOK.md) | The M09 release to the local stack: the accepted image pinned by ID, the binding of the commit to the image, the image-only steps with their gates, the rollback to M08 build 3 and the live execution record of 2026-11-26 (§6) | Executed on live 2026-11-26 under [D-116](DECISIONS.md#d-116); authorizes nothing further |
 
+### 2.20 M12.1 migration runbook (1 file)
+
+Added on 2026-12-24 (Bridge run 20261224-001, task 001), with the unified database of [D-127](architecture/ARCHITECTURE_DECISIONS.md#d-127). Prepared, not executed.
+
+| File | Responsibility | Lifecycle |
+|---|---|---|
+| [`docs/M12_1_MIGRATION_RUNBOOK.md`](M12_1_MIGRATION_RUNBOOK.md) | *Prepared 2026-12-24 (run 20261224-001), not executed; authorizes nothing.* The staged plan for moving the M11 results into the unified database: inputs, owner decisions N1–N5, quantified criteria, storage budget, stages with gates, restart and rollback | Prepared |
+
 ## 3. Lifecycle and authority
 
 These are two independent things. A document's **lifecycle** says how it is maintained. The **authority** of a statement says who decided it. A historical document can record a decision that still stands, and a current document can contain a proposal.
@@ -299,7 +309,7 @@ Read the general entry first, then the path for the task. Inspect the code befor
 
 - **Every task:** the [project README](../README.md), [CLAUDE.md](../CLAUDE.md) and [STATUS](STATUS.md).
 - **Scope or planning:** [ROADMAP](ROADMAP.md), [REQUIREMENTS](REQUIREMENTS.md), [USER_JOURNEYS](USER_JOURNEYS.md), [PRODUCT_VISION](PRODUCT_VISION.md), [DECISIONS](DECISIONS.md), [OPEN_QUESTIONS](OPEN_QUESTIONS.md).
-- **Backend:** [backend/README](../backend/README.md) and [backend/CLAUDE.md](../backend/CLAUDE.md); [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md); the [M04 blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) and the architecture designs that apply ([§2.3](#23-architecture-designs-8-files)).
+- **Backend:** [backend/README](../backend/README.md) and [backend/CLAUDE.md](../backend/CLAUDE.md); [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md); the [M04 blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) and the architecture designs that apply ([§2.3](#23-architecture-designs-9-files)).
 - **Frontend or UI:** [frontend/README](../frontend/README.md) and [frontend/CLAUDE.md](../frontend/CLAUDE.md); [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md); [TERMINOLOGY](TERMINOLOGY.md) for any visible text.
 - **Localization and terms:** [TERMINOLOGY](TERMINOLOGY.md), [UI_UX §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization), the L10N requirements in [REQUIREMENTS §16](REQUIREMENTS.md), and [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) for meanings.
 - **Sources, rights or import:** [INITIAL_CORPUS](research/INITIAL_CORPUS.md), [SOURCE_CATALOG](research/SOURCE_CATALOG.md), [RIGHTS_EVALUATION_TEMPLATE](research/RIGHTS_EVALUATION_TEMPLATE.md), [LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md), [PROVENANCE_AND_RIGHTS](architecture/PROVENANCE_AND_RIGHTS.md), then the dated research that applies.

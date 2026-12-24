@@ -16,7 +16,11 @@ internal enum SourceFilesUse
 }
 
 /// <summary>The settings of a host mode, as accepted by <see cref="StartupConfiguration.Check"/>.</summary>
-internal sealed record HostSettings(string ConnectionString, string? SourceFilesRoot);
+/// <param name="AnalysisConnectionString">
+/// The local M11 analysis database (D-122), read-only, for the prepared similarity results in the reader; null when not
+/// set, and then the reader says that this copy has no analysis results.
+/// </param>
+internal sealed record HostSettings(string ConnectionString, string? SourceFilesRoot, string? AnalysisConnectionString = null);
 
 /// <summary>
 /// Checks the configuration that a host mode needs before any service is composed (INF-09), for the API and the local
@@ -28,6 +32,7 @@ internal sealed record HostSettings(string ConnectionString, string? SourceFiles
 internal static class StartupConfiguration
 {
     private const string ConnectionStringKey = "ConnectionStrings:Main";
+    private const string AnalysisConnectionStringKey = "ConnectionStrings:Analysis";
     private const string SourceFilesRootKey = "SourceFiles:Root";
 
     public static (HostSettings? Settings, IReadOnlyList<string> Problems) Check(
@@ -35,12 +40,13 @@ internal static class StartupConfiguration
     {
         var problems = new List<string>();
         var connectionString = CheckConnectionString(configuration.GetConnectionString("Main"), problems);
+        var analysisConnectionString = CheckAnalysisConnectionString(configuration.GetConnectionString("Analysis"), problems);
         var sourceFilesRoot = sourceFiles == SourceFilesUse.None
             ? null
             : CheckSourceFilesRoot(configuration[SourceFilesRootKey], contentRootPath, sourceFiles, problems);
 
         return problems.Count == 0 && connectionString is not null
-            ? (new HostSettings(connectionString, sourceFilesRoot), problems)
+            ? (new HostSettings(connectionString, sourceFilesRoot, analysisConnectionString), problems)
             : (null, problems);
     }
 
@@ -75,6 +81,32 @@ internal static class StartupConfiguration
         if (ConnectionStringCheck.FindProblem(value) is { } reason)
         {
             problems.Add($"{ConnectionStringKey} is malformed: {reason}.");
+            return null;
+        }
+
+        return value;
+    }
+
+    /// <summary>
+    /// The optional analysis database (M11, D-122): not set is fine (no results in this copy); set, it must be a connection
+    /// string that Npgsql accepts, checked like the main one and never quoted.
+    /// </summary>
+    private static string? CheckAnalysisConnectionString(string? value, List<string> problems)
+    {
+        if (value is null)
+        {
+            return null;
+        }
+
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            problems.Add($"{AnalysisConnectionStringKey} is empty. Remove it, or set the read-only connection string of the M11 analysis database.");
+            return null;
+        }
+
+        if (ConnectionStringCheck.FindProblem(value) is { } reason)
+        {
+            problems.Add($"{AnalysisConnectionStringKey} is malformed: {reason}.");
             return null;
         }
 

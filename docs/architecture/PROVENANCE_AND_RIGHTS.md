@@ -132,7 +132,7 @@ Verdict(dataset, use, profile):
 | `LocalStorage` | Import: storing raw files and content; `PublishRevision` (I-06). Without it the dataset stays catalogue-only |
 | `PrivateReading` / `PublicDisplay` | Reader, library and availability queries join `usage_verdict`; restricted versions are absent from selectors and counts (LIB-15) |
 | `LexicalIndexing` | Building search data (M10); search queries filter again |
-| `Embeddings` | Embedding generation and candidate retrieval (M11) |
+| `Embeddings` | Embedding generation and candidate retrieval (M11). *M12.1 (2026-12-24, D-127, D-131; in source):* the transfer admits a revision only when exactly one approved embeddings authorization with an allowed verdict matches, and records it in `processing.input_authorization`; the NLI results need an approved authorization of the use the owner names (OQ-58) |
 | `LlmInference` | Analysis runs, explanation localization (M12), Phase 3 retrieval. **Every input passage** is checked |
 | `ModelTraining` | No feature exists; denied for all datasets |
 | `Redistribution` | Export features (future) |

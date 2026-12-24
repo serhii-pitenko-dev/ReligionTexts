@@ -7,6 +7,7 @@ using Npgsql;
 using ReligionTexts.Application.Common.Files;
 using ReligionTexts.Application.Common.Locking;
 using ReligionTexts.Application.Search;
+using ReligionTexts.Application.SimilarPassages;
 using ReligionTexts.Application.Common.Persistence;
 using ReligionTexts.Application.Corpus.Curation;
 using ReligionTexts.Application.Ingestion;
@@ -20,6 +21,7 @@ using ReligionTexts.Infrastructure.Files;
 using ReligionTexts.Infrastructure.Ingestion;
 using ReligionTexts.Infrastructure.Library;
 using ReligionTexts.Infrastructure.Persistence;
+using ReligionTexts.Infrastructure.SimilarPassages;
 using ReligionTexts.Infrastructure.Sources;
 
 namespace ReligionTexts.Infrastructure;
@@ -58,6 +60,11 @@ namespace ReligionTexts.Infrastructure;
 /// that reference search accepts for works, each with its basis.
 /// </param>
 /// <param name="CuratedFirstBatchFile">The version-controlled first corpus batch manifest (<c>Curation/Corpus/first-batch.json</c>, M08).</param>
+/// <param name="AnalysisConnectionString">
+/// The local M11 analysis database (D-122), opened with its read-only role for the prepared similarity results; null when
+/// this copy has none. It is a separate database from the application's (D-098), never migrated or written by this
+/// application. When null, the results are read from the analysis schemas of the application database (D-127, M12.1).
+/// </param>
 /// <param name="CuratedPublicationDatesFile">
 /// The version-controlled publication date record (<c>Curation/Corpus/publication-dates.json</c>, M07, Bridge run 20261115-001).
 /// </param>
@@ -74,7 +81,8 @@ public sealed record InfrastructureOptions(
     string CuratedPublicationDatesFile,
     string CuratedFirstBatchFile,
     string CuratedWitnessRecordsFile,
-    string CuratedReferenceNamesFile);
+    string CuratedReferenceNamesFile,
+    string? AnalysisConnectionString = null);
 
 public static class DependencyInjection
 {
@@ -106,6 +114,22 @@ public static class DependencyInjection
 
         services.AddSingleton<IExclusiveLock, PostgresAdvisoryLock>();
         services.AddScoped<IFullTextSearch, PostgresFullTextSearch>();
+        // M11 (D-122, D-123): prepared similarity results, read from the optional analysis database. Its own data source,
+        // not registered as NpgsqlDataSource, so nothing else can use it by accident.
+        // M12.1 (D-127): without that setting they are read from the analysis schemas of the application database, which
+        // say "not configured" until results are migrated into them. The separate database stays selectable until the
+        // owner retires it after the approved migration.
+        if (options.AnalysisConnectionString is { } analysisConnectionString)
+        {
+            var analysis = new NpgsqlDataSourceBuilder(analysisConnectionString).Build();
+            services.AddSingleton<ISimilarPassageResults>(provider => new PostgresSimilarPassageResults(
+                analysis, SimilarResultsStore.M11AnalysisDatabase, provider.GetRequiredService<ILogger<PostgresSimilarPassageResults>>()));
+        }
+        else
+        {
+            services.AddSingleton<ISimilarPassageResults>(provider => new PostgresSimilarPassageResults(
+                dataSource, SimilarResultsStore.AnalysisSchemas, provider.GetRequiredService<ILogger<PostgresSimilarPassageResults>>()));
+        }
         services.AddSingleton<IFileStore>(_ => new LocalFileStore(options.SourceFilesRoot ?? throw new InvalidOperationException(
             "No original-file store is configured. Only acquire and import use it, and they require SourceFiles:Root.")));
         services.AddSingleton<ICuratedSourceCatalog>(_ => new JsonCuratedSourceCatalog(options.CuratedSourcesDirectory));

@@ -69,7 +69,8 @@ builder.Services.AddInfrastructure(new InfrastructureOptions(
     Path.Combine(AppContext.BaseDirectory, "Curation", "Corpus", "publication-dates.json"),
     Path.Combine(AppContext.BaseDirectory, "Curation", "Corpus", "first-batch.json"),
     Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "witnesses.json"),
-    Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "reference-names.json")));
+    Path.Combine(AppContext.BaseDirectory, "Curation", "Library", "reference-names.json"),
+    settings.AnalysisConnectionString));
 
 // Logging (INF-11). The console format, scopes and UTC timestamps are set in the Logging section of appsettings.
 // ASP.NET Core's hosting diagnostics logger is off for every provider: its request scope carries the raw path into every

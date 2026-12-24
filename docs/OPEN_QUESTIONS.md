@@ -1,6 +1,6 @@
 # Open Questions — ReligionTexts
 
-**Status:** v1.10 (M03, owner decision "Simplify the Monolith"; M04A blueprint baseline reconciled; database and deployment decisions D-098–D-101; OQ-48 noted for blueprint step 3) · **Last updated:** 2026-11-07, navigation only (documentation reorganization: register pointers of 2026-11-06 and dated notes of 2026-11-07; no question added, resolved or answered). The v1.10 summary is of 2026-10-25; two later entry notes are dated 2026-10-26 (OQ-54) and 2026-10-30 (OQ-22)
+**Status:** v1.10 (M03, owner decision "Simplify the Monolith"; M04A blueprint baseline reconciled; database and deployment decisions D-098–D-101; OQ-48 noted for blueprint step 3) · **Last updated:** 2026-12-24, OQ-58–OQ-62 added and a dated note on OQ-55 (D-127, M12.1; OQ-55 partly resolved for the M11 results). Before that: 2026-12-08, dated notes on OQ-55 and OQ-56 (D-122, D-123; no question resolved). Before that: 2026-11-07, navigation only (documentation reorganization: register pointers of 2026-11-06 and dated notes of 2026-11-07; no question added, resolved or answered). The v1.10 summary is of 2026-10-25; two later entry notes are dated 2026-10-26 (OQ-54) and 2026-10-30 (OQ-22)
 Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2 Assumptions](REQUIREMENTS.md)
 
 ## 1. How to use this document
@@ -99,6 +99,11 @@ Related: [DECISIONS](DECISIONS.md) · [ROADMAP](ROADMAP.md) · [REQUIREMENTS §2
 | OQ-55 | Storage and hosting of future local AI processing (D-100) | M11 |
 | OQ-56 | Publication of prepared analysis results to the public database (D-099, D-100) | M11 (similar passages), M12 (analysis) |
 | OQ-57 | Query-time AI features in a public deployment (semantic search, AI Research Assistant) | When M16 and M17 are planned |
+| OQ-58 | Which use authorizes the M11 NLI results (D-121, D-131) | Before the M12.1 transfer |
+| OQ-59 | Recording D-121 on the main database | Before the main-site stage of the M12.1 runbook |
+| OQ-60 | pgvector in the unified database for future local computation (D-127, D-135) | With the executor design |
+| OQ-61 | A read-only role for the analysis reader | Optional, M12.1 cutover |
+| OQ-62 | Retiring the separate M11 store | After the stand's switch is accepted |
 
 ### 2.1 What blocks the next work (updated at the end of M02, 2026-10-23)
 
@@ -758,6 +763,8 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Constraints already in force:** derived data stays separate from authentic text (D-027, CAI-04); every vector records its configuration (CAI-04); results are labelled and traceable (INT-06).
 - **Recommended default:** none yet. Designed in M11.
 - **Decide by:** M11.
+- *Dated note (2026-12-08, [D-122](DECISIONS.md#d-122), [D-123](DECISIONS.md#d-123); not a resolution):* the storage technology for M11 is decided: one local PostgreSQL analysis database with pgvector (D-122). As built in Bridge run 20261208-001, task 001 (an isolated container, PostgreSQL 18.7 with pgvector 0.8.7, database `rt_m11_analysis`, about 161 MB): the analysis units with their segment, revision and language (`analysis_unit`, `input_revision`); the model and encoding configurations (`encoding_config`: model repository and revision, prompt, pooling, precision, dimension, token limit); one vector table per dimension (`embedding_384`, `embedding_1024`, `embedding_1536`), each keyed by segment and configuration; the retrieval method and its parameters (`retrieval_method`); the candidates with rank and score (`candidate`) and the per-source record that a source was retrieved, even with no candidates (`candidate_source`); runs with their timings and memory (`analysis_run`); and a reference to the recorded usage authorization (`usage_authorization_ref`, [D-121](DECISIONS.md#d-121)). An owner role writes; a read-only role (`default_transaction_read_only`, SELECT only) serves DBeaver and the reader API (D-123). The models ran as local batch jobs, outside the five production projects; no sixth project was created. **Still open:** hosting and starting of local processing beyond these scripts, the inference runtime's place (OQ-29), backups and retention of the analysis database, and its schema beyond M11.
+- *Dated note (2026-12-24, [D-127](DECISIONS.md#d-127); partly resolved for the M11 results):* the storage of the M11 results is decided: the application database `religiontexts`, schemas `processing`, `embeddings` and `semantics`, vectors as `real[]` (implemented in source, not applied; [UNIFIED_DATABASE_SCHEMA](architecture/UNIFIED_DATABASE_SCHEMA.md)). Still open: hosting and starting of local processing (D-135), the inference runtime's place, and whether a database that computes similarity locally gets pgvector (OQ-60).
 
 #### OQ-56 · Publication of prepared analysis results to the public database
 - **Context (D-099, D-100):** prepared results are eventually published from local processing to the public ReligionTexts database. The protocol, synchronization and format are not designed. The public deployment has no embeddings or vector indexes and needs no connection to the owner's computer.
@@ -770,12 +777,39 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - **Why it matters:** in the public deployment, the *Similar passages* and *AI analysis* sections can only show published results.
 - **Recommended default:** none yet.
 - **Decide by:** M11 (similar passages) and M12 (analysis results), before a public deployment shows them.
+- *Dated note (2026-12-08, [D-123](DECISIONS.md#d-123); not a resolution):* for the local M11 stand the owner chose that the reader API reads the local analysis database directly with its read-only role, so nothing is published or copied. This question stays open for the public deployment.
 
 #### OQ-57 · Query-time AI features in a public deployment
 - **Context:** D-099 constrains the **initial** public deployment. Some later features need inference when a user asks: semantic and hybrid query search (SRCH-13, SRCH-14, *Future*, M16) and the AI Research Assistant (RA-01–RA-11, Phase 3, M17). Prepared results cannot answer new free-text questions.
 - **Open:** how these features are offered once they are planned. Phases stay unchanged (D-101).
 - **Recommended default:** none yet.
 - **Decide by:** when M16 and M17 are planned.
+
+### Added with M12.1 (the owner's 14 decisions, 2026-12-24)
+
+#### OQ-58 · Which use authorizes the M11 NLI results
+- **Context:** D-121 authorizes embeddings only. Run 20261208-001 task 003 ran the NLI classifiers on that task's instruction and asked the owner to record the permission (`data/verification/20261208-001/task003/report.ru.md`). No NLI authorization exists in any database; `llm_inference` is denied.
+- **Open:** a new local, non-commercial `llm_inference` authorization for the four revisions, or a ruling that D-121's embeddings authorization covers local NLI (`NLI_USE=embeddings`).
+- **Why it matters:** the transfer's gate G6 stops without it (runbook decision N1); D-131 requires an explicit check per use.
+- **Decide by:** before stage 3 of [M12_1_MIGRATION_RUNBOOK](M12_1_MIGRATION_RUNBOOK.md).
+
+#### OQ-59 · Recording D-121 on the main database
+- **Context:** the stand records D-121's embeddings authorization; the main database (8080) does not, and its embeddings verdict is denied.
+- **Open:** whether and when to apply `rights record ebible-russyn` on main (runbook decision N2).
+- **Decide by:** before stage 9 of the runbook (main site).
+
+#### OQ-60 · pgvector in the unified database
+- **Context:** D-127 puts vectors in the application database as `real[]`, which needs no extension; the site reads only precomputed results (D-099 unchanged). New similarity computation inside `religiontexts` (a future re-embedding or new model) would need vector search there, which needs pgvector and so a different PostgreSQL image for that database.
+- **Open:** whether future local computation runs in the application database (image with pgvector) or in a processing environment that writes results back.
+- **Recommended default:** decide with the executor design (D-135); nothing needs it now.
+
+#### OQ-61 · A read-only role for the analysis reader
+- **Context:** M11's reader used a read-only role on the separate store; on the unified schemas the API uses its normal connection inside a read-only transaction.
+- **Open:** whether to add a dedicated read-only role for the reader (runbook N5). Optional hardening; parity does not depend on it.
+
+#### OQ-62 · Retiring the separate M11 store
+- **Context:** the M11 store `rt_m11_analysis` stays running and unchanged; it is the rollback path during the cutover.
+- **Open:** when to stop it, and how long to keep its backup (runbook N4). Never before the stand's switch is accepted.
 
 ## 4. Tensions found in the brief and how the documents resolve them
 

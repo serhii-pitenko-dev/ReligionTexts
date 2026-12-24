@@ -202,6 +202,7 @@ A volume protects against container recreation, not against deletion, corruption
 - Local processing may eventually use **its own storage** for embeddings, intermediate results, job state and model metadata. The technology, the structure and how local processing is hosted are **open (OQ-55)**.
 - Prepared results are eventually **published to the public ReligionTexts database**. The publication protocol is **open (OQ-56)**.
 - **Not designed here, and not created at the current stage:** a publication protocol, a synchronization system, a local AI database, vector storage, a worker framework or additional services. Any later choice needs its own decision record (D-035, D-081, D-085, D-092).
+- *Dated note (2026-12-24, [D-127](ARCHITECTURE_DECISIONS.md#d-127); implemented in source, not applied):* the M11 results get their storage in the application database (schemas `processing`, `embeddings`, `semantics`; vectors as `real[]`, so the `postgres:18` image without pgvector stays sufficient). No container, image or Compose service is added. The stand and later the main site switch their reader by configuration only (`ConnectionStrings__Analysis` removed), under [M12_1_MIGRATION_RUNBOOK](../M12_1_MIGRATION_RUNBOOK.md); the separate M11 analysis container keeps running until then.
 
 ## 12. As implemented in M04 (2026-10-26)
 
