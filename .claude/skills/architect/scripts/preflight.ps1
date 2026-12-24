@@ -25,6 +25,21 @@ if ($LASTEXITCODE -ne 0) { Write-Check 'git' 'FAIL' 'git status failed' }
 elseif ($changes) { Write-Check 'git' 'FAIL' 'uncommitted changes' }
 else { Write-Check 'git' 'OK' ('branch ' + (git rev-parse --abbrev-ref HEAD)) }
 
+# spec: approved on main, and the same version on this feature branch
+$branch = git rev-parse --abbrev-ref HEAD
+if ($branch -notmatch '^feature/(\d{4}-.+)$') { Write-Check 'spec' 'FAIL' "branch $branch is not a feature branch" }
+else {
+    $spec = "specs/$($Matches[1])/spec.md"
+    $onMain = git show "main:$spec" 2>$null
+    if ($LASTEXITCODE -ne 0) { Write-Check 'spec' 'FAIL' "$spec is not on main" }
+    elseif (-not (@($onMain | Select-Object -First 20) -match '^\s*status:\s*["'']?approved\b')) { Write-Check 'spec' 'FAIL' "$spec is not approved on main" }
+    else {
+        git diff --quiet main HEAD -- $spec
+        if ($LASTEXITCODE -eq 0) { Write-Check 'spec' 'OK' 'approved, same as on main' }
+        else { Write-Check 'spec' 'FAIL' "$spec differs from main" }
+    }
+}
+
 # sdk: `dotnet --version` fails when no installed SDK satisfies global.json
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
     Write-Check 'sdk' 'FAIL' 'dotnet not found'

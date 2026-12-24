@@ -15,6 +15,12 @@ Why this feature is needed; who has the problem.
 ## Requirements
 1. ...
 
+### Inventory
+Optional: counted places or items the requirements refer to, with the commit and the method of counting. Delete if not needed.
+
+### Decision for approval
+Optional: the text of a decision that the approval of this spec brings into force, and the D-ID it supersedes. Goes to `docs/DECISIONS.md` at approval. Delete if not needed.
+
 ## Rights and provenance
 Not affected / one row per source and use. No permission recorded: an open question, not a row.
 
