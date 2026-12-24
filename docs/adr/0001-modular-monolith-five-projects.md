@@ -1,6 +1,6 @@
 # ADR 0001: Modular monolith of five projects with onion dependencies
 
-Status: proposed
+Status: accepted (2026-12-24, by the owner on the decision card of 20:23 UTC)
 Date: 2026-12-24
 Covers or supersedes: D-006, D-021, D-077, D-078, D-085, D-086, D-087, D-090, D-093; also records OQ-01, OQ-52
 

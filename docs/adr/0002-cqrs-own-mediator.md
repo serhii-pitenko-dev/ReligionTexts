@@ -1,6 +1,6 @@
 # ADR 0002: CQRS with an own small Mediator and no repositories
 
-Status: proposed
+Status: accepted (2026-12-24, by the owner on the decision card of 20:23 UTC)
 Date: 2026-12-24
 Covers or supersedes: D-007, D-079, D-080, D-088; also records OQ-53
 

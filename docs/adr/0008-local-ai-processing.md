@@ -1,6 +1,6 @@
 # ADR 0008: Local AI processing, separate from serving, with a resumable executor
 
-Status: proposed
+Status: accepted (2026-12-24, by the owner on the decision card of 20:23 UTC)
 Date: 2026-12-24
 Covers or supersedes: D-018, D-030, D-031, D-032, D-100, D-135, D-136; also reflects D-144
 

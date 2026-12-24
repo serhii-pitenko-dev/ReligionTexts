@@ -1,6 +1,6 @@
 # ADR 0004: One PostgreSQL database with functional schemas, EF Core Code First
 
-Status: proposed
+Status: accepted (2026-12-24, by the owner on the decision card of 20:23 UTC)
 Date: 2026-12-24
 Covers or supersedes: D-003, D-033, D-081, D-089, D-098, D-127; also records OQ-48
 

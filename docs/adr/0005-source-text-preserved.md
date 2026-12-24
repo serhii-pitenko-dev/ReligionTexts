@@ -1,6 +1,6 @@
 # ADR 0005: Source text is preserved, import is separate from schema and derived data
 
-Status: proposed
+Status: accepted (2026-12-24, by the owner on the decision card of 20:23 UTC)
 Date: 2026-12-24
 Covers or supersedes: D-027, D-034, D-082, D-091
 

@@ -1,6 +1,6 @@
 # ADR 0007: Docker Compose locally, a small public server later
 
-Status: proposed
+Status: accepted (2026-12-24, by the owner on the decision card of 20:23 UTC)
 Date: 2026-12-24
 Covers or supersedes: D-022, D-035, D-054, D-083, D-092, D-099; also records OQ-54
 

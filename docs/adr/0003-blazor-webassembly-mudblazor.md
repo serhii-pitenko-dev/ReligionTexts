@@ -1,6 +1,6 @@
 # ADR 0003: Blazor WebAssembly with MudBlazor and standard .NET localization
 
-Status: proposed
+Status: accepted (2026-12-24, by the owner on the decision card of 20:23 UTC)
 Date: 2026-12-24
 Covers or supersedes: D-008, D-017; also records OQ-02, OQ-03
 

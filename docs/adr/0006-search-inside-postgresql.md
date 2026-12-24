@@ -1,6 +1,6 @@
 # ADR 0006: Search inside PostgreSQL
 
-Status: proposed
+Status: accepted (2026-12-24, by the owner on the decision card of 20:23 UTC)
 Date: 2026-12-24
 Covers or supersedes: D-004, D-005
 
