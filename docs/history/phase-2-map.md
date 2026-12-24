@@ -1,6 +1,8 @@
 # Phase 2 map: where the content of the documents goes
 
-State of the documents: commit 161b742, 2026-12-24. This file only maps. Nothing has been moved, distilled, archived or deleted, and no row changes a decision. The ADR list waits for the owner.
+State of the documents: commit 161b742, 2026-12-24. This file only maps. No row changes a decision.
+
+**Carried out on 2026-12-24.** The rows below are as accepted before the move, so statuses such as "unclear" and the paths under *Today* are of that moment. What was settled since is in §4. UNIFIED_DATABASE_SCHEMA and the M12.1 runbook move after feature 0003.
 
 **Reading the tables**
 - *Status*: `in force`, `superseded`, `done`, `unclear`, for questions also `open`. For a requirement `in force` means that the requirement applies, not that it is built; whether each one is met was not checked.

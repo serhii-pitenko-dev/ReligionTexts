@@ -36,6 +36,8 @@ Until one is decided the strict reading applies: no use without a recorded permi
 
 Scope and criteria that the old roadmap held for 0004 to 0007 and the later goals: [material.md](material.md).
 
+- **0001:** [D-001](../docs/DECISIONS.md#d-001) still names the project ReligionTexts. The spec needs the owner's decision that replaces it.
+- **D-004** (pgvector preferred) is unclear since D-127 stores vectors without it: [OQ-60](../docs/OPEN_QUESTIONS.md#oq-60--pgvector-in-the-unified-database), needed by 0004.
 - **0009:** the owner decided the move on 2026-12-24 (ADR 0001). Checked that day: .NET 11.0.1 is current; .NET 10 (LTS) and .NET 11 (STS) both end support on 2028-11-14 (dotnet/core `releases-index.json`). Stable on nuget.org: Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0, EFCore.NamingConventions 11.0.0, EF Core 11.0.1. MudBlazor is at 9.17.0; whether it fits .NET 11 is not checked. The spec has to cover the breaking changes of EF Core 11, unchanged migration SQL and model snapshot, the Docker images, and the rule of one servicing release in `backend/README.md`.
 - **0004:** the number of retries and the exact error classes of [D-144](../docs/DECISIONS.md#d-144) are open and belong into this spec.
 - **Import against D-144** (seen in the code on 2026-12-24, not changed): `ImportJobFailure` treats an unknown error as retryable, the rule treats it as systemic. No feature covers this yet.

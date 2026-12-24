@@ -110,4 +110,4 @@ Rows of the old status page that are still open. Closed there: editorial introdu
 | Devanagari and right-to-left numerals | the first content that uses them |
 | Storage places and database roles ([OQ-49](OPEN_QUESTIONS.md#oq-49--host-storage-locations-for-source-files-and-backups), [OQ-50](OPEN_QUESTIONS.md#oq-50--migration-execution-in-local-development-database-roles)); cleaning up old verification resources; isolation and JSON parsing of `scripts/smoke.ps1` | the next release; the owner for the clean-up; feature 0002 for the script |
 
-**Sign-off not recorded:** the owner's approval of the M03 recommendations (R-23, R-24, R-25, R-27, R-30 to R-39) and the completion of M04. The roadmap marks M03 complete and its own criterion 4 pending. Only the owner can close this.
+**Sign-off not recorded:** the owner's approval of the M03 recommendations (R-23, R-24, R-25, R-27, R-30 to R-39) and the completion of M04. The roadmap marks M03 complete and its own criterion 4 pending (map rows M03-4 and M04-1). Only the owner can close this.

@@ -14,7 +14,7 @@ You implement feature `<feature>` (folder name, e.g. `0002-test-foundation`). Th
 - `specs/<feature>/spec.md` and `specs/<feature>/plan.md` (your tasks and what they name under "Read first").
 - The area rules for the files you will change, before your first write there; they load by themselves only after a matching file was touched:
   `.claude/rules/backend-domain-application.md`, `backend-infrastructure.md`, `migrations.md`, `backend-api.md`, `rights-import.md`, `frontend.md`, `tests.md`.
-- Not: `specs/<feature>/reports/spec-review.md` (history; its outcome is in the spec), and not whole documents from `docs/`: `backend/README.md` and `frontend/README.md` are long, open the section you need.
+- Not: `specs/<feature>/reports/spec-review.md` (history; its outcome is in the spec), and not whole documents from `docs/`: open what the plan names and search the rest. `docs/history/` is an archive, never a rule.
 
 ## Boundaries
 - Implement only the assigned tasks or fix only the assigned findings. No unrelated refactoring, no speculative abstractions.
