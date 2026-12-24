@@ -29,8 +29,8 @@ The owner renames the project from ReligionTexts to Religious Texts. The old nam
    - the address of the repository and the folder path, until phase 3a.
 5. **These files stay byte-identical:** curated records in `Curation/`, demonstration samples and fonts in `wwwroot/`, `docs/demo-samples/`, `docs/history/`, `docs/research/`. Curated records are compared with stored rows, so a changed text there would refuse the import of the record.
 6. **Decisions are not rewritten.** Existing entries of DECISIONS and the accepted ADRs keep their wording. The new decision under *Decision for approval* says how the old name in them is read.
-7. **Migration files.** In the 17 applied migrations, their Designer files and the model snapshot only namespaces, `using` lines, type names and one comment change. This is an exception to the rule "never edit a migration that is in `main`" and needs the owner's approval (question 1).
-8. **Every other occurrence** of the old name is classified. After the change a script finds no occurrence outside the kept classes.
+7. **Migration files.** In the 17 migrations in `main` (16 are applied on the running site), their Designer files and the model snapshot only namespaces, `using` lines, type names and one comment change. This is an exception to the rule "never edit a migration that is in `main`" and needs the owner's approval (question 1).
+8. **Every other occurrence** of the old name is classified. After the change a script finds no occurrence outside the kept classes and this feature's own folder in `specs/`.
 9. **Backup check.** `scripts/backup/verify-restore.sh` accepts a restored database whose check constraints differ from the backup only in redundant parentheses, and still fails for a constraint with another meaning, also when only the grouping of AND and OR changed. The output of `fingerprint.sql` stays the same: the rollback script of the running site compares its hash.
 
 ### Occurrences on `main` at 4d4d1fa
@@ -73,7 +73,7 @@ The baseline is `main` at the feature's base commit. "Isolated" means own contai
 - AC-4 [one-off]: Given an isolated empty database and an isolated database at the M10 migration with invented rows, when the new image runs `migrate`, then both reach the last migration, the rows are unchanged and the triggers still refuse a change of a published segment.
 - AC-5 [one-off]: Given the diff of the migration files, when it is read by script, then every changed line is of a kind that requirement 7 allows.
 - AC-6 [one-off]: Given SHA-256 lists of the files of requirement 5 taken before the change, when they are compared after a fresh checkout, then all are equal.
-- AC-7 [one-off]: Given the count script, when it runs on the result, then the old name is found only in the kept classes and in no file or folder name.
+- AC-7 [one-off]: Given the count script, when it runs on the result, then the old name is found only in the kept classes and in `specs/0001-religious-texts/`, and in no file or folder name.
 - AC-8 [one-off]: Given an image under its own tag, when it runs isolated, then `/health/live` and `/health/ready` answer 200, `help`, `probe`, `migrate` and one read-only command work, and the image id of `religiontexts-api:local` is the same as before.
 - AC-9 [one-off, browser]: Given a fresh browser profile, when home, a tradition, library, reader, search, a witness and settings are opened in en, uk and ru, light and dark, then every page starts without a console error, shows `Religious Texts` in title and wordmark, and shows the old name nowhere. The header fits without overlap at 360, 768, 1280 and 1440 px.
 - AC-10 [one-off, browser]: Given a profile that used the baseline build at the same address and stored language, preferred language of texts, theme and text size, when the new build is opened there, then all four are kept and a saved reader address opens the same passage.
@@ -108,5 +108,5 @@ The baseline is `main` at the feature's base commit. "Isolated" means own contai
 Not part of this feature. The running site keeps the old name until the next release (question 2). A release would change the image only; the feature itself adds no migration and no data. `main` already holds the migration of M12.1, so any image from `main` needs feature 0003 or its own release decision first.
 
 ## Open questions
-1. **May the applied migration files be changed in namespaces and type names only?** Recommendation: yes. The code does not compile with the old namespaces, and the generated SQL was identical in the trial. The alternative keeps the old namespaces in the migration files and a mixture of both names for good.
+1. **May the migration files in `main` be changed in namespaces and type names only?** Recommendation: yes. Their `using` lines must change in any case, or the code does not compile, and the type names in the snapshot must match the renamed model. The generated SQL was identical in the trial. The alternative changes only what is needed for that and leaves a mixture of both names in these files for good.
 2. **When does the running site get the new name?** Recommendation: with the next release that is due anyway, not by a release of its own.
