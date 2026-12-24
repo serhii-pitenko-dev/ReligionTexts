@@ -890,10 +890,10 @@ The Phase 1 data model already supports the citations, epistemic categories, pro
 **Acceptance:** Logs are structured and correlated per request and per job. No secrets or personal data are logged.
 
 #### INF-12 · Verification strategy
-`NF` · Must · P1 · Approved (D-019, D-050)
-There are no unit tests. Automated smoke checks are used for technical verification. Integration tests are written where functionality or data-integrity risks justify them, for example the import pipeline, migrations, alignment and reference resolution. UI end-to-end tests follow in Phase 2 (INF-13). "No unit tests" never means "no automated testing".
+`NF` · Must · P1 · Approved (D-050, D-141)
+Unit tests cover code where an error damages data or trust (D-141, 2026-12-24). Automated smoke checks are used for technical verification. Integration tests are written where functionality or data-integrity risks justify them, for example the import pipeline, migrations, alignment and reference resolution. UI end-to-end tests follow in Phase 2 (INF-13).
 **Acceptance:**
-1. No unit-test projects exist.
+1. The unit tests run without Docker and pass before a change is reported as done.
 2. Each milestone has automated smoke checks for its technical behavior, such as health, API and startup checks.
 3. Every integration test states the risk it covers.
 4. Every implementation report lists the verification actually performed, with results.
@@ -904,7 +904,7 @@ There are no unit tests. Automated smoke checks are used for technical verificat
 
 #### INF-14 · Project documentation
 `NF` · Must · P1 · Approved
-**Acceptance:** The backend and frontend projects each contain `README.md` and `CLAUDE.md` from creation, and each `CLAUDE.md` instructs reading the `README.md` first (D-044).
+**Acceptance:** The backend and frontend projects each contain a `README.md`. The rules for agents are in `.claude/policy.md` and `.claude/rules/`, and the root `CLAUDE.md` points to them (D-142).
 
 #### INF-15 · Explicit API contracts
 `NF` · Must · P1 · Approved (explicit contracts) / Recommended (OpenAPI, R-16)
@@ -937,7 +937,7 @@ Phase 1 is local-first and private, but nothing in the architecture may prevent 
 #### DATA-01 · PostgreSQL as primary database
 `NF` · Must · P1 · Approved
 **Acceptance:** All structured data lives in a single PostgreSQL database (D-003).
-*Scope (D-127, 2026-12-24):* the analysis results also live in this database, in the functional schemas `processing`, `embeddings` and `semantics` (implemented in source, not applied; [§28](#28-review-notes-the-owners-14-decisions-m121-2026-12-24)). *Scope (D-098, D-100, 2026-10-25):* this is the one PostgreSQL database dedicated to ReligionTexts, not shared with AI Collaboration Bridge. Future local AI processing may keep its embeddings, intermediate results, job state and model metadata in its own storage (OQ-55). The prepared results it publishes live in this database.
+*Scope (D-127, 2026-12-24):* the analysis results also live in this database, in the functional schemas `processing`, `embeddings` and `semantics` (implemented in source, not applied; [§28](#28-review-notes-the-owners-14-decisions-m121-2026-12-24)). *Scope (D-098, D-100, 2026-10-25):* this is the one PostgreSQL database dedicated to ReligionTexts, not shared with another application. Future local AI processing may keep its embeddings, intermediate results, job state and model metadata in its own storage (OQ-55). The prepared results it publishes live in this database.
 
 #### DATA-02 · pgvector for embeddings
 `NF` · Must · P1 · Approved
@@ -1392,7 +1392,7 @@ Covers font size, panel layout and theme.
 ## 28. Review notes (the owner's 14 decisions, M12.1, 2026-12-24)
 
 - **No IDs added or removed** (still 221). No priority or acceptance criterion changed. DATA-01 and DATA-02 get dated scope notes.
-- **Trace.** *Implemented* = in source code and tested on isolated synthetic databases (Bridge run 20261224-001, task 001); nothing is applied to a live database or released. *Planned* = recorded as a constraint for later work.
+- **Trace.** *Implemented* = in source code and tested on isolated synthetic databases (run 20261224-001, task 001); nothing is applied to a live database or released. *Planned* = recorded as a constraint for later work.
 
 | Owner decision | D-ID | Requirements | State (2026-12-24) | Where |
 |---|---|---|---|---|

@@ -1,16 +1,16 @@
 # Documentation map — ReligionTexts
 
-**Created:** 2026-11-06, in the documentation reorganization (Bridge run 20261106-002) · **Updated:** 2026-11-10; 2026-11-13 (§2.12); 2026-11-14 (§2.13, §2.14, §2.15, §2.16); 2026-11-15 (§2.16, Bridge run 20261115-002); 2026-11-15 (§2.16, §2.17, Bridge run 20261115-003); 2026-11-16 and 2026-11-17 (§2.18, Bridge runs 20261116-001 and 20261116-002, the latter's tasks 001 and 002); 2026-11-26 (§1, §2.19, §4: the M09 release runbook, Bridge run 20261124-002, task 006) · Related: [Project README](../README.md) · [Status](STATUS.md) · [Decision register](DECISIONS.md)
+**Created:** 2026-11-06, in the documentation reorganization (run 20261106-002) · **Updated:** 2026-11-10; 2026-11-13 (§2.12); 2026-11-14 (§2.13, §2.14, §2.15, §2.16); 2026-11-15 (§2.16, run 20261115-002); 2026-11-15 (§2.16, §2.17, run 20261115-003); 2026-11-16 and 2026-11-17 (§2.18, runs 20261116-001 and 20261116-002, the latter's tasks 001 and 002); 2026-11-26 (§1, §2.19, §4: the M09 release runbook, run 20261124-002, task 006) · Related: [Project README](../README.md) · [Status](STATUS.md) · [Decision register](DECISIONS.md)
 
 This page says where each kind of information is kept, what to read before a task, how to tell a document's lifecycle from the authority of what it says, and how local IDs are cited. It accounts for every Markdown file in the repository, 67 in all: the 60 existing files, the 4 added on 2026-11-06, the 1 added on 2026-11-08 (§2.8), the 1 added on 2026-11-09 (§2.9) and the 1 added on 2026-11-10 (§2.10). It makes no decision and changes no status. *2026-11-13:* §2.11 (run 20261112-001) and §2.12 (run 20261113-002) each add one file. *2026-11-14:* §2.13 (run 20261114-001) and §2.14 (run 20261114-002) each add one file, and §2.15 (run 20261114-003) adds two. §2.16 (run 20261114-004) adds two. *2026-11-15:* §2.17 (run 20261115-003) adds one. *2026-11-26:* §2.19 (run 20261124-002, task 006) adds one. The count above keeps its date and was not recounted.
 
-> **Reorganization note (2026-11-07).** The documentation was reorganized on 2026-11-06 and 2026-11-07 (Bridge run 20261106-002) so that each kind of information has one home (§1) and the other documents link to it. Historical records gained only dated navigation notes. The implementation was independently reviewed and accepted as complete within the approved documentation-only scope on 2026-11-07. Known disagreements between documents, and superseded historical wording, are listed in [STATUS §5](STATUS.md#5-known-discrepancies-between-documents), and the decision register's process entry is in its [change log](DECISIONS.md#3-change-log).
+> **Reorganization note (2026-11-07).** The documentation was reorganized on 2026-11-06 and 2026-11-07 (run 20261106-002) so that each kind of information has one home (§1) and the other documents link to it. Historical records gained only dated navigation notes. The implementation was independently reviewed and accepted as complete within the approved documentation-only scope on 2026-11-07. Known disagreements between documents, and superseded historical wording, are listed in [STATUS §5](STATUS.md#5-known-discrepancies-between-documents), and the decision register's process entry is in its [change log](DECISIONS.md#3-change-log).
 
 ## 1. Where each kind of information is kept
 
 | To find… | Read | Note |
 |---|---|---|
-| What the owner decided, and why | [DECISIONS](DECISIONS.md): the index of all 103 D-IDs and the full records of the 66 non-architectural decisions. [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md): the full records of the 37 architectural decisions | IDs never change. Only the owner approves a decision |
+| What the owner decided, and why | [DECISIONS](DECISIONS.md): the index of all D-IDs and the full records of the non-architectural decisions. [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md): the full records of the architectural decisions up to D-140. New architecture decisions: [adr/](adr/README.md); decisions about a feature: its spec in [specs/](../specs/README.md) (D-143) | IDs never change. Only the owner approves a decision |
 | Recommendations (proposals; not owner decisions) | [DECISIONS §2.1](DECISIONS.md#21-provisional-recommendations-not-approved) for the R-IDs. Unregistered [R] proposals stay where they are written | Not binding. A recommendation becomes a decision only when the owner approves it |
 | Delegated defaults (not owner decisions) | [DECISIONS §2.2](DECISIONS.md#22-delegated-defaults-not-owner-decisions): one list, pointing to the record of each | In force within its delegated scope until the owner confirms or changes it. Never an owner decision |
 | Choices that have no decision record | [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record): one list, pointing to the source of each | Each keeps the standing its source gives it. Recording one as a decision is the owner's step |
@@ -26,7 +26,9 @@ This page says where each kind of information is kept, what to read before a tas
 | Technical constraints at a glance | [TECHNICAL_CONSTRAINTS](TECHNICAL_CONSTRAINTS.md) | A summary that points to D, R and OQ records |
 | How the system is designed | The documents in [§2.3](#23-architecture-designs-9-files) | A design explains a decision; the decision itself is recorded in the registers |
 | How the backend or frontend is built, run and checked now | [backend/README](../backend/README.md), [frontend/README](../frontend/README.md) | As built, with dated observations |
-| Rules for an agent working in the repository | [CLAUDE.md](../CLAUDE.md), [backend/CLAUDE.md](../backend/CLAUDE.md), [frontend/CLAUDE.md](../frontend/CLAUDE.md) | Rules give their decision IDs where one exists |
+| Rules for an agent working in the repository | [CLAUDE.md](../CLAUDE.md) (map), [.claude/policy.md](../.claude/policy.md) (all roles), `.claude/rules/` (by area), [development workflow](../.claude/skills/architect/SKILL.md) | Rules give their decision IDs where one exists |
+| The order of features and the open owner decisions | [specs/queue.md](../specs/queue.md) | The plan since 2026-12-24 |
+| Critical errors found by external reviews | [review-log](review-log.md) | |
 | Sources, rights and the target corpus | [SOURCE_CATALOG](research/SOURCE_CATALOG.md), [INITIAL_CORPUS](research/INITIAL_CORPUS.md), [RIGHTS_EVALUATION_TEMPLATE](research/RIGHTS_EVALUATION_TEMPLATE.md); the dated research behind them in [§2.4](#24-research-and-sources-15-files) | Findings keep their verification dates |
 | A demonstration sample or a shipped font | Its [manifest](#25-demonstration-samples-fonts-and-a-source-copy-9-files), and [fonts/README](fonts/README.md) | Provenance, rights, checksums and limits |
 | What was done and checked in M05 | The M05 history in [§2.6](#26-m05-history-5-files) | Dated; not rewritten |
@@ -53,16 +55,17 @@ This page says where each kind of information is kept, what to read before a tas
 
 Paths are relative to the repository root. **Lifecycle** is defined in [§3](#3-lifecycle-and-authority). ★ marks the files added on 2026-11-06.
 
-### 2.1 Entry points and the applications (6 files)
+### 2.1 Entry points, process and the applications
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
 | [`README.md`](../README.md) | The project's purpose, a short entry point, and links to status, documentation and running the app | Current |
-| [`CLAUDE.md`](../CLAUDE.md) | Standing instructions for the agent: rules, constraints and what to read first | Current |
+| [`CLAUDE.md`](../CLAUDE.md) | Map for the agent: workflow, stack, repository, invariants | Current |
 | [`backend/README.md`](../backend/README.md) | The backend as built: projects, configuration, commands, Docker, and dated environment observations | Current |
-| [`backend/CLAUDE.md`](../backend/CLAUDE.md) | Additional rules for backend work | Current |
 | [`frontend/README.md`](../frontend/README.md) | The frontend as built: structure, behaviour, commands, editorial content and known gaps | Current |
-| [`frontend/CLAUDE.md`](../frontend/CLAUDE.md) | Additional rules for frontend work | Current |
+| [`docs/adr/README.md`](adr/README.md), [`docs/adr/template.md`](adr/template.md) | Index and template of the architecture decision records | Current |
+| [`docs/review-log.md`](review-log.md) | Critical findings of external reviews | Current |
+| [`specs/README.md`](../specs/README.md), [`specs/queue.md`](../specs/queue.md) | Specs and the feature queue | Current |
 
 ### 2.2 Product, requirements and project records (12 files)
 
@@ -163,9 +166,9 @@ All under `data/verification/20261027-001/`. The folder is gitignored, so it exi
 
 ### 2.8 M06 acceptance review (1 file)
 
-Added on 2026-11-08 (Bridge run 20261107-001, task 009). The worker who ran M06's checks wrote §1–§12 and §14, which accept nothing.
+Added on 2026-11-08 (run 20261107-001, task 009). The worker who ran M06's checks wrote §1–§12 and §14, which accept nothing.
 
-On 2026-11-09 (Bridge run 20261109-002) it gained two records, with no new file:
+On 2026-11-09 (run 20261109-002) it gained two records, with no new file:
 - §13, the independent reviewer's findings of 2026-11-08, attributed and rendered in English from the reviewer's own report outside the repository;
 - the local deployment and its checks (§2, §10.4).
 
@@ -175,7 +178,7 @@ On 2026-11-09 (Bridge run 20261109-002) it gained two records, with no new file:
 
 ### 2.9 M07 progress (1 file)
 
-Added on 2026-11-09 (Bridge run 20261109-004, task 001).
+Added on 2026-11-09 (run 20261109-004, task 001).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -183,7 +186,7 @@ Added on 2026-11-09 (Bridge run 20261109-004, task 001).
 
 ### 2.10 M07-A deployment plan (1 file)
 
-Added on 2026-11-10 (Bridge run 20261109-004, task 003).
+Added on 2026-11-10 (run 20261109-004, task 003).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -191,7 +194,7 @@ Added on 2026-11-10 (Bridge run 20261109-004, task 003).
 
 ### 2.11 M07-B and M07-C design and verification record (1 file)
 
-Added on 2026-11-13 (Bridge run 20261112-001, task 001).
+Added on 2026-11-13 (run 20261112-001, task 001).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -199,7 +202,7 @@ Added on 2026-11-13 (Bridge run 20261112-001, task 001).
 
 ### 2.12 M07-B/C deployment runbook (1 file)
 
-Added on 2026-11-13 (Bridge run 20261113-002, task 001).
+Added on 2026-11-13 (run 20261113-002, task 001).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -207,7 +210,7 @@ Added on 2026-11-13 (Bridge run 20261113-002, task 001).
 
 ### 2.13 M07-D design and verification record (1 file)
 
-Added on 2026-11-14 (Bridge run 20261114-001, task 001).
+Added on 2026-11-14 (run 20261114-001, task 001).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -215,7 +218,7 @@ Added on 2026-11-14 (Bridge run 20261114-001, task 001).
 
 ### 2.14 M07-E design and verification record (1 file)
 
-Added on 2026-11-14 (Bridge run 20261114-002, task 001).
+Added on 2026-11-14 (run 20261114-002, task 001).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -223,7 +226,7 @@ Added on 2026-11-14 (Bridge run 20261114-002, task 001).
 
 ### 2.15 M07-F design and verification record and review packet (2 files)
 
-Added on 2026-11-14 (Bridge run 20261114-003, task 001).
+Added on 2026-11-14 (run 20261114-003, task 001).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -232,7 +235,7 @@ Added on 2026-11-14 (Bridge run 20261114-003, task 001).
 
 ### 2.16 M07 acceptance report and D/E/F rollout runbook (2 files)
 
-Added on 2026-11-14 (Bridge run 20261114-004, task 001). Both were updated on 2026-11-15 (Bridge run 20261115-001, task 001) for the stored publication date, the editorial UI states and the candidate H. The owner's Russian approval packet of that run is evidence, not documentation: `data/verification/20261115-001/M07_OWNER_PACKET_RU.md` (gitignored). *2026-11-15 (Bridge run 20261115-002, task 001):* both were updated again for the owner's acceptance of M07 and approval of the six descriptions (D-104) and for the candidate I; the report gained §4.1 and the decided notes of §6, and the runbook now carries candidate I.
+Added on 2026-11-14 (run 20261114-004, task 001). Both were updated on 2026-11-15 (run 20261115-001, task 001) for the stored publication date, the editorial UI states and the candidate H. The owner's Russian approval packet of that run is evidence, not documentation: `data/verification/20261115-001/M07_OWNER_PACKET_RU.md` (gitignored). *2026-11-15 (run 20261115-002, task 001):* both were updated again for the owner's acceptance of M07 and approval of the six descriptions (D-104) and for the candidate I; the report gained §4.1 and the decided notes of §6, and the runbook now carries candidate I.
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -241,7 +244,7 @@ Added on 2026-11-14 (Bridge run 20261114-004, task 001). Both were updated on 20
 
 ### 2.17 M07 to M08 handoff (1 file)
 
-Added on 2026-11-15 (Bridge run 20261115-003, task 001), after the M07 release. The same run updated both files of §2.16 for the release (the report's §4.2, the runbook's §8).
+Added on 2026-11-15 (run 20261115-003, task 001), after the M07 release. The same run updated both files of §2.16 for the release (the report's §4.2, the runbook's §8).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -249,7 +252,7 @@ Added on 2026-11-15 (Bridge run 20261115-003, task 001), after the M07 release. 
 
 ### 2.18 M08 first increment (4 files)
 
-Added on 2026-11-16 (Bridge run 20261116-001, task 001). Implemented and tested in isolation; not deployed, not committed; awaiting review.
+Added on 2026-11-16 (run 20261116-001, task 001). Implemented and tested in isolation; not deployed, not committed; awaiting review.
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -262,7 +265,7 @@ Added on 2026-11-16 (Bridge run 20261116-001, task 001). Implemented and tested 
 
 ### 2.19 M09 release runbook (1 file)
 
-Added on 2026-11-26 (Bridge run 20261124-002, task 006), with the M09 release under [D-116](DECISIONS.md#d-116).
+Added on 2026-11-26 (run 20261124-002, task 006), with the M09 release under [D-116](DECISIONS.md#d-116).
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -270,7 +273,7 @@ Added on 2026-11-26 (Bridge run 20261124-002, task 006), with the M09 release un
 
 ### 2.20 M12.1 migration runbook (1 file)
 
-Added on 2026-12-24 (Bridge run 20261224-001, task 001), with the unified database of [D-127](architecture/ARCHITECTURE_DECISIONS.md#d-127). Prepared, not executed.
+Added on 2026-12-24 (run 20261224-001, task 001), with the unified database of [D-127](architecture/ARCHITECTURE_DECISIONS.md#d-127). Prepared, not executed.
 
 | File | Responsibility | Lifecycle |
 |---|---|---|
@@ -307,10 +310,10 @@ These are two independent things. A document's **lifecycle** says how it is main
 
 Read the general entry first, then the path for the task. Inspect the code before planning any change.
 
-- **Every task:** the [project README](../README.md), [CLAUDE.md](../CLAUDE.md) and [STATUS](STATUS.md).
+- **Every task:** [policy](../.claude/policy.md) and [CLAUDE.md](../CLAUDE.md); a feature: its folder in [specs/](../specs/README.md). The paths below are for looking things up, not required reading; open the section you need.
 - **Scope or planning:** [ROADMAP](ROADMAP.md), [REQUIREMENTS](REQUIREMENTS.md), [USER_JOURNEYS](USER_JOURNEYS.md), [PRODUCT_VISION](PRODUCT_VISION.md), [DECISIONS](DECISIONS.md), [OPEN_QUESTIONS](OPEN_QUESTIONS.md).
-- **Backend:** [backend/README](../backend/README.md) and [backend/CLAUDE.md](../backend/CLAUDE.md); [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md); the [M04 blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) and the architecture designs that apply ([§2.3](#23-architecture-designs-9-files)).
-- **Frontend or UI:** [frontend/README](../frontend/README.md) and [frontend/CLAUDE.md](../frontend/CLAUDE.md); [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md); [TERMINOLOGY](TERMINOLOGY.md) for any visible text.
+- **Backend:** [backend/README](../backend/README.md) and the backend rules in `.claude/rules/`; [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md); the [M04 blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md) and the architecture designs that apply ([§2.3](#23-architecture-designs-9-files)).
+- **Frontend or UI:** [frontend/README](../frontend/README.md) and the [frontend rule](../.claude/rules/frontend.md); [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md); [TERMINOLOGY](TERMINOLOGY.md) for any visible text.
 - **Localization and terms:** [TERMINOLOGY](TERMINOLOGY.md), [UI_UX §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization), the L10N requirements in [REQUIREMENTS §16](REQUIREMENTS.md), and [DOMAIN_GLOSSARY](DOMAIN_GLOSSARY.md) for meanings.
 - **Sources, rights or import:** [INITIAL_CORPUS](research/INITIAL_CORPUS.md), [SOURCE_CATALOG](research/SOURCE_CATALOG.md), [RIGHTS_EVALUATION_TEMPLATE](research/RIGHTS_EVALUATION_TEMPLATE.md), [LICENSING_ASSESSMENT](research/LICENSING_ASSESSMENT.md), [PROVENANCE_AND_RIGHTS](architecture/PROVENANCE_AND_RIGHTS.md), then the dated research that applies.
 - **A demonstration sample or a font:** that sample's manifest, [fonts/README](fonts/README.md) and [UI_UX §4](UI_UX_GUIDELINES.md#4-typography).
@@ -355,5 +358,5 @@ Do not cite a bare local ID such as "T3", "D2" or "B1" outside its document: T3 
 ## 6. Keeping this map current
 
 - A new Markdown file gets a row in §2 in the same change, with its responsibility and lifecycle.
-- A file that moves or splits keeps its old path or leaves a pointer, because Bridge task records and historical sections cite the old paths.
+- A file that moves or splits keeps its old path or leaves a pointer, because older task records and historical sections cite the old paths.
 - One kind of information has one home (§1). Other documents link to it rather than repeat it.

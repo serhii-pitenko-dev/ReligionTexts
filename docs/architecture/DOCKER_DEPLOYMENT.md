@@ -86,7 +86,7 @@ The backend image contains only built application code. Corpora, source files, m
 | Backups | Host directory outside every volume and outside the Git working tree (or the gitignored `/backups/`) | §8 |
 | AI model cache (M11) | Named volume of `ai-runtime` | Never in Git. Local AI processing only (D-100) |
 
-`docker compose down -v` deletes volumes. It is destructive and needs the owner's explicit confirmation (CLAUDE.md). PostgreSQL major-version upgrades need a dump and restore; the major version is pinned.
+`docker compose down -v` deletes volumes. It is destructive and needs the owner's explicit confirmation ([policy](../../.claude/policy.md)). PostgreSQL major-version upgrades need a dump and restore; the major version is pinned.
 
 ## 5. Networking
 
@@ -156,7 +156,7 @@ The approved constraint is D-083's "configuration from environment variables or 
   - Compose reads `POSTGRES_PASSWORD` from the gitignored `backend/.env`. The same variable sets the role's password when the PostgreSQL volume is first initialized.
   - `.env.example` lists the variables.
   - The store root is a separate setting, `SourceFiles:Root`, which the image sets to `/data/source-files`.
-- **Validation (INF-09):** each mode checks the settings it needs before anything is composed, and reports problems by setting name, never by value. It was added in Bridge run 20261107-001 (tasks 002 and 003); on 2026-11-08 it is uncommitted and not deployed (§13).
+- **Validation (INF-09):** each mode checks the settings it needs before anything is composed, and reports problems by setting name, never by value. It was added in run 20261107-001 (tasks 002 and 003); on 2026-11-08 it is uncommitted and not deployed (§13).
 - **Database roles:** one role, `religiontexts`, used by both `migrate` and `api`. OQ-50 stays open.
 
 ## 8. Backups and recovery
@@ -206,7 +206,7 @@ A volume protects against container recreation, not against deletion, corruption
 
 ## 12. As implemented in M04 (2026-10-26)
 
-Blueprint step 6 was built in Bridge run 20261026-001. Details are in [M04_IMPLEMENTATION_BLUEPRINT §14.6](M04_IMPLEMENTATION_BLUEPRINT.md#146-docker-commands-and-locations). This section records how the implementation applies R-36; it adds no decision.
+Blueprint step 6 was built in run 20261026-001. Details are in [M04_IMPLEMENTATION_BLUEPRINT §14.6](M04_IMPLEMENTATION_BLUEPRINT.md#146-docker-commands-and-locations). This section records how the implementation applies R-36; it adds no decision.
 
 - **Files under `backend/` (D-098):**
   - `docker-compose.yml`: project name `religiontexts`;
@@ -226,7 +226,7 @@ Blueprint step 6 was built in Bridge run 20261026-001. Details are in [M04_IMPLE
 
 ## 13. M06 changes (2026-11-08; deployed locally on 2026-11-09)
 
-Bridge run 20261107-001 added configuration validation and structured logging to the backend. It changed no Compose file, Dockerfile, image name, service, port or volume. This section records what was built and checked; it adds no decision. Details and evidence: [M06_ACCEPTANCE_REPORT](../M06_ACCEPTANCE_REPORT.md).
+run 20261107-001 added configuration validation and structured logging to the backend. It changed no Compose file, Dockerfile, image name, service, port or volume. This section records what was built and checked; it adds no decision. Details and evidence: [M06_ACCEPTANCE_REPORT](../M06_ACCEPTANCE_REPORT.md).
 
 - **At run time, once deployed:**
   - each mode validates its configuration before it starts (§7);
@@ -243,8 +243,8 @@ Bridge run 20261107-001 added configuration validation and structured logging to
   - **In both projects:** readiness answered 503 for the pending migration; `migrate` ran; readiness answered 200; a second `migrate` had nothing to apply.
   - **In `religiontexts-t006v`:** readiness 503 with the database stopped, and persistence across a restart.
 - **Until 2026-11-08 not deployed.** On that date the live stack (`religiontexts`) still ran the image `religiontexts-api:local` of 2026-11-05.
-- **Local deployment, 2026-11-09** (Bridge run 20261109-002, task 002, under the owner's request in that run to complete the closeout). Details and evidence are in [M06_ACCEPTANCE_REPORT §10.4](../M06_ACCEPTANCE_REPORT.md#104-deployment-status).
-  - The image was rebuilt with `docker compose build api` from the M06 changes plus the localization cleanup of Bridge run 20261109-001. It used the pinned base images and no `--pull`. Its package inputs equal the verification image's, and the restore step came from the build cache. It is tagged `religiontexts-api:local` and `religiontexts-api:m06-20261109`.
+- **Local deployment, 2026-11-09** (run 20261109-002, task 002, under the owner's request in that run to complete the closeout). Details and evidence are in [M06_ACCEPTANCE_REPORT §10.4](../M06_ACCEPTANCE_REPORT.md#104-deployment-status).
+  - The image was rebuilt with `docker compose build api` from the M06 changes plus the localization cleanup of run 20261109-001. It used the pinned base images and no `--pull`. Its package inputs equal the verification image's, and the restore step came from the build cache. It is tagged `religiontexts-api:local` and `religiontexts-api:m06-20261109`.
   - Only `api` was recreated, with `docker compose up -d --no-deps --no-build api` and the same Compose file. The `postgres` container, its volume `religiontexts_pgdata` and the source store were not touched, and no migration, import, acquisition or rights command ran.
   - Worker checks on the live stack afterwards:
     - liveness and readiness 200, with all migrations applied;
@@ -253,7 +253,7 @@ Bridge run 20261107-001 added configuration validation and structured logging to
     - the browser in en, uk and ru;
     - JSON log lines, with the `traceId` of a 400 and of a 404 each matching one request record.
   - The previous image is kept as `religiontexts-api:rollback-m05-20261105`. To roll back: `docker tag religiontexts-api:rollback-m05-20261105 religiontexts-api:local`, then `docker compose up -d --no-deps --no-build --force-recreate api` in `backend/`.
-- **M07-A, deployed locally on 2026-11-12** (Bridge run 20261110-001, task 002, under the owner's authorization of the local rollout). It is recorded here because the [deployment plan](../M07A_DEPLOYMENT_PLAN.md)'s step 8 asks for it. It changed no Compose file, Dockerfile, `.env`, service, port or volume. Details and evidence: [M07_PROGRESS](../M07_PROGRESS.md#authorized-rollout-run-20261110-001-task-002-deployed-2026-11-12).
+- **M07-A, deployed locally on 2026-11-12** (run 20261110-001, task 002, under the owner's authorization of the local rollout). It is recorded here because the [deployment plan](../M07A_DEPLOYMENT_PLAN.md)'s step 8 asks for it. It changed no Compose file, Dockerfile, `.env`, service, port or volume. Details and evidence: [M07_PROGRESS](../M07_PROGRESS.md#authorized-rollout-run-20261110-001-task-002-deployed-2026-11-12).
   - **Image.** The reviewed image `sha256:dcfb0963e84cfead28feaaa2753cd6755c9d55c9705b8d424ca8a5189af81bf7` was promoted by ID, not rebuilt. It is tagged `religiontexts-api:local`, `religiontexts-api:m07a-20261110` and `religiontexts-api:verify-m07a-r1-20261110`.
   - **Rollback tag.** M06 (`sha256:d73fccf6dca713d29bd0f5c331639f7cf51c0a286729fd983acbed4eb261e174`) is kept as `religiontexts-api:rollback-m06-20261109`, and `m06-20261109` is unchanged.
   - **Order.** `migrate` applied only `CatalogueTraditions`, then `catalogue traditions` and `catalogue associations` ran, then only `api` was recreated with `up -d --no-deps --no-build --force-recreate --wait api`.
@@ -266,7 +266,7 @@ Bridge run 20261107-001 added configuration validation and structured logging to
     - the browser in en, uk and ru: 70/70;
     - no API log record at Error or Critical level.
   - **To roll back to M06 (API only).** Run the plan's *api-rollback* block ([M07A_DEPLOYMENT_PLAN §6](../M07A_DEPLOYMENT_PLAN.md#6-failure-states-and-recovery)). In short: `docker tag religiontexts-api:rollback-m06-20261109 religiontexts-api:local`, then `docker compose up -d --no-deps --no-build --force-recreate --wait api` in `backend/`. The new tables and rows stay, and M06 ignores them. A database restore is not part of any rollback and would need its own decision.
-- **M07-B and M07-C, deployed locally on 2026-11-13** (Bridge run 20261113-002, task 001, under the owner's authorization of the closeout), from [M07BC_DEPLOYMENT_RUNBOOK](../M07BC_DEPLOYMENT_RUNBOOK.md). It changed no Compose file, Dockerfile, `.env`, service, port or volume. Details and evidence: [M07_PROGRESS §7](../M07_PROGRESS.md#7-m07-bc-local-rollout-run-20261113-002).
+- **M07-B and M07-C, deployed locally on 2026-11-13** (run 20261113-002, task 001, under the owner's authorization of the closeout), from [M07BC_DEPLOYMENT_RUNBOOK](../M07BC_DEPLOYMENT_RUNBOOK.md). It changed no Compose file, Dockerfile, `.env`, service, port or volume. Details and evidence: [M07_PROGRESS §7](../M07_PROGRESS.md#7-m07-bc-local-rollout-run-20261113-002).
   - **Image.** The reviewed image `sha256:43f8ce6e0a44b7fc025b6cbb9d8d04299aeece59cef58eed56cdc911e102f4d4` was promoted by ID, not rebuilt. It is tagged `religiontexts-api:local`, `religiontexts-api:m07bc-20261113` and `religiontexts-api:verify-m07c-20261113`.
   - **Rollback tag.** M07-A (`sha256:dcfb0963e84cfead28feaaa2753cd6755c9d55c9705b8d424ca8a5189af81bf7`) is kept as `religiontexts-api:rollback-m07a-20261113`, and `m07a-20261110` is unchanged.
   - **Order.** `migrate` applied only `CatalogueCollections` and `CatalogueReferenceSchemes`. Then `catalogue collections`, `catalogue schemes` and `catalogue locators` ran. Then only `api` was recreated, with `up -d --no-deps --no-build --force-recreate --wait api`.

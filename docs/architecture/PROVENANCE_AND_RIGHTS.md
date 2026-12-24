@@ -156,7 +156,7 @@ Verdict(dataset, use, profile):
 
 A stricter evaluation, a refused authorization or a new exclusion updates the verdicts immediately. Then:
 - derived data for newly denied uses is removed (search data, embeddings) or **withdrawn** (AI results hidden but kept for audit);
-- a text version whose storage is denied is **withdrawn from reading**. Deleting stored content is destructive and needs the owner's explicit confirmation (CLAUDE.md).
+- a text version whose storage is denied is **withdrawn from reading**. Deleting stored content is destructive and needs the owner's explicit confirmation ([policy](../../.claude/policy.md)).
 
 ## 7. Unknown, restricted and excluded sources
 
@@ -198,7 +198,7 @@ Assessments come from M02. **All authorizations are pending**; D-097 fixes the t
 
 ## 10. First authorized dataset (2026-10-26)
 
-The owner authorized one dataset in Bridge run 20261026-001 (OD-RT, D-102, D-103): the eBible.org Russian Synodal package `russyn` (C7 in §8), from which only the Gospel of John is imported. The rights model of §4–§6 is implemented for it as follows; the details are in [M04_IMPLEMENTATION_BLUEPRINT §14.2](M04_IMPLEMENTATION_BLUEPRINT.md#142-rights-and-provenance).
+The owner authorized one dataset in run 20261026-001 (OD-RT, D-102, D-103): the eBible.org Russian Synodal package `russyn` (C7 in §8), from which only the Gospel of John is imported. The rights model of §4–§6 is implemented for it as follows; the details are in [M04_IMPLEMENTATION_BLUEPRINT §14.2](M04_IMPLEMENTATION_BLUEPRINT.md#142-rights-and-provenance).
 
 - **Rights evaluation** (by Claude Code, a recheck of LICENSING_ASSESSMENT C7, 2026-10-26; it is not an owner decision):
   - classification *verified suitable*;

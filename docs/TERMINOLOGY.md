@@ -1,6 +1,6 @@
 # Terminology — ReligionTexts (en / uk / ru)
 
-**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (Bridge run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](DOMAIN_GLOSSARY.md) · [M05 terminology review](M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
+**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](DOMAIN_GLOSSARY.md) · [M05 terminology review](M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
 
 This is the working register of the interface's terms in English, Ukrainian and Russian. For each term it gives the English label, the proposed Ukrainian and Russian forms, the form the UI applies, and the open questions.
 
@@ -49,17 +49,17 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 | Composition date | Дата створення | Дата создания | not used | The timeline demonstration states that its date is **not** a composition date |
 | Timeline | Хронологія | Хронология | same; the one **часова шкала / временная шкала** became *хронологія / хронология* in task 050 | Applied consistency choice [T2](#t2) (task 050) |
 | Disputed | Дискусійне | Дискуссионное | not used |  |
-| Similar passages | Подібні уривки | Похожие отрывки | not used as a UI title: M11 shows the candidates as **Пропозиції моделі (ШІ) / Предложения модели (ИИ)** (*Model suggestions (AI)*) inside *Parallels* ([D-123](DECISIONS.md#d-123)) | M11 (Bridge run 20261208-001, not yet accepted) |
-| AI analysis / AI-generated | ШІ-аналіз / Згенеровано ШІ | ИИ-анализ / Сгенерировано ИИ | ШІ-аналіз / ИИ-анализ, only as the name of a rights use; **Згенеровано ШІ · схожість тексту / Сгенерировано ИИ · сходство текста** on the M11 AI container, and the chip **ШІ · схожість / ИИ · сходство** with the score (task 001); since task 003 the chip is **Пропозиція ШІ / Предложение ИИ** (*AI suggestion*), without a score | M11 model suggestions (Bridge run 20261208-001, not yet accepted) |
-| Similar meaning | Схожий зміст | Похожий смысл | same, as the title of the first M11 group in each model tab: passages that express the same idea; shared wording alone is not enough | M11 task 003 (Bridge run 20261208-001, not yet accepted), the owner's request in [ROADMAP M11](ROADMAP.md#m11--local-embeddings-and-similar-passages--p1) |
-| Opposite meaning | Протилежний зміст | Противоположный смысл | same, as the title of the second M11 group: a directly opposing claim about the same subject. Always an AI suggestion with the caveat *not a finding that the texts contradict each other*; *Potential contradiction* (CAI-13) stays the term for a classified relation type (M12) | M11 task 003 (Bridge run 20261208-001, not yet accepted) |
-| No credible match / opposite | Достовірних збігів / протилежностей немає | Достоверных совпадений / противоположностей нет | same, as the state of an analyzed group with no passage that passed its checks; kept distinct from *Not yet analyzed* and *Not available in this copy* | M11 task 003 (Bridge run 20261208-001, not yet accepted) |
-| Not yet analyzed | Ще не проаналізовано | Ещё не проанализировано | same, in the Parallels status line, and as a sentence (*This passage has not been analyzed yet …*); kept distinct from the empty result (*The model analyzed this passage but found no candidates …*) | M11 (Bridge run 20261208-001, not yet accepted); M12 |
+| Similar passages | Подібні уривки | Похожие отрывки | not used as a UI title: M11 shows the candidates as **Пропозиції моделі (ШІ) / Предложения модели (ИИ)** (*Model suggestions (AI)*) inside *Parallels* ([D-123](DECISIONS.md#d-123)) | M11 (run 20261208-001, not yet accepted) |
+| AI analysis / AI-generated | ШІ-аналіз / Згенеровано ШІ | ИИ-анализ / Сгенерировано ИИ | ШІ-аналіз / ИИ-анализ, only as the name of a rights use; **Згенеровано ШІ · схожість тексту / Сгенерировано ИИ · сходство текста** on the M11 AI container, and the chip **ШІ · схожість / ИИ · сходство** with the score (task 001); since task 003 the chip is **Пропозиція ШІ / Предложение ИИ** (*AI suggestion*), without a score | M11 model suggestions (run 20261208-001, not yet accepted) |
+| Similar meaning | Схожий зміст | Похожий смысл | same, as the title of the first M11 group in each model tab: passages that express the same idea; shared wording alone is not enough | M11 task 003 (run 20261208-001, not yet accepted), the owner's request in [ROADMAP M11](ROADMAP.md#m11--local-embeddings-and-similar-passages--p1) |
+| Opposite meaning | Протилежний зміст | Противоположный смысл | same, as the title of the second M11 group: a directly opposing claim about the same subject. Always an AI suggestion with the caveat *not a finding that the texts contradict each other*; *Potential contradiction* (CAI-13) stays the term for a classified relation type (M12) | M11 task 003 (run 20261208-001, not yet accepted) |
+| No credible match / opposite | Достовірних збігів / протилежностей немає | Достоверных совпадений / противоположностей нет | same, as the state of an analyzed group with no passage that passed its checks; kept distinct from *Not yet analyzed* and *Not available in this copy* | M11 task 003 (run 20261208-001, not yet accepted) |
+| Not yet analyzed | Ще не проаналізовано | Ещё не проанализировано | same, in the Parallels status line, and as a sentence (*This passage has not been analyzed yet …*); kept distinct from the empty result (*The model analyzed this passage but found no candidates …*) | M11 (run 20261208-001, not yet accepted); M12 |
 | Interface language | Мова інтерфейсу | Язык интерфейса | same |  |
 | Preferred language of texts | Бажана мова текстів | Предпочитаемый язык текстов | same |  |
 | Same as interface language | Як мова інтерфейсу | Как язык интерфейса | same, with the language in brackets |  |
 | About this text | Про цей текст | Об этом тексте | same |  |
-| Search / Settings | Пошук / Налаштування | Поиск / Настройки | Налаштування / Настройки | No search UI (M10). *2026-11-26:* the M10 first increment (Bridge run 20261126-002, task 001, not accepted) names its page and navigation entry *Search / Пошук / Поиск* |
+| Search / Settings | Пошук / Налаштування | Поиск / Настройки | Налаштування / Настройки | No search UI (M10). *2026-11-26:* the M10 first increment (run 20261126-002, task 001, not accepted) names its page and navigation entry *Search / Пошук / Поиск* |
 | Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема | same; *Use system setting*: Використовувати налаштування системи / Использовать настройку системы |  |
 | Textual history | Історія тексту | История текста | not used |  |
 | Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses*. The research panel's section is titled *Textual witnesses* in English since M09 stage 1 (owner's wording, [ROADMAP M09](ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1) item 4); uk/ru already read so |
@@ -142,7 +142,7 @@ Read from the resources by the M05 review (task 049, §3).
 | Rights uses (nine decisions, D-094) | Локальне зберігання, Приватне читання, Публічний показ, Поширення, Індексування для пошуку, Векторні представлення, ШІ-аналіз, Навчання моделей, Комерційне використання | Локальное хранение, Частное чтение, Публичный показ, Распространение, Индексирование для поиска, Векторные представления, ИИ-анализ, Обучение моделей, Коммерческое использование | Names of rights decisions, not features |
 | Rights classifications | Перевірено: придатне; Придатне за умов; Потребує з’ясування; Виключено; Непридатне; Недостатньо даних | Проверено: пригодно; Пригодно при условиях; Требует уточнения; Исключено; Непригодно; Недостаточно данных | See [T9](#t9) |
 
-**Added by M07-B and M07-C** (Bridge run 20261112-001, 2026-11-13; implemented and verified in isolation, not deployed; *later on 2026-11-13* deployed to the local stack, run 20261113-002). Provisional like every term here, and not reviewed.
+**Added by M07-B and M07-C** (run 20261112-001, 2026-11-13; implemented and verified in isolation, not deployed; *later on 2026-11-13* deployed to the local stack, run 20261113-002). Provisional like every term here, and not reviewed.
 
 | English | Українська | Русский | Notes |
 |---|---|---|---|
@@ -152,7 +152,7 @@ Read from the resources by the M05 review (task 049, §3).
 | Also in the collections nested here; Listed in: | Також у вкладених збірках; Входить до: | Также во вложенных собраниях; Входит в: | Works reached through nested collections |
 | Book / Chapter / Verse (levels of the `nt-verse` reference scheme) | Книга / Розділ / Вірш | Книга / Глава / Стих | Catalogue data in `Curation/Library/reference-schemes.json`, not UI resources; chapter and verse match the reader's division labels above. No page shows them yet |
 
-**Added by M09 stages 3 and 4** (Bridge run 20261124-002, task 004, 2026-11-25; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. Earlier terms reused as they were: *Lacuna*, *supplied by the editor* ([T7](#t7)), *witness details*, *catalogue dating*, *kind of dating*, and the attestation state names of §1.
+**Added by M09 stages 3 and 4** (run 20261124-002, task 004, 2026-11-25; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. Earlier terms reused as they were: *Lacuna*, *supplied by the editor* ([T7](#t7)), *witness details*, *catalogue dating*, *kind of dating*, and the attestation state names of §1.
 
 | English | Українська | Русский | Notes |
 |---|---|---|---|
@@ -174,7 +174,7 @@ Read from the resources by the M05 review (task 049, §3).
 | Transcription, chapter ⟨n⟩ | Транскрипція, розділ ⟨n⟩ | Транскрипция, глава ⟨n⟩ | The card's link to the chapter transcription |
 | Outside the imported passage | Поза імпортованим уривком | Вне импортированного отрывка | The sixth witness state of the API (`OutsideImportedScope`) |
 
-**Added by the M09 UI review and stage 5** (Bridge run 20261124-002, task 005, 2026-11-26; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. The four questions are the labels of the link-styled buttons that open each Research section's explanation; the owner gave the Russian example *Как сопоставлены стихи?*. The navigation rail's *Expand/Collapse navigation* and the Settings *Demonstrations* entries are no longer in the UI (their strings were removed). *2026-11-26:* M09 was accepted with "the reviewed ru/uk wording" ([D-115](DECISIONS.md#d-115)) and released ([D-116](DECISIONS.md#d-116)), so the UI forms of the M09 terms above are the ones live. Whether D-115 makes them approved entries of this register is not recorded here: the worker changed neither their status nor the review record (§6); that is the owner's step.
+**Added by the M09 UI review and stage 5** (run 20261124-002, task 005, 2026-11-26; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. The four questions are the labels of the link-styled buttons that open each Research section's explanation; the owner gave the Russian example *Как сопоставлены стихи?*. The navigation rail's *Expand/Collapse navigation* and the Settings *Demonstrations* entries are no longer in the UI (their strings were removed). *2026-11-26:* M09 was accepted with "the reviewed ru/uk wording" ([D-115](DECISIONS.md#d-115)) and released ([D-116](DECISIONS.md#d-116)), so the UI forms of the M09 terms above are the ones live. Whether D-115 makes them approved entries of this register is not recorded here: the worker changed neither their status nor the review record (§6); that is the owner's step.
 
 | English | Українська | Русский | Notes |
 |---|---|---|---|
@@ -186,7 +186,7 @@ Read from the resources by the M05 review (task 049, §3).
 | Pali, Latin script (pi-Latn) | Палі, латиниця (pi-Latn) | Пали, латиница (pi-Latn) | The language label of the VRI edition; before stage 5 the bare tag `pi-Latn` was shown |
 | Recorded in: English | Записано мовою: Англійська | Записано на языке: Английский | After an approval reference that the catalogue records in English, in a uk or ru interface (L10N-09). Capitalised language names as in *Title in ⟨language⟩* (*Назва мовою:*, *Название на языке:*) |
 
-**Added by the M10 first increment** (Bridge run 20261126-002, task 001, 2026-11-26; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. The Search page's wording of the LexicalIndexing permission reuses the rights-use name above (*Text search indexing / Індексування для пошуку / Индексирование для поиска*).
+**Added by the M10 first increment** (run 20261126-002, task 001, 2026-11-26; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. The Search page's wording of the LexicalIndexing permission reuses the rights-use name above (*Text search indexing / Індексування для пошуку / Индексирование для поиска*).
 
 | English | Українська | Русский | Notes |
 |---|---|---|---|
@@ -200,7 +200,7 @@ Read from the resources by the M05 review (task 049, §3).
 | match: / end of match | збіг: / кінець збігу | совпадение: / конец совпадения | Screen-reader notes around each marked match, which is also bold and underlined |
 | text left out | текст пропущено | текст пропущен | Screen-reader note at a snippet's visible ellipsis |
 
-**Added by the M10 full-text increment** (Bridge run 20261127-001, task 001, 2026-11-27; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed.
+**Added by the M10 full-text increment** (run 20261127-001, task 001, 2026-11-27; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed.
 
 | English | Українська | Русский | Notes |
 |---|---|---|---|
@@ -213,7 +213,7 @@ Read from the resources by the M05 review (task 049, §3).
 | common words (stop words) | службові слова | служебные слова | Words the English and Russian configurations do not search (*the*, *of*; *и*, *в*) |
 | configuration (PostgreSQL text search) | конфігурація PostgreSQL | конфигурация PostgreSQL | Named with its technical name in quotation marks («english», «russian», «simple») |
 
-**Added by the M10 filters, scopes and ranking increment** (Bridge run 20261127-002, task 001, 2026-11-27; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Preferred language of texts* keeps its register entry above.
+**Added by the M10 filters, scopes and ranking increment** (run 20261127-002, task 001, 2026-11-27; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Preferred language of texts* keeps its register entry above.
 
 | English | Українська | Русский | Notes |
 |---|---|---|---|
@@ -225,7 +225,7 @@ Read from the resources by the M05 review (task 049, §3).
 | comparable relevance | порівнянна релевантність | сравнимая релевантность | SRCH-07: another passage at most 25% more relevant; the ranking note says so |
 | You can try: | Можна спробувати: | Можно попробовать: | Before the suggestions of an empty or unavailable result (*Search all languages*, *Search the whole library*) |
 
-**Added by the M10 final candidate** (Bridge run 20261129-001, task 001, 2026-11-29; D-117, D-118; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Witness (textual witness)* and *Transcription* keep their entries above.
+**Added by the M10 final candidate** (run 20261129-001, task 001, 2026-11-29; D-117, D-118; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Witness (textual witness)* and *Transcription* keep their entries above.
 
 | English | Українська | Русский | Notes |
 |---|---|---|---|
@@ -239,7 +239,7 @@ Read from the resources by the M05 review (task 049, §3).
 | Sources of the texts on this page / Licence / Terms of the source | Джерела текстів на цій сторінці / Ліцензія / Умови джерела | Источники текстов на этой странице / Лицензия / Условия источника | The attribution block of a result page (D-117) |
 | Ancient Greek | Давньогрецька | Древнегреческий | The language name of `grc` (the CNTR witnesses), with the code in brackets as for other languages. It replaces the bare code `grc` that the badge showed before |
 
-**Added by the header layout** (Bridge run 20261129-002, task 001, 2026-11-29; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Navigation menu / Меню навігації / Меню навигации*, the drawer button's name, is no longer in the UI (its string was removed).
+**Added by the header layout** (run 20261129-002, task 001, 2026-11-29; implemented and verified in isolation, not accepted, not deployed). Provisional like every term here, and not reviewed. *Navigation menu / Меню навігації / Меню навигации*, the drawer button's name, is no longer in the UI (its string was removed).
 
 | English | Українська | Русский | Notes |
 |---|---|---|---|

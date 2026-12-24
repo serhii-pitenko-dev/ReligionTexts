@@ -25,7 +25,7 @@ A section heading marked **[A]** means its core constraint is approved. Mechanis
 | ASP.NET Core (backend API) | **[A]** [D-006](architecture/ARCHITECTURE_DECISIONS.md#d-006) | Web API (REST/JSON). Minimal APIs or controllers: **[O]** *(unregistered open point)*, decided in M04; the M04A blueprint (§4) uses Minimal APIs. |
 | Blazor (frontend) | **[A]** [D-008](architecture/ARCHITECTURE_DECISIONS.md#d-008) | Hosting model **[O]** [OQ-02](OPEN_QUESTIONS.md#oq-02--blazor-hosting-model). Recommendation: standalone WebAssembly ([R-02](DECISIONS.md#21-provisional-recommendations-not-approved)). The owner-approved M04A blueprint (§4–§5) uses standalone WebAssembly **served by the Api** as the implementation baseline; no decision entry records it yet ([DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record)). |
 | MudBlazor | **[A]** [D-008](architecture/ARCHITECTURE_DECISIONS.md#d-008) | Use the latest stable release compatible with the chosen .NET version (verify at bootstrap). Theme is centralized. |
-| PostgreSQL | **[A]** [D-003](architecture/ARCHITECTURE_DECISIONS.md#d-003), [D-098](architecture/ARCHITECTURE_DECISIONS.md#d-098) | One database dedicated to ReligionTexts, not shared with AI Collaboration Bridge ([D-098](architecture/ARCHITECTURE_DECISIONS.md#d-098)). Major version **[O]**, decided at bootstrap; the M04A blueprint baseline is 18. Compatibility with a pgvector release matters only where pgvector is used ([OQ-55](OPEN_QUESTIONS.md#oq-55--storage-and-hosting-of-future-local-ai-processing)). |
+| PostgreSQL | **[A]** [D-003](architecture/ARCHITECTURE_DECISIONS.md#d-003), [D-098](architecture/ARCHITECTURE_DECISIONS.md#d-098) | One database dedicated to ReligionTexts, not shared with another application ([D-098](architecture/ARCHITECTURE_DECISIONS.md#d-098)). Major version **[O]**, decided at bootstrap; the M04A blueprint baseline is 18. Compatibility with a pgvector release matters only where pgvector is used ([OQ-55](OPEN_QUESTIONS.md#oq-55--storage-and-hosting-of-future-local-ai-processing)). |
 | pgvector | **[A]** [D-004](architecture/ARCHITECTURE_DECISIONS.md#d-004) | Preferred vector solution. **Not required in the initial public database** ([D-099](architecture/ARCHITECTURE_DECISIONS.md#d-099)). Whether the storage of future local AI processing uses it is **[O]** [OQ-55](OPEN_QUESTIONS.md#oq-55--storage-and-hosting-of-future-local-ai-processing) ([D-100](architecture/ARCHITECTURE_DECISIONS.md#d-100)). |
 | PostgreSQL Full-Text Search + `pg_trgm` | **[A]** [D-005](architecture/ARCHITECTURE_DECISIONS.md#d-005) | Lexical search, fuzzy and substring matching |
 | Docker + Docker Compose | **[A]** [D-022](architecture/ARCHITECTURE_DECISIONS.md#d-022) | Local environment. Installed versions: [backend/README](../backend/README.md#development-environment-dated-observations). |
@@ -155,7 +155,7 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 
 ### 7.1 PostgreSQL **[A]**
 - One primary database for the MVP. It holds traditions, canons, collections, works, text versions, segments, references, historical metadata, provenance, licensing, textual and semantic relationships, AI results and their metadata, job records, and later accounts and preferences.
-- **[A]** [D-098](architecture/ARCHITECTURE_DECISIONS.md#d-098): **one PostgreSQL database dedicated to ReligionTexts**, not shared with AI Collaboration Bridge, in its own container; its deployment configuration belongs under `backend/`.
+- **[A]** [D-098](architecture/ARCHITECTURE_DECISIONS.md#d-098): **one PostgreSQL database dedicated to ReligionTexts**, not shared with another application, in its own container; its deployment configuration belongs under `backend/`.
 - **[A]** [D-099](architecture/ARCHITECTURE_DECISIONS.md#d-099), [D-100](architecture/ARCHITECTURE_DECISIONS.md#d-100): the AI results it holds are the **published, prepared results**; the data of future local AI processing may live in that processing's own storage ([OQ-55](OPEN_QUESTIONS.md#oq-55--storage-and-hosting-of-future-local-ai-processing)).
 - Versioned, reviewable schema migrations, verified against a fresh database and against an upgraded one **[R]** *(unregistered proposal)*.
 - **[A]** [D-089](architecture/ARCHITECTURE_DECISIONS.md#d-089): **one PostgreSQL instance, one logical database, one initial EF Core DbContext.** No database, DbContext or schema per module by rule. **[R]** [R-33](DECISIONS.md#21-provisional-recommendations-not-approved): a single `public` schema ([PERSISTENCE_DESIGN §3–§4](architecture/PERSISTENCE_DESIGN.md)). *Superseded:* [R-21](DECISIONS.md#21-provisional-recommendations-not-approved)'s schema per module.
@@ -254,15 +254,16 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 
 ## 11. Testing and verification constraints
 
-- **[A]** No unit tests and no unit-test projects ([D-019](DECISIONS.md#d-019)).
+- **[A]** Unit tests are written where an error damages data or trust ([D-141](DECISIONS.md#d-141)).
 - **[A]** Mandatory verification per change: dependency restore, compilation, configuration validation, Docker startup, migration verification, API smoke checks, application startup, functional smoke checks, and language-switching checks for UI work.
-- **[A]** Technical verification uses **automated smoke checks**. **Integration tests are allowed** where functionality or data-integrity risks justify them ([D-050](DECISIONS.md#d-050)). "No unit tests" never means "no automated testing".
+- **[A]** Technical verification uses **automated smoke checks**. **Integration tests are allowed** where functionality or data-integrity risks justify them ([D-050](DECISIONS.md#d-050)).
 - **[R]** Smoke checks run as scripts or `.http` files plus health checks. Integration tests run against a real PostgreSQL in Docker, and each one names the risk it covers (INF-12). Candidates: the import pipeline, migrations, alignment, reference resolution.
 - **[A]** UI end-to-end tests come in Phase 2 ([D-020](DECISIONS.md#d-020)). Playwright is evaluated in M15.
 
 ## 12. Documentation constraints **[A]**
 
-- Root `README.md` and `CLAUDE.md`. Each project (backend, frontend) gets its own pair, and each `CLAUDE.md` requires reading the matching `README.md` first ([D-044](DECISIONS.md#d-044)).
+- Root `README.md` and `CLAUDE.md`; backend and frontend each have a `README.md`. Agent rules are in `.claude/policy.md` and `.claude/rules/` ([D-142](DECISIONS.md#d-142)).
+- New architecture decisions are recorded in [adr/](adr/README.md), feature decisions in `specs/` ([D-143](DECISIONS.md#d-143)).
 - These documents are the source of truth. Approved decisions change only through [DECISIONS.md](DECISIONS.md).
 - The additional documents planned here earlier: `docs/SOURCES.md` (M02) was delivered as `docs/research/SOURCE_CATALOG.md`, and `docs/DOMAIN_MODEL.md` (M03) as `docs/architecture/DOMAIN_MODEL.md` with five companion architecture documents. `docs/ARCHITECTURE.md` (M04) does not exist; the architecture records and designs are in `docs/architecture/`, including [ARCHITECTURE_DECISIONS](architecture/ARCHITECTURE_DECISIONS.md) and the [M04 blueprint](architecture/M04_IMPLEMENTATION_BLUEPRINT.md). The [documentation map](README.md) gives every Markdown file's responsibility.
 - The official GitHub repository (§15, [D-048](DECISIONS.md#d-048)) holds the authoritative version of every document.
@@ -276,7 +277,6 @@ Moved on 2026-11-06, unchanged and not checked again, to [backend/README](../bac
 | Excluded | Reference |
 |---|---|
 | MediatR and other third-party mediator libraries | [D-007](architecture/ARCHITECTURE_DECISIONS.md#d-007) |
-| Unit tests and unit-test projects | [D-019](DECISIONS.md#d-019) |
 | Mandatory paid cloud AI | [D-018](architecture/ARCHITECTURE_DECISIONS.md#d-018) |
 | Microservices, Redis, RabbitMQ, Elasticsearch, Neo4j, separate vector databases, Kubernetes (MVP) | [D-035](architecture/ARCHITECTURE_DECISIONS.md#d-035) |
 | RavenDB, MongoDB; Database First; entities generated from a schema | [D-081](architecture/ARCHITECTURE_DECISIONS.md#d-081) |
@@ -286,7 +286,7 @@ Moved on 2026-11-06, unchanged and not checked again, to [backend/README](../bac
 | A repository or interface for every entity merely to satisfy a pattern | [D-088](architecture/ARCHITECTURE_DECISIONS.md#d-088) |
 | A database or DbContext per module; views or schemas only to simulate service boundaries; distributed-consistency mechanisms | [D-089](architecture/ARCHITECTURE_DECISIONS.md#d-089) |
 | A dedicated migrator image or project; automatic migration at normal API startup | [D-092](architecture/ARCHITECTURE_DECISIONS.md#d-092) |
-| A database shared with AI Collaboration Bridge; `religiontexts` or `aibridge` schemas for a shared database; PostgreSQL inside the API process or the application container; a separate infrastructure repository | [D-098](architecture/ARCHITECTURE_DECISIONS.md#d-098) |
+| A database shared with another application; `religiontexts` or `aibridge` schemas for a shared database; PostgreSQL inside the API process or the application container; a separate infrastructure repository | [D-098](architecture/ARCHITECTURE_DECISIONS.md#d-098) |
 | An AI inference runtime, GPU, embeddings, vector indexes, pgvector or a continuous connection to the owner's home computer as requirements of the initial public deployment | [D-099](architecture/ARCHITECTURE_DECISIONS.md#d-099) |
 | Creating the local AI database or any vector storage at the current implementation stage | [D-100](architecture/ARCHITECTURE_DECISIONS.md#d-100) |
 | AI orchestration frameworks without documented need | [D-030](architecture/ARCHITECTURE_DECISIONS.md#d-030) |
