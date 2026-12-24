@@ -17,7 +17,7 @@ Both requested Git checks passed. The only later change through `2dba229` was th
 
 **Change.** Give restore compatibility its own feature and permanent regression tests. Cover all three comparisons with the same rule, require success at each documented step, retain the original backup unchanged and quarantine failed targets. Schedule that work first if the real post-release restore remains mandatory for 0001. Otherwise use a verified synthetic pre-rename backup for 0001 and explicitly keep real M10 recovery open before release.
 
-**Decision: needs user.** Confirmed. `restore.sh:55` makes the same strict comparison before `verify-restore.sh` runs, so the planned repair would never have been reached. The approved plan puts the repair into this feature, so taking it out is the owner's decision: open question 1, with the recommendation to separate it. The draft follows the recommendation: old requirement 9 and the criteria that needed the real M10 backup are out. AC-13 uses an invented backup that does not show the difference.
+**Decision: accepted** (owner, 2026-12-24: a feature of its own, 0011, before the next release). Confirmed. `restore.sh:55` makes the same strict comparison before `verify-restore.sh` runs, so the planned repair would never have been reached. The approved plan puts the repair into this feature, so the owner was asked. Old requirement 9 and the criteria that needed the real M10 backup are out. AC-13 uses an invented backup that does not show the difference.
 
 ### SR-2 — blocker — R9 and AC-13 (34, 82, 107–109)
 
@@ -29,7 +29,7 @@ Both requested Git checks passed. The only later change through `2dba229` was th
 
 Require a proven raw mismatch that passes the fallback, an exact match, and independent mutations on fresh synthetic copies. Use a separate fixture with `(A OR B) AND C` versus `A OR (B AND C)` and a distinguishing input. Confirm each mutation took effect, then require exit 1 and a constraint-specific diagnostic. Include a missing check, a changed foreign key and an unrelated changed fingerprint row alongside the accepted difference. Keep the backup input fixed. The existing mock suite checks generic failure propagation only (`selftest.sh:123–137`).
 
-**Decision: accepted (partly).** Confirmed that a digest alone does not name the cause and that the old AC-13 could pass without exercising the fallback. Refuted that a trusted reference is hard to get. Experiment on 2026-12-24 with an own container: an empty database at M10 has the same constraint hash as the backup (`4a7cca62…`); after one dump and restore the hash is `44fd1c77…`, only `ck_work_reference_name_value` differs of 656 constraints, and a second restore changes nothing. The exact pair of hashes is therefore reproducible without corpus data. Goes as input to the repair, wherever the owner places it; nothing of it stays in this spec.
+**Decision: accepted (partly).** Confirmed that a digest alone does not name the cause and that the old AC-13 could pass without exercising the fallback. Refuted that a trusted reference is hard to get. Experiment on 2026-12-24 with an own container: an empty database at M10 has the same constraint hash as the backup (`4a7cca62…`); after one dump and restore the hash is `44fd1c77…`, only `ck_work_reference_name_value` differs of 656 constraints, and a second restore changes nothing. The exact pair of hashes is therefore reproducible without corpus data. Goes as input to feature 0011; nothing of it stays in this spec.
 
 ### SR-3 — major — Rights, AC-9 through AC-13 (63, 78–82)
 

@@ -14,7 +14,7 @@ The owner renames the project from ReligionTexts to Religious Texts. The old nam
   - the folder `D:\Development\ReligionTexts` and the GitHub repository: a separate step with its own approval (phase 3a of the plan);
   - every operational name listed in requirement 4;
   - a release to the running site;
-  - the repair of the restore check (open question 1);
+  - the repair of the restore check, which is feature 0011 (owner, 2026-12-24);
   - package updates, refactoring, other wording changes.
 
 ## Requirements
@@ -82,8 +82,8 @@ Data: invented neutral rows and the curated catalogue records.
 - AC-10 [one-off, browser]: Given a profile that used the baseline build at the same address and stored values other than the defaults for language, preferred language of texts, theme and text size, when the new build is opened there and the language is changed, then the stored values are kept, the focus returns to the language control, and a saved reader address opens the same passage.
 - AC-11 [one-off]: Given the lock key of a name computed by the baseline, when the new build computes it, then it is the same number.
 - AC-12 [one-off]: Given the baseline image and the new image, each identified by its image id and running on its own copy of the same database, when the same requests are sent to both (catalogue, reader, a search with hits, similar passages, an unknown key), then status and body are equal and are the expected ones, not empty.
-- AC-13 [one-off]: Given a backup of an invented database written by the baseline scripts, when the renamed scripts verify and restore it, then they pass, and with one changed stored file they fail. A backup written by the renamed scripts has the same format name and version, and `selftest.sh` passes. The database is one that was restored once before, so that the known difference of open question 1 does not occur.
-- AC-14 [one-off]: Given the running site before and after the whole feature, when containers, image ids, start times, the database fingerprint and the hashes of its source files are compared, then nothing changed.
+- AC-13 [one-off]: Given a backup of an invented database written by the baseline scripts, when the renamed scripts verify and restore it, then they pass, and with one changed stored file they fail. A backup written by the renamed scripts has the same format name and version, and `selftest.sh` passes. The database is one that was restored once before, so that the known difference of feature 0011 does not occur.
+- AC-14 [one-off]: Given the running site before and after the whole feature, when containers, image ids, start times, the database fingerprint and the hashes of its source files are compared, then nothing changed, apart from start times after a restart of the computer.
 - AC-15 [manual]: The owner looks at the wordmark and the *About* text in the three languages.
 
 ## Constraints and assumptions
@@ -104,10 +104,10 @@ Data: invented neutral rows and the curated catalogue records.
 - Trial build: not needed for the architecture. A trial rename was made instead on 2026-12-24 in a scratch clone of 4d4d1fa, by script, code only, without documents.
 - Assumptions that can change the design:
   - Generated SQL, migration ids and model do not depend on the project name: `verified` in the trial. SHA-256 of the SQL from empty `e4f7c8f8…5ce0`, from M10 `a5336854…dcb` in both clones; `has-pending-model-changes` reports none. The SQL back to M10 and from there to empty is identical too.
-  - Build and unit tests need nothing but the replacement: `verified` in the trial, no warning, 64 of 64 unit tests in both clones. Integration tests, image and browser were not tried.
+  - Build and unit tests need nothing but the replacement: `verified` in the trial, no warning, 64 of 64 unit tests in both clones. Integration tests and image were not tried, the browser only for the width of the header.
   - Curated records are compared with stored rows, so they must not change: `verified` in the code (`RecordCuratedBibliography`: any difference is a conflict and nothing is written).
   - Browser storage depends on the address and the `rt.*` keys, not on the name: `verified` in `preferences.js`; AC-10 checks it.
-  - After a restore PostgreSQL prints one check constraint (`ck_work_reference_name_value`) with other parentheses, so both restore scripts report a difference for an M10 backup: `verified` on 2026-12-24, also with an empty database migrated to M10. A second restore changes nothing more.
+  - After a restore PostgreSQL prints one check constraint (`ck_work_reference_name_value`) with other parentheses, so both restore scripts report a difference for an M10 backup: `verified` on 2026-12-24, also with an empty database migrated to M10. A second restore changes nothing more. The repair is feature 0011; until then [releases.md §3](../../docs/releases.md#known-failure-message-for-post) says how to read the message.
   - The longer wordmark fits: `verified` in the trial build in English. It is 143 instead of 128 px wide; at 320 px the header ends 1 px before the edge, without clipping. Ukrainian and Russian are checked by AC-9. If it does not fit there, the owner decides.
 - Feasibility checks for the plan stage:
   - How the invented database gets published texts, search data and a stored file for AC-4, AC-12 and AC-13 without corpus text.
@@ -117,4 +117,4 @@ Data: invented neutral rows and the curated catalogue records.
 Not part of this feature. The running site keeps the old name until the next release that is due anyway (owner, 2026-12-24). The rename adds no migration and no data to that release; what else it contains and its migrations are decided there.
 
 ## Open questions
-1. **Is the repair of the restore check a feature of its own?** An M10 backup restores completely, but `restore.sh` and `verify-restore.sh` report a failure because of the parentheses described above. The approved plan put the repair into this feature. Recommendation: a feature of its own, done before the next release, because it changes recovery and needs its own tests. `docs/releases.md` does not mention the known difference yet; it gets a note with the answer. If the owner wants it here, it comes back as a requirement with its own criteria.
+None.

@@ -12,7 +12,8 @@ The plan: order of features and their dependencies. This table is the only place
 | 0008 | Block TRUNCATE on published text: `TRUNCATE ... CASCADE` on `segment` or `text_version_revision` bypasses the row triggers. **Proposed**, order to be confirmed | 0002 | O-1 |
 | 0010 | Import retries follow D-144: an unknown error stops the import instead of being retried. **Proposed**, order to be confirmed | 0002 | |
 | 0009 | Move to .NET 11. **Proposed**, place to be confirmed | 0002 | |
-| 0003 | Similar passages (M11) and the unified database (M12.1): acceptance, transfer, release. [Draft spec](0003-similar-passages-unified-database/spec.md); the [runbook](../docs/M12_1_MIGRATION_RUNBOOK.md) must not be executed as written | 0002 | N1, N2, N3, N4, N5; OQ-56 |
+| 0011 | Restore check accepts the known parentheses difference: an M10 backup restores completely, but the scripts report a failure. **Proposed**, before the next release | 0001 | |
+| 0003 | Similar passages (M11) and the unified database (M12.1): acceptance, transfer, release. [Draft spec](0003-similar-passages-unified-database/spec.md); the [runbook](../docs/M12_1_MIGRATION_RUNBOOK.md) must not be executed as written | 0002, 0011 | N1, N2, N3, N4, N5; OQ-56 |
 | 0004 | Local executor for long analysis runs (D-135, D-136) | 0003 | O-3 |
 | 0005 | Speaker determination and its verification (D-128) | 0004 | O-2 |
 | 0006 | Context analysis with two models, and reconciliation (D-129, D-132) | 0005 | O-2, O-3 |
@@ -42,6 +43,11 @@ Scope and criteria that the old roadmap held for 0004 to 0007 and the later goal
 - **0009:** the owner decided the move on 2026-12-24 (ADR 0001). Checked that day: .NET 11.0.1 is current; .NET 10 (LTS) and .NET 11 (STS) both end support on 2028-11-14 (dotnet/core `releases-index.json`). Stable on nuget.org: Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0, EFCore.NamingConventions 11.0.0, EF Core 11.0.1. MudBlazor is at 9.17.0; whether it fits .NET 11 is not checked. The spec has to cover the breaking changes of EF Core 11, unchanged migration SQL and model snapshot, the Docker images, and the rule of one servicing release in `backend/README.md`.
 - **0004:** the number of retries and the exact error classes of [D-144](../docs/DECISIONS.md#d-144) are open and belong into this spec.
 - **0010** (seen in the code on 2026-12-24, not changed): `backend/ReligionTexts.Application/Ingestion/Jobs/ImportJobFailure.cs` treats an unknown exception as retryable (line 36), and an unknown database error too (line 57). D-144 treats both as systemic. The retry of a unique violation (line 51) is deliberate: two imports can create the same work. The spec decides whether it stays.
+- **0011** (the owner separated it from 0001 on 2026-12-24; findings SR-1 and SR-2 of the [review of 0001](0001-religious-texts/reports/spec-review.md)):
+  - `scripts/backup/restore.sh` fails first, `verify-restore.sh` makes the same comparison twice more; all three need the same rule.
+  - Exactly one difference is known, a pair of hashes in one line of the fingerprint: [releases.md §3](../docs/releases.md#known-failure-message-for-post). Everything else must still fail, also next to the known difference.
+  - It can be reproduced and tested without corpus data: migrate an empty database to M10, dump and restore it.
+  - Open for its spec: whether it may be tried on the real backup.
 
 ## Later goals
 

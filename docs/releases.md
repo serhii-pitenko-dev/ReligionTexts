@@ -61,7 +61,23 @@ Full record: [M10_RELEASE_RUNBOOK §4](history/M10_RELEASE_RUNBOOK.md#4-rollback
 3. `scripts/backup/verify-restore.sh --target <target file> <backup folder> <output folder>` compares the result.
 4. Then switch the names as in §2, steps 3 to 6, with the image that belongs to the backup: `pre` is M09, `post` is M10.
 
-The restore of `pre` was checked on an isolated stand (33 of 33 checks). `post` was verified as a backup; its restore was not tried.
+The restore of `pre` was checked on an isolated stand (33 of 33 checks). `post` was restored in isolation on 2026-12-24 with `restore.sh`: 7 checks passed, 1 failed, for the harmless reason below. `verify-restore.sh` was not run on it.
+
+### Known failure message for `post`
+
+**A restore of `post` ends with FAIL although the data are complete.** After a restore PostgreSQL prints one check constraint (`ck_work_reference_name_value`) with one pair of parentheses fewer, with the same meaning. The scripts compare the text. Expected failures:
+
+- `restore.sh`: only "the restored database's fingerprint equals the backup's";
+- `verify-restore.sh` (from its code, not tried): only "the database fingerprint equals the backup's" and "the fingerprint is unchanged after the validations".
+
+**Check that it is this case.** Compare the backup's `db/fingerprint-before-dump.txt` with the restored one: `restore-work/fingerprint-restored.txt` next to the new store folder, and for `verify-restore.sh` both `fingerprint.txt` and `fingerprint-after-validate.txt` in its output folder. `diff --strip-trailing-cr` must show exactly this one line:
+
+```
+< schema|constraints|656|4a7cca62808f616946e74903c84df0c9
+> schema|constraints|656|44fd1c77e1e8fba4c34236d69d502d5d
+```
+
+The other lines hold the row count and a hash of the content of every table, so their equality shows that the data are complete. **Anything else is a real failure:** another line, another hash, or another failed check. Then stop, do not switch the names, and keep the restored database for analysis. `restore.sh` stops before a repeat, because the database is no longer empty. The repair of the scripts is feature 0011 in [specs/queue.md](../specs/queue.md).
 
 **There is no copy outside this computer.** All backups lie on the same disk as the site, so a loss of the disk loses everything that is not in Git ([OQ-49](OPEN_QUESTIONS.md#oq-49--host-storage-locations-for-source-files-and-backups)).
 
