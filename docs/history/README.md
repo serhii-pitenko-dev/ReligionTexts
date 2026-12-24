@@ -2,7 +2,7 @@
 
 Documents that describe a past state. They are **not** rules, plans or descriptions of today's system. Nobody reads them for a task; search them when a decision, a comment in the code or a report names one.
 
-- The files are unchanged since they were moved on 2026-12-24. Links to other archived files work. Links to living documents are as of the move and can be broken; the link check leaves this folder out.
+- The files are unchanged since they were moved on 2026-12-24. Links between archived files work, except in the three long READMEs of the root, backend and frontend. Links to living documents are as of the move and can be broken; the link check leaves this folder out.
 - Statuses in them ("not yet accepted", "not deployed") are those of their dates.
 - Where something went: [phase-2-map.md](phase-2-map.md) names the destination of every decision, requirement, criterion and question.
 
