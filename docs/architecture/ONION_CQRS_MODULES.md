@@ -217,7 +217,7 @@ public interface IMediator
 ## 11. Keeping the rules honest
 
 - **Project references** enforce the Onion direction between the five projects; `engineering/check-references.ps1` checks them.
-- **Unit tests** where an error damages data or trust ([D-141](../DECISIONS.md#d-141)).
+- **Unit tests** are allowed ([D-141](../DECISIONS.md#d-141)).
 - **A package check** in the verification script fails if Domain references EF Core, Npgsql, ASP.NET Core or an AI SDK; if Application references Npgsql, Dapper, ASP.NET Core or an AI SDK; or if MediatR appears anywhere (INF-04).
 - **Code review** keeps the area guidance of §3.2.
 - **Integration tests** where a risk justifies them (D-050): imports, attestation derivation, reference resolution, alignment and the rights policy. Each names its risk (OQ-52 for where they live).

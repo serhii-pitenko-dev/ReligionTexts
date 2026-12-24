@@ -254,7 +254,7 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 
 ## 11. Testing and verification constraints
 
-- **[A]** Unit tests are written where an error damages data or trust ([D-141](DECISIONS.md#d-141)).
+- **[A]** Permanent unit tests are allowed ([D-141](DECISIONS.md#d-141)).
 - **[A]** Mandatory verification per change: dependency restore, compilation, configuration validation, Docker startup, migration verification, API smoke checks, application startup, functional smoke checks, and language-switching checks for UI work.
 - **[A]** Technical verification uses **automated smoke checks**. **Integration tests are allowed** where functionality or data-integrity risks justify them ([D-050](DECISIONS.md#d-050)).
 - **[R]** Smoke checks run as scripts or `.http` files plus health checks. Integration tests run against a real PostgreSQL in Docker, and each one names the risk it covers (INF-12). Candidates: the import pipeline, migrations, alignment, reference resolution.

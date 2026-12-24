@@ -128,7 +128,7 @@ The folder split is recommended (R-31) and confirmed in M04. Business modules ar
 - Authentic source text is never modified by normalization, indexing, embeddings or AI processing.
 - AI-generated content is always labeled as such and traceable to its evidence, model and configuration.
 - AI-generated translations are never presented as authentic published translations.
-- Every change is built and tested. Unit tests cover code where an error damages data or trust (D-141); smoke checks and risk-based integration tests stay (D-050).
+- Every change is built and tested. Permanent unit tests are allowed (D-141); smoke checks and risk-based integration tests stay (D-050).
 - Phase 1 is local-first and initially private. The architecture must not prevent later multi-user deployment (D-054). The intended public deployment is a low-cost European VM without an AI runtime. AI work runs locally and publishes prepared results (D-099, D-100).
 
 ## Licensing

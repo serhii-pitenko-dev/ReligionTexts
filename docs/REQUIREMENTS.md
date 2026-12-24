@@ -891,7 +891,7 @@ The Phase 1 data model already supports the citations, epistemic categories, pro
 
 #### INF-12 · Verification strategy
 `NF` · Must · P1 · Approved (D-050, D-141)
-Unit tests cover code where an error damages data or trust (D-141, 2026-12-24). Automated smoke checks are used for technical verification. Integration tests are written where functionality or data-integrity risks justify them, for example the import pipeline, migrations, alignment and reference resolution. UI end-to-end tests follow in Phase 2 (INF-13).
+Permanent unit tests are allowed (D-141, 2026-12-24). Automated smoke checks are used for technical verification. Integration tests are written where functionality or data-integrity risks justify them, for example the import pipeline, migrations, alignment and reference resolution. UI end-to-end tests follow in Phase 2 (INF-13).
 **Acceptance:**
 1. The unit tests run without Docker and pass before a change is reported as done.
 2. Each milestone has automated smoke checks for its technical behavior, such as health, API and startup checks.

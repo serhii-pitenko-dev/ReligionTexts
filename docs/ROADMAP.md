@@ -9,7 +9,7 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_Q
 
 - The **product phases are fixed** (D-024). Milestones are **recommendations** that break the phases into small, independently verifiable steps (D-045).
 - Each milestone has a scope, dependencies, outputs, acceptance criteria and verification steps. It is usually started by one owner prompt. **Claude never starts the next milestone automatically.**
-- **Verification is mandatory**: build, startup, migrations and **automated smoke checks**, plus **integration tests where functionality or data-integrity risks justify them** (D-050). **Unit tests** cover code where an error damages data or trust (D-141). UI end-to-end tests come in Phase 2 (M17).
+- **Verification is mandatory**: build, startup, migrations and **automated smoke checks**, plus **integration tests where functionality or data-integrity risks justify them** (D-050). Permanent **unit tests** are allowed (D-141). UI end-to-end tests come in Phase 2 (M17).
 - All work happens in the official GitHub repository `serhii-pitenko-dev/ReligionTexts`, branch `main` (D-048).
 - **MVP ≠ Phase 1 completion** (D-070). See the note under §2.
 - **Evidence first** (D-058) applies to every milestone. So do the rules on textual history (D-063) and translation comparison (D-064): no inference from absence, no "oldest = original", and no translation accuracy scores.
