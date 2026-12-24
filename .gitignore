@@ -50,6 +50,9 @@ coverage/
 # Claude Code: personal local settings (shared project settings may be committed)
 .claude/settings.local.json
 
+# File exchange with the external reviewer (temporary)
+.review/
+
 # ---------------------------------------------------------------------------
 # Environment-specific configuration, secrets and credentials
 # ---------------------------------------------------------------------------
