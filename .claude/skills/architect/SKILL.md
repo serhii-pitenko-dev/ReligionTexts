@@ -85,7 +85,7 @@ A blocker stops work on the feature: write it into `state.md`, stop and ask the 
 | Rights authorizations, and superseding an old D-ID | `docs/DECISIONS.md` (keeps its path and IDs) |
 | Order and dependencies of features | `specs/queue.md` |
 
-Only the user approves a decision. Earlier decisions stay in force until superseded: find a D-ID in `docs/DECISIONS.md` by search, its full record there or in `docs/architecture/ARCHITECTURE_DECISIONS.md`. Never read these files whole.
+Only the user approves a decision. Earlier decisions stay in force until superseded: find a D-ID in `docs/DECISIONS.md` by search, its full record there or in `docs/history/architecture/ARCHITECTURE_DECISIONS.md`. Never read these files whole.
 
 ## Git
 - Feature branch `feature/<feature>`, created at the start of preflight from `main` (which holds the approved spec): `git switch -c feature/<feature> main`. Then, for each dependency in `specs/queue.md` not merged into `main` yet, `git merge --no-edit feature/<dependency feature>`. A conflict is a blocker.
@@ -102,5 +102,5 @@ Only the user approves a decision. Earlier decisions stay in force until superse
 - Update `state.md` at the end of every stage and before any pause, before the commit that ends the stage.
 - An approved `spec.md` is read-only: the hook `guard-specs` blocks the edit tools, and the comparison with `main` in the review and done stages finds every other change.
 - Read architecture documents only for what the feature touches: the area rules in `.claude/rules/` first, then the document named in `CLAUDE.md` (Repository map).
-- Specs and plans use the terms of `docs/DOMAIN_GLOSSARY.md`; search it for the term you need.
+- Specs and plans use the terms of `docs/architecture/glossary.md`.
 - `.claude/rules/` holds project-specific decisions and conventions, not general practice. Propose a new rule only after an agent actually got something wrong; the user approves it.

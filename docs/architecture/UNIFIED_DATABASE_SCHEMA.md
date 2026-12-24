@@ -4,10 +4,10 @@
 and the migration `20261224092632_UnifiedAnalysisSchemas`, tested on isolated, disposable, synthetic databases. **The
 migration has not been applied to any existing database, no data has been transferred, and no deployment uses this
 schema.** The transfer of the M11 results is prepared, not executed: [M12_1_MIGRATION_RUNBOOK](../M12_1_MIGRATION_RUNBOOK.md).
-The decision behind it is [D-127](ARCHITECTURE_DECISIONS.md#d-127).
+The decision behind it is [D-127](../history/architecture/ARCHITECTURE_DECISIONS.md#d-127).
 
-Related: [PERSISTENCE_DESIGN](PERSISTENCE_DESIGN.md) · [DOMAIN_MODEL](DOMAIN_MODEL.md) ·
-[ARCHITECTURE_DECISIONS](ARCHITECTURE_DECISIONS.md) · tooling: `scripts/migration/m11-unify/README.md`
+Related: [PERSISTENCE_DESIGN](../history/architecture/PERSISTENCE_DESIGN.md) · [DOMAIN_MODEL](../history/architecture/DOMAIN_MODEL.md) ·
+[ARCHITECTURE_DECISIONS](../history/architecture/ARCHITECTURE_DECISIONS.md) · tooling: `scripts/migration/m11-unify/README.md`
 
 ## 1. What changes and what does not
 

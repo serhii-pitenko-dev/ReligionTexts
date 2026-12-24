@@ -87,21 +87,21 @@ The wording is unchanged.
   - (b) a work is the large corpus (Bible, Nikāya), with deep internal hierarchies;
   - (c) a mixture, decided case by case.
 - **Recommended default:** **(a)** with nested collections and canons for grouping. Test it against Psalms, the Dhammapada, Majjhima Nikāya suttas and Mishnah tractates.
-- **M03 recommendation (Prompt 03A, R-23):** (a). Ancient versions that scholarship treats as independent texts (MA 98) are works of their own; their translation events are dated on the work or collection ([DOMAIN_MODEL §6.1](architecture/DOMAIN_MODEL.md)).
+- **M03 recommendation (Prompt 03A, R-23):** (a). Ancient versions that scholarship treats as independent texts (MA 98) are works of their own; their translation events are dated on the work or collection ([DOMAIN_MODEL §6.1](history/architecture/DOMAIN_MODEL.md)).
 - **Decide by:** M03 sign-off.
 
 #### OQ-08 · Canon and community modeling scope
 - **Why it matters:** canonical status is relative (D-025), but modeling every historical canon is unbounded work.
 - **Alternatives:** model all major canons from the start; model only the canons the initial corpus needs; record canonical status as free text.
 - **Recommended default:** a full **tradition → branch/community → canon** model, populated only for the canons the initial corpus needs. In Phase 1 these are the Christian New Testament canon or canons needed to classify canonical and non-canonical Gospels, the Pali Tipiṭaka, and the Chinese Buddhist canon for the Āgamas and Mahāyāna sūtras. The Tanakh and the Christian Old Testament canons follow in Phase 2 (D-061). Expand as the corpus grows.
-- **M03 recommendation (Prompt 03A, R-23):** as above: `Tradition` → `Community` → `Canon` with `CanonEntry` statuses ([DOMAIN_MODEL §5.3](architecture/DOMAIN_MODEL.md)).
+- **M03 recommendation (Prompt 03A, R-23):** as above: `Tradition` → `Community` → `Canon` with `CanonEntry` statuses ([DOMAIN_MODEL §5.3](history/architecture/DOMAIN_MODEL.md)).
 - **Decide by:** M03 sign-off.
 
 #### OQ-09 · Reference schemes, stable identifiers, versification
 - **Why it matters:** deep links, search by reference, alignment and AI evidence all depend on it (LIB-07, LIB-08).
 - **Alternatives:** use schemes and identifiers from source repositories directly; define a project-owned scheme per work with mappings; a hybrid.
 - **Recommended default:** a **project-owned scheme per work**, reusing established conventions where their licenses allow. Examples: OSIS-style book codes, sutta identifiers in common scholarly use, and canon numbering for Chinese texts, all to verify in M02. Stable segment ID = version key + structural path. Versification mapping tables between schemes. Witness transcriptions also keep **physical locators** (folio or page, column, line), mapped to the work's scheme (IMP-11).
-- **M03 recommendation (Prompt 03A, R-27):** project-owned keys `{versionKey}:{segmentKey}` and work loci `{work}:{scheme}:{path}`; source locators kept verbatim; derived segmentation for Pali (VRI paragraph → sentence) and Chinese (Taishō line anchor, CBETA punctuation) with method versions and key crosswalks; physical locators as milestones inside content ([DOMAIN_MODEL §6.11](architecture/DOMAIN_MODEL.md), [TEXT_STORAGE_STRATEGY §4–§5](architecture/TEXT_STORAGE_STRATEGY.md)).
+- **M03 recommendation (Prompt 03A, R-27):** project-owned keys `{versionKey}:{segmentKey}` and work loci `{work}:{scheme}:{path}`; source locators kept verbatim; derived segmentation for Pali (VRI paragraph → sentence) and Chinese (Taishō line anchor, CBETA punctuation) with method versions and key crosswalks; physical locators as milestones inside content ([DOMAIN_MODEL §6.11](history/architecture/DOMAIN_MODEL.md), [TEXT_STORAGE_STRATEGY §4–§5](history/architecture/TEXT_STORAGE_STRATEGY.md)).
 - **Decide by:** M03 sign-off.
 
 #### OQ-10 · Historical date representation
@@ -111,7 +111,7 @@ The wording is unchanged.
   - EDTF strings (ISO 8601-2) stored and parsed;
   - separate year and era fields.
 - **Recommended default:** **astronomical year integers** (1 BCE = 0) for earliest and latest bounds, plus precision (year, decade, century, millennium), qualifiers (circa, before, after) and the display text derived from them. Consider EDTF for import and export (R-07).
-- **M03 recommendation (Prompt 03A, R-30):** R-07 plus the verbatim source expression, `DateClaim` (event type, claim type, basis, status, verification level), and a display rule that keeps RS-level claims hidden until confirmed ([DOMAIN_MODEL §6.10](architecture/DOMAIN_MODEL.md)).
+- **M03 recommendation (Prompt 03A, R-30):** R-07 plus the verbatim source expression, `DateClaim` (event type, claim type, basis, status, verification level), and a display rule that keeps RS-level claims hidden until confirmed ([DOMAIN_MODEL §6.10](history/architecture/DOMAIN_MODEL.md)).
 - **Decide by:** M03 sign-off.
 
 #### OQ-11 · Character count definition
@@ -125,7 +125,7 @@ The wording is unchanged.
 - **Why it matters:** *Original text*, *Translations* and future parallel reading all need alignment (RDR-08, RDR-09, RDR-19).
 - **Alternatives:** reference-based alignment (shared scheme plus versification mapping); source-provided alignment datasets; algorithmic (embedding or statistical) alignment; manual curation.
 - **Recommended default:** **reference-based first** (IMP-10, M08), then source-provided datasets where licensed. Algorithmic alignment comes later (M16), always labeled by origin.
-- **M03 recommendation (Prompt 03A, R-27):** reference-based alignment is **computed** from shared loci (not stored); manual, source-provided and algorithmic alignments are stored sets with n:m, partial, *no counterpart*, non-monotonic links, certainty and citations ([DOMAIN_MODEL §6.9](architecture/DOMAIN_MODEL.md)).
+- **M03 recommendation (Prompt 03A, R-27):** reference-based alignment is **computed** from shared loci (not stored); manual, source-provided and algorithmic alignments are stored sets with n:m, partial, *no counterpart*, non-monotonic links, certainty and citations ([DOMAIN_MODEL §6.9](history/architecture/DOMAIN_MODEL.md)).
 - **Decide by:** M03 sign-off (model), M08 (first implementation).
 
 ### Sources and content
@@ -299,7 +299,7 @@ The wording is unchanged.
 #### OQ-30 · Relationship taxonomy and review workflow
 - **Why it matters:** relationship types and their meaning drive what users believe (CAI-08, CAI-13). Owner review adds trust.
 - **Recommended default:**
-  - Start from the provisional taxonomy in [DOMAIN_GLOSSARY §3.8](DOMAIN_GLOSSARY.md), with written definitions and examples.
+  - Start from the provisional taxonomy in [DOMAIN_GLOSSARY §3.8](history/DOMAIN_GLOSSARY.md), with written definitions and examples.
   - Coarse confidence levels.
   - A review status: *unreviewed* by default, *owner-reviewed*, or *rejected* (hidden but retained).
 - **Decide by:** M03 (model), M12 (final taxonomy).
@@ -337,7 +337,7 @@ The wording is unchanged.
   - (b) separate works linked by source-attested parallel relations;
   - (c) a hybrid: separate works by default, optionally grouped into a *parallel cluster* that asserts no identity, and one work with several textual traditions only where scholarship treats them as the same text.
 - **Recommended default:** **(c)**. It avoids asserting identity where scholarship sees independent transmissions (D-058, D-063). Coptic and Greek Thomas would be one work with two textual traditions. Pali and Āgama discourses would be separate works linked as parallels.
-- **M03 recommendation (Prompt 03A, R-24):** separate works linked by an undirected `TextualRelation` whose type comes from its evidence (Taishō note, catalogue cluster, Anālayo & Bucknell, Anālayo 2011 for MN 10 ↔ MA 98); one work with several textual traditions only with a cited scholarly basis (Thomas); catalogue clusters stay evidence, never transitive groups; section correspondences as a manual alignment with *no counterpart* links ([DOMAIN_MODEL §6.8, §9 D](architecture/DOMAIN_MODEL.md)).
+- **M03 recommendation (Prompt 03A, R-24):** separate works linked by an undirected `TextualRelation` whose type comes from its evidence (Taishō note, catalogue cluster, Anālayo & Bucknell, Anālayo 2011 for MN 10 ↔ MA 98); one work with several textual traditions only with a cited scholarly basis (Thomas); catalogue clusters stay evidence, never transitive groups; section correspondences as a manual alignment with *no counterpart* links ([DOMAIN_MODEL §6.8, §9 D](history/architecture/DOMAIN_MODEL.md)).
 - **Decide by:** M03 sign-off.
 
 #### OQ-36 · Attestation data sources and status rules
@@ -364,7 +364,7 @@ The wording is unchanged.
   - Buddhism: edition apparatus (Taishō notes via CBETA; BJT footnotes; VRI notes).
   - See [research/SOURCE_FORMAT_ANALYSIS.md](research/SOURCE_FORMAT_ANALYSIS.md) and [research/TEXTUAL_VARIANTS_CASE_STUDIES.md](research/TEXTUAL_VARIANTS_CASE_STUDIES.md).
   - The precedence rules remain for M03.
-- **M03 recommendation (Prompt 03A, R-25):** default (d), made concrete: per-locus attestation records with evidence items; derivation rules per status (for example *physically missing* needs gap markup or a cited loss of material, not just missing transcription); disagreeing evidence resolves to *insufficient evidence* with a conflict flag unless a cited, reviewed resolution exists; three coverage concepts (transcription coverage, extant coverage, original extent) ([DOMAIN_MODEL §6.5–§6.6](architecture/DOMAIN_MODEL.md)). Display of unreviewed rule-derived absence: OQ-46.
+- **M03 recommendation (Prompt 03A, R-25):** default (d), made concrete: per-locus attestation records with evidence items; derivation rules per status (for example *physically missing* needs gap markup or a cited loss of material, not just missing transcription); disagreeing evidence resolves to *insufficient evidence* with a conflict flag unless a cited, reviewed resolution exists; three coverage concepts (transcription coverage, extant coverage, original extent) ([DOMAIN_MODEL §6.5–§6.6](history/architecture/DOMAIN_MODEL.md)). Display of unreviewed rule-derived absence: OQ-46.
 
 ### Added before M02 (final clarifications)
 
@@ -431,13 +431,13 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 
 #### OQ-49 · Host storage locations for source files and backups
 - **Why it matters:** D-083 requires source archives to stay apart from the PostgreSQL data directory and out of the application image. On Windows, a named volume is fast but less visible from the host; a host directory is easy to inspect and back up but slower through Docker's file sharing.
-- **Recommended default:** a host directory outside the repository (for example under `D:\ReligionTexts-data\`) for source files and backups, mounted into the API container; a named volume for PostgreSQL data ([DOCKER_DEPLOYMENT §4](architecture/DOCKER_DEPLOYMENT.md)). Paths outside `D:\Development\ReligionTexts` (the repository; earlier `D:\ReligionTexts`) need the owner's approval.
+- **Recommended default:** a host directory outside the repository (for example under `D:\ReligionTexts-data\`) for source files and backups, mounted into the API container; a named volume for PostgreSQL data ([DOCKER_DEPLOYMENT §4](history/architecture/DOCKER_DEPLOYMENT.md)). Paths outside `D:\Development\ReligionTexts` (the repository; earlier `D:\ReligionTexts`) need the owner's approval.
 - **Decide by:** M06.
 
 #### OQ-50 · Migration execution in local development; database roles
 - **Status: Partly resolved → D-092.** A one-off migration process may use the backend image (no separate project or image), and migrations are never applied during normal API startup. **Still open:** whether the local `docker compose up` runs `migrate` automatically before `api` or migrations stay a separate explicit command, and the database roles.
 - **Alternatives (execution):** explicit `docker compose run --rm migrate` before `up`; `migrate` as a dependency of `api` in local Compose (`service_completed_successfully`); manual `dotnet ef database update` for IDE work.
-- **Recommended default:** the explicit command, plus manual updates for IDE work, so local practice matches deployment ([DOCKER_DEPLOYMENT §6](architecture/DOCKER_DEPLOYMENT.md), R-36).
+- **Recommended default:** the explicit command, plus manual updates for IDE work, so local practice matches deployment ([DOCKER_DEPLOYMENT §6](history/architecture/DOCKER_DEPLOYMENT.md), R-36).
 - **Roles:** an owner role for migrations (DDL) and an application role for the API (DML only).
 - **Decide by:** M04; implemented in M06.
 
@@ -462,7 +462,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
   - what is published: for example similar-passage results per scope (CAI-06, RDR-10), classifications and explanations with their localized versions (CAI-08, CAI-18, RDR-11), and their provenance (model, configuration, input revisions, INT-06);
   - how it is transferred, and how published results refer to text-version revisions that exist in both places;
   - superseding and withdrawal of published results (CAI-12);
-  - the rights check under the *Public* deployment profile before publication ([PROVENANCE_AND_RIGHTS §9](architecture/PROVENANCE_AND_RIGHTS.md#9-future-operation)).
+  - the rights check under the *Public* deployment profile before publication ([PROVENANCE_AND_RIGHTS §9](history/architecture/PROVENANCE_AND_RIGHTS.md#9-future-operation)).
 - **Related, also not decided by D-098–D-101:** how imported texts and their metadata reach the public database.
 - **Why it matters:** in the public deployment, the *Similar passages* and *AI analysis* sections can only show published results.
 - **Recommended default:** none yet.

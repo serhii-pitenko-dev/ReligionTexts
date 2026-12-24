@@ -51,7 +51,3 @@ The owner's order after M12 (planning revision of 2026-11-27). These are names o
 5. M17 UI test automation
 
 Deferred: Judaism, and the biblical and Qumran expansion that was grouped with it.
-
-## Notes for phase 2 (documentation)
-
-- Two links in dated reports point to removed instruction files. The reports stay unchanged until the history is archived: `docs/M06_ACCEPTANCE_REPORT.md` (to the Git section of the old root `CLAUDE.md`) and `docs/M08_HANDOFF.md` (to `backend/CLAUDE.md`). The old texts are in Git at `53fe3d8`.

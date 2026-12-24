@@ -13,7 +13,7 @@ separate approval after the coordinator's review (goal of run 20261224-001: «No
 approves after coordinator review»). The tooling was tested only on isolated synthetic databases
 (`data/verification/20261224-001/task001/evidence/isolated-run/summary.tsv`, 89 of 89 checks).
 
-Related: [UNIFIED_DATABASE_SCHEMA](architecture/UNIFIED_DATABASE_SCHEMA.md) · [D-127](architecture/ARCHITECTURE_DECISIONS.md#d-127) ·
+Related: [UNIFIED_DATABASE_SCHEMA](architecture/UNIFIED_DATABASE_SCHEMA.md) · [D-127](history/architecture/ARCHITECTURE_DECISIONS.md#d-127) ·
 tooling `scripts/migration/m11-unify/` ([README](../scripts/migration/m11-unify/README.md)) · backups `scripts/backup/`
 
 ## 1. Inputs (observed read-only on 2026-12-24; re-read in stage 1)

@@ -16,3 +16,5 @@ Documents that describe a past state. They are **not** rules, plans or descripti
 | `root-README.md`, `backend-README.md`, `frontend-README.md`, `docs-README.md` | The long READMEs and the old documentation map | The READMEs at their places |
 
 Comments in the code name documents without a path ("DOMAIN_MODEL §5.2"): they mean the files here, with their section numbers.
+
+Two links were broken before the move: `M06_ACCEPTANCE_REPORT.md` points to the Git section of the old root `CLAUDE.md`, `M08_HANDOFF.md` to `backend/CLAUDE.md`. Both old texts are in Git at `53fe3d8`.

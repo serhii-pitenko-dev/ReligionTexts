@@ -1,6 +1,6 @@
 # Glossary
 
-The shared words for specs, design, code and UI. They are concepts, not tables or classes. UI wording in English, Ukrainian and Russian: [TERMINOLOGY](../TERMINOLOGY.md). Structure of the data: [overview §6](overview.md#6-texts-adr-0005). The longer definitions with examples, and the reasons of M03, are in the [original glossary](../DOMAIN_GLOSSARY.md).
+The shared words for specs, design, code and UI. They are concepts, not tables or classes. UI wording in English, Ukrainian and Russian: [TERMINOLOGY](../TERMINOLOGY.md). Structure of the data: [overview §6](overview.md#6-texts-adr-0005). The longer definitions with examples, and the reasons of M03, are in the [original glossary](../history/DOMAIN_GLOSSARY.md).
 
 **(proposed)** marks a name the owner has not confirmed (R-06). **(not built)** marks a concept without a model in the code.
 

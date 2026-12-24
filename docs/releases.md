@@ -79,7 +79,7 @@ The restore of `pre` was checked on an isolated stand (33 of 33 checks). `post` 
 
 Two older records promise things that are gone: the image `religiontexts-api:rollback-m08-20261126`, which the M09 and M10 runbooks call kept, is not in Docker, and neither are the M06 to M08 images. A way back beyond M09 would need a build from Git. The database `religiontexts_m07_20261122` and the backups `m08-20261122-1` and `m09-20261126-1` still exist. M05 was accepted on 2026-11-05 as a prototype and was never a release of its own.
 
-Earlier steps, checks and times: [STATUS §2](STATUS.md#2-repository-and-application-as-last-recorded).
+Earlier steps, checks and times: [STATUS §2](history/STATUS.md#2-repository-and-application-as-last-recorded).
 
 ## 5. Known limits of the interface
 

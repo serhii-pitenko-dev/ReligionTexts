@@ -7,7 +7,7 @@ New architecture decisions are recorded here, one file per decision: `NNNN-short
 - An ADR that replaces an older D-ID names it, and [DECISIONS](../DECISIONS.md) gets the entry that marks the D-ID superseded.
 - Behaviour of one feature belongs into its spec, rights authorizations belong into DECISIONS, not here.
 
-**Earlier architecture decisions stay in force** in [ARCHITECTURE_DECISIONS](../architecture/ARCHITECTURE_DECISIONS.md) until an ADR covers them.
+**Earlier architecture decisions stay in force** in [ARCHITECTURE_DECISIONS](../history/architecture/ARCHITECTURE_DECISIONS.md) until an ADR covers them.
 
 ## Index
 

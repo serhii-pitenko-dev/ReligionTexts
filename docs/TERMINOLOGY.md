@@ -1,6 +1,6 @@
 # Terminology — ReligionTexts (en / uk / ru)
 
-**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](DOMAIN_GLOSSARY.md) · [M05 terminology review](history/M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
+**Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](history/DOMAIN_GLOSSARY.md) · [M05 terminology review](history/M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
 
 This is the working register of the interface's terms in English, Ukrainian and Russian. For each term it gives the English label, the proposed Ukrainian and Russian forms, the form the UI applies, and the open questions.
 
@@ -9,7 +9,7 @@ This is the working register of the interface's terms in English, Ukrainian and 
   - The review is due before M09 sign-off ([OQ-39](OPEN_QUESTIONS.md#oq-39--review-of-provisional-ukru-textual-criticism-terminology)); OQ-39 recommends the owner plus a specialist. UI_UX §17 says the owner reviews the term table, §1 below, before M09 ([L10N-15](REQUIREMENTS.md#l10n-15--terminology-consistency)).
   - Proposed Ukrainian and Russian textual-criticism terms stay reviewable and are never presented as final (D-075).
 - **Where the neighbouring information lives:**
-  - **What a concept means:** the [domain glossary](DOMAIN_GLOSSARY.md). It defines the English concepts only and has no uk or ru forms.
+  - **What a concept means:** the [domain glossary](history/DOMAIN_GLOSSARY.md). It defines the English concepts only and has no uk or ru forms.
   - **Localization mechanics and the historical-date patterns:** [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization). They are not repeated here.
   - **The dated audit:** [M05_TERMINOLOGY_REVIEW](history/M05_TERMINOLOGY_REVIEW.md) (run 20261027-001, task 049, updated in task 050, 2026-11-01). Its per-term consistency counts and its evidence references are a snapshot of that build and stay there.
 - **Scope:** UI terms only. Bibliographic metadata, source text and religious-text translations are separate (L10N-08) and are not listed. The scope therefore excludes:
@@ -51,7 +51,7 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 | Disputed | Дискусійне | Дискуссионное | not used |  |
 | Similar passages | Подібні уривки | Похожие отрывки | not used as a UI title: M11 shows the candidates as **Пропозиції моделі (ШІ) / Предложения модели (ИИ)** (*Model suggestions (AI)*) inside *Parallels* ([D-123](DECISIONS.md#d-123)) | M11 (run 20261208-001, not yet accepted) |
 | AI analysis / AI-generated | ШІ-аналіз / Згенеровано ШІ | ИИ-анализ / Сгенерировано ИИ | ШІ-аналіз / ИИ-анализ, only as the name of a rights use; **Згенеровано ШІ · схожість тексту / Сгенерировано ИИ · сходство текста** on the M11 AI container, and the chip **ШІ · схожість / ИИ · сходство** with the score (task 001); since task 003 the chip is **Пропозиція ШІ / Предложение ИИ** (*AI suggestion*), without a score | M11 model suggestions (run 20261208-001, not yet accepted) |
-| Similar meaning | Схожий зміст | Похожий смысл | same, as the title of the first M11 group in each model tab: passages that express the same idea; shared wording alone is not enough | M11 task 003 (run 20261208-001, not yet accepted), the owner's request in [ROADMAP M11](ROADMAP.md#m11--local-embeddings-and-similar-passages--p1) |
+| Similar meaning | Схожий зміст | Похожий смысл | same, as the title of the first M11 group in each model tab: passages that express the same idea; shared wording alone is not enough | M11 task 003 (run 20261208-001, not yet accepted), the owner's request in [ROADMAP M11](history/ROADMAP.md#m11--local-embeddings-and-similar-passages--p1) |
 | Opposite meaning | Протилежний зміст | Противоположный смысл | same, as the title of the second M11 group: a directly opposing claim about the same subject. Always an AI suggestion with the caveat *not a finding that the texts contradict each other*; *Potential contradiction* (CAI-13) stays the term for a classified relation type (M12) | M11 task 003 (run 20261208-001, not yet accepted) |
 | No credible match / opposite | Достовірних збігів / протилежностей немає | Достоверных совпадений / противоположностей нет | same, as the state of an analyzed group with no passage that passed its checks; kept distinct from *Not yet analyzed* and *Not available in this copy* | M11 task 003 (run 20261208-001, not yet accepted) |
 | Not yet analyzed | Ще не проаналізовано | Ещё не проанализировано | same, in the Parallels status line, and as a sentence (*This passage has not been analyzed yet …*); kept distinct from the empty result (*The model analyzed this passage but found no candidates …*) | M11 (run 20261208-001, not yet accepted); M12 |
@@ -62,7 +62,7 @@ Proposed in the [R] term table of UI_UX §17, which moved here unchanged on 2026
 | Search / Settings | Пошук / Налаштування | Поиск / Настройки | Налаштування / Настройки | No search UI (M10). *2026-11-26:* the M10 first increment (run 20261126-002, task 001, not accepted) names its page and navigation entry *Search / Пошук / Поиск* |
 | Light theme / Dark theme | Світла тема / Темна тема | Светлая тема / Тёмная тема | same; *Use system setting*: Використовувати налаштування системи / Использовать настройку системы |  |
 | Textual history | Історія тексту | История текста | not used |  |
-| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses*. The research panel's section is titled *Textual witnesses* in English since M09 stage 1 (owner's wording, [ROADMAP M09](ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1) item 4); uk/ru already read so |
+| Witness (textual witness) / Witnesses | Свідок тексту / Свідки тексту | Свидетель текста / Свидетели текста | same | The review lists the English as *Witness / Witnesses*. The research panel's section is titled *Textual witnesses* in English since M09 stage 1 (owner's wording, [ROADMAP M09](history/ROADMAP.md#m09--initial-multilingual-library-ui-first-ui-release-on-real-data--p1) item 4); uk/ru already read so |
 | Transcription | Транскрипція | Транскрипция | same |  |
 | Textual variant | Різночитання | Разночтение | not used |  |
 | Lacuna | Лакуна | Лакуна | same |  |

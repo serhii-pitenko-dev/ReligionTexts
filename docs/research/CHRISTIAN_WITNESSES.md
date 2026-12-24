@@ -1,7 +1,7 @@
 # Christianity Witnesses — Ancient Gospel Textual Witnesses (M02, Prompt 02B)
 
 **Research date:** 2026-10-22 · **Status:** research findings for owner review. These are **not approved decisions**.
-Related: [CHRISTIAN_SOURCES.md](CHRISTIAN_SOURCES.md) (source IDs S-xx, legend V / VA / RS) · [CHRISTIAN_VARIANTS.md](CHRISTIAN_VARIANTS.md) · [DOMAIN_GLOSSARY §3.12](../DOMAIN_GLOSSARY.md)
+Related: [CHRISTIAN_SOURCES.md](CHRISTIAN_SOURCES.md) (source IDs S-xx, legend V / VA / RS) · [CHRISTIAN_VARIANTS.md](CHRISTIAN_VARIANTS.md) · [DOMAIN_GLOSSARY §3.12](../history/DOMAIN_GLOSSARY.md)
 
 ## 1. Method and caveats
 
