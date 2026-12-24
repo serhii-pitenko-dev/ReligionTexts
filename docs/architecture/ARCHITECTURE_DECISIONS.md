@@ -4,6 +4,8 @@
 
 This file holds the full records of the **37 owner decisions that are architectural**: they fix the system structure, a technology or library mechanism, persistence or storage, the deployment topology, an integration boundary or a cross-cutting technical quality. The other 66 decisions keep their full records in [DECISIONS.md](../DECISIONS.md), which remains the index of all 103 D-IDs. Grouping the records in one file does not merge their approvals: each record keeps its own status and source.
 
+*Count update (2026-12-24):* the file now holds **41** architectural records: the 37 above, D-122 (2026-12-08), and D-127, D-135 and D-136 (2026-12-24). The register indexes 140 D-IDs.
+
 These records follow the [rules of the decision register](../DECISIONS.md#rules). Only the owner approves decisions. A decision is never edited silently: a change is a new decision that supersedes the old one.
 
 > **Migration note (2026-11-06).** Step 1 of the migration copied these 37 records from DECISIONS.md, field by field. Step 2 replaced their rows in DECISIONS.md with index entries that point here and repeat no field. These are now the only full records of the 37 decisions.
@@ -37,8 +39,8 @@ Each record was extracted by a script from its row in [DECISIONS.md §1](../DECI
 |---|---|
 | [1. Technology and mechanisms](#1-technology-and-mechanisms) (6) | [D-003](#d-003), [D-004](#d-004), [D-005](#d-005), [D-007](#d-007), [D-008](#d-008), [D-017](#d-017) |
 | [2. Structure](#2-structure) (13) | [D-006](#d-006), [D-021](#d-021), [D-077](#d-077), [D-078](#d-078), [D-079](#d-079), [D-080](#d-080), [D-085](#d-085), [D-086](#d-086), [D-087](#d-087), [D-088](#d-088), [D-090](#d-090), [D-091](#d-091), [D-093](#d-093) |
-| [3. Persistence and storage](#3-persistence-and-storage) (7) | [D-027](#d-027), [D-033](#d-033), [D-034](#d-034), [D-081](#d-081), [D-082](#d-082), [D-089](#d-089), [D-098](#d-098) |
-| [4. AI integration and processing](#4-ai-integration-and-processing) (5) | [D-018](#d-018), [D-030](#d-030), [D-031](#d-031), [D-032](#d-032), [D-100](#d-100) |
+| [3. Persistence and storage](#3-persistence-and-storage) (8) | [D-027](#d-027), [D-033](#d-033), [D-034](#d-034), [D-081](#d-081), [D-082](#d-082), [D-089](#d-089), [D-098](#d-098), [D-127](#d-127) |
+| [4. AI integration and processing](#4-ai-integration-and-processing) (8) | [D-018](#d-018), [D-030](#d-030), [D-031](#d-031), [D-032](#d-032), [D-100](#d-100), [D-122](#d-122), [D-135](#d-135), [D-136](#d-136) |
 | [5. Infrastructure and deployment](#5-infrastructure-and-deployment) (6) | [D-022](#d-022), [D-035](#d-035), [D-054](#d-054), [D-083](#d-083), [D-092](#d-092), [D-099](#d-099) |
 
 ## 1. Technology and mechanisms
@@ -395,6 +397,7 @@ Each record was extracted by a script from its row in [DECISIONS.md §1](../DECI
 - *Owner decision date:* 2026-10-23, the date the register's Rules give for source "OD-SM" (the owner decision "Simplify the Monolith").
 - *Decisions named in this record:* [D-003](#d-003), [D-081](#d-081), [D-098](#d-098), [D-100](#d-100).
 - *Named by:* [D-081](#d-081), [D-098](#d-098), [D-100](#d-100).
+- *Refined by* [D-127](#d-127) *(2026-12-24), as that record states:* the analysis tables live in three functional schemas (`processing`, `embeddings`, `semantics`) of the one database, because they separate ownership; one DbContext stays.
 
 <a id="d-098"></a>
 
@@ -409,6 +412,22 @@ Each record was extracted by a script from its row in [DECISIONS.md §1](../DECI
 - *Owner decision date:* 2026-10-25, the date the register's Rules give for source "OD-DB" (the owner decision on the ReligionTexts database and deployment).
 - *Decisions named in this record:* [D-083](#d-083), [D-089](#d-089), [D-092](#d-092).
 - *Named by:* [D-003](#d-003), [D-083](#d-083), [D-089](#d-089), [D-092](#d-092), [D-101](../DECISIONS.md#d-101).
+- *Refined by* [D-127](#d-127) *(2026-12-24), as that record states:* the `public` baseline is kept unchanged; three functional schemas are added for analysis.
+
+
+<a id="d-127"></a>
+
+### Decision D-127
+
+- **Decision:** **One local PostgreSQL database `religiontexts` with functional schemas; the original segments of an immutable revision are the single source of truth (2026-12-24).**<br>• **The owner's decision**, item 1 of the 14 decisions in the stored task prompt of Bridge run 20261224-001, task 001: «One local PostgreSQL database religiontexts with functional schemas. public, embeddings, semantics, verification, processing are working names. The single source of truth is original segments of an immutable edition/revision. A new revision gets its own analysis, old analysis remains attached to its own revision. Store ordered context references, citations as segment and position coordinates. Deny source deletion with dependencies by default; only a separate confirmed operation may remove an edition together with dependent analysis. Migrate M11 without blind recalculation.»<br>• **Implemented in M12.1 (source code, 2026-12-24):** the schemas `processing`, `embeddings` and `semantics` in the application DbContext (migration `20261224092632_UnifiedAnalysisSchemas`, additive, `public` unchanged); analysis units bound to `public.segment (id, revision_id)`; context spans as ordered segment references; no text copy (input SHA-256 only); every foreign key `ON DELETE RESTRICT`; vectors as `real[]` with the dimension and unit kind of their configuration enforced; provenance in `processing.analysis_run`; the reader reads these schemas when no separate analysis connection is configured. Design: [UNIFIED_DATABASE_SCHEMA](UNIFIED_DATABASE_SCHEMA.md).<br>• **Prepared, not executed:** the transfer of the M11 results without recomputation ([M12_1_MIGRATION_RUNBOOK](../M12_1_MIGRATION_RUNBOOK.md)). The separate M11 store keeps running, unchanged, until an owner-approved cutover.<br>• **Not created:** the `verification` schema (no approved table needs it yet), citation tables, and the separate confirmed deletion operation; they come with the work that needs them.<br>• **Vectors:** `real[]` rather than pgvector keeps the application database and the public deployment free of pgvector (D-099 unchanged); a local database with pgvector can index the same column by an expression (UNIFIED_DATABASE_SCHEMA §6).
+- **Category:** Architecture / Persistence
+- **Rationale:** One source of truth for texts and their analysis; integrity by foreign keys instead of digests between databases; no duplicated text
+- **Status:** Approved
+- **Source:** Stored task prompt of Bridge run 20261224-001, task 001 (2026-12-24), item 1; recorded by the worker in that task
+- *Recorded in the register:* 2026-12-24 (change-log reason: Owner decisions, Bridge run 20261224-001, task 001).
+- *Owner decision date:* 2026-12-24, the date of the stored task prompt.
+- *Decisions named in this record:* [D-089](#d-089), [D-098](#d-098), [D-099](#d-099), [D-100](#d-100), [D-122](#d-122), [D-138](../DECISIONS.md#d-138).
+- *Supersedes* [D-122](#d-122) *(the separate M11 analysis database with pgvector).* *Refines* [D-089](#d-089) (schemas are used here because they separate ownership), [D-098](#d-098) (the `public` baseline is kept; three functional schemas are added) and [D-100](#d-100) (local processing stores its results in the application database; the publication protocol, OQ-56, stays open).
 
 ## 4. AI integration and processing
 
@@ -478,7 +497,51 @@ Each record was extracted by a script from its row in [DECISIONS.md §1](../DECI
 - *Recorded in the register:* 2026-10-25 (change-log reason: Owner decision on the database and deployment (OD-DB), Bridge run 20261025-003).
 - *Owner decision date:* 2026-10-25, the date the register's Rules give for source "OD-DB" (the owner decision on the ReligionTexts database and deployment).
 - *Decisions named in this record:* [D-031](#d-031), [D-035](#d-035), [D-081](#d-081), [D-085](#d-085), [D-089](#d-089), [D-092](#d-092), [D-099](#d-099).
-- *Named by:* [D-003](#d-003), [D-004](#d-004), [D-031](#d-031), [D-081](#d-081), [D-089](#d-089), [D-092](#d-092), [D-101](../DECISIONS.md#d-101).
+- *Named by:* [D-003](#d-003), [D-004](#d-004), [D-031](#d-031), [D-081](#d-081), [D-089](#d-089), [D-092](#d-092), [D-101](../DECISIONS.md#d-101), [D-122](#d-122).
+- *Refined by* [D-122](#d-122) *(2026-12-08), as that record states:* for M11 the local analysis database exists, as one PostgreSQL database with pgvector.
+- *Refined by* [D-127](#d-127) *(2026-12-24), as that record states:* local processing stores its results in the application database; the publication protocol (OQ-56) stays open.
+
+<a id="d-122"></a>
+
+### Decision D-122
+
+- **Decision:** **One local PostgreSQL analysis database with pgvector for M11 (2026-12-08).**<br>• **The owner's direction**, as stated in the M11 entry of the ROADMAP of 2026-12-08 («Use one local PostgreSQL analysis database with pgvector for all three models from the first Gospel run (owner direction, 2026-12-08). Record the schema and remaining storage details under OQ-55.») and in the owner-approved goal of Bridge run 20261208-001, task 001: «Persist vectors directly in one local PostgreSQL analysis database with pgvector, keyed by segment/revision, model revision and encoding configuration. Keep dimensions separate, preserve language and run provenance, resume without duplicates. No intermediate vector files or import stage.»<br>• **Covered:** the storage of local AI processing ([D-100](#d-100)) on the owner's computer for M11: one PostgreSQL database with the pgvector extension ([D-004](#d-004)), separate from the application database ([D-098](#d-098)), holding the analysis units, their vectors, the encoding configurations, the runs and the candidate results. This answers the storage-technology part of OQ-55 for M11; the schema and the remaining storage details are recorded under OQ-55. It refines the D-100 clause «Not created at the current implementation stage: neither the local AI database nor any vector storage», which no longer applies to M11.<br>• **Unchanged:** the application database needs no pgvector ([D-099](#d-099)); the public deployment needs no AI runtime, GPU or pgvector ([D-101](../DECISIONS.md#d-101)); the publication of prepared results (OQ-56) is not decided here; no sixth production project ([D-085](#d-085)); no separate vector database ([D-035](#d-035)).
+- **Category:** Architecture / AI
+- **Rationale:** The owner's direction for the first M11 analysis run
+- **Status:** Superseded by [D-127](#d-127) (2026-12-24)
+- **Source:** Stored task prompt and owner-approved goal of Bridge run 20261208-001, task 001 (2026-12-08); recorded by the worker in that task. No verbatim owner quote beyond them was given to the worker
+- *Recorded in the register:* 2026-12-08 (change-log reason: Owner authorization of embeddings and M11 analysis storage, Bridge run 20261208-001, task 001).
+- *Owner decision date:* 2026-12-08, the date of the ROADMAP direction and of the owner-approved goal.
+- *Decisions named in this record:* [D-004](#d-004), [D-035](#d-035), [D-085](#d-085), [D-098](#d-098), [D-099](#d-099), [D-100](#d-100), [D-101](../DECISIONS.md#d-101).
+- *Refined by* [D-123](../DECISIONS.md#d-123) *(2026-12-08), as that record states:* the reader API reads the local analysis database with its read-only role; it writes nothing there and holds no vectors. OQ-56 (publication to the public database) stays open.
+- *Superseded by* [D-127](#d-127) *(2026-12-24), as that record states:* one local database `religiontexts` with functional schemas replaces the separate analysis database. The separate M11 store stays in operation, unchanged, until an owner-approved cutover ([M12_1_MIGRATION_RUNBOOK](../M12_1_MIGRATION_RUNBOOK.md)).
+
+
+<a id="d-135"></a>
+
+### Decision D-135
+
+- **Decision:** **An autonomous local executor, independent of Codex, Claude and Bridge (2026-12-24).**<br>• **The owner's decision**, item 9 of the 14 decisions in the stored task prompt of Bridge run 20261224-001, task 001: «Autonomous local executor independent of Codex, Claude and Bridge. Modes: fixed active duration without sleep, until local clock time, until completion, or manual stop. Pause finishes current work unit; stop/deadline safely interrupt incomplete unit. Atomically persist progress/results, prevent duplicates and late writes. Resume after reboot only by owner's command. Progress and remaining estimate; release GPU.»<br>• **State (2026-12-24):** planned; not implemented. M12.1 provides `processing.analysis_run` (kinds, statuses including `interrupted`, planned and written rows) for its provenance; the executor's own state tables come with its design. Refines the owner-controlled local runs of ROADMAP M12.
+- **Category:** Architecture / AI
+- **Rationale:** Long local runs must not depend on an assistant session and must be safe to stop
+- **Status:** Approved
+- **Source:** Stored task prompt of Bridge run 20261224-001, task 001 (2026-12-24), item 9; recorded by the worker in that task
+- *Recorded in the register:* 2026-12-24 (change-log reason: Owner decisions, Bridge run 20261224-001, task 001).
+- *Owner decision date:* 2026-12-24, the date of the stored task prompt.
+- *Decisions named in this record:* [D-136](#d-136).
+
+<a id="d-136"></a>
+
+### Decision D-136
+
+- **Decision:** **The executor stops the whole run on the first technical failure (2026-12-24).**<br>• **The owner's decision**, item 10: «Stop entire current run on first technical failure: preflight resources; on exception, hang, OOM, DB error, malformed output or integrity failure, no automatic retry, skip or switch models. Preserve completed work, release resources. Local diagnostics even when DB unavailable, including context, stack, parameters, memory, GPU, disk, logs without secrets. Manual resume after correction. Content uncertainty goes to review; pause/deadline are normal.»<br>• **State (2026-12-24):** planned; not implemented. It replaces the "allow retrying failed items separately" reading of ROADMAP M12: a run has no list of failed items to retry, because it stops at the first one; the owner resumes it after the correction. The M12.1 transfer follows the same rule: any gate failure stops and rolls back the whole load.
+- **Category:** Architecture / AI
+- **Rationale:** A silent retry, skip or model switch would make results incomparable and hide faults
+- **Status:** Approved
+- **Source:** Stored task prompt of Bridge run 20261224-001, task 001 (2026-12-24), item 10; recorded by the worker in that task
+- *Recorded in the register:* 2026-12-24 (change-log reason: Owner decisions, Bridge run 20261224-001, task 001).
+- *Owner decision date:* 2026-12-24, the date of the stored task prompt.
+- *Decisions named in this record:* [D-135](#d-135).
 
 ## 5. Infrastructure and deployment
 

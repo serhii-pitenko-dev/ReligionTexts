@@ -107,8 +107,10 @@ $d = $details.Json
 $p = $d.provenance
 $allowed = @($p.uses | Where-Object { $_.allowed } | ForEach-Object { $_.use }) -join ','
 # D-103: LocalStorage and PrivateReading. D-117 (M10, 2026-11-29) adds LexicalIndexing for the local index once its curated
-# authorization is recorded; no other use (embeddings, AI processing, redistribution) is authorized, so none may be allowed.
-Check 'rights: LocalStorage and PrivateReading are allowed; beyond them only LexicalIndexing (D-117), no other use' ($allowed -in @('LocalStorage,PrivateReading', 'LocalStorage,PrivateReading,LexicalIndexing')) $allowed
+# authorization is recorded. D-121 (M11, 2026-12-08) adds Embeddings for the four Russian Synodal Gospel revisions once
+# its curated authorization is recorded (an isolated M11 stand; not live until a release is authorized). No other use (AI
+# processing, redistribution) is authorized, so none may be allowed.
+Check 'rights: LocalStorage and PrivateReading are allowed; beyond them only LexicalIndexing (D-117) and Embeddings (D-121), no other use' ($allowed -in @('LocalStorage,PrivateReading', 'LocalStorage,PrivateReading,LexicalIndexing', 'LocalStorage,PrivateReading,LexicalIndexing,Embeddings')) $allowed
 Check 'details: translation of a ru text with basis Unknown' ($d.summary.kind -eq 'Translation' -and $d.summary.language -eq 'ru' -and $d.translationBasis.kind -eq 'Unknown') "$($d.summary.kind) $($d.summary.language) $($d.translationBasis.kind)"
 
 # ---------------------------------------------------------------- error responses

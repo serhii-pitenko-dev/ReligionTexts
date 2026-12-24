@@ -38,21 +38,28 @@
             <dd><code class="rt-research-key" translate="no">@Passage.Key</code></dd>
         </dl>
         <MudText Typo="Typo.h3" Class="rt-research-subtitle" id="@($"{IdPrefix}-text")">@T["Research.SelectedText"]</MudText>
-        @* Exactly as stored and as the reader shows it: no trimming, whitespace kept, in its own language and direction. *@
-        <blockquote class="rt-research-excerpt" lang="@TextLanguage" dir="@TextDirection" aria-labelledby="@($"{IdPrefix}-text")">@Passage.Text</blockquote>
+        @* Exactly as stored: no trimming, in its own language and direction, its whitespace kept. A version whose stored line
+           breaks are the source's layout (PassageLayout: the Synodal Gospels) is shown as one flowing paragraph, as the
+           reader's text shows it; its text is the same. *@
+        <blockquote class="@(PassageLayout.FlowsAsProse(SourceDatasetKey) ? "rt-research-excerpt rt-research-excerpt-prose" : "rt-research-excerpt")"
+                    lang="@TextLanguage" dir="@TextDirection" aria-labelledby="@($"{IdPrefix}-text")">@Passage.Text</blockquote>
         <MudText Typo="Typo.body2" Class="rt-meta">@T["Research.Scope"]</MudText>
 
-        @* §12.8 (RDR-25, LIB-17). Only parallels attested by a cited source belong here, and this copy holds none. No
-           parallel, source or relationship is inferred, and there is no AI similarity in this section. Discovering
-           parallels belongs to M11–M12 (D-110, D-111); until then the section states that it has no data. *@
-        <ResearchSection Id="@($"{IdPrefix}-parallels")" Title="@T["Research.Parallels.Title"]" Status="@T["Research.Status.Unavailable"]"
-                         Open="IsOpen(Section.Parallels)" OnToggle="() => OnToggle.InvokeAsync(Section.Parallels)"
+        @* §12.8 (RDR-25, LIB-17) and §12.4 (M11, D-122, D-123). Two groups, as the owner approved in mockup v2: first the
+           parallels attested by a cited source (this copy holds none, and none is inferred), then the model suggestions:
+           prepared similarity results of the local analysis, labeled as AI and kept apart from attested parallels
+           (SimilarPassages). The status line names both. Classification and explanation of relationships remain M12. *@
+        <ResearchSection Id="@($"{IdPrefix}-parallels")" Title="@T["Research.Parallels.Title"]" Status="@ParallelsStatus"
+                         Open="IsOpen(Section.Parallels)" Busy="@(_similarStatus == "Loading")" OnToggle="() => OnToggle.InvokeAsync(Section.Parallels)"
                          HelpLabel="@T["Research.Parallels.Help"]">
             <Help>
                 <p>@T["Research.Parallels.NotAClaim"]</p>
+                <p>@T["Research.Parallels.SimilarHelp"]</p>
             </Help>
             <ChildContent>
-                <p>@T["Research.Parallels.Empty"]</p>
+                <h4 class="rt-parallels-group-title">@T["Research.Parallels.Attested.Title"]</h4>
+                <p>@T["Research.Parallels.Attested.Empty"]</p>
+                <SimilarPassages VersionKey="@ShownVersionKey" SegmentKey="@Passage.Key" WorkKey="@WorkKey" SourceDatasetKey="@SourceDatasetKey" IdPrefix="@IdPrefix" OnStatus="OnSimilarStatus" />
             </ChildContent>
         </ResearchSection>
 
@@ -260,6 +267,9 @@
     [Parameter] public string TextLanguage { get; set; } = "";
 
     [Parameter] public string TextDirection { get; set; } = "ltr";
+
+    /// <summary>The dataset of the shown version, which says how its selected text is laid out (PassageLayout).</summary>
+    [Parameter] public string? SourceDatasetKey { get; set; }
 
     /// <summary>The outcome of the catalogue request for the other versions, or null while it runs.</summary>
     [Parameter] public ApiOutcome? CatalogueOutcome { get; set; }
@@ -577,7 +587,8 @@
             return;
         }
 
-        // Everything the requests depend on: a change of any starts a new generation, and only the latest one renders.
+        // Everything the requests depend on: a change of any starts a new generation, and only the latest one starts
+        // requests. Their answers are stored under what they describe and rendered whenever they arrive (RenderAsync).
         var signature = string.Join('\n', ShownVersionKey, Passage.Key, WorkKey, CatalogueOutcome, AlignmentOutcome,
             Alignment?.Rows.Count, string.Join(',', OtherVersions.Select(v => v.Key)));
         if (signature == _requested)
@@ -607,12 +618,12 @@
                     if (_texts.GetValueOrDefault((match.Version.Key, key)) is not { Outcome: ApiOutcome.Ok or ApiOutcome.NotFound })
                     {
                         _texts.Remove((match.Version.Key, key));
-                        work.Add(LoadPassageAsync(generation, match.Version.Key, key));
+                        work.Add(LoadPassageAsync(match.Version.Key, key));
                     }
                 }
             }
 
-            work.Add(LoadWitnessesAsync(generation, ShownVersionKey, passageKey, WorkKey));
+            work.Add(LoadWitnessesAsync(ShownVersionKey, passageKey, WorkKey));
             await Task.WhenAll(work);
         }
         catch (OperationCanceledException)
@@ -621,19 +632,19 @@
         }
     }
 
-    private async Task LoadPassageAsync(int generation, string versionKey, string segmentKey)
+    private async Task LoadPassageAsync(string versionKey, string segmentKey)
     {
         // Kept under its own version and segment: shown only while that passage is the one matched to the selection.
         _texts[(versionKey, segmentKey)] = await Data.PassageAsync(versionKey, segmentKey);
-        await RenderIfCurrentAsync(generation);
+        await RenderAsync();
     }
 
-    private async Task LoadWitnessesAsync(int generation, string shownKey, string passageKey, string workKey)
+    private async Task LoadWitnessesAsync(string shownKey, string passageKey, string workKey)
     {
         var lookupKey = $"{shownKey}|{passageKey}|{workKey}";
         if (_witnessLookups.GetValueOrDefault(lookupKey) is { Outcome: ApiOutcome.Ok } or { NotLookedUp: true })
         {
-            await LoadRecordsAsync(generation, _witnessLookups[lookupKey]);
+            await LoadRecordsAsync(_witnessLookups[lookupKey]);
             return;
         }
 
@@ -668,12 +679,12 @@
         }
 
         _witnessLookups[lookupKey] = lookup;
-        await RenderIfCurrentAsync(generation);
-        await LoadRecordsAsync(generation, lookup);
+        await RenderAsync();
+        await LoadRecordsAsync(lookup);
     }
 
     // The witnesses' records (their dates) are asked for only when a passage has witnesses, once per panel.
-    private async Task LoadRecordsAsync(int generation, WitnessLookup lookup)
+    private async Task LoadRecordsAsync(WitnessLookup lookup)
     {
         if (lookup.Passage is not { Witnesses.Count: > 0 } || _records is { Outcome: ApiOutcome.Ok })
         {
@@ -681,13 +692,16 @@
         }
 
         _records = null;
-        await RenderIfCurrentAsync(generation);
+        await RenderAsync();
         _records = await Data.WitnessRecordsAsync();
-        await RenderIfCurrentAsync(generation);
+        await RenderAsync();
     }
 
-    private Task RenderIfCurrentAsync(int generation) =>
-        generation == _generation && !_disposed.IsCancellationRequested ? InvokeAsync(StateHasChanged) : Task.CompletedTask;
+    // Every answer is rendered when it arrives, also when a newer generation started meanwhile: that generation finds the
+    // answer already stored, does not ask again and so has nothing to render. Rendering it is always safe, since the
+    // panel shows only the entries of the passage selected now (Bridge run 20261208-001 task 002: the witnesses of
+    // Matt.5.3 stayed "Checking" when their answer was stored by a superseded generation and nothing rendered it).
+    private Task RenderAsync() => _disposed.IsCancellationRequested ? Task.CompletedTask : InvokeAsync(StateHasChanged);
 
     // Failed passages are asked for again (ResearchData kept no failure), the others stay.
     private Task RetryPassagesAsync()
@@ -811,6 +825,22 @@
     private WitnessRecordDto? RecordOf(WitnessColumnDto column) => _records?.Value?.Witnesses.FirstOrDefault(r => r.Key == column.WitnessKey);
 
     private bool IsOpen(Section section) => !ClosedSections.Contains(section);
+
+    // ----- Parallels: model suggestions (M11) -----
+
+    /// <summary>The state SimilarPassages reports for the selected passage, for the section's status line.</summary>
+    private string _similarStatus = "Loading";
+
+    private string ParallelsStatus => _similarStatus switch
+    {
+        "Loading" => T["Research.Status.Checking"],
+        "Analyzed" => T["Research.Parallels.Status.Suggestions"],
+        "NotAnalyzed" => T["Research.Parallels.Status.NotAnalyzed"],
+        "Failed" => T["Research.Status.CheckFailed"],
+        _ => T["Research.Status.Unavailable"],
+    };
+
+    private void OnSimilarStatus(string status) => _similarStatus = status;
 
     // The button goes away while the catalogue loads again, so focus moves to the section's heading button first.
     private async Task RetryAsync()

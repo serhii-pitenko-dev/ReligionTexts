@@ -937,12 +937,12 @@ Phase 1 is local-first and private, but nothing in the architecture may prevent 
 #### DATA-01 · PostgreSQL as primary database
 `NF` · Must · P1 · Approved
 **Acceptance:** All structured data lives in a single PostgreSQL database (D-003).
-*Scope (D-098, D-100, 2026-10-25):* this is the one PostgreSQL database dedicated to ReligionTexts, not shared with AI Collaboration Bridge. Future local AI processing may keep its embeddings, intermediate results, job state and model metadata in its own storage (OQ-55). The prepared results it publishes live in this database.
+*Scope (D-127, 2026-12-24):* the analysis results also live in this database, in the functional schemas `processing`, `embeddings` and `semantics` (implemented in source, not applied; [§28](#28-review-notes-the-owners-14-decisions-m121-2026-12-24)). *Scope (D-098, D-100, 2026-10-25):* this is the one PostgreSQL database dedicated to ReligionTexts, not shared with AI Collaboration Bridge. Future local AI processing may keep its embeddings, intermediate results, job state and model metadata in its own storage (OQ-55). The prepared results it publishes live in this database.
 
 #### DATA-02 · pgvector for embeddings
 `NF` · Must · P1 · Approved
 **Acceptance:** The `vector` extension is enabled, and similarity queries are served by pgvector (D-004).
-*Scope (D-099, D-100, 2026-10-25):* this applies where embeddings are stored and queried, which is future local AI processing. The initial public database does not need the `vector` extension (D-099). Whether the local storage uses PostgreSQL with pgvector is open (OQ-55); another technology would need its own decision record (D-035, D-081).
+*Scope (D-127, 2026-12-24):* the application database stores vectors as `real[]` without pgvector, because the site reads only precomputed results; a local database with pgvector can index the same column by an expression. *Scope (D-099, D-100, 2026-10-25):* this applies where embeddings are stored and queried, which is future local AI processing. The initial public database does not need the `vector` extension (D-099). Whether the local storage uses PostgreSQL with pgvector is open (OQ-55); another technology would need its own decision record (D-035, D-081).
 
 #### DATA-03 · Full-text search and `pg_trgm`
 `NF` · Must · P1 · Approved
@@ -1388,3 +1388,25 @@ Covers font size, panel layout and theme.
   - INF-07 and INF-10 (degraded mode and separate AI health in local use);
   - INF-18 and A-01 (multi-user readiness; checks before a public deployment).
 - **Phases unchanged (D-101).** M11 and M12 stay in Phase 1, Phase 2 keeps accounts and corpus expansion, and the RA group stays Phase 3. SRCH-13 and SRCH-14 (*Future*) and the RA group need query-time inference; how a public deployment serves them is OQ-57.
+
+## 28. Review notes (the owner's 14 decisions, M12.1, 2026-12-24)
+
+- **No IDs added or removed** (still 221). No priority or acceptance criterion changed. DATA-01 and DATA-02 get dated scope notes.
+- **Trace.** *Implemented* = in source code and tested on isolated synthetic databases (Bridge run 20261224-001, task 001); nothing is applied to a live database or released. *Planned* = recorded as a constraint for later work.
+
+| Owner decision | D-ID | Requirements | State (2026-12-24) | Where |
+|---|---|---|---|---|
+| 1. One database with functional schemas; canonical segments as the source of truth; analysis per revision; ordered contexts; citations as coordinates; RESTRICT deletion; migrate M11 without recomputation | D-127 | DATA-01, DATA-02, DATA-04, DATA-06, DATA-08, DATA-09, INT-02, INT-06, INT-08, CAI-04, CAI-05, CAI-07, CAI-10, CAI-12 | **Implemented:** schemas, keys, RESTRICT, ordered context spans, vector rules, reader on the unified schemas, migration tooling with backup and restore checks. **Prepared, not executed:** the transfer (runbook). **Planned:** `verification` schema, citation coordinates, the confirmed deletion of an edition with its analysis | [UNIFIED_DATABASE_SCHEMA](architecture/UNIFIED_DATABASE_SCHEMA.md), [M12_1_MIGRATION_RUNBOOK](M12_1_MIGRATION_RUNBOOK.md) |
+| 2. Speaker determination and cloud verification before B3 | D-128 | INT-04, INT-07, CAI-07 | Planned | — |
+| 3. Two independent B3 pipelines (Gemma, Qwen); typed statements; missing ≠ empty | D-129 | CAI-08, CAI-09, INT-05 | Planned | — |
+| 4. No further 40-verse pilot; full corpus once ready; not an authorization to compute | D-130 | CAI-17 | Constraint; the M12.1 tests are engineering tests on synthetic data | — |
+| 5. Rights per source and use (local analysis, cloud transfer, publication) | D-131 | IMP-03, INT-02 | **Partly implemented:** the transfer admits a revision only with an approved embeddings authorization and an approved authorization for the NLI use (gates G5, G6). Planned: cloud-transfer and publication checks at ingestion. Open: N1 | runbook §2 |
+| 6. Model reconciliation (algorithm, cloud reviewer, owner) | D-132 | CAI-08, CAI-17, INT-07 | Planned | — |
+| 7. Normal and research modes | D-133 | RDR-11, RDR-25, INT-04 | Planned | — |
+| 8. Research-mode transparency | D-134 | INT-06, INT-04 | Data kept (configurations, methods, runs); display planned | UNIFIED_DATABASE_SCHEMA §2 |
+| 9. Autonomous local executor | D-135 | INF-06, CAI-11, DATA-10 | Planned; `processing.analysis_run` is its provenance anchor | — |
+| 10. Stop on the first technical failure; manual resume | D-136 | INF-06, INF-11 | Planned for the executor; **applied** in the transfer (any gate stops and rolls back the whole load) | m11-unify README |
+| 11. Analysis scope through catalogue relations | D-137 | LIB-01, LIB-02, LIB-03 | Catalogue exists (M07, M08); explicit admission of revisions implemented; scope selection planned | — |
+| 12. Constrained, checked citations with coordinates | D-138 | INT-03, INT-09, CAI-09 | Planned; anchor (`analysis_unit`) implemented | — |
+| 13. Inter-work relationships as separate research | D-139 | CAI-08, CAI-13 | Planned research | — |
+| 14. No scheduled reproducibility reruns | D-140 | INT-06, CAI-12 | **Applied in the transfer design** (not executed): the tooling copies the M11 results with their provenance and recomputes nothing | runbook §6 |

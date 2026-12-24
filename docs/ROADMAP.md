@@ -2,7 +2,7 @@
 
 # Roadmap — ReligionTexts
 
-**Status:** v1.24. This roadmap is the plan: the milestones, their order, scope and acceptance criteria. Where each milestone stands now, with the open follow-ups, the limits in force and the known discrepancies, is kept in [STATUS](STATUS.md); M05's outcome is recorded in [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md). The 2026-11-27 owner revision below sets the delivery order after M12. · **Last updated:** 2026-12-06 (M10 accepted, D-119, and released, D-120); 2026-11-26 (M09 accepted, D-115, and released, D-116); 2026-11-22 (M08 accepted, D-113, and released, D-114); 2026-11-20 (D-111: Text relationships block and M08/M09 boundaries)
+**Status:** v1.25 (2026-12-24: M12.1, the unified database of D-127, added under M12 as implemented in source and not applied; the owner's decisions D-128–D-140 recorded as M12 constraints). Before that v1.24. This roadmap is the plan: the milestones, their order, scope and acceptance criteria. Where each milestone stands now, with the open follow-ups, the limits in force and the known discrepancies, is kept in [STATUS](STATUS.md); M05's outcome is recorded in [M05_FINAL_REVIEW](M05_FINAL_REVIEW.md). The 2026-11-27 owner revision below sets the delivery order after M12. · **Last updated:** 2026-12-06 (M10 accepted, D-119, and released, D-120); 2026-11-26 (M09 accepted, D-115, and released, D-116); 2026-11-22 (M08 accepted, D-113, and released, D-114); 2026-11-20 (D-111: Text relationships block and M08/M09 boundaries)
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
 
 ## 1. Principles
@@ -35,8 +35,8 @@ This table summarizes the plan's milestones. Their current state, with its basis
 | M08 | Text import pipeline and initial corpus | P1 | **Complete: accepted by the owner on 2026-11-22** within the reviewed scope and limitations ([D-113](DECISIONS.md#d-113)) **and released the same day** ([D-114](DECISIONS.md#d-114)): deployed to the local stack, committed and pushed ([M08_ROLLOUT_RUNBOOK §8](M08_ROLLOUT_RUNBOOK.md#8-execution-record-2026-11-22-bridge-run-20261122-002)). *Until the release:* release pending. |
 | M09 | Initial multilingual library UI (first UI release on real data) | P1 | **Complete: accepted in the verified scope (2026-11-26, [D-115](DECISIONS.md#d-115)) and released to the local stack the same day ([D-116](DECISIONS.md#d-116)).** |
 | M10 | Search | P1 | **Complete: accepted including the header shown on the preview 18710 (2026-12-06, [D-119](DECISIONS.md#d-119)) and released to the local stack the same day ([D-120](DECISIONS.md#d-120)).** *Before the acceptance:* **Started (2026-11-26):** the first increment (SRCH-01–SRCH-03), the second (SRCH-04 full text, 2026-11-27) and the third (SRCH-07, SRCH-08, SRCH-10, 2026-11-27) are implemented and verified in isolation, not accepted. **2026-11-29:** the final acceptance candidate (D-117, D-118: whole-corpus search with witness transcriptions, the app-bar search field) is verified in isolation and awaits the owner's acceptance ([STATUS](STATUS.md)) |
-| M11 | Local embeddings and similar passages | P1 | Not started |
-| M12 | Semantic analysis (classification and explanations) | P1 | Not started |
+| M11 | Local embeddings and similar passages | P1 | **In progress (2026-12-08):** the first analysis run (the four Russian Synodal Gospels with Harrier, FRIDA and multilingual-E5-small, [D-121](DECISIONS.md#d-121), [D-122](DECISIONS.md#d-122)) and its results in the reader ([D-123](DECISIONS.md#d-123)) are verified on an isolated stand, not accepted ([STATUS](STATUS.md)) |
+| M12 | Semantic analysis (classification and explanations) | P1 | Not started. *M12.1 (2026-12-24):* the unified database schema ([D-127](DECISIONS.md#d-127)) is implemented in source and tested on isolated synthetic databases, and the transfer of the M11 results is prepared ([runbook](M12_1_MIGRATION_RUNBOOK.md)); **not applied to any live database, not released, not accepted** ([STATUS](STATUS.md)) |
 | M13 | Advanced comparative features | P3 | Not started |
 | M14 | AI Research Assistant | P3 | Not started |
 | M15 | Corpus expansion: Hinduism | P2 | Not started |
@@ -225,7 +225,7 @@ Planning inputs from [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are listed per mileston
 
     Details and limits are in [blueprint §12.1 and §14](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#14-real-text-slice-od-rt-d-102-d-103). This does not complete M04 or start another milestone.
   - **Database and deployment decisions (2026-10-25): recorded, documentation only.** D-098–D-101 are in [DECISIONS](DECISIONS.md). The step-6 follow-ups (files under `backend/`, PostgreSQL image, OQ-54) are listed in [blueprint §12.1](architecture/M04_IMPLEMENTATION_BLUEPRINT.md#121-implementation-notes). No database, container or file was created.
-- **Outputs:** `docs/ARCHITECTURE.md` (not created under that name: the architecture records and designs are in `docs/architecture/`; see the [documentation map](README.md#23-architecture-designs-8-files)) and decision entries that approve or reject R-01–R-03, R-05, R-12, R-13, R-16 and R-31–R-37; answers to OQ-02, OQ-03, OQ-48, OQ-50, OQ-52 (approach) and OQ-53. *The M04A blueprint covers the first slice; the remaining M04 topics (background jobs, file store, search and AI ports, security baseline) are completed when the milestones that need them begin (D-093).* Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
+- **Outputs:** `docs/ARCHITECTURE.md` (not created under that name: the architecture records and designs are in `docs/architecture/`; see the [documentation map](README.md#23-architecture-designs-9-files)) and decision entries that approve or reject R-01–R-03, R-05, R-12, R-13, R-16 and R-31–R-37; answers to OQ-02, OQ-03, OQ-48, OQ-50, OQ-52 (approach) and OQ-53. *The M04A blueprint covers the first slice; the remaining M04 topics (background jobs, file store, search and AI ports, security baseline) are completed when the milestones that need them begin (D-093).* Optional throwaway spikes, only with owner approval, for risky points: culture switching in WebAssembly, pgvector image on Docker Desktop, GPU passthrough.
 - **Acceptance:** every decision M05–M08 needs is recorded and approved.
 - **Verification:** owner review; spike results recorded, if any were run.
 - **Resolves:** OQ-01–OQ-06, OQ-19, OQ-25, OQ-28 (target hardware), OQ-29 (topology). Also defines how multi-user readiness is achieved (INF-18, D-054).
@@ -445,17 +445,34 @@ These requirements belong to M09 and do not expand M08 acceptance or start imple
   - Compose integration, GPU passthrough checked;
   - embedding configurations and versioning, analysis-unit strategy, embedding jobs, pgvector indexes;
   - scoped candidate retrieval within a work, between works of one tradition and across Christianity and Buddhism, subject to dataset AI permissions (D-111);
-  - initial candidate results in the owner-reviewed Text relationships experience, labeled as AI similarity only, with not-yet-analyzed states (RDR-10, D-110, D-111).
-- **Deployment direction (D-099–D-101, 2026-10-25):** M11 stays in Phase 1. The runtime, embeddings, vector indexes and candidate retrieval run as **local AI processing** on the owner's computer. Its storage is designed here (OQ-55; pgvector preferred, D-004). The public deployment shows prepared results published from it (OQ-56) and needs no AI runtime, GPU or pgvector.
+  - initial candidate results in the owner-reviewed Text relationships experience, labeled as AI suggestions, with not-yet-analyzed states (RDR-10, D-110, D-111).
+- **Deployment direction (D-099–D-101, 2026-10-25):** M11 stays in Phase 1. The runtime, embeddings, vector indexes and candidate retrieval run as **local AI processing** on the owner's computer. Use one local PostgreSQL analysis database with pgvector for all three models from the first Gospel run (owner direction, 2026-12-08). Record the schema and remaining storage details under OQ-55.
+  - *Superseded for storage (2026-12-24, [D-127](DECISIONS.md#d-127)):* the M11 results move into the application database (M12.1 under M12). The separate analysis database stays in operation, unchanged, until the owner approves the cutover.
+- **First analysis run (Russian Synodal Gospels).**
+  1. Reuse the prepared runtime and model weights. Read the 3,779 verses of Matthew, Mark, Luke and John from the identified corpus revisions. Verify coverage and record local Embeddings authorization for those revisions before processing.
+  2. Run Harrier, FRIDA and multilingual-E5-small sequentially on the same verses. Write vectors directly to PostgreSQL in batches. Store the segment and revision identifiers, language, model revision, encoding configuration and run provenance. Use the correct dimension for each model and keep similarity queries within one model and configuration. No intermediate vector files or file-import stage.
+  3. Retrieve ranked matches in the other three Gospels for each verse using cosine similarity in pgvector. Persist the candidate pairs, rank, score and run in the analysis database. Provide a DBeaver query to inspect both references and texts alongside model and score.
+  4. Verify 3,779 distinct verse vectors per model (11,337 total), restart without duplicates, and inspect examples of useful and misleading matches. Compare cross-Gospel retrieval quality, runtime and memory before choosing a model. A later multilingual evaluation must test each intended language pair separately.
+- **Text similarity (owner request, 2026-12-14).** Replace the single ranked list in each model tab with two visible groups in this order, separate from source-attested parallels.
+  1. **Similar meaning** — show the three strongest passages expressing the same idea as the selected passage. Shared wording alone is insufficient.
+  2. **Opposite meaning** — show the three strongest passages expressing a directly opposing claim about the same subject under comparable conditions. Check the surrounding context, speaker and negation. Low cosine similarity or an unrelated topic cannot establish opposition.
+  - Rank the groups independently and keep them disjoint. Each result links to its passage and is labeled as an AI suggestion. When fewer than three credible candidates exist, show only those found and indicate the shortfall. Distinguish no credible matches from analysis not yet performed.
+- **Publication.** The public deployment shows prepared results published from it (OQ-56) and needs no AI runtime, GPU or pgvector.
 - **Dependencies:** M08, M09.
 - **Acceptance:**
   1. CAI-01–CAI-07, CAI-10, CAI-11, CAI-15 and RDR-10 pass.
   2. Embeddings are stored apart from text, and reindexing works.
   3. Library features keep working when the AI runtime is down (INF-07).
+  4. Verify both groups on desktop and mobile, including three matches plus three opposites, sparse or empty groups, and unrelated or merely similar-sounding passages that must be excluded.
 - **Verification:** job runs, vector query checks, journey J-08 (similarity part).
 - **Resolves:** OQ-28 (embedding model), OQ-29, OQ-55; OQ-56 for similar passages.
 
 ### M12 — Semantic analysis · P1
+- **M12.1 — one database for texts and analysis ([D-127](DECISIONS.md#d-127), 2026-12-24).** *State: implemented in source code and tested on isolated synthetic databases (Bridge run 20261224-001, task 001); not applied, not released, not accepted.*
+  - Done in source: the functional schemas `processing`, `embeddings` and `semantics` (migration `UnifiedAnalysisSchemas`, additive); the reader on the unified schemas; the transfer tooling `scripts/migration/m11-unify` with backup and restore checks; [UNIFIED_DATABASE_SCHEMA](architecture/UNIFIED_DATABASE_SCHEMA.md).
+  - Next, each step only with the owner's approval after review: decisions N1–N5 ([runbook §2](M12_1_MIGRATION_RUNBOOK.md#2-owner-decisions-needed-before-any-stage-that-writes)), then the staged transfer into the stand and later the main site.
+  - Acceptance: the quantified criteria of [runbook §3](M12_1_MIGRATION_RUNBOOK.md#3-quantified-acceptance-criteria) on live, after the stand's switch.
+- **Owner constraints for the rest of M12 (2026-12-24, D-128–D-140):** speaker determination with cloud verification before B3 (D-128); two independent B3 pipelines, Gemma 4 12B and Qwen3.5-9B (D-129); **no further 40-verse pilot**, the intended scope is the 3,779-verse corpus, which is not an authorization to compute (D-130); rights per source and use (D-131); reconciliation by algorithm, one cloud reviewer and the owner (D-132); normal and research modes (D-133) with full transparency (D-134); the local executor (D-135) that **stops the whole run at the first technical failure** — the "allow retrying failed items separately" line of the owner-controlled local runs below is read under D-136: no automatic retry or skip, manual resume after the correction; catalogue-based scope (D-137); constrained citations with coordinates (D-138); inter-work relationships as separate research (D-139); no scheduled reruns (D-140). All planned; none implemented.
 - **Scope:**
   - candidate classification with local models;
   - explanations of **relationships between passages** (D-056), with evidence and provenance;
@@ -463,11 +480,17 @@ These requirements belong to M09 and do not expand M08 acceptance or start imple
   - reanalysis and superseding;
   - the complete Text relationships experience: relation type, attributed published research, AI proposals, contextual explanations, uncertainty and How was this generated? (RDR-25, D-110, D-111);
   - quality evaluation (CAI-17) and the final relationship taxonomy.
+- **Owner-controlled local runs:**
+  - Provide a standalone local Docker worker and controls the owner can use without Claude, Codex, Bridge or external API keys. Start or resume for a duration (e.g. two hours), until a local deadline or until completion. Show progress by model and stage, remaining work and failures. Allow retrying failed items separately.
+  - On manual pause, finish the current unit and stop. At the time limit, stop taking work and safely interrupt any unfinished unit. Release GPU resources on stop. After a laptop reboot or Docker restart, wait for the owner to resume with a new time budget.
+  - Persist progress in PostgreSQL on durable storage by input revision, analysis configuration, model, stage and unit. Track B3 context spans and verse extractions independently for Gemma and Qwen, then compare their outputs and record disagreements.
+  - Commit each result and its completion marker together. Recover interrupted units after a crash or power loss. Skip completed units on resume and prevent duplicate results.
 - **Dependencies:** M11.
 - **Acceptance:**
   1. CAI-08, CAI-09, CAI-12, CAI-13, CAI-17, CAI-18, RDR-11 and INT-04–INT-06 pass. The CAI-17 evaluation checks the outputs against INT-09, TXH-03 and TRA-02.
   2. No unlabeled AI output exists.
   3. The owner has reviewed sample outputs and the complete relationships UI; published claims and AI proposals are distinguishable, including items supported by both (RDR-25, D-110, D-111).
+  4. Before bulk processing, verify a short timed run, manual pause and resume, forced interruption and laptop reboot with both assistants closed. Confirm the worker stays idle until explicitly resumed, releases the GPU on stop and completes the sample without missing, repeating or duplicating completed work.
 - **Verification:** analysis job runs, output spot checks, journey J-08 in full.
 - **Deployment direction (D-099–D-101):** M12 stays in Phase 1. Classification and explanation run as local AI processing; the results are published to the public database (OQ-56).
 - **Resolves:** OQ-28 (generation model), OQ-30, OQ-31 (mechanism), OQ-56 for analysis results. **The MVP is complete after M12**, on a minimal authentic corpus. Phase 1 completion is a separate gate, with criteria defined after M02 (D-070, OQ-38).

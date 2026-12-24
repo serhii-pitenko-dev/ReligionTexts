@@ -54,6 +54,12 @@
       "basis": "OwnerDecision",
       "decisionReference": "D-117 (owner authorization OA-M10, Bridge run 20261129-001, task 001, 2026-11-29): lexical indexing of the eBible russyn USFX package (Russian Synodal translation, public domain) for the local search index of this private, local, non-commercial copy only. Not public display, redistribution or sharing of the text or of the index, embeddings, LLM inference, model training or commercial use; not other datasets. Time is when the task was claimed.",
       "decidedAt": "2026-11-29T10:09:29Z"
+    },
+    {
+      "use": "Embeddings",
+      "basis": "OwnerDecision",
+      "decisionReference": "D-121 (owner authorization, Bridge run 20261208-001, task 001, 2026-12-08): local, non-commercial embeddings of the four Gospel revisions imported from this package in this copy (synodal-matthew, synodal-mark, synodal-luke, synodal-john; 3,779 verses) for the requested M11 similarity analysis with Harrier, FRIDA and multilingual-E5-small, with the vectors and results kept in the local analysis database (D-122). Not public display, redistribution or sharing of the texts, vectors or results, LLM inference, model training or commercial use; not other datasets or revisions. Time is when the task was claimed.",
+      "decidedAt": "2026-12-08T10:40:53Z"
     }
   ],
   "imports": [

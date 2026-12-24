@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.RegularExpressions;
 using ReligionTexts.Application.Contracts.Corpus;
 using ReligionTexts.Application.Contracts.Library;
+using ReligionTexts.Application.Contracts.SimilarPassages;
 using ReligionTexts.Application.Contracts.Sources;
 using ReligionTexts.Application.Contracts.TextualHistory;
 
@@ -38,6 +39,25 @@ public sealed partial class ResearchData(ReaderApi api)
     private readonly Dictionary<string, Task<ApiResult<WorkDatesDto>>> _workDates = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Task<ApiResult<WitnessRecordsDto>>> _witnessRecords = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Task<ApiResult<IReadOnlyList<BibliographicReferenceDto>>>> _bibliography = new(StringComparer.Ordinal);
+    private readonly Dictionary<(string Version, string Segment, string Ui), Task<ApiResult<SimilarPassagesDto>>> _similar = [];
+
+    /// <summary>
+    /// The model whose suggestions the reader chose last (M11), kept for this tab so that the choice stays when another
+    /// passage is selected; null until one is chosen, and then the API's default model (D-123) is shown.
+    /// </summary>
+    public string? SimilarModel { get; set; }
+
+    /// <summary>
+    /// The prepared similarity results of one passage (M11, model suggestions). An answer that the analysis results could
+    /// not be read (unreachable or failed) is not kept, so selecting the passage again asks again.
+    /// </summary>
+    public Task<ApiResult<SimilarPassagesDto>> SimilarAsync(string versionKey, string segmentKey) =>
+        Cached(_similar, (versionKey, segmentKey, Ui), () => api.GetSimilarPassagesAsync(versionKey, segmentKey, Ui, CancellationToken.None),
+            result => result.Outcome == ApiOutcome.NotFound
+                || result is { Outcome: ApiOutcome.Ok, Value: { } value } && !(value.State == "Unavailable" && value.Reason is "Unreachable" or "Failed"));
+
+    /// <summary>Forgets the similarity results of one passage, so that the next request asks the API again (the retry button).</summary>
+    public void ForgetSimilar(string versionKey, string segmentKey) => _similar.Remove((versionKey, segmentKey, Ui));
 
     /// <summary>The locators of a version in its work's canonical scheme: division, sequence and locus of every segment.</summary>
     public Task<ApiResult<SegmentLocatorsDto>> LocatorsAsync(string versionKey) =>

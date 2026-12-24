@@ -135,7 +135,7 @@ A verse is one kind of leaf segment, **not** the universal unit.
 
 **Passage Range.** A contiguous span from a start segment to an end segment. It may cross structural boundaries; `Gen 1:1–2:3`, for example, crosses a chapter boundary.
 
-**Analysis Unit** *(Proposed term)*. The passage or context window used as input for embeddings or AI analysis. It may differ from display segments. A semantic unit is often larger than a verse (D-026).
+**Analysis Unit** *(Proposed term; implemented in M12.1 as one canonical segment, see §3.14)*. The passage or context window used as input for embeddings or AI analysis. It may differ from display segments. A semantic unit is often larger than a verse (D-026).
 
 **Alignment.** An explicit mapping between passages of two text versions. Examples: translation ↔ source edition; translation ↔ translation; manuscript ↔ edition. Cardinality may be 1:1, 1:n, n:m or partial. Its origin is recorded as *source-provided*, *reference-based*, *algorithmic* or *manual*.
 
@@ -412,6 +412,30 @@ Both are expressed in the work's reference scheme. How they map to statuses is p
 **Logical Area (module)** *(Proposed term)*. A business area such as Library or Corpus, organized as folders and namespaces inside the five production projects. It is not a separate assembly (D-085, D-086).
 
 **Effective Usage** *(Proposed term)*. The computed verdict for a dataset, a use and the deployment profile. Jobs and queries use it to keep restricted material out of storage, search, embeddings and AI analysis.
+
+### 3.14 Terms introduced in M12.1 (D-127, 2026-12-24)
+
+*Implemented in source and tested on isolated synthetic databases; not applied to a live database.* Design: [UNIFIED_DATABASE_SCHEMA](architecture/UNIFIED_DATABASE_SCHEMA.md).
+
+**Functional Schema.** A PostgreSQL schema of the one application database that owns one kind of data: `public` (catalogue and texts), `processing` (inputs, rights at admission, provenance, transfers), `embeddings` (vectors and vector-derived results), `semantics` (contexts, NLI, relations). A *working name* list of the owner's decision also names `verification`; it is not created until a table needs it.
+
+**Analysis Input Revision.** A text-version revision admitted to analysis, recorded with the content digest and segment count it had when admitted. Analysis belongs to that revision; a new revision gets its own analysis (D-127).
+
+**Analysis Unit** *(refines §3.4)*. In M12.1: exactly one canonical segment of an admitted revision, referenced by (`segment_id`, `revision_id`). Larger inputs are *Context Spans*.
+
+**Context Span.** An ordered reference to consecutive segments of one revision (its members, ordinal 1…n), used as the context of a unit under a *Context Method*. It holds no text: its input is the members' canonical texts, joined, and only their SHA-256 is stored.
+
+**Input Form.** How a model's input is derived from canonical text, named in the configuration. M11 used *rt-chars v1*: whitespace runs collapsed to one space and the ends trimmed; a span joins its members' inputs with one space.
+
+**Encoding Configuration.** The implemented *Embedding Configuration* (§3.8): model repository and revision, dimension, unit kind (segment or context span), input form, prompt, pooling, normalization, precision and the remaining parameters, identified by their SHA-256. Vectors of different configurations are never compared.
+
+**Pair Judgment.** The NLI classifier's probabilities (entailment, neutral, contradiction) for one premise — a unit or its context span — and one hypothesis unit, under one classifier configuration. It is evidence for a relation, not a relation.
+
+**Analysis Run.** The provenance of computed rows: kind (encode, retrieve, retrieve context, judge, relate, neighbors), status, subject configuration or method, parameters, times and counts. Every result row names its run.
+
+**Analysis Import.** The record of a transfer of results into the database from another store: source, manifest SHA-256, row counts, id maps and digests. One per source.
+
+**Canonical Digest.** Per table, a row count and a SHA-256 over one canonical text form per row that uses natural keys instead of numeric ids and the exact binary form of every number. Equal digests in two databases mean the same rows with the same bits.
 
 ## 4. Which concepts remain independent (recommendations for M03)
 

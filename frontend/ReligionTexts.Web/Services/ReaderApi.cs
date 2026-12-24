@@ -6,6 +6,7 @@ using System.Text.Json.Serialization.Metadata;
 using ReligionTexts.Application.Contracts.Corpus;
 using ReligionTexts.Application.Contracts.Library;
 using ReligionTexts.Application.Contracts.Search;
+using ReligionTexts.Application.Contracts.SimilarPassages;
 using ReligionTexts.Application.Contracts.Sources;
 using ReligionTexts.Application.Contracts.TextualHistory;
 
@@ -105,6 +106,14 @@ public sealed class ReaderApi(HttpClient http)
             ApiJson.Default.TextSearchResultDto,
             cancellationToken);
 
+    // M11 (D-122, D-123): the prepared similarity results of one passage (model suggestions), read from the local analysis
+    // database by the API. No model runs; the answer says whether the passage was analyzed and whether results are available.
+    public Task<ApiResult<SimilarPassagesDto>> GetSimilarPassagesAsync(string key, string segment, string lang, CancellationToken cancellationToken) =>
+        GetAsync(
+            $"api/text-versions/{Uri.EscapeDataString(key)}/similar?segment={Uri.EscapeDataString(segment)}&lang={Uri.EscapeDataString(lang)}",
+            ApiJson.Default.SimilarPassagesDto,
+            cancellationToken);
+
     private async Task<ApiResult<T>> GetAsync<T>(string url, JsonTypeInfo<T> type, CancellationToken cancellationToken)
     {
         try
@@ -190,5 +199,6 @@ public sealed record ProblemInfo(string? Title, int? Status, string? TraceId);
 [JsonSerializable(typeof(IReadOnlyList<BibliographicReferenceDto>))]
 [JsonSerializable(typeof(ReferenceSearchDto))]
 [JsonSerializable(typeof(TextSearchResultDto))]
+[JsonSerializable(typeof(SimilarPassagesDto))]
 [JsonSerializable(typeof(ProblemInfo))]
 internal sealed partial class ApiJson : JsonSerializerContext;

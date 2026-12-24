@@ -90,6 +90,8 @@ Folders are created when a feature needs them. Areas do not need the same folder
 | *Identity* | Accounts, roles, preference sync | — | P2 |
 | *Research Assistant* | Question answering | — | P3 |
 
+*Dated note (2026-12-24, M12.1, [D-127](ARCHITECTURE_DECISIONS.md#d-127); in source, not applied):* the **Analysis** area is implemented as the folders `Domain/Processing`, `Domain/Embeddings` and `Domain/Semantics`, one per functional schema, with their configurations in `Infrastructure/Persistence/Configurations/Analysis/`. Its one read path stays the PostgreSQL-specific query service `Infrastructure/SimilarPassages/` behind `ISimilarPassageResults` (§5.3). No new project, no new package.
+
 ### 3.2 Which areas use which (guidance, not machinery)
 
 | Area | Uses |

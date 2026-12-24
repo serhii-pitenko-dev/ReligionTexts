@@ -144,6 +144,10 @@ internal sealed class SegmentConfiguration : IEntityTypeConfiguration<Segment>
         });
         builder.HasKey(s => s.Id);
         builder.Property(s => s.Id).UseIdentityByDefaultColumn();
+        // The alternate key (id, revision_id) that composite foreign keys refer to (M07-C, M10, M12.1). Its existing name is
+        // fixed here: a configuration applied before this one (such as the analysis schemas', M12.1) would otherwise create
+        // the key while the table still has its default name and give it another name. No schema change.
+        builder.HasAlternateKey(s => new { s.Id, s.RevisionId }).HasName("ak_segment_id_revision_id");
         builder.Property(s => s.Sequence).HasColumnName("seq");
         builder.Property(s => s.Key).HasColumnName("segment_key").IsRequired();
         builder.Property(s => s.Text).HasColumnType("text").IsRequired();

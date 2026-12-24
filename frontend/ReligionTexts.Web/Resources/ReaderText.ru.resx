@@ -114,9 +114,78 @@
   <data name="Research.Witnesses.Title" xml:space="preserve"><value>Свидетели текста</value></data>
   <data name="Research.Witnesses.Help" xml:space="preserve"><value>Что показывают свидетели?</value></data>
   <data name="Research.Parallels.Title" xml:space="preserve"><value>Параллели</value></data>
-  <data name="Research.Parallels.Empty" xml:space="preserve"><value>Для этого отрывка пока нет данных о параллелях.</value></data>
   <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>Это касается только этой копии. Это не означает, что у этого отрывка нет параллелей.</value></data>
   <data name="Research.Parallels.Help" xml:space="preserve"><value>Что это значит?</value></data>
+  <data name="Research.Parallels.Attested.Title" xml:space="preserve"><value>Из источников</value></data>
+  <data name="Research.Parallels.Attested.Empty" xml:space="preserve"><value>Для этого отрывка в этой копии нет параллелей, засвидетельствованных источниками.</value></data>
+  <data name="Research.Parallels.Status.Suggestions" xml:space="preserve"><value>Из источников: нет · Предложения модели</value></data>
+  <data name="Research.Parallels.Status.NotAnalyzed" xml:space="preserve"><value>Из источников: нет · Ещё не проанализировано</value></data>
+  <data name="Research.Parallels.SimilarHelp" xml:space="preserve"><value>Предложения модели вычислены заранее на этом компьютере моделями векторных представлений и сохранены вместе с моделью, её настройками и запуском. Высокая оценка означает, что два векторных представления близки. Она не устанавливает параллели, зависимости или общего источника.</value></data>
+  <data name="Research.Similar.Title" xml:space="preserve"><value>Предложения модели (ИИ)</value></data>
+  <data name="Research.Similar.Intro" xml:space="preserve"><value>Для каждой модели — две отдельные группы: отрывки с тем же смыслом и отрывки с противоположным утверждением о том же предмете. Каждый стих читался вместе с соседними. Это предложения моделей ИИ, а не параллели, установленные исследованием, и не вывод о связи или противоречии текстов.</value></data>
+  <data name="Research.Similar.Loading" xml:space="preserve"><value>Загрузка предложений модели…</value></data>
+  <data name="Research.Similar.LoadFailed" xml:space="preserve"><value>Не удалось загрузить предложения модели.</value></data>
+  <data name="Research.Similar.Unavailable.NotConfigured" xml:space="preserve"><value>Предложения модели недоступны в этой копии.</value></data>
+  <data name="Research.Similar.Unavailable.NotAuthorized" xml:space="preserve"><value>Анализ моделью не разрешён для источника этого текста, поэтому предложения не показаны.</value></data>
+  <data name="Research.Similar.Unavailable.Error" xml:space="preserve"><value>Результаты анализа сейчас не удалось прочитать. Всё остальное работает как обычно.</value></data>
+  <data name="Research.Similar.NotAnalyzed" xml:space="preserve"><value>Этот отрывок ещё не проанализирован. Это не значит, что похожих мест нет.</value></data>
+  <data name="Research.Similar.NotAnalyzedModel" xml:space="preserve"><value>Модель {0} ещё не анализировала этот отрывок. Это не значит, что похожих мест нет.</value></data>
+  <data name="Research.Similar.Models" xml:space="preserve"><value>Модель</value></data>
+  <data name="Research.Similar.Label" xml:space="preserve"><value>Сгенерировано ИИ · сходство текста</value></data>
+  <data name="Research.Similar.Provenance" xml:space="preserve"><value>{0} · ревизия {1} · размерность {2} · запуск от {3}</value></data>
+  <data name="Research.Similar.ProvenanceNoRun" xml:space="preserve"><value>{0} · ревизия {1} · размерность {2}</value></data>
+  <data name="Research.Similar.Scope" xml:space="preserve"><value>Искали в: {0}. Оценки сравнимы только внутри одной модели.</value></data>
+  <data name="Research.Similar.How" xml:space="preserve"><value>Как это получено?</value></data>
+  <data name="Research.Similar.How.Model" xml:space="preserve"><value>Модель</value></data>
+  <data name="Research.Similar.How.Prompt" xml:space="preserve"><value>Текст перед каждым входом</value></data>
+  <data name="Research.Similar.How.NoPrompt" xml:space="preserve"><value>нет</value></data>
+  <data name="Research.Similar.How.Pooling" xml:space="preserve"><value>Пулинг</value></data>
+  <data name="Research.Similar.How.Precision" xml:space="preserve"><value>Кодирование</value></data>
+  <data name="Research.Similar.How.PrecisionValue" xml:space="preserve"><value>веса {0} · векторы размерности {1}, нормированные L2 · до {2} токенов на вход</value></data>
+  <data name="Research.Similar.How.Unit" xml:space="preserve"><value>Единица анализа</value></data>
+  <data name="Research.Similar.How.UnitValue" xml:space="preserve"><value>стих вместе с его контекстом: соседние стихи того же смыслового отрезка, не больше {0} с каждой стороны и не дальше начала главы; отрезки найдены по связности соседних стихов (TextTiling)</value></data>
+  <data name="Research.Similar.How.Method" xml:space="preserve"><value>Метод</value></data>
+  <data name="Research.Similar.How.MethodValue" xml:space="preserve"><value>сходство = {0} × косинус стихов + {1} × косинус их контекстов, внутри одной модели; точный поиск в других Евангелиях</value></data>
+  <data name="Research.Similar.How.Input" xml:space="preserve"><value>Проанализированные тексты</value></data>
+  <data name="Research.Similar.How.Run" xml:space="preserve"><value>Запуск</value></data>
+  <data name="Research.Similar.Chip" xml:space="preserve"><value>Предложение ИИ</value></data>
+  <data name="Research.Similar.ChipTitle" xml:space="preserve"><value>Предложено моделью ИИ; это не установленная связь.</value></data>
+  <data name="Research.Similar.Rank" xml:space="preserve"><value>Место {0}</value></data>
+  <data name="Research.Similar.Withheld" xml:space="preserve"><value>Не показано: {0} (их текст недоступен для чтения в этой копии).</value></data>
+  <data name="Research.Similar.How.Groups" xml:space="preserve"><value>Группы</value></data>
+  <data name="Research.Similar.How.GroupsValue" xml:space="preserve"><value>похожий смысл — из {0} самых похожих отрывков; противоположный — из {1} самых похожих; не больше {2} в группе; группы не пересекаются</value></data>
+  <data name="Research.Similar.How.Classifier" xml:space="preserve"><value>Проверка согласия и противоречия (модели NLI): первая решает, вторая должна подтвердить противоположность</value></data>
+  <data name="Research.Similar.How.Determined" xml:space="preserve"><value>Как это определено</value></data>
+  <data name="Research.Similar.Group.Full" xml:space="preserve"><value>Найдено {0}.</value></data>
+  <data name="Research.Similar.Similar.Title" xml:space="preserve"><value>Похожий смысл</value></data>
+  <data name="Research.Similar.Similar.Intro" xml:space="preserve"><value>Отрывки, которые выражают ту же мысль. Одного совпадения слов недостаточно.</value></data>
+  <data name="Research.Similar.Similar.Partial" xml:space="preserve"><value>Найдено {0} из {1}: остальные кандидаты не прошли проверки.</value></data>
+  <data name="Research.Similar.Similar.None" xml:space="preserve"><value>Достоверных совпадений нет: ни один из {0} самых похожих отрывков не прошёл проверки.</value></data>
+  <data name="Research.Similar.Similar.Caveat" xml:space="preserve"><value>Это предложение модели ИИ: оно не утверждает, что тексты связаны или зависят друг от друга.</value></data>
+  <data name="Research.Similar.Opposite.Title" xml:space="preserve"><value>Противоположный смысл</value></data>
+  <data name="Research.Similar.Opposite.Intro" xml:space="preserve"><value>Отрывки, которые прямо противоречат выбранному в том же вопросе. Низкое сходство, другая тема или одно слово «не» противоположностью не считаются.</value></data>
+  <data name="Research.Similar.Opposite.Partial" xml:space="preserve"><value>Найдено {0} из {1}: остальные кандидаты не прошли проверки на противоречие.</value></data>
+  <data name="Research.Similar.Opposite.None" xml:space="preserve"><value>Достоверных противоположностей нет: ни один из {0} самых близких по теме отрывков не прошёл проверки на противоречие.</value></data>
+  <data name="Research.Similar.Opposite.Caveat" xml:space="preserve"><value>Это предложение модели ИИ, а не вывод о противоречии текстов. Говорящих, слушателей и обстоятельства проверяла только модель — через контексты, показанные выше.</value></data>
+  <data name="Research.Similar.Why" xml:space="preserve"><value>Контекст и как это определено</value></data>
+  <data name="Research.Similar.Context.Selected" xml:space="preserve"><value>Выбранный отрывок</value></data>
+  <data name="Research.Similar.Context.Found" xml:space="preserve"><value>Найденный отрывок</value></data>
+  <data name="Research.Similar.Context.SelectedVerse" xml:space="preserve"><value>выбранный стих</value></data>
+  <data name="Research.Similar.Context.FoundVerse" xml:space="preserve"><value>найденный стих</value></data>
+  <data name="Research.Similar.Context.Unavailable" xml:space="preserve"><value>Контекст недоступен в этой копии.</value></data>
+  <data name="Research.Similar.Check.Pool" xml:space="preserve"><value>{0}: место {1} среди самых похожих отрывков (сходство стихов {2}, контекстов {3}).</value></data>
+  <data name="Research.Similar.Check.no-contradiction-verse" xml:space="preserve"><value>Модель NLI не видит противоречия между стихами ни в одну сторону.</value></data>
+  <data name="Research.Similar.Check.no-contradiction-context" xml:space="preserve"><value>И тогда, когда каждый стих читается в своём контексте.</value></data>
+  <data name="Research.Similar.Check.agreement-verse" xml:space="preserve"><value>Модель NLI считает, что один стих следует из другого (согласие).</value></data>
+  <data name="Research.Similar.Check.contradiction-verse-both" xml:space="preserve"><value>Модель NLI видит противоречие между стихами в обе стороны.</value></data>
+  <data name="Research.Similar.Check.contradiction-context-both" xml:space="preserve"><value>Противоречие остаётся, когда каждый стих читается в своём контексте (обе стороны).</value></data>
+  <data name="Research.Similar.Check.not-question" xml:space="preserve"><value>Ни один из стихов не является вопросом без ответа.</value></data>
+  <data name="Research.Similar.Check.same-statement" xml:space="preserve"><value>Не меньше двух из трёх моделей ставят эти стихи намного ближе друг к другу, чем к их обычным ближайшим стихам: они говорят одно и то же почти одинаково.</value></data>
+  <data name="Research.Similar.Check.mutual-closest" xml:space="preserve"><value>Не меньше чем для двух из трёх моделей каждый стих входит в тройку ближайших к другому в своём Евангелии.</value></data>
+  <data name="Research.Similar.Check.context-one-side" xml:space="preserve"><value>В контексте модель NLI видит противоречие только с одной стороны, поэтому совпадения оно не отменяет.</value></data>
+  <data name="Research.Similar.Check.same-episode" xml:space="preserve"><value>Контексты совпадают: не меньше чем для двух из трёх моделей они так же близки, как соответствующие эпизоды двух Евангелий.</value></data>
+  <data name="Research.Similar.Check.counterpart" xml:space="preserve"><value>Эти стихи соответствуют друг другу внутри эпизода: ни один соседний стих не ближе.</value></data>
+  <data name="Research.Similar.Check.second-judge" xml:space="preserve"><value>Вторая модель NLI тоже видит противоречие хотя бы в одном из четырёх прочтений.</value></data>
   <data name="Reader.Version.Select" xml:space="preserve"><value>Версия текста</value></data>
   <data name="Reader.Version.NoPassage" xml:space="preserve"><value>В сопоставлении по ссылкам этой копии у версии «{0}» нет отрывка по ссылке выбранного отрывка ({1}), поэтому чтение остаётся здесь.</value></data>
   <data name="Reader.Version.NotAligned" xml:space="preserve"><value>В этой копии нет сопоставления по ссылкам между этой версией и «{0}», поэтому выбранный отрывок ({1}) там не найти; чтение остаётся здесь.</value></data>

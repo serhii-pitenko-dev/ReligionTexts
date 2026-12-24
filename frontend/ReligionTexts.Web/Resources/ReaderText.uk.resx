@@ -114,9 +114,78 @@
   <data name="Research.Witnesses.Title" xml:space="preserve"><value>Свідки тексту</value></data>
   <data name="Research.Witnesses.Help" xml:space="preserve"><value>Що показують свідки?</value></data>
   <data name="Research.Parallels.Title" xml:space="preserve"><value>Паралелі</value></data>
-  <data name="Research.Parallels.Empty" xml:space="preserve"><value>Для цього уривка поки що немає даних про паралелі.</value></data>
   <data name="Research.Parallels.NotAClaim" xml:space="preserve"><value>Це стосується лише цієї копії. Це не означає, що в цього уривка немає паралелей.</value></data>
   <data name="Research.Parallels.Help" xml:space="preserve"><value>Що це означає?</value></data>
+  <data name="Research.Parallels.Attested.Title" xml:space="preserve"><value>З джерел</value></data>
+  <data name="Research.Parallels.Attested.Empty" xml:space="preserve"><value>Для цього уривка в цій копії немає паралелей, засвідчених джерелами.</value></data>
+  <data name="Research.Parallels.Status.Suggestions" xml:space="preserve"><value>З джерел: немає · Пропозиції моделі</value></data>
+  <data name="Research.Parallels.Status.NotAnalyzed" xml:space="preserve"><value>З джерел: немає · Ще не проаналізовано</value></data>
+  <data name="Research.Parallels.SimilarHelp" xml:space="preserve"><value>Пропозиції моделі обчислено заздалегідь на цьому комп’ютері моделями векторних представлень і збережено разом із моделлю, її налаштуваннями та запуском. Висока оцінка означає, що два векторні представлення близькі. Вона не встановлює паралелі, залежності чи спільного джерела.</value></data>
+  <data name="Research.Similar.Title" xml:space="preserve"><value>Пропозиції моделі (ШІ)</value></data>
+  <data name="Research.Similar.Intro" xml:space="preserve"><value>Для кожної моделі — дві окремі групи: уривки з тим самим змістом і уривки з протилежним твердженням про той самий предмет. Кожен вірш читався разом із сусідніми. Це пропозиції моделей ШІ, а не паралелі, встановлені дослідженням, і не висновок про зв’язок чи суперечність текстів.</value></data>
+  <data name="Research.Similar.Loading" xml:space="preserve"><value>Завантаження пропозицій моделі…</value></data>
+  <data name="Research.Similar.LoadFailed" xml:space="preserve"><value>Не вдалося завантажити пропозиції моделі.</value></data>
+  <data name="Research.Similar.Unavailable.NotConfigured" xml:space="preserve"><value>Пропозиції моделі недоступні в цій копії.</value></data>
+  <data name="Research.Similar.Unavailable.NotAuthorized" xml:space="preserve"><value>Аналіз моделлю не дозволено для джерела цього тексту, тому пропозиції не показано.</value></data>
+  <data name="Research.Similar.Unavailable.Error" xml:space="preserve"><value>Результати аналізу зараз не вдалося прочитати. Усе інше працює як зазвичай.</value></data>
+  <data name="Research.Similar.NotAnalyzed" xml:space="preserve"><value>Цей уривок ще не проаналізовано. Це не означає, що схожих місць немає.</value></data>
+  <data name="Research.Similar.NotAnalyzedModel" xml:space="preserve"><value>Модель {0} ще не аналізувала цей уривок. Це не означає, що схожих місць немає.</value></data>
+  <data name="Research.Similar.Models" xml:space="preserve"><value>Модель</value></data>
+  <data name="Research.Similar.Label" xml:space="preserve"><value>Згенеровано ШІ · схожість тексту</value></data>
+  <data name="Research.Similar.Provenance" xml:space="preserve"><value>{0} · ревізія {1} · розмірність {2} · запуск від {3}</value></data>
+  <data name="Research.Similar.ProvenanceNoRun" xml:space="preserve"><value>{0} · ревізія {1} · розмірність {2}</value></data>
+  <data name="Research.Similar.Scope" xml:space="preserve"><value>Шукали в: {0}. Оцінки можна порівнювати лише в межах однієї моделі.</value></data>
+  <data name="Research.Similar.How" xml:space="preserve"><value>Як це отримано?</value></data>
+  <data name="Research.Similar.How.Model" xml:space="preserve"><value>Модель</value></data>
+  <data name="Research.Similar.How.Prompt" xml:space="preserve"><value>Текст перед кожним входом</value></data>
+  <data name="Research.Similar.How.NoPrompt" xml:space="preserve"><value>немає</value></data>
+  <data name="Research.Similar.How.Pooling" xml:space="preserve"><value>Пулінг</value></data>
+  <data name="Research.Similar.How.Precision" xml:space="preserve"><value>Кодування</value></data>
+  <data name="Research.Similar.How.PrecisionValue" xml:space="preserve"><value>ваги {0} · вектори розмірності {1}, нормовані L2 · до {2} токенів на вхід</value></data>
+  <data name="Research.Similar.How.Unit" xml:space="preserve"><value>Одиниця аналізу</value></data>
+  <data name="Research.Similar.How.UnitValue" xml:space="preserve"><value>вірш разом із його контекстом: сусідні вірші того самого смислового відрізка, не більше {0} з кожного боку і не далі початку розділу; відрізки знайдено за зв’язністю сусідніх віршів (TextTiling)</value></data>
+  <data name="Research.Similar.How.Method" xml:space="preserve"><value>Метод</value></data>
+  <data name="Research.Similar.How.MethodValue" xml:space="preserve"><value>схожість = {0} × косинус віршів + {1} × косинус їхніх контекстів, у межах однієї моделі; точний пошук в інших Євангеліях</value></data>
+  <data name="Research.Similar.How.Input" xml:space="preserve"><value>Проаналізовані тексти</value></data>
+  <data name="Research.Similar.How.Run" xml:space="preserve"><value>Запуск</value></data>
+  <data name="Research.Similar.Chip" xml:space="preserve"><value>Пропозиція ШІ</value></data>
+  <data name="Research.Similar.ChipTitle" xml:space="preserve"><value>Запропоновано моделлю ШІ; це не встановлений зв’язок.</value></data>
+  <data name="Research.Similar.Rank" xml:space="preserve"><value>Місце {0}</value></data>
+  <data name="Research.Similar.Withheld" xml:space="preserve"><value>Не показано: {0} (їхній текст недоступний для читання в цій копії).</value></data>
+  <data name="Research.Similar.How.Groups" xml:space="preserve"><value>Групи</value></data>
+  <data name="Research.Similar.How.GroupsValue" xml:space="preserve"><value>схожий зміст — з {0} найсхожіших уривків; протилежний — з {1} найсхожіших; не більше {2} у групі; групи не перетинаються</value></data>
+  <data name="Research.Similar.How.Classifier" xml:space="preserve"><value>Перевірка згоди й суперечності (моделі NLI): перша вирішує, друга має підтвердити протилежність</value></data>
+  <data name="Research.Similar.How.Determined" xml:space="preserve"><value>Як це визначено</value></data>
+  <data name="Research.Similar.Group.Full" xml:space="preserve"><value>Знайдено {0}.</value></data>
+  <data name="Research.Similar.Similar.Title" xml:space="preserve"><value>Схожий зміст</value></data>
+  <data name="Research.Similar.Similar.Intro" xml:space="preserve"><value>Уривки, що виражають ту саму думку. Самого збігу слів недостатньо.</value></data>
+  <data name="Research.Similar.Similar.Partial" xml:space="preserve"><value>Знайдено {0} з {1}: інші кандидати не пройшли перевірок.</value></data>
+  <data name="Research.Similar.Similar.None" xml:space="preserve"><value>Достовірних збігів немає: жоден із {0} найсхожіших уривків не пройшов перевірок.</value></data>
+  <data name="Research.Similar.Similar.Caveat" xml:space="preserve"><value>Пропозиція моделі ШІ: вона не стверджує, що тексти пов’язані чи залежать один від одного.</value></data>
+  <data name="Research.Similar.Opposite.Title" xml:space="preserve"><value>Протилежний зміст</value></data>
+  <data name="Research.Similar.Opposite.Intro" xml:space="preserve"><value>Уривки, що прямо суперечать вибраному в тому самому питанні. Низька схожість, інша тема чи одне слово «не» протилежністю не вважаються.</value></data>
+  <data name="Research.Similar.Opposite.Partial" xml:space="preserve"><value>Знайдено {0} з {1}: інші кандидати не пройшли перевірок на суперечність.</value></data>
+  <data name="Research.Similar.Opposite.None" xml:space="preserve"><value>Достовірних протилежностей немає: жоден із {0} найближчих за темою уривків не пройшов перевірок на суперечність.</value></data>
+  <data name="Research.Similar.Opposite.Caveat" xml:space="preserve"><value>Пропозиція моделі ШІ, а не висновок про суперечність текстів. Мовців, слухачів і обставини перевіряла лише модель — через контексти, показані вище.</value></data>
+  <data name="Research.Similar.Why" xml:space="preserve"><value>Контекст і як це визначено</value></data>
+  <data name="Research.Similar.Context.Selected" xml:space="preserve"><value>Вибраний уривок</value></data>
+  <data name="Research.Similar.Context.Found" xml:space="preserve"><value>Знайдений уривок</value></data>
+  <data name="Research.Similar.Context.SelectedVerse" xml:space="preserve"><value>вибраний вірш</value></data>
+  <data name="Research.Similar.Context.FoundVerse" xml:space="preserve"><value>знайдений вірш</value></data>
+  <data name="Research.Similar.Context.Unavailable" xml:space="preserve"><value>Контекст недоступний у цій копії.</value></data>
+  <data name="Research.Similar.Check.Pool" xml:space="preserve"><value>{0}: місце {1} серед найсхожіших уривків (схожість віршів {2}, контекстів {3}).</value></data>
+  <data name="Research.Similar.Check.no-contradiction-verse" xml:space="preserve"><value>Модель NLI не бачить суперечності між віршами в жодному напрямку.</value></data>
+  <data name="Research.Similar.Check.no-contradiction-context" xml:space="preserve"><value>І тоді, коли кожен вірш читається у своєму контексті.</value></data>
+  <data name="Research.Similar.Check.agreement-verse" xml:space="preserve"><value>Модель NLI вважає, що один вірш випливає з іншого (згода).</value></data>
+  <data name="Research.Similar.Check.contradiction-verse-both" xml:space="preserve"><value>Модель NLI бачить суперечність між віршами в обох напрямках.</value></data>
+  <data name="Research.Similar.Check.contradiction-context-both" xml:space="preserve"><value>Суперечність лишається, коли кожен вірш читається у своєму контексті (обидва боки).</value></data>
+  <data name="Research.Similar.Check.not-question" xml:space="preserve"><value>Жоден із віршів не є питанням без відповіді.</value></data>
+  <data name="Research.Similar.Check.same-statement" xml:space="preserve"><value>Щонайменше дві з трьох моделей ставлять ці вірші значно ближче один до одного, ніж до їхніх звичайних найближчих віршів: вони кажуть те саме майже однаково.</value></data>
+  <data name="Research.Similar.Check.mutual-closest" xml:space="preserve"><value>Щонайменше для двох із трьох моделей кожен вірш серед трьох найближчих до іншого у своєму Євангелії.</value></data>
+  <data name="Research.Similar.Check.context-one-side" xml:space="preserve"><value>У контексті модель NLI бачить суперечність лише з одного боку, тому збіг вона не скасовує.</value></data>
+  <data name="Research.Similar.Check.same-episode" xml:space="preserve"><value>Контексти збігаються: щонайменше для двох із трьох моделей вони такі ж близькі, як відповідні епізоди двох Євангелій.</value></data>
+  <data name="Research.Similar.Check.counterpart" xml:space="preserve"><value>Ці вірші відповідають один одному в межах епізоду: жоден сусідній вірш не ближчий.</value></data>
+  <data name="Research.Similar.Check.second-judge" xml:space="preserve"><value>Друга модель NLI теж бачить суперечність хоча б в одному з чотирьох прочитань.</value></data>
   <data name="Reader.Version.Select" xml:space="preserve"><value>Версія тексту</value></data>
   <data name="Reader.Version.NoPassage" xml:space="preserve"><value>У зіставленні за посиланнями цієї копії версія «{0}» не має уривка за посиланням вибраного уривка ({1}), тому читання залишається тут.</value></data>
   <data name="Reader.Version.NotAligned" xml:space="preserve"><value>У цій копії немає зіставлення за посиланнями між цією версією та «{0}», тому вибраний уривок ({1}) там не знайти; читання залишається тут.</value></data>
