@@ -1,7 +1,7 @@
 ---
 id: 0001-religious-texts    # <feature>: folder name; dependencies live only in specs/queue.md
-status: draft          # draft | approved
-approved:              # date, set by the architect only after the user's explicit approval
+status: approved       # draft | approved
+approved: 2026-12-25   # date, set by the architect only after the user's explicit approval
 ---
 # Rename to Religious Texts in the code
 

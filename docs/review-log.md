@@ -17,8 +17,10 @@ Not in the log: rejected findings and rejected parts, unclear wording and missin
 | Date | Reviewed | Commit | Findings | Verdict |
 |---|---|---|---|---|
 | 2026-12-24 | Plan for the move to agentic development, draft 1 | e695cb8 | 16 | not ready |
+| 2026-12-24 | Spec 0001, rename to Religious Texts, round 1 | 668e678 | 10 | not ready |
+| 2026-12-24 | Spec 0001, rename to Religious Texts, round 2 | 72c5ef7 | 7 | not ready |
 
-**Decisions on this review.** Accepted, in full or for a later phase: AP-2 to AP-7 and AP-9 to AP-16, of AP-4 without the thin child files. Accepted in part: AP-1 (tag and release ban taken; the owner chose the merge into `main`) and AP-8 (hosting alias and linked sources are left to the build). Refuted: none. AP-16 (minor, how reading size is measured) is not a critical error and has no row below.
+**Decisions on the plan review.** Accepted, in full or for a later phase: AP-2 to AP-7 and AP-9 to AP-16, of AP-4 without the thin child files. Accepted in part: AP-1 (tag and release ban taken; the owner chose the merge into `main`) and AP-8 (hosting alias and linked sources are left to the build). Refuted: none. AP-16 (minor, how reading size is measured) is not a critical error and has no row below.
 
 ## Critical findings
 
@@ -39,3 +41,13 @@ Not in the log: rejected findings and rejected parts, unclear wording and missin
 | 2026-12-24 | Plan for the move to agentic development, draft 1 | AP-13 (blocker) | Contract | Adopt the M12.1 runbook for feature 0003. | Its preflight demands the migration and the rights that later steps create, so it cannot pass in the documented order. It cannot be executed as written. |
 | 2026-12-24 | Plan for the move to agentic development, draft 1 | AP-14 (major) | False pass | Prove equal answers with `api-sweep.sh`. | The script accepts two identical "unavailable" answers or the same address twice, and discards the answers it should keep for comparison. |
 | 2026-12-24 | Plan for the move to agentic development, draft 1 | AP-15 (major) | Contract | Update one package with a known vulnerability, together with analyzers and new tests. | The build reported two vulnerable packages; the second would have stayed. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-1 (blocker) | Algorithm | Repair the parentheses difference of a restored backup in `verify-restore.sh`. | `restore.sh` fails on the same comparison before that script runs, so the repair would never have been reached. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-2 (blocker) | False pass | Check the repair with two wrong constraints that must be refused. | A script that refuses every difference passes too. Nothing showed that the accepted case was exercised. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-3 (major) | Contract | Restore a real backup as a test of the renamed scripts. | The policy allows only invented or committed samples as test data. The backup holds corpus text. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-4 (major) | Failure case | Call a stack isolated because it has its own project name and tag. | The CLI service mounts a writable store folder taken from the settings. A check could have written into the store of the site. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-5 (major) | False pass | Compare the API reads before and after the migration. | The text did not say which image answers, and equal errors count as equal. The old image could have passed for the new one. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-7 (major) | False pass | Count the passed tests and run the reference checker. | The checker does not require the test projects. The integration tests could have vanished unnoticed. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-8 (major) | False pass | Search the result for the old name. | A deleted value, a wrong new path or a changed name that must stay is not found that way. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-11 (blocker) | Contract | Keep the old recovery step in `releases.md` and put a warning before it. | For both backups the step switched the site to the kept M09 copy instead of the restored database. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-12 (major, accepted part) | False pass | Call a restore harmless when only the known line of the fingerprint differs. | The fingerprint does not record whether the protective triggers are switched on. |
+| 2026-12-24 | Spec 0001, rename to Religious Texts | SR-17 (major) | False pass | A changed backup must make the restore fail. | A repeated restore into the same target is refused for another reason and would have counted as detection. |
