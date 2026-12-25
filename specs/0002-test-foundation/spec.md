@@ -27,7 +27,7 @@ Chosen by one question: which error would damage texts, rights, provenance or se
 | Backup and restore | Feature 0011 |
 | Search with a NUL character (U+0000); a return address with dot segments (`read/../1`) | Known errors, both harmless for the texts; feature 0013 |
 | A stored file damaged after its import, when the same import is repeated | The repeat answers "unchanged" without reading the file. Whether it should is a decision for 0010 |
-| Visibility of filters, explanations on the search page | UI; checked by hand in M10 |
+| Visibility of filters, explanations on the search page | UI: D-020 |
 | The M11 transfer scripts and the separate M11 store | They have their own isolated test (`scripts/migration/m11-unify/test/`) and are used once, by 0003 |
 | Two imports at the same time, a crash during an import | Checked once by hand in M08; a permanent test is slow and depends on timing. 0010 decides again |
 | The real corpus, speed, ranking quality | Needs the downloaded texts or a measurement; smoke script and one-off checks |
@@ -36,19 +36,19 @@ No production code changes. If a test shows wrong behaviour, the implementer sto
 
 ## Requirements
 1. The tests cover the groups A to I below. Each integration test names the risk it covers.
-2. Existing requirements that the tests check, as approved in [REQUIREMENTS.md](../../docs/REQUIREMENTS.md): IMP-03, IMP-05, SRCH-02, SRCH-03, SRCH-04, SRCH-07, SRCH-08, SRCH-09. IMP-06 (same input imported again) is only recommended there; the tests check it as built in M08. The coverage is partial: of IMP-05 the encoding, structure and expected counts; of SRCH-08 and SRCH-09 not the parts that are only visible in the UI.
+2. Existing requirements that the tests check, as approved in [REQUIREMENTS.md](../../docs/REQUIREMENTS.md): IMP-03, IMP-05, SRCH-02, SRCH-03, SRCH-04, SRCH-07, SRCH-08, SRCH-09. IMP-06 (same input imported again) is only recommended there; the tests check it as built in M08. The coverage is partial: of IMP-03 the refusals and the stored evaluation, not the evaluation policy itself (`UsageRightsTests` exist); of IMP-05 the encoding, structure and expected counts; of SRCH-08 and SRCH-09 not the parts that are only visible in the UI.
 3. Old checks are reused first. Only their scenarios are taken from `data/verification`, never its files; every test file is new, committed, and works without that folder:
 
 | Old check | Used for |
 |---|---|
 | `data/verification`: generated VRI, Gutenberg, USFX and MES files, each with one defect | Group C, and F for defects only the whole import finds |
 | `data/verification`: search sentences and the rights matrix of the search run | Groups A, E, G |
-| `scripts/migration/m11-unify/test/fixture-texts.sql` | Group H, run from its place, not copied |
+| `scripts/migration/m11-unify/test/`: `fixture-texts.sql` and `fixture-target.sql` | Groups H and I, run together from their place, not copied |
 | `data/verification`: seed for analysis results | Group I |
 
 4. Test data is invented, neutral and marked as such ("Placeholder ...", "The green lantern hangs."). Words in Hebrew, Greek, Russian and Ukrainian are everyday words. The old Pali-looking and Greek test files are replaced. Nothing comes from the downloaded corpus. A `README.md` beside the test files lists each one: what it is for, and that text, names, licences, permissions and analysis results in it are invented. The reviewer reads them all.
 5. Test support in the integration project: the application with all handlers, a fake download without network, a file store of its own that is removed afterwards, a database at a named migration, and an SQL script run inside the container.
-   For 0011 the support also gives: the id of the container, the real role and database name (never the password), a second empty database, and a script run that takes input and arguments and returns output, error text and exit code. Group H uses all of this except the second database, which has a small test of its own. Dump, restore and the files that the full backup scripts need belong to 0011.
+   For 0011 the support also gives: the id of the container, the real role and database name (never the password), a second empty database, and a script run that takes input and arguments and returns output, error text and exit code. Group H uses all of this. Dump, restore and the files that the full backup scripts need belong to 0011.
    Tests in parallel use folders of their own, which are removed also after a failure.
 6. One unit and one integration test project stay (ADR 0001). The unit test project may also reference Infrastructure (source adapters) and Web (frontend services). `engineering/check-references.ps1` and `.claude/rules/tests.md` are changed for this. The unit tests still need no Docker, database, browser or network.
 7. No new package.
@@ -130,17 +130,18 @@ Every test asserts the specific refusal or result, not only that something faile
 
 **H. Upgrade** (integration)
 - AC-36 [test]: Given a database at the migration of M10 with the 12 segments of the three fixture revisions, and the next migration pending, when it is migrated to the newest version, then identifiers, order, keys, exact text and provenance links are the same, the analysis tables exist and no migration is pending.
+- AC-37 [test]: Given the support for 0011, when a script with input and arguments runs in the container against a second empty database, then output, error text and exit code come back, a failing statement gives an error code, and the first database is unchanged.
 
 **I. Similar passages** (integration)
-- AC-37 [test]: Given invented analysis results in the database, when similar passages are read, then candidate, rank, context, model and run are the stored ones.
-- AC-38 [test]: Given these results, when a new revision with the same passage keys is published, then the state is "not analyzed", no old candidate is shown and the old results stay linked to the old revision.
-- AC-39 [test]: Given candidates from two other sources, when embeddings are not allowed for one of them, then it is left out and counted as withheld per model and the other stays; when they are not allowed for the source of the passage, then the answer is "not authorized".
+- AC-38 [test]: Given invented analysis results in the database, when similar passages are read, then candidate, rank, context, model and run are the stored ones.
+- AC-39 [test]: Given these results, when a new revision with the same passage keys is published, then the state is "not analyzed", no old candidate is shown and the old results stay linked to the old revision.
+- AC-40 [test]: Given candidates from two other sources, when embeddings are not allowed for one of them, then it is left out and counted as withheld per model and the other stays; when they are not allowed for the source of the passage, then the answer is "not authorized".
 
 **The whole feature**
-- AC-40 [one-off]: Given a scratch copy in which all tests pass, when one rule is broken on purpose per group A to I, chosen where the damage would be worst, then a test of that group fails with its own assertion. A build error, a broken fixture or a timeout does not count. The report names rule, change and test.
-- AC-41 [one-off]: Given the finished tests and the analyzers on, when the solution is built with the local SDK and with the SDK of `backend/Dockerfile`, and the image build publishes the Api, then there are no warnings or errors; a deliberate violation fails by its rule id with both SDKs.
-- AC-42 [one-off]: Given the finished branch, when it is compared with the base, then `backend/` and `frontend/` are unchanged and there is no new package.
-- AC-43 [one-off]: Given no Docker, when the unit tests run, then all pass in less than 10 seconds of test time.
+- AC-41 [one-off]: Given a scratch copy in which all tests pass, when one rule is broken on purpose per group A to I, chosen where the damage would be worst, then a test of that group fails with its own assertion. A build error, a broken fixture or a timeout does not count. The report names rule, change and test.
+- AC-42 [one-off]: Given the finished tests and the analyzers on, when the solution is built with the local SDK and with the SDK of `backend/Dockerfile`, and the image build publishes the Api, then there are no warnings or errors; a deliberate violation fails by its rule id with both SDKs.
+- AC-43 [one-off]: Given the finished branch, when it is compared with the base, then `backend/` and `frontend/` are unchanged and there is no new package.
+- AC-44 [one-off]: Given no Docker, when the unit tests run, then all pass in less than 10 seconds of test time.
 
 ## Constraints and assumptions
 - Constraints: integration tests share one container, one database per test, and run in parallel. All tests together stay under about 2 minutes on the owner's computer (today 14 seconds); this is a guide, not a criterion.
@@ -155,7 +156,7 @@ Every test asserts the specific refusal or result, not only that something faile
   - The analyzer setting builds the solution without a warning with the local SDK 11.0.101 and with the SDK image of the Dockerfile (10.0.405), the image build publishes with it, and a deliberate violation (CA2200) fails with both: `verified` 2026-12-25, before the new tests exist.
 - Feasibility checks for the plan stage:
   - AC-28: revoking the permission between two batches without a change of production code, for example with a wrapper around the public `IImportJobLeases` in the test registration. Not tried.
-  - AC-38 and AC-39: a new revision on top of the fixture, and two more sources. Not tried.
+  - AC-39 and AC-40: a new revision on top of the fixture, and two more sources. Not tried.
   - AC-29: an invented witness through the whole import. Not tried.
   - The USFX defect files were never run; their expected failures are fixed from the documented rules of the adapter.
 

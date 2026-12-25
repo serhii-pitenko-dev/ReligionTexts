@@ -29,7 +29,7 @@ Line references to the spec mean `specs/0002-test-foundation/spec.md`. C# filena
 
 **Change.** Start with two visible datasets matching the same query. Revoke private reading alone through the command, leaving lexical and embedding approvals intact. Before rebuilding, check reader denial, reference exclusion, exact/phrase/full-text hits and totals, page sources, similarity scope, contexts and withheld counts while the control stays visible. Check removal of both index header and rows after rebuilding. For lexical-only denial retain reader and reference access. Distinguish an unreadable source from a readable one lacking embeddings (`Unavailable/NotAuthorized`).
 
-**Decision: accepted.** Confirmed: reading and indexing are separate conditions in `SearchableTextVersions`, and the old criteria never revoked reading alone. AC-19 and AC-20 use two texts, one of which must stay visible; AC-39 the same for embeddings.
+**Decision: accepted.** Confirmed: reading and indexing are separate conditions in `SearchableTextVersions`, and the old criteria never revoked reading alone. AC-19 and AC-20 use two texts, one of which must stay visible; AC-40 the same for embeddings.
 
 ### SR-3 · major · F, AC-17–19 — Repeat, replacement and tampering overlap
 
@@ -119,7 +119,7 @@ Line references to the spec mean `specs/0002-test-foundation/spec.md`. C# filena
 
 **Change.** Seed the unified PostgreSQL tables, exercise the registered reader, verify a known candidate, rank, context, model and run, then explicitly publish a synthetic replacement retaining the same keys with new IDs. Require `NotAnalyzed`, no stale candidates and unchanged old analysis links. For AC-25 retain an allowed candidate alongside the withheld one and assert exact counts per model. Keep synthetic permissions explicit and NLI authorization unresolved as in `specs/queue.md:34`.
 
-**Decision: accepted.** Confirmed: the handler always reads the current revision. AC-37 to AC-39. The open question on NLI rights (N1) is not touched. The transition is a feasibility check of the plan.
+**Decision: accepted.** Confirmed: the handler always reads the current revision. AC-38 to AC-40. The open question on NLI rights (N1) is not touched. The transition is a feasibility check of the plan.
 
 ### SR-12 · major · Requirement 5 and 0011 — Define the restore support boundary
 
@@ -129,7 +129,7 @@ Line references to the spec mean `specs/0002-test-foundation/spec.md`. C# filena
 
 **Change.** Expose the test container identifier, actual role and database name without logging credentials, an independent empty destination, and a script runner supporting same-session input, arguments, stdout, stderr and failure status. Exercise these capabilities in H. Give parallel tests unique store and script paths with cleanup on failure. Leave raw dump/restore, matching synthetic files for full scripts, and verification of all three comparisons to 0011.
 
-**Decision: accepted.** Confirmed: `common.sh` expects the role `religiontexts`, the test container has another one. Requirement 5 lists what 0011 gets and what stays in 0011.
+**Decision: accepted.** Confirmed: `common.sh` expects the role `religiontexts`, the test container has another one. Requirement 5 lists what 0011 gets and what stays in 0011; AC-37 tests it.
 
 ### SR-13 · major · Requirement 8, AC-27–28 — The build checks can use different policies
 
@@ -139,7 +139,7 @@ Line references to the spec mean `specs/0002-test-foundation/spec.md`. C# filena
 
 **Change.** Define the intended analyzer level, warning scope and exact ten exceptions in configuration that reaches publish under AC-28. Prefer scoped exceptions where feasible. Record effective rules and SDK versions on both SDKs after adding tests. Check clean solution builds and the actual allowlisted Release publish inputs, plus an isolated active diagnostic failing by ID on each SDK. Report differences explicitly before expanding exclusions. Keep this independently reversible step separate from test delivery.
 
-**Decision: accepted (partly).** The settings stand in `Directory.Build.props`, which the image build copies. Tried on 2026-12-25 on a scratch copy: solution with SDK 11.0.101 and with the pinned SDK image, publish by the Dockerfile, all without warnings; CA2200 fails with both. AC-41 repeats it after the tests exist. Not taken: limiting CA1861 to migrations; it needs a file under `backend/` (against AC-42), and the rule is about speed.
+**Decision: accepted (partly).** The settings stand in `Directory.Build.props`, which the image build copies. Tried on 2026-12-25 on a scratch copy: solution with SDK 11.0.101 and with the pinned SDK image, publish by the Dockerfile, all without warnings; CA2200 fails with both. AC-42 repeats it after the tests exist. Not taken: limiting CA1861 to migrations; it needs a file under `backend/` (against AC-43), and the rule is about speed.
 
 ### SR-14 · minor · D, AC-10 and AC-12 — Negative-only and missing boundary controls
 
@@ -159,4 +159,4 @@ Line references to the spec mean `specs/0002-test-foundation/spec.md`. C# filena
 
 **Change.** Reuse scenarios only. Require a tracked fixture inventory and review of payloads, identifiers, permissions, analysis links and expected output, all synthetic and reproducible without local verification files. Use the committed neutral SQL placeholders directly. Split after D for independent unit delivery, move integration-only support with E–I, and keep 0002 open through the support needed by 0011. Specify one meaningful mutation per group, a passing baseline and the expected assertion failure. Build errors, fixture failures and timeouts do not count.
 
-**Decision: accepted (partly).** Only scenarios are reused, the test files are new and listed (requirements 3 and 4); AC-40 says what counts as a caught error. One round is given up: three steps, each committed on its own. Not taken: two features, because the unit tests alone do not give 0011 what it needs.
+**Decision: accepted (partly).** Only scenarios are reused, the test files are new and listed (requirements 3 and 4); AC-41 says what counts as a caught error. One round is given up: three steps, each committed on its own. Not taken: two features, because the unit tests alone do not give 0011 what it needs.
