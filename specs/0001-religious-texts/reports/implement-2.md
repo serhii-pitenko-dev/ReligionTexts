@@ -19,3 +19,5 @@ Done: RV-1, RV-4. No deviation, no blocker.
 ## Open for the Architect
 - The owner's confirmation of the RV-1 choice.
 - The header check (AC-9) on the new build, at 320 px with keyboard focus on the theme button.
+
+**2026-12-25, 11:48 UTC:** the owner confirmed the choice for RV-1. It is no longer provisional.

@@ -98,3 +98,5 @@ Image `rt0001-new:629c231`, built from a clean clone of 629c231, on own containe
 - **RV-7, AC-5:** strictly read, AC-5 allows deviations only in reworded documents. The 7 added CSS lines of RV-1 are code, so AC-5 passes **except for this one deviation**, which the owner has to accept together with RV-1.
 - **RV-8, focus ring:** the 30 measurements cover only the **right edge**. From 320 to 360 px the top of the ring is cut (5 px at the search and theme buttons, 3 px at the wordmark and the language button), with identical values in the baseline. Not caused by this feature, not changed here.
 - **Skip link:** the picture of the baseline is `checks/ui-base/header-ru-320.png`.
+
+**2026-12-25, 11:48 UTC:** the owner confirmed AC-15 and the size of 18 px below 336 px. RV-1 is no longer provisional, and the CSS rule is the accepted deviation from AC-5.

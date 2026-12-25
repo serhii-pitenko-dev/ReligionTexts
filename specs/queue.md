@@ -13,6 +13,7 @@ The plan: order of features and their dependencies. This table is the only place
 | 0010 | Import retries follow D-144: an unknown error stops the import instead of being retried. **Proposed**, order to be confirmed | 0002 | |
 | 0009 | Move to .NET 11. **Proposed**, place to be confirmed | 0002 | |
 | 0011 | Restore check accepts the known parentheses difference: an M10 backup restores completely, but the scripts report a failure. **Proposed**, before the next release | 0001 | |
+| 0012 | Header focus and skip link on narrow screens: two small older defects. **Proposed**, order to be confirmed | 0002 | |
 | 0003 | Similar passages (M11) and the unified database (M12.1): acceptance, transfer, release. [Draft spec](0003-similar-passages-unified-database/spec.md); the [runbook](../docs/M12_1_MIGRATION_RUNBOOK.md) must not be executed as written | 0002, 0011 | N1, N2, N3, N4, N5; OQ-56 |
 | 0004 | Local executor for long analysis runs (D-135, D-136) | 0003 | O-3 |
 | 0005 | Speaker determination and its verification (D-128) | 0004 | O-2 |
@@ -48,6 +49,9 @@ Scope and criteria that the old roadmap held for 0004 to 0007 and the later goal
   - It can be reproduced and tested without corpus data: migrate an empty database to M10, dump and restore it.
   - Also found by the reviews of 0001: the fingerprint does not see a disabled trigger, and there is no tried procedure for switching the site to a restored database.
   - Open for its spec: whether it may be tried on the real backup, and whether the switch procedure belongs to it.
+- **0012** (seen in the browser checks of 0001 on 2026-12-25, both older than the rename, [review 2](0001-religious-texts/reports/review-2.md)), `frontend/ReligiousTexts.Web/wwwroot/css/app.css`:
+  - In Russian at 320 px the skip link wraps to two lines (68 px high) and is hidden by only 48 px, so without focus it covers the top 20 px of the header.
+  - From 320 to 360 px the top of the focus ring in the header is cut: 5 px at the search and theme buttons, 3 px at the wordmark and the language button. At 768 px it is whole; the widths between were not measured.
 
 ## Later goals
 

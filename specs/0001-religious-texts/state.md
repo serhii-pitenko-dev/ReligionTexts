@@ -1,7 +1,7 @@
 # State: 0001-religious-texts
 
-stage: review          # spec | spec-review | preflight | plan | implement | test | review | done
-status: waiting for user # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
+stage: done          # spec | spec-review | preflight | plan | implement | test | review | done
+status: complete # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0001-religious-texts
 from: main             # main (plus merged dependency branches)
 base commit: 88a9500dbd159738117c3cae1d2f214ea994ad1e  # HEAD after the dependency merges; the reviewer diffs against it
@@ -9,13 +9,11 @@ reviewed commit: a69d814b9051ad3149e2c1f9c740ef3c98de1688  # commit of the last 
 test round: 2          # max 6
 review round: 2        # max 6
 baseline: 64 passed, all green  # unit tests before the feature, e.g. "64 passed, all green"
-accepted:              # <date> of the user's yes to the merge; not a release approval
+accepted: 2026-12-25    # <date> of the user's yes to the merge; not a release approval
 updated: 2026-12-25
 
 ## Next step
-Implement, test and review are finished (two rounds, verdict: approve). Open:
-1. The owner: AC-15 together with RV-1 (see *Manual checks*). On a no to RV-1: revert 1c46861, repeat the header check, short review.
-2. Then *Done* in the stage file `review.md`. Merge, push and release each on the owner's own word.
+None, the feature is done. Outside it: the running site gets the name with the next release; the owner renames the folder and the GitHub repository; the two older header defects are feature 0012 in the queue.
 
 The own containers, network, images and temporary clones are removed. To look at the site again, build an image from a clean clone and use the seed files in the evidence folder (`checks/`).
 
@@ -32,23 +30,23 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 | Id | Round | Severity | Summary | Status (open/fixed/minor-left) |
 |---|---|---|---|---|
 | TD-1 | 1 | minor | Desktop window of 320 to 328 px: the scrollbar covers the empty edge of the theme button, its icon stays whole | replaced by RV-1 |
-| RV-1 | 1 | major | AC-9: at 320 px the focus ring of the theme button is cut (13.6 px in a desktop window, 3.6 px on a phone) | fixed provisionally, awaiting the owner |
+| RV-1 | 1 | major | AC-9: at 320 px the focus ring of the theme button is cut (13.6 px in a desktop window, 3.6 px on a phone) | fixed, confirmed by the owner 2026-12-25 |
 | RV-2 | 1 | minor | Test report did not name the three FAIL lines at 320 px | fixed |
 | RV-3 | 1 | minor | AC-10 values were not set through the controls | fixed |
 | RV-4 | 1 | minor | M12.1 runbook line 8: "unchanged" is no longer exact | fixed |
 | RV-5 | 1 | minor | "Next step" was out of date | fixed |
 | RV-6 | 2 | minor | "Next step" and the list of own resources out of date | fixed |
 | RV-7 | 2 | minor | AC-15 row did not show the provisional size and the deviation from AC-5 | fixed |
-| RV-8 | 2 | minor | Ring check covers only the right edge; the top is cut from 320 to 360 px, also in the baseline | report fixed; older defect left |
+| RV-8 | 2 | minor | Ring check covers only the right edge; the top is cut from 320 to 360 px, also in the baseline | report fixed; older defect moved to 0012 |
 
 ## Manual checks
 | AC | Steps | Status (pending/confirmed <date>/failed/waived <date>) |
 |---|---|---|
-| AC-15 | Look at the wordmark and the *About* text on the home page in en, uk and ru (three screenshots or an own address of the new image). Pictures in the evidence folder: `checks/round2/ac15/ac15-{en,uk,ru}.png` | pending |
-| AC-15, RV-1 | Look at the header at 320 px: old name `checks/ui-base/header-uk-320.png`, new name at 20 px `checks/ui-new/header-uk-320.png`, new name at 18 px `checks/round2/header/header-uk-320.png`. A yes confirms the provisional size below 336 px and accepts this one CSS rule as a deviation from AC-5 | pending |
+| AC-15 | Look at the wordmark and the *About* text on the home page in en, uk and ru (three screenshots or an own address of the new image). Pictures in the evidence folder: `checks/round2/ac15/ac15-{en,uk,ru}.png` | confirmed 2026-12-25 |
+| AC-15, RV-1 | Look at the header at 320 px: old name `checks/ui-base/header-uk-320.png`, new name at 20 px `checks/ui-new/header-uk-320.png`, new name at 18 px `checks/round2/header/header-uk-320.png`. A yes confirms the provisional size below 336 px and accepts this one CSS rule as a deviation from AC-5 | confirmed 2026-12-25 |
 
 ## Blocker
-- None that stops the work. Open for the owner, RV-1: the spec leaves the header at 320 px to them. **Provisional, awaiting the owner's confirmation with AC-15:** wordmark 18 px instead of 20 px below 336 px. Chosen by Claude (relayed note of the coordinating session, 2026-12-25), not by the owner. To undo it, revert its own commit.
+- None.
 
 ## Log
 - 2026-12-24: created. Draft written on this branch, not on `main`, by the task order; the stage file expects drafts on `main`.
@@ -69,3 +67,4 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 - 2026-12-25: test round 2 passed (`reports/test-2.md`): full run 64 + 16 tests, AC-5 with the listed deviations, header 33 of 33, focus ring 30 of 30, pages 102 of 102. Review round 2 started.
 - 2026-12-25: review round 2: approve, RV-6 to RV-8 minor (`reports/review-2.md`), records corrected. Older points seen, outside this feature: the Russian skip link covers the top of the header at 320 px; the top of the focus ring is cut from 320 to 360 px. Waiting for the owner on AC-15 with RV-1.
 - 2026-12-25: final AC-14 record after the cleanup: fingerprint, containers, images, volumes and source files equal to the record before the work.
+- 2026-12-25: accepted by the owner on a decision card (11:48 UTC): the look (AC-15) and the wordmark of 18 px below 336 px (RV-1), with it the CSS rule as the one deviation from AC-5. The same answer covers the merge into `main` and the push; it approves no release.
