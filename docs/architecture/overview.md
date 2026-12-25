@@ -4,7 +4,7 @@ How the system is built today and where it is heading. Reasons and rejected alte
 
 ## 1. The system in short
 
-ReligionTexts is a digital library for comparing religious texts. It keeps source texts unchanged, records where each one comes from and what may be done with it, and shows results of analysis separately from the sources.
+Religious Texts is a digital library for comparing religious texts. It keeps source texts unchanged, records where each one comes from and what may be done with it, and shows results of analysis separately from the sources.
 
 ```mermaid
 flowchart LR

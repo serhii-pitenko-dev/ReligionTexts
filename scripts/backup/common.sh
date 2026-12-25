@@ -1,4 +1,4 @@
-# ReligionTexts backup/restore scripts: shared library. Version 1 (M08, Bridge run 20261120-004).
+# ReligiousTexts backup/restore scripts: shared library. Version 1 (M08, Bridge run 20261120-004).
 #
 # Sourced by backup.sh, verify-backup.sh, restore.sh, verify-restore.sh and selftest.sh; never run directly.
 #

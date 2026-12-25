@@ -1,4 +1,4 @@
-# ReligionTexts .gitignore
+# ReligiousTexts .gitignore
 # Policy: docs/DECISIONS.md D-048. Never commit secrets, local AI models, downloaded corpora,
 # generated datasets, database files or Docker volumes. Commit templates (e.g. .env.example) instead.
 

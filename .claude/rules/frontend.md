@@ -4,7 +4,7 @@ paths:
 ---
 # Frontend
 
-- **Boundaries (D-021, D-087):** no reference to a backend project, no domain logic, no database. HTTP to `/api` only. Shared records are linked source files from `backend/ReligionTexts.Application/Contracts`.
+- **Boundaries (D-021, D-087):** no reference to a backend project, no domain logic, no database. HTTP to `/api` only. Shared records are linked source files from `backend/ReligiousTexts.Application/Contracts`.
 - **Localization (D-055):** every visible string comes from `.resx` in `en`, `uk` and `ru` through `IStringLocalizer`; add all three in the same change. Terms: search `docs/TERMINOLOGY.md` for the ones you use; all are provisional.
 - UI strings, localized catalogue data and translations of religious texts are three separate things.
 - **Language settings:** UI language and preferred content language are separate (D-042). Changing the UI language never changes a chosen content language or a manually selected translation. The selector shows native names (D-041).

@@ -1,0 +1,91 @@
+@page "/works/{WorkKey}/read"
+@implements IDisposable
+@inject ReaderApi Api
+@inject Preferences Prefs
+@inject NavigationManager Navigation
+@inject IStringLocalizer<ReaderText> T
+@inject IStringLocalizer<StateText> States
+
+@* Opening a work without a version (D-039, UI_UX_GUIDELINES §20). It chooses a version from the rights-filtered
+   catalogue, then replaces this URL with that version's reader URL. The "auto" parameter records the preferred language
+   the choice was made for, so the reader can explain a fallback. Explicit version links (/read/{version}/...) never come
+   through here and are never chosen again. *@
+
+<PageTitle>@T["Reader.OpenWork.Title"] · Religious Texts</PageTitle>
+
+<MudText Typo="Typo.h1" tabindex="-1" Class="mb-4">@T["Reader.OpenWork.Title"]</MudText>
+
+@if (_catalogue is null)
+{
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="3" />
+}
+else if (_catalogue.Outcome != ApiOutcome.Ok)
+{
+    @* A failed request is never shown as "no version". *@
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_catalogue.Outcome == ApiOutcome.Unreachable)"
+                StatusCode="_catalogue.StatusCode" TraceId="@_catalogue.TraceId" OnRetry="LoadAsync" />
+}
+else
+{
+    <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@T["Reader.OpenWork.NotFound"]"
+                ActionText="@States["State.GoLibrary"]" ActionHref="library" />
+}
+
+@code {
+    private CancellationTokenSource _cancellation = new();
+    private string? _shownKey;
+    private ApiResult<IReadOnlyList<TextVersionSummaryDto>>? _catalogue;
+
+    [Parameter] public string WorkKey { get; set; } = "";
+
+    protected override Task OnParametersSetAsync()
+    {
+        if (_shownKey == WorkKey)
+        {
+            return Task.CompletedTask;
+        }
+
+        _shownKey = WorkKey;
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _catalogue = null;
+
+        ApiResult<IReadOnlyList<TextVersionSummaryDto>> catalogue;
+        try
+        {
+            catalogue = await Api.GetTextVersionsAsync(Preferences.CurrentCulture, token);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        var preferred = Prefs.PreferredContentLanguage;
+        if (catalogue.Outcome == ApiOutcome.Ok && VersionSelection.Choose(catalogue.Value!, WorkKey, preferred) is { } choice)
+        {
+            // Replaces this entry, so Back skips it, and the reader URL becomes the reading context.
+            Navigation.NavigateTo(VersionSelection.ReaderHref(choice.Version.Key, 1, 1, preferred), replace: true);
+            return;
+        }
+
+        _catalogue = catalogue;
+    }
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

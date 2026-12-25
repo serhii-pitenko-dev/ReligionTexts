@@ -457,7 +457,7 @@ These come from [research/LICENSING_ASSESSMENT.md](research/LICENSING_ASSESSMENT
 - *Dated note (2026-12-24, [D-127](DECISIONS.md#d-127); partly resolved for the M11 results):* the storage of the M11 results is decided: the application database `religiontexts`, schemas `processing`, `embeddings` and `semantics`, vectors as `real[]` (implemented in source, not applied; [UNIFIED_DATABASE_SCHEMA](architecture/UNIFIED_DATABASE_SCHEMA.md)). Still open: hosting and starting of local processing (D-135), the inference runtime's place, and whether a database that computes similarity locally gets pgvector (OQ-60).
 
 #### OQ-56 · Publication of prepared analysis results to the public database
-- **Context (D-099, D-100):** prepared results are eventually published from local processing to the public ReligionTexts database. The protocol, synchronization and format are not designed. The public deployment has no embeddings or vector indexes and needs no connection to the owner's computer.
+- **Context (D-099, D-100):** prepared results are eventually published from local processing to the public Religious Texts database. The protocol, synchronization and format are not designed. The public deployment has no embeddings or vector indexes and needs no connection to the owner's computer.
 - **Open:**
   - what is published: for example similar-passage results per scope (CAI-06, RDR-10), classifications and explanations with their localized versions (CAI-08, CAI-18, RDR-11), and their provenance (model, configuration, input revisions, INT-06);
   - how it is transferred, and how published results refer to text-version revisions that exist in both places;

@@ -1,5 +1,5 @@
--- ReligionTexts backup scripts, version 1 (M08, Bridge run 20261120-004; first used in run 20261120-003): READ-ONLY
--- stable fingerprint of a whole ReligionTexts database, for comparing a backup source with its restore. Writes nothing
+-- ReligiousTexts backup scripts, version 1 (M08, Bridge run 20261120-004; first used in run 20261120-003): READ-ONLY
+-- stable fingerprint of a whole ReligiousTexts database, for comparing a backup source with its restore. Writes nothing
 -- (one READ ONLY transaction).
 -- Every table of schema public, found dynamically (none is left out): its row count and the MD5 of its rows as text,
 -- sorted by that text under collation "C". Then the schema itself: columns, constraints, indexes, triggers, functions,

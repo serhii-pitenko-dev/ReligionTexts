@@ -1,14 +1,14 @@
 # Frontend
 
-`ReligionTexts.Web`: standalone Blazor WebAssembly with MudBlazor, served by the Api, which it calls under `/api`. Rules: [.claude/rules/frontend.md](../.claude/rules/frontend.md). Design: [UI_UX_GUIDELINES](../docs/UI_UX_GUIDELINES.md). Words: [TERMINOLOGY](../docs/TERMINOLOGY.md).
+`ReligiousTexts.Web`: standalone Blazor WebAssembly with MudBlazor, served by the Api, which it calls under `/api`. Rules: [.claude/rules/frontend.md](../.claude/rules/frontend.md). Design: [UI_UX_GUIDELINES](../docs/UI_UX_GUIDELINES.md). Words: [TERMINOLOGY](../docs/TERMINOLOGY.md).
 
 Every behaviour with its history and checks is in the [archived page](../docs/history/frontend-README.md), state of 2026-12-24; code and this page win.
 
 ## Commands
 
 ```powershell
-dotnet build frontend/ReligionTexts.Web
-dotnet run --project frontend/ReligionTexts.Web --launch-profile http   # http://localhost:5226, no API: shows the error state
+dotnet build frontend/ReligiousTexts.Web
+dotnet run --project frontend/ReligiousTexts.Web --launch-profile http   # http://localhost:5226, no API: shows the error state
 ```
 
 Packages: Blazor WebAssembly 10.0.16, MudBlazor 9.11.0, `Microsoft.Extensions.Localization` 10.0.16, all in `Directory.Packages.props`.

@@ -1,0 +1,3215 @@
+/*
+ * ReligiousTexts styles. Component colors come from the MudBlazor theme (Theme/AppTheme.cs) through its CSS variables.
+ * The only literal colors are the root tokens below, which paint the page before Blazor and the theme load
+ * (no flash of the wrong theme, UI_UX_GUIDELINES §3). They repeat the D-010 background and text tokens.
+ * Fonts: system font stacks, except three self-hosted OFL fonts (below), which the browser fetches only for the text that
+ * uses them: Noto Sans Coptic for lang="cop", Noto Serif CJK TC for lang="lzh", and Noto Serif Hebrew for the Hebrew
+ * demonstration's specimen. No font CDN.
+ */
+
+/* Noto Sans Coptic 2.004 (SIL Open Font License 1.1; licence and copyright notice in the same folder), the official
+   release file, byte-identical and unsubsetted (docs/fonts/README.md, UX-04). The family name is the app's own, and
+   there is no local() source, so an installed copy can never stand in for this file. */
+@font-face {
+    font-family: "RT Noto Sans Coptic";
+    src: url("../fonts/noto-sans-coptic/NotoSansCoptic-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+}
+
+/* Noto Serif CJK TC 2.003 Regular (SIL Open Font License 1.1; licence in the same folder, copyright notice in the font's
+   name table), the official release file for Traditional Chinese (Taiwan), byte-identical and unsubsetted
+   (docs/fonts/README.md, UX-04). It is 24.5 MB, so it must stay behind :lang(lzh) and load on demand only. The family
+   name is the app's own, and there is no local() source, so an installed copy can never stand in for this file. */
+@font-face {
+    font-family: "RT Noto Serif CJK TC";
+    src: url("../fonts/noto-serif-cjk-tc/NotoSerifCJKtc-Regular.otf") format("opentype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+}
+
+/* Noto Serif Hebrew 2.004 Regular (SIL Open Font License 1.1; licence and copyright notice in the same folder), the
+   official release file, byte-identical and unsubsetted (docs/fonts/README.md, UX-04). The family name is the app's
+   own, and there is no local() source, so an installed copy can never stand in for this file. */
+@font-face {
+    font-family: "RT Noto Serif Hebrew";
+    src: url("../fonts/noto-serif-hebrew/NotoSerifHebrew-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+}
+
+:root {
+    --rt-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --rt-font-reading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", "Times New Roman", serif;
+    /* Coptic (UI_UX_GUIDELINES §4, :lang(cop)): the self-hosted Noto Sans Coptic draws every letter and mark of the
+       Coptic demonstration, the two-letter strokes included (run 20261027-001 task 015). Only if that file cannot be
+       loaded: Sans Serif Collection (Windows 11), checked in task 014, then the system's sans-serif. Segoe UI Historic
+       and the reading stack misplace the marks, so neither is listed. */
+    --rt-font-coptic: "RT Noto Sans Coptic", "Sans Serif Collection", sans-serif;
+    /* Classical Chinese in Traditional characters (UI_UX_GUIDELINES §4, :lang(lzh)): the self-hosted Noto Serif CJK TC, the
+       official full-coverage Taiwan build of the guideline’s Noto Serif TC. It draws every character of the Classical
+       Chinese demonstration, 爲 in its note included, which the Noto Serif TC and HK subset builds do not map (run
+       20261027-001 task 019). Only if that file cannot be loaded: the browser’s serif font for the text’s language. No
+       installed font is named: Microsoft JhengHei is a sans-serif, and SimSun, Microsoft YaHei and the Japanese and
+       Korean fonts draw other regional forms. */
+    --rt-font-han-traditional: "RT Noto Serif CJK TC", serif;
+    /* Pointed Hebrew (UI_UX_GUIDELINES §4: Ezra SIL or Noto Serif Hebrew): the self-hosted Noto Serif Hebrew, which maps
+       every letter, point and punctuation mark of the Hebrew demonstration and positions the points (GPOS mark and mkmk
+       for hebr; run 20261027-001 task 023). Only if that file cannot be loaded: the browser's serif font for the text's
+       language. No installed font is named. */
+    --rt-font-hebrew: "RT Noto Serif Hebrew", serif;
+    --rt-reading-measure: 70ch;
+    /* The reading text size (RDR-13). preferences.js sets the reader's choice on <html> before the first paint; this is the
+       default, 18 px. Research-panel excerpts are to use the same variable. */
+    --rt-reading-size: 1.125rem;
+    /* The width of the home page's right panel (UI_UX_GUIDELINES §7: 264–280 px, the width of the former navigation drawer). */
+    --rt-nav-width: 272px;
+    /* The app bar height, as MudBlazor sets it on .mud-main-content: 56 px on phones, 48 px in landscape, 64 px from 600 px. */
+    --rt-appbar-base: calc(var(--mud-appbar-height) - var(--mud-appbar-height) / 8);
+    /* Below 1280 px the main navigation is a fixed row under the app bar (.rt-subnav); from 1280 px it is in the app bar. */
+    --rt-subnav-height: 48px;
+    /* Everything fixed at the top: the app bar and, below 1280 px, the navigation row. The page content starts under it,
+       and focus targets and scroll targets keep clear of it. */
+    --rt-appbar-offset: calc(var(--rt-appbar-base) + var(--rt-subnav-height));
+    --rt-page-background: #F7F6F2;
+    --rt-page-text: #1F2529;
+    /* Passage selection (UI_UX_GUIDELINES §2.2, §3.1): highlight-tint, the functional highlight-strong (D-052) and
+       selected-hover; a passage hover is primary at 4 % (light) or 6 % (dark) over the passage background (§2.2). */
+    --rt-highlight-tint: #F1EBE2;
+    --rt-highlight-strong: #8A6A35;
+    --rt-selected-hover: #E9E4DC;
+    --rt-passage-hover: rgba(36, 60, 72, 0.04);
+    /* AI content (UI_UX_GUIDELINES §2.2, §3.1, §12.3; M11): the container surface and its dashed border; info-tint is
+       info at 8 % over surface, for state notices. */
+    --rt-ai-surface: #EEF3F5;
+    --rt-ai-border: #5B7F95;
+    --rt-info-tint: #EDF2F6;
+}
+
+@media (orientation: landscape) {
+    :root {
+        --rt-appbar-base: calc(var(--mud-appbar-height) - var(--mud-appbar-height) / 4);
+    }
+}
+
+@media (min-width: 600px) {
+    :root {
+        --rt-appbar-base: var(--mud-appbar-height);
+    }
+}
+
+@media (min-width: 1280px) {
+    :root {
+        --rt-subnav-height: 0px;
+    }
+}
+
+:root[data-theme="dark"] {
+    --rt-page-background: #161B1E;
+    --rt-page-text: #E6E3DC;
+    --rt-highlight-tint: #323431;
+    --rt-highlight-strong: #C9A974;
+    --rt-selected-hover: #383C3A;
+    --rt-passage-hover: rgba(143, 179, 196, 0.06);
+    --rt-ai-surface: #1F2A30;
+    --rt-ai-border: #7FA3B8;
+    --rt-info-tint: #272F35;
+}
+
+html, body {
+    background-color: var(--mud-palette-background, var(--rt-page-background));
+    color: var(--mud-palette-text-primary, var(--rt-page-text));
+    font-family: var(--rt-font-ui);
+    margin: 0;
+}
+
+/* The window scrolls focused and scrolled-to elements clear of everything fixed at the top (the app bar and, below
+   1280 px, the navigation row), so a focused element is never hidden under them (WCAG 2.4.11). The scroll margins below
+   add only their own spacing to this. */
+html {
+    scroll-padding-top: var(--rt-appbar-offset);
+}
+
+/* Loading indicator before the app starts (numbers only, no text to translate). */
+.loading-progress {
+    position: absolute;
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    inset: 20vh 0 auto 0;
+    margin: 0 auto;
+}
+
+.loading-progress circle {
+    fill: none;
+    stroke: currentColor;
+    opacity: 0.15;
+    stroke-width: 0.5rem;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+}
+
+.loading-progress circle:last-child {
+    opacity: 0.7;
+    stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+    transition: stroke-dasharray 0.05s ease-in-out;
+}
+
+/* Skip link: visible only when focused. */
+.rt-skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -3rem;
+    z-index: 2000;
+    padding: 0.5rem 0.75rem;
+    background: var(--mud-palette-surface);
+    color: var(--mud-palette-primary);
+    border: 2px solid var(--mud-palette-secondary);
+    border-radius: 4px;
+}
+
+.rt-skip-link:focus {
+    top: 0.5rem;
+}
+
+/* Visible focus ring in the accent color (D-010 accent = MudBlazor Secondary). */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible, .mud-button-root:focus-visible, .mud-input-slot:focus-visible {
+    outline: 3px solid var(--mud-palette-secondary);
+    outline-offset: 2px;
+}
+
+/* MudRadio's native input is invisible, so its focus ring is drawn on the round button around it, inside its edge so
+   the ring does not cover the label. */
+.mud-radio .mud-button-root:has(> .mud-radio-input:focus-visible) {
+    outline: 3px solid var(--mud-palette-secondary);
+    outline-offset: -3px;
+}
+
+/* MudSelect removes the outline of its focused input ("div.mud-input-slot.mud-input-root:focus { outline: 0 }") and
+   only thickens the field's border, so the ring is drawn around the whole field instead. Focus stays on the select
+   while its list is open, so the ring stays too. */
+.mud-select .mud-input.mud-input-outlined:has(.mud-input-slot:focus-visible) {
+    outline: 3px solid var(--mud-palette-secondary);
+    outline-offset: 2px;
+}
+
+/* An open select list keeps focus on the select and points at the keyboard position with aria-activedescendant.
+   MudBlazor marks that option with .mud-selected-item and only a faint tint, and the current value (aria-selected) not
+   at all once the position moves. As with passages, the position gets the accent ring and the current value a 3 px
+   marker on its leading edge, here with semibold text, so neither depends on colour and both show on one option. */
+.mud-popover .mud-list-item[role="option"].mud-selected-item {
+    outline: 2px solid var(--mud-palette-secondary);
+    outline-offset: -2px;
+}
+
+.mud-popover .mud-list-item[role="option"][aria-selected="true"] {
+    box-shadow: inset 3px 0 0 var(--mud-palette-primary);
+}
+
+.mud-popover .mud-list-item[role="option"][aria-selected="true"] .mud-typography {
+    font-weight: 600;
+}
+
+a.rt-link {
+    color: var(--mud-palette-secondary);
+    text-decoration: underline;
+}
+
+/* Touch targets of at least 44 px (UI_UX_GUIDELINES §14). The wordmark, which links home, and MudBlazor's ordinary
+   buttons: the language menu's button, the action buttons and the button links, 36.5 px high by default. Their text
+   stays centred. The round icon buttons are 48 px already. */
+.rt-wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--mud-palette-appbar-text);
+    font-family: var(--rt-font-reading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Below 336 px the longer name would push the theme button to the edge and cut its focus ring (0001). */
+@media (max-width: 335.98px) {
+    .rt-wordmark {
+        font-size: 1.125rem;
+    }
+}
+
+.mud-button-root.mud-button {
+    min-height: 44px;
+}
+
+.rt-page {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+/* The reader's page and footer (M09 UI review, 2026-11-26): up to 1600 px, never a minimum; below that they take the
+   window's width like every page. How the room is shared is set by .rt-reader-body. */
+.rt-page-reader {
+    max-width: 1600px;
+}
+
+.rt-page h1, .rt-page .rt-heading {
+    font-family: var(--rt-font-reading);
+}
+
+.rt-card {
+    border: 1px solid var(--mud-palette-divider);
+}
+
+.rt-meta {
+    color: var(--mud-palette-text-secondary);
+}
+
+/* After a page change by keyboard the reader's page line takes focus and the view starts at the chapter heading above
+   it (js/reader.js, focusPageLine): the heading keeps clear of the fixed app bar, and the line's box, with the shared
+   focus ring, is only as wide as its text. Unlike a heading after a navigation, the line shows the ring: it replaces
+   the page button the reader has just used, and Tab continues from it. */
+#chapter-heading {
+    scroll-margin-top: 0.5rem;
+}
+
+.rt-page-line {
+    width: fit-content;
+}
+
+/* A state's action link stands on its own line, so it is a target of at least 44 px high (§14). */
+a.rt-state-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* The second sentence of an empty state, aligned with its message (icon 24px + gap 12px). */
+.rt-state-detail {
+    margin-top: 12px;
+    padding-inline-start: 36px;
+}
+
+.rt-meta-list {
+    display: grid;
+    grid-template-columns: minmax(8rem, max-content) 1fr;
+    gap: 0.35rem 1.25rem;
+    margin: 0;
+}
+
+.rt-meta-list dt {
+    color: var(--mud-palette-text-secondary);
+}
+
+.rt-meta-list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.rt-mono {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+    font-size: 0.8125rem;
+}
+
+/* Reading text (UI_UX_GUIDELINES §4, §11): reading serif at the chosen size (18 px by default) / 1.7, measure about 70
+   characters. The measure is in ch and the line height has no unit, so both follow the size. No other rule sets this
+   size, at any width, so the reader's choice always applies. */
+.rt-reading {
+    max-width: var(--rt-reading-measure);
+    font-family: var(--rt-font-reading);
+    font-size: var(--rt-reading-size);
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+/* 0.6rem at the default size, and in proportion at the others. Passages are selectable (§11, RDR-03, RDR-04): the
+   selected one has the highlight tint and a 3 px highlight-strong marker on its leading edge, as well as aria-current.
+   Keyboard focus adds the accent ring ([tabindex]:focus-visible above), so focus and selection always look different.
+   Every passage keeps a transparent marker, so selecting one moves no text. The scroll margin keeps a passage reached by
+   the keyboard clear of the fixed app bar. A passage on one line is still a target of at least 44 px high (§14), its
+   text centred in it; longer passages are taller already, and the margin keeps neighbouring targets apart. */
+.rt-verse {
+    min-height: 44px;
+    align-content: center;
+    margin: 0 0 0.55em 0;
+    padding: 0.1em 0.5rem;
+    border-inline-start: 3px solid transparent;
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+    scroll-margin-block: 0.5rem;
+}
+
+.rt-verse-selected {
+    background-color: var(--rt-highlight-tint);
+    border-inline-start-color: var(--rt-highlight-strong);
+}
+
+/* A click on a reader passage selects it and opens or updates Research (ROADMAP M09, item 3), so the pointer marks it as
+   a target instead of the text cursor. Its text can still be selected and copied: a drag over it selects nothing else
+   (js/reader.js). Only the reader's passages, the children of its reading area: not the witness demonstration's lines,
+   and no link or form control, since a passage holds none. */
+.rt-reading > .rt-verse[data-passage] {
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .rt-verse:hover {
+        background-color: var(--rt-passage-hover);
+    }
+
+    .rt-verse-selected:hover {
+        background-color: var(--rt-selected-hover);
+    }
+}
+
+/* A linked passage that is not in the chapter is quoted as given, so a long key without spaces must still wrap; so must
+   a long version title in the notice of a version switch that could not keep the passage. */
+.rt-passage-notice .mud-alert-message,
+.rt-switch-notice .mud-alert-message {
+    overflow-wrap: anywhere;
+}
+
+/* Text for screen readers only, such as the research panel's status line. */
+.rt-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Research panel (UI_UX_GUIDELINES §11, §14; RDR-01, RDR-22). From 1280 px it sits beside the reading panel and stays in
+   view while the text scrolls; the reading column keeps the reading measure and Research takes the rest (M09 UI review,
+   2026-11-26). Narrower, a bar at the bottom of the reader opens it as a modal sheet: from the right on tablets, full
+   width on phones. */
+.rt-research-panel {
+    display: none;
+}
+
+.rt-research-title.mud-typography {
+    font-size: 1.25rem;
+}
+
+.rt-research-context {
+    margin: 0 0 1rem;
+}
+
+.rt-research-context dt {
+    font-size: 0.8125rem;
+    color: var(--mud-palette-text-secondary);
+}
+
+.rt-research-context dd {
+    margin: 0 0 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+.rt-research-ref {
+    font-weight: 600;
+}
+
+.rt-research-version {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+}
+
+.rt-research-key {
+    font-size: 0.875rem;
+}
+
+.rt-research-subtitle.mud-typography {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+/* The selected passage, in the reading font and size, marked like the selection in the text. pre-wrap keeps the stored
+   whitespace as it is, line breaks of verse included. */
+.rt-research-excerpt {
+    margin: 0 0 1rem;
+    padding: 0.4rem 0.75rem;
+    border-inline-start: 3px solid var(--rt-highlight-strong);
+    background-color: var(--rt-highlight-tint);
+    font-family: var(--rt-font-reading);
+    font-size: var(--rt-reading-size);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+/* A version whose stored line breaks are the source file's layout, not its sentences (PassageLayout: the Synodal
+   Gospels, such as Matt.5.13 with blank lines mid-sentence): one paragraph that wraps at the available width, as the
+   reader's text shows it. The text is unchanged; each run of whitespace is shown as one space. */
+.rt-research-excerpt.rt-research-excerpt-prose {
+    white-space: normal;
+}
+
+/* The panel's sections (§11, §12.1, §12.2): each heading holds a disclosure button that names the section and its state,
+   so a closed section still says what it holds. The icon turns with aria-expanded, not with colour. */
+.rt-research-section {
+    margin-top: 1rem;
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+.rt-research-section + .rt-research-section {
+    margin-top: 0;
+}
+
+.rt-research-section:last-child {
+    border-bottom: 1px solid var(--mud-palette-divider);
+}
+
+.rt-research-section-heading {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.rt-research-section-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.5rem 0.25rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.rt-research-section-toggle:hover {
+    background-color: var(--rt-passage-hover);
+}
+
+.rt-research-section-label {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.75rem;
+    min-width: 0;
+}
+
+.rt-research-section-name {
+    font-weight: 600;
+}
+
+.rt-research-section-status {
+    color: var(--mud-palette-text-secondary);
+    font-size: 0.875rem;
+}
+
+.rt-research-section-icon {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+}
+
+.rt-research-section-toggle[aria-expanded="true"] .rt-research-section-icon {
+    transform: rotate(180deg);
+}
+
+.rt-research-section-body {
+    padding: 0 0.25rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+/* A section's explanation (M09 UI review, 2026-11-26): a link-styled button next to the title opens it in a popover. The
+   section's own button keeps the whole row; the explanation's button lies over the row's free end, before the chevron,
+   so it is never inside that button and using it never opens or closes the section. When the panel is narrow (the side
+   panel at its narrowest, the sheet on phones) the button goes under the title instead. */
+.rt-research-section {
+    container-type: inline-size;
+}
+
+.rt-research-section-header {
+    position: relative;
+}
+
+.rt-research-section-header.rt-has-help {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.rt-has-help > .rt-research-section-heading {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+.rt-has-help > .rt-help {
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 1;
+    max-width: 16rem;
+    margin-inline-end: 2.5rem;
+}
+
+.rt-has-help .rt-research-section-label {
+    max-width: calc(100% - 17rem);
+}
+
+/* Beside the title, the explanation opens under its button, aligned with the row's end. */
+.rt-has-help .rt-help-popover {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+}
+
+@container (max-width: 34rem) {
+    .rt-has-help > .rt-help {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: start;
+        max-width: 100%;
+        margin: -0.5rem 0 0.25rem;
+    }
+
+    .rt-has-help .rt-research-section-label {
+        max-width: none;
+    }
+
+    .rt-has-help .rt-help-popover {
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+    }
+}
+
+.rt-help-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--mud-palette-secondary);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: start;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.rt-help-trigger .mud-icon-root {
+    flex-shrink: 0;
+}
+
+.rt-help-popover {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    z-index: 2;
+    width: min(30rem, 100%);
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--mud-palette-lines-default);
+    border-radius: 6px;
+    background-color: var(--mud-palette-surface);
+    box-shadow: var(--mud-elevation-8);
+    color: var(--mud-palette-text-primary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.rt-help-popover[hidden] {
+    display: none;
+}
+
+.rt-help-popover p {
+    margin: 0 0 0.5rem;
+}
+
+.rt-help-popover p:last-child {
+    margin-bottom: 0;
+}
+
+.rt-research-section-body p {
+    margin: 0 0 0.6rem;
+}
+
+.rt-research-versions {
+    margin: 0 0 0.6rem;
+    padding: 0;
+    list-style: none;
+}
+
+.rt-research-versions li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.5rem 0 0;
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+.rt-research-versions a.rt-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* The bar stays at the bottom of the window while the reader scrolls. Its button names the selected passage. */
+.rt-research-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin-top: 1.5rem;
+    padding: 0.5rem 0;
+    background-color: var(--mud-palette-background);
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+.rt-research-bar .rt-research-open {
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-transform: none;
+    text-align: start;
+}
+
+.rt-research-bar .rt-research-open .mud-button-label {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rt-research-open-ref {
+    overflow-wrap: anywhere;
+}
+
+.rt-research-open-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* While the bar is shown, focused elements and passages scroll clear of it (WCAG 2.4.11). */
+@media (max-width: 1279.98px) {
+    html:has(.rt-research-bar) {
+        scroll-padding-bottom: 5rem;
+    }
+}
+
+/* The sheet: a native modal dialog. It covers the full height, from the right on tablets and the full width on phones. */
+.rt-research-sheet {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(28rem, calc(100vw - 3rem));
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--mud-palette-divider);
+    background-color: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.rt-research-sheet::backdrop {
+    background-color: rgba(33, 33, 33, 0.5);
+}
+
+/* The page behind the sheet does not scroll. */
+html:has(.rt-research-sheet[open]) {
+    overflow: hidden;
+}
+
+.rt-research-sheet-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+    background-color: var(--mud-palette-surface);
+    border-bottom: 1px solid var(--mud-palette-divider);
+}
+
+.rt-research-sheet-header .mud-icon-button {
+    min-width: 48px;
+    min-height: 48px;
+}
+
+.rt-research-sheet-body {
+    padding: 1rem 1.25rem 2rem;
+}
+
+@media (max-width: 599.98px) {
+    .rt-research-sheet {
+        width: 100%;
+        border-inline-start: 0;
+    }
+}
+
+@media (min-width: 1280px) {
+    /* The reading column is as wide as the reading measure (--rt-reading-measure, 70ch of the reading text) and never
+       wider, whatever the window: all extra room up to the 1600 px page goes to Research. The ch unit is resolved against
+       this element's own font, so this element takes the reading font at the reading size and its two columns take the
+       interface font back; the measure therefore follows the reader's text size. The reading column also never takes the
+       room Research needs: 340 px and the gap. */
+    .rt-reader-body {
+        display: grid;
+        grid-template-columns: minmax(0, min(var(--rt-reading-measure), calc(100% - 340px - 2rem))) minmax(340px, 1fr);
+        column-gap: 2rem;
+        align-items: start;
+        font-family: var(--rt-font-reading);
+        font-size: var(--rt-reading-size);
+    }
+
+    .rt-reader-body > * {
+        font-family: var(--mud-typography-default-family);
+        font-size: var(--mud-typography-default-size);
+    }
+
+    .rt-research-panel {
+        display: block;
+        position: sticky;
+        top: calc(var(--rt-appbar-offset) + 1rem);
+        max-height: calc(100vh - var(--rt-appbar-offset) - 2rem);
+        overflow-y: auto;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--mud-palette-divider);
+        border-radius: 6px;
+        background-color: var(--mud-palette-surface);
+    }
+
+    .rt-research-bar {
+        display: none;
+    }
+}
+
+/* Small UI sans: 12 px at the default size, growing with larger reading sizes, never under 12 px (§4). */
+.rt-verse-number {
+    font-family: var(--rt-font-ui);
+    font-size: max(0.75rem, 0.6667em);
+    font-variant-numeric: tabular-nums;
+    color: var(--mud-palette-text-secondary);
+    vertical-align: super;
+    margin-inline-end: 0.3rem;
+    user-select: none;
+}
+
+/* The reader's text size control (RDR-13, §11 "A− A+"): it changes only the reading text. */
+.rt-text-size {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.rt-text-size-value {
+    min-width: 3.5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* A size button at its bound stays focusable (aria-disabled), so keyboard focus is not lost; it only looks inactive. */
+.rt-text-size .mud-icon-button[aria-disabled="true"] {
+    color: var(--mud-palette-action-disabled);
+    cursor: default;
+}
+
+.rt-reader-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rt-chapter-select {
+    min-width: 9rem;
+    max-width: 12rem;
+}
+
+/* Targets of at least 44 px (§14). The chapter selector's dense field is 40 px high: its text line (1.1876em in
+   MudBlazor) gets the rest as padding. The page buttons are 32 × 32 px in MudBlazor; at 44 px five of them fit in one row
+   at 320 px, and the list wraps if there are more. */
+.rt-chapter-select div.mud-input-slot.mud-input-root-margin-dense,
+.rt-version-select div.mud-input-slot.mud-input-root-margin-dense {
+    padding-top: calc((44px - 1.1876em) / 2);
+    padding-bottom: calc((44px - 1.1876em) / 2);
+}
+
+/* The version selector (RDR-07, ROADMAP M09 stage 2) under the version line: room for an edition with its language and
+   kind, never wider than the column; a 44 px target like the chapter list (rule above). */
+.rt-version-select {
+    width: 100%;
+    max-width: 36rem;
+}
+
+.rt-pagination .mud-pagination-item .mud-button-root {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* The current page is filled, not only tinted: MudBlazor's tint measured 1.11:1 against the page (WCAG 1.4.11 asks 3:1). */
+.rt-pagination .mud-pagination-item-selected .mud-button-root,
+.rt-pagination .mud-pagination-item-selected .mud-button-root:hover {
+    background-color: var(--mud-palette-primary);
+    color: var(--mud-palette-primary-text);
+}
+
+/* "About this text": a native disclosure drawn like an outlined panel. */
+.rt-disclosure {
+    background-color: var(--mud-palette-surface);
+    border: 1px solid var(--mud-palette-lines-default);
+    border-radius: var(--mud-default-borderradius);
+}
+
+.rt-disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+}
+
+.rt-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.rt-disclosure[open] .rt-disclosure-icon {
+    transform: rotate(180deg);
+}
+
+.rt-disclosure-content {
+    padding: 0 1.5rem 1.25rem;
+}
+
+/* Phones (R1/L2 of task 042, §1 "Is the text, not the chrome, the first thing the eye lands on?"): a chapter or page
+   opened at its start shows the start of the text above the research bar. Nothing is dropped. The title, version,
+   language, kind, text size control, any fallback notice and "About this text" stay in the header. The top chapter
+   navigation fits one line: its buttons show only their arrows and keep their names, the list takes the rest of the
+   line, and "Chapter X of N" is left to screen readers; the buttons after the text keep their labels. The chapter
+   heading and the page line share a line. The private-copy notice is left to "About this text", which lists the uses
+   authorized for this copy (D-103). The reading text keeps its size. */
+@media (max-width: 599.98px) {
+    .rt-reader-nav-top {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    .rt-reader-nav-top .mud-button-root {
+        flex: none;
+        min-width: 44px;
+        padding-inline: 9px;
+    }
+
+    .rt-reader-nav-top .mud-button-icon-start, .rt-reader-nav-top .mud-button-icon-end {
+        margin-inline: 0;
+    }
+
+    .rt-reader-nav-top .rt-chapter-select {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: none;
+    }
+
+    /* The field's own margins would make the line 56 px high; its label still rises into the gap above. */
+    .rt-reader-nav-top .mud-input-control.rt-chapter-select {
+        margin-block: 0;
+    }
+
+    .rt-reader-version {
+        row-gap: 0.25rem;
+    }
+
+    .rt-text-size .mud-icon-button {
+        padding: 10px;
+    }
+
+    /* The fallback notice (CLP-05) keeps its whole text and link, in body small type with less padding. */
+    .rt-fallback-notice {
+        padding-inline: 12px;
+    }
+
+    .rt-fallback-notice .mud-alert-message {
+        padding-block: 4px;
+        font-size: var(--mud-typography-body2-size);
+        line-height: var(--mud-typography-body2-lineheight);
+    }
+
+    .rt-fallback-notice .mud-alert-icon {
+        padding-block: 3px;
+        margin-inline-end: 8px;
+    }
+
+    .rt-reader-nav-top .rt-nav-label, .rt-reader-nav-top .rt-chapter-of {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    #chapter-heading {
+        display: inline-block;
+        margin-inline-end: 0.75rem;
+    }
+
+    .rt-page-line {
+        display: inline-block;
+    }
+
+    .rt-private-notice {
+        display: none;
+    }
+
+    .rt-about > summary {
+        min-height: 44px;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Main navigation (UI_UX_GUIDELINES §7, §14; owner-approved header layout, Bridge run 20261129-002, task 001): the Menu
+   button with Collections, Library and Search, then the traditions as direct links with their line symbols. From 1280 px
+   it sits in the app bar right after the wordmark (.rt-topnav); below 1280 px it is a second row, fixed under the app bar
+   (.rt-subnav), which replaced the temporary drawer. Only one of the two is ever displayed. Every target is at least
+   44 px high; the current destination shows a Primary bar, a heavier weight and the Primary colour, not colour alone. */
+.rt-mainnav-list {
+    display: flex;
+    align-items: stretch;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rt-mainnav-list > li {
+    display: flex;
+}
+
+.rt-mainnav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--mud-palette-appbar-text);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.rt-mainnav-item:hover {
+    background-color: var(--mud-palette-table-hover);
+}
+
+.rt-mainnav-item-active {
+    color: var(--mud-palette-primary);
+    font-weight: 700;
+}
+
+.rt-mainnav-item-active::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.5rem 0 0.5rem;
+    height: 3px;
+    background-color: var(--mud-palette-primary);
+}
+
+/* The tradition symbols (TraditionSymbol, 20 px here) take the link's colour, like the text beside them. Both are drawn
+   with the same, heavier stroke than on the home cards (3.5 of 48 units, about 1.5 px), close to the weight of the label
+   beside them; at the cards' 2.5 the lines were about 1 px, lighter than the text. */
+.rt-mainnav-item .rt-tradition-symbol {
+    flex: none;
+    color: inherit;
+    stroke-width: 3.5;
+}
+
+/* The tradition group while the catalogue loads, when it has none, or when it cannot be loaded (M07-A). */
+.rt-mainnav-status {
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+/* The Menu button opens its list under itself, over the page. */
+.rt-navmenu {
+    position: relative;
+}
+
+.rt-navmenu-button {
+    gap: 0.125rem;
+    padding-inline-end: 0.5rem;
+}
+
+.rt-navmenu-chevron {
+    flex: none;
+}
+
+/* A small gap under the button keeps its focus ring visible above the open list. */
+.rt-navmenu-list {
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    inset-inline-start: 0;
+    z-index: 1;
+    min-width: 12rem;
+    margin: 0;
+    padding: 0.5rem 0;
+    list-style: none;
+    border: 1px solid var(--mud-palette-divider);
+    border-radius: var(--mud-default-borderradius);
+    background-color: var(--mud-palette-surface);
+    box-shadow: var(--mud-elevation-8);
+}
+
+.rt-navmenu-list[hidden] {
+    display: none;
+}
+
+.rt-navmenu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    color: var(--mud-palette-text-primary);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.rt-navmenu-item:hover {
+    background-color: var(--mud-palette-table-hover);
+}
+
+/* Inside the list the focus ring is drawn inside the item, so the list's edge does not cut it. */
+.rt-navmenu-item:focus-visible {
+    outline-offset: -3px;
+}
+
+.rt-navmenu-item-active {
+    color: var(--mud-palette-primary);
+    font-weight: 700;
+}
+
+.rt-navmenu-item-active::before {
+    content: "";
+    position: absolute;
+    inset: 0.5rem auto 0.5rem 0;
+    width: 4px;
+    border-radius: 2px;
+    background-color: var(--mud-palette-primary);
+}
+
+/* Settings is in the app bar from 600 px, so the Menu lists it only on phones. */
+.rt-navmenu-phone-only {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+@media (min-width: 600px) {
+    .rt-navmenu-phone-only {
+        display: none;
+    }
+}
+
+/* In the app bar, from 1280 px: as tall as the app bar, after the wordmark. Labels do not wrap; the row fits beside the
+   search field and the language, theme and Settings controls at 1280 px in en, uk and ru. */
+.rt-topnav {
+    display: none;
+    align-self: stretch;
+    min-width: 0;
+    margin-inline-start: 1.25rem;
+}
+
+/* Below 1280 px: a row of its own under the app bar, fixed with it, with the app bar's gutters and colours. The app bar
+   (above it in the stacking order) keeps its divider line over the row's top edge; open menus and select lists
+   (MudBlazor popovers) stay above the row. */
+.rt-subnav {
+    position: fixed;
+    top: var(--rt-appbar-base);
+    inset-inline: 0;
+    z-index: var(--mud-zindex-drawer);
+    display: flex;
+    align-items: stretch;
+    height: var(--rt-subnav-height);
+    padding-inline: 0.75rem;
+    background-color: var(--mud-palette-appbar-background);
+    color: var(--mud-palette-appbar-text);
+    border-bottom: 1px solid var(--mud-palette-divider);
+}
+
+.rt-layout .mud-main-content {
+    padding-top: var(--rt-appbar-offset);
+}
+
+/* Phones: narrower gutters and items, so Menu and the two tradition names fit at 360 px in en, uk and ru. */
+@media (max-width: 599.98px) {
+    .rt-subnav {
+        padding-inline: 0.5rem;
+    }
+
+    .rt-subnav .rt-mainnav-list {
+        gap: 0;
+    }
+
+    .rt-subnav .rt-mainnav-item {
+        padding-inline: 0.5rem;
+    }
+
+    .rt-subnav .rt-navmenu-button {
+        padding-inline-end: 0.25rem;
+    }
+}
+
+/* Below 360 px (down to the 320 px reflow width, WCAG 1.4.10): smaller gaps and text, so the row still fits. */
+@media (max-width: 359.98px) {
+    .rt-subnav {
+        padding-inline: 0.25rem;
+    }
+
+    .rt-subnav .rt-mainnav-item {
+        gap: 0.25rem;
+        padding-inline: 0.375rem;
+        font-size: 0.875rem;
+    }
+
+    .rt-subnav .rt-navmenu-button {
+        gap: 0;
+        padding-inline-end: 0.125rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .rt-topnav {
+        display: flex;
+    }
+
+    .rt-subnav {
+        display: none;
+    }
+}
+
+/* With reduced motion, menus and select lists appear without a fade. */
+@media (prefers-reduced-motion: reduce) {
+    .mud-popover.mud-popover-open {
+        transition-property: none;
+    }
+}
+
+/* The Settings icon link: when current, a filled icon and the same Primary bar, under the round button. */
+.rt-appbar-item {
+    position: relative;
+    align-self: stretch;
+    align-items: center;
+}
+
+.rt-appbar-item-active::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.5rem 0 0.5rem;
+    height: 3px;
+    background-color: var(--mud-palette-primary);
+}
+
+/* Settings (UI_UX_GUIDELINES §19): one column of labelled controls, readable at every width. */
+.rt-settings {
+    max-width: 40rem;
+}
+
+/* Outranks MudBlazor's ".mud-input-control.mud-input-control-boolean-input .mud-radio-group", which sets a row. */
+.mud-input-control.rt-settings-options .mud-radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Home (UX-05, UI_UX_GUIDELINES §8, §14): the traditions in the wide centre and, from 1280 px, a right panel as wide as
+   the former navigation drawer (--rt-nav-width). Narrower, the panel follows the cards. It is a static note: no controls, no hover. */
+.rt-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.rt-home-about {
+    max-width: var(--rt-reading-measure);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--mud-palette-divider);
+    color: var(--mud-palette-text-secondary);
+}
+
+.rt-page .rt-home-about-title {
+    color: var(--mud-palette-text-primary);
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
+@media (min-width: 1280px) {
+    .rt-home {
+        grid-template-columns: minmax(0, 1fr) var(--rt-nav-width);
+        gap: 2rem;
+    }
+
+    .rt-home-about {
+        max-width: none;
+        padding: 0.5rem 0 0 1.5rem;
+        border-top: 0;
+        border-left: 1px solid var(--mud-palette-divider);
+    }
+}
+
+/* Tradition cards (UI_UX_GUIDELINES §6, §8; UX-06, INT-01): identical cards, two per row, one per row on phones. The
+   grid takes up to four cards (2 × 2) without changes. The tradition name is the card's only link; its ::after covers
+   the card, so the whole card is clickable with one tab stop and the name as its accessible name. */
+.rt-tradition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rt-tradition-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background-color: var(--mud-palette-surface);
+    border: 1px solid var(--mud-palette-divider);
+    border-radius: 6px;
+}
+
+.rt-tradition-card:hover {
+    background-color: var(--mud-palette-table-hover);
+    border-color: var(--mud-palette-lines-inputs);
+}
+
+.rt-tradition-symbol {
+    flex: none;
+    color: var(--mud-palette-primary);
+}
+
+.rt-card-link {
+    color: var(--mud-palette-primary);
+    text-decoration: none;
+}
+
+.rt-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+}
+
+.rt-tradition-card:hover .rt-card-link {
+    text-decoration: underline;
+}
+
+.rt-tradition-card a.rt-card-link:focus-visible {
+    outline: none;
+}
+
+.rt-tradition-card a.rt-card-link:focus-visible::after {
+    outline: 3px solid var(--mud-palette-secondary);
+    outline-offset: 2px;
+}
+
+.rt-card-affordance {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: auto;
+    color: var(--mud-palette-primary);
+    font-weight: 600;
+}
+
+/* A control inside a linked card (the retry of a failed introduction) sits above the card link's overlay, so that it
+   receives its own clicks and keyboard focus instead of opening the tradition. */
+.rt-tradition-card .rt-card-control {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+}
+
+/* Editorial text is UI text, never styled like a primary text (LIB-19). */
+.rt-tradition-intro {
+    max-width: var(--rt-reading-measure);
+}
+
+/* The work-level entry of a tradition page and its explanation (UI_UX_GUIDELINES §20). */
+.rt-work-entry {
+    max-width: var(--rt-reading-measure);
+}
+
+.rt-editorial-label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.rt-page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.rt-tradition-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rt-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+}
+
+/* Each link is a target of at least 44 × 44 px (UI_UX_GUIDELINES §14), its text centred in it. The separators and the
+   current page stay plain text. */
+.rt-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.rt-breadcrumb li + li::before {
+    content: "›";
+    content: "›" / "";
+    margin-inline-end: 0.25rem;
+    color: var(--mud-palette-text-secondary);
+}
+
+.rt-breadcrumb [aria-current="page"] {
+    color: var(--mud-palette-text-secondary);
+}
+
+/* The collection tree (M07-B): nested collections are indented under their parent; no bullets. Each link is a target of
+   at least 44 px in height (UI_UX_GUIDELINES §14). */
+.rt-collection-tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rt-collection-tree .rt-collection-tree {
+    margin-top: 0.75rem;
+    padding-inline-start: 1.5rem;
+    border-inline-start: 1px solid var(--mud-palette-lines-default);
+}
+
+.rt-collection-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.125rem;
+}
+
+.rt-collection-note {
+    max-width: var(--rt-reading-measure);
+}
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 1500;
+    padding: 0.75rem 1.25rem;
+    background: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+    border-top: 3px solid var(--mud-palette-error);
+}
+
+#blazor-error-ui .rt-error-actions {
+    display: inline-flex;
+    gap: 1rem;
+    margin-inline-start: 1rem;
+}
+
+@media (max-width: 600px) {
+    .rt-page {
+        padding-top: 1rem;
+    }
+
+    .rt-meta-list {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+    }
+
+    .rt-meta-list dd {
+        margin-bottom: 0.5rem;
+    }
+
+    .rt-tradition-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* After navigation the page heading receives focus so screen readers announce the new page (FocusOnNavigate), and the
+   skip link moves focus to the main content; the research sheet's heading receives focus when the sheet opens. None is a
+   control, so none shows a focus ring. The selectors outrank the [tabindex]:focus-visible ring above. */
+h1[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus-visible,
+main[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus-visible,
+.rt-research-title[tabindex="-1"]:focus,
+.rt-research-title[tabindex="-1"]:focus-visible {
+    outline: none;
+}
+
+/* Demonstration data (INT-03): a label with an icon and text, outlined, so it does not depend on colour. */
+.rt-demo-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: var(--mud-default-borderradius);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.rt-demo-header {
+    max-width: var(--rt-reading-measure);
+}
+
+.rt-demo-notice {
+    margin: 0.35rem 0;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 3px solid var(--mud-palette-lines-default);
+}
+
+.rt-demo-url, .rt-demo-hash {
+    overflow-wrap: anywhere;
+}
+
+/* The fragmentary-transcription demonstration (RDR-24, UI_UX_GUIDELINES §12.9). Every marking has a shape of its own
+   (brackets, dots, a dotted box, a dotted underline, raised text, ⟦ ⟧, a labelled note marker), so none relies on colour.
+   The signs are this site's; the text inside them is the source's and keeps the reading size (RDR-13). */
+.rt-tx-lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rt-tx-line {
+    display: grid;
+    grid-template-columns: 2.25em minmax(0, 1fr);
+    gap: 0 0.75em;
+    margin-bottom: 0.25em;
+}
+
+.rt-tx-ln {
+    font-family: var(--rt-font-ui);
+    font-size: 0.75em;
+    line-height: 2.25;
+    text-align: end;
+    color: var(--mud-palette-text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.rt-tx-greek {
+    font-family: var(--rt-font-reading);
+}
+
+.rt-tx-sign {
+    color: var(--mud-palette-text-secondary);
+    font-weight: 400;
+}
+
+.rt-tx-supplied-text {
+    color: var(--mud-palette-text-secondary);
+}
+
+.rt-tx-unclear-text {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: max(1px, 0.08em);
+    text-underline-offset: 0.2em;
+}
+
+.rt-tx-illegible-box {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.85em;
+    margin: 0 0.06em;
+    border: max(1px, 0.06em) dotted currentColor;
+    vertical-align: -0.08em;
+}
+
+.rt-tx-lost-lines .rt-tx-sign {
+    letter-spacing: 0.1em;
+}
+
+.rt-tx-above {
+    font-size: 0.8em;
+    vertical-align: 0.45em;
+    line-height: 1;
+}
+
+.rt-tx-noteref, .rt-tx-noteref-label {
+    font-family: var(--rt-font-ui);
+    font-size: 0.65em;
+    font-weight: 600;
+    vertical-align: 0.6em;
+    line-height: 1;
+    margin-inline-start: 0.15em;
+    padding: 0 0.2em;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.rt-tx-noteref-label {
+    font-size: 0.8rem;
+    vertical-align: baseline;
+    margin-inline: 0 0.35rem;
+}
+
+.rt-tx-notes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: var(--rt-reading-measure);
+}
+
+.rt-tx-note + .rt-tx-note {
+    margin-top: 1rem;
+}
+
+.rt-tx-note-heading {
+    margin: 0 0 0.35rem;
+}
+
+.rt-tx-note dd.rt-tx-greek {
+    font-size: var(--rt-reading-size);
+}
+
+.rt-tx-legend {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    max-width: var(--rt-reading-measure);
+}
+
+.rt-tx-legend-item dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    font-weight: 600;
+}
+
+.rt-tx-legend-item dd {
+    margin: 0.15rem 0 0;
+    color: var(--mud-palette-text-secondary);
+}
+
+.rt-tx-example {
+    display: inline-block;
+    min-width: 3.5em;
+    font-size: var(--rt-reading-size);
+    font-weight: 400;
+}
+
+.rt-tx-raw {
+    margin: 0;
+    max-height: 28rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* The note markers in the lines are buttons (they move focus to their note), drawn like the markers in the notes. */
+button.rt-tx-noteref {
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* 5 rem from the top of the window as before, and never under the fixed app bar and navigation row. */
+.rt-tx-note-heading[tabindex="-1"] {
+    scroll-margin-top: max(0px, calc(5rem - var(--rt-appbar-offset)));
+}
+
+/* Touch targets of at least 44 px (UI_UX_GUIDELINES §14). An inline note marker keeps its size in the text and gets an
+   invisible 44 px hit area. In the witness demonstration the selectable lines are spaced so that these areas stay clear
+   of each other and of the line before (below). In the fragmentary transcription every line gets the same gap, which
+   puts the last row of a line and the first row of the next at least 48 px apart at any reading size, so the areas of
+   markers on consecutive lines no longer overlap. The text, its line breaks and the line order are unchanged. */
+button.rt-tx-noteref {
+    position: relative;
+}
+
+.rt-tx .rt-tx-line {
+    margin-bottom: max(0.25em, calc(48px - 1lh));
+}
+
+button.rt-tx-noteref::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+}
+
+.rt-tx-back.mud-button-root, a.rt-demo-link {
+    min-height: 44px;
+}
+
+a.rt-demo-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Demonstrations listed in Settings (INT-03). */
+.rt-demo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* The source-attested Parallels demonstration (RDR-25, UI_UX_GUIDELINES §12.8): the research panel's look and its
+   section, at every width, because it is a page of its own and not the reader's panel. Each parallel is a list item with
+   its work as a heading; the external link carries an icon as well as its words. */
+.rt-gp-panel {
+    max-width: 44rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--mud-palette-divider);
+    border-radius: 6px;
+    background-color: var(--mud-palette-surface);
+}
+
+.rt-gp-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rt-gp-list > li {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+.rt-gp-work {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.rt-gp-fields {
+    margin-bottom: 0.6rem;
+}
+
+.rt-gp-external {
+    flex-shrink: 0;
+    margin-inline-start: 0.25rem;
+}
+
+/* The Witnesses demonstration (RDR-23, TXH-02, UI_UX_GUIDELINES §12.7): the reader's layout and panel, with one witness
+   entry. A status chip is text-primary on a neutral, outlined chip with an icon, so no status looks like an error or a
+   success and none relies on colour. The reading at the selected line is marked like the reader's selected excerpt. */
+.rt-wd-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rt-wd-witness {
+    padding-top: 0.75rem;
+}
+
+.rt-wd-designation {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.rt-wd-fields {
+    margin-bottom: 0.6rem;
+}
+
+/* The panel is narrow at every width, so the witness's fields stack, label above value, as they do on phones. */
+.rt-wd-witness .rt-meta-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+}
+
+.rt-wd-witness .rt-meta-list dd {
+    margin-bottom: 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+/* The selectable lines are targets of at least 44 px high (§14), their text centred in them. The gap keeps each note
+   marker's 44 px hit area clear of the line before. */
+.rt-tx-line.rt-verse {
+    min-height: 44px;
+    align-content: center;
+    margin-bottom: 0.75rem;
+}
+
+.rt-wd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: 100%;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: 1rem;
+    background-color: var(--mud-palette-background);
+    color: var(--mud-palette-text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.rt-wd-chip .mud-icon-root {
+    flex-shrink: 0;
+}
+
+.rt-wd-basis {
+    margin: 0.4rem 0 0;
+}
+
+.rt-wd-breakdown {
+    margin: 0.4rem 0;
+    padding-inline-start: 1.25rem;
+}
+
+.rt-wd-breakdown > li + li {
+    margin-top: 0.3rem;
+}
+
+.rt-wd-reading {
+    padding: 0.25rem 0.75rem;
+    border-inline-start: 3px solid var(--rt-highlight-strong);
+    background-color: var(--rt-highlight-tint);
+    font-size: var(--rt-reading-size);
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+.rt-wd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0.25rem 0 0.5rem;
+}
+
+.rt-wd-details {
+    margin-top: 0.25rem;
+}
+
+/* The timeline demonstration (TL-02, TL-03, TL-04, TL-07; UI_UX_GUIDELINES §10). The axis is an SVG whose lengths are
+   percentages of its width, with no viewBox, so its text keeps the interface size at every width; the plot's side
+   padding leaves room for the end labels. Every mark has a shape of its own (a solid band, dashed caps, a diamond) and
+   text beside it, so none relies on colour: the band is primary, the caps and the diamond text-primary, the axis and its
+   labels text-secondary, all from the theme. A narrow container keeps every tick but labels only every 50 years, and
+   draws the table's row as a stack of labelled cells. */
+.rt-tl {
+    max-width: 60rem;
+    container: rt-tl / inline-size;
+}
+
+.rt-tl-subheading {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.rt-tl-legend {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.rt-tl-legend > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.rt-tl-key {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 1.25rem;
+    overflow: visible;
+}
+
+.rt-tl-key-diamond {
+    width: 1.25rem;
+}
+
+.rt-tl-band {
+    fill: var(--mud-palette-primary);
+}
+
+.rt-tl-cap {
+    stroke: var(--mud-palette-text-primary);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+}
+
+.rt-tl-diamond {
+    fill: var(--mud-palette-text-primary);
+}
+
+.rt-tl-figure {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--mud-palette-divider);
+    border-radius: 6px;
+    background-color: var(--mud-palette-surface);
+}
+
+.rt-tl-lane-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    margin: 0.75rem 0 0.25rem;
+}
+
+.rt-tl-designation {
+    font-weight: 600;
+}
+
+.rt-tl-date {
+    margin: 0 0 0.5rem;
+}
+
+.rt-tl-bounds {
+    display: block;
+}
+
+.rt-tl-plot {
+    padding: 0 2.75rem;
+}
+
+.rt-tl-svg {
+    display: block;
+    overflow: visible;
+}
+
+.rt-tl-axis, .rt-tl-tick {
+    stroke: var(--mud-palette-text-secondary);
+    stroke-width: 1.5;
+}
+
+.rt-tl-tick-label {
+    fill: var(--mud-palette-text-secondary);
+    font-size: 0.8125rem;
+}
+
+/* The band's two end labels, in the text colour so they read as the entry's data rather than as the axis. */
+.rt-tl-end-label {
+    fill: var(--mud-palette-text-primary);
+    font-size: 0.8125rem;
+}
+
+.rt-tl-details {
+    margin-top: 1rem;
+}
+
+.rt-tl-detail-list code {
+    overflow-wrap: anywhere;
+}
+
+.rt-tl-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rt-tl-table caption {
+    padding-bottom: 0.5rem;
+    caption-side: top;
+    font-weight: 600;
+    text-align: start;
+}
+
+.rt-tl-table th, .rt-tl-table td {
+    padding: 0.6rem 0.75rem;
+    border-top: 1px solid var(--mud-palette-divider);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.rt-tl-table thead th {
+    border-top: none;
+    color: var(--mud-palette-text-secondary);
+    font-weight: 600;
+}
+
+.rt-tl-cell-label {
+    display: none;
+}
+
+.rt-tl-cell-note {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--mud-palette-text-secondary);
+    font-weight: 400;
+}
+
+.rt-tl-cell-event {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+@container rt-tl (max-width: 40rem) {
+    .rt-tl-figure {
+        padding: 0.75rem;
+    }
+
+    .rt-tl-plot {
+        padding: 0 0.5rem;
+    }
+
+    .rt-tl-tick-minor {
+        display: none;
+    }
+
+    /* The column headers stay in the accessibility tree; each cell shows its own label instead. */
+    .rt-tl-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .rt-tl-table, .rt-tl-table caption, .rt-tl-table tbody, .rt-tl-table tr {
+        display: block;
+    }
+
+    .rt-tl-table th, .rt-tl-table td {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.1rem;
+        padding: 0.5rem 0;
+    }
+
+    .rt-tl-cell-label {
+        display: block;
+        color: var(--mud-palette-text-secondary);
+        font-weight: 400;
+    }
+}
+
+/* Coptic text (L10N-11, RDR-14): the Coptic stack, at the reading size of its container. */
+:lang(cop) {
+    font-family: var(--rt-font-coptic);
+}
+
+/* The Coptic script demonstration. Each source line is one text node. Nothing may pull a mark away from its letter or
+   split a stroke over two letters: no letter or word spacing, justification, case change, synthetic style or break
+   inside a bound group. A line wraps only at the spaces between bound groups, and nothing scrolls sideways. */
+.rt-cop-text {
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    font-synthesis: none;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+}
+
+.rt-cop-specimen {
+    container: rt-cop-specimen / inline-size;
+}
+
+/* The longest bound group of the specimen is about 8.8 times the text size wide, in Noto Sans Coptic and in the
+   Sans Serif Collection fallback alike, and the line number takes 3 more, so 13em fits either font (task 015 sweeps).
+   In a narrower column (a phone at the largest reading sizes, or 400 % zoom) the number goes above its line, so the
+   group still fits whole. Em here is the specimen's own text size. */
+@container rt-cop-specimen (max-width: 13em) {
+    .rt-cop-line {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rt-cop-line .rt-tx-ln {
+        text-align: start;
+    }
+}
+
+.rt-cop-line {
+    align-items: baseline;
+}
+
+.rt-cop-line .rt-cop-text {
+    line-height: 2;
+}
+
+.rt-cop-marks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rt-cop-mark + .rt-cop-mark {
+    margin-top: 1rem;
+}
+
+.rt-cop-mark-heading {
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+
+.rt-cop-example {
+    font-size: var(--rt-reading-size);
+    line-height: 2;
+}
+
+/* Classical Chinese text (L10N-11, RDR-14): the Han (Traditional) stack, at the reading size of its container. */
+:lang(lzh) {
+    font-family: var(--rt-font-han-traditional);
+}
+
+/* The Classical Chinese script demonstration. The heading and the text are each one text node, set horizontally. Lines
+   break between ideographs, the default for Han, wherever the width requires; nothing is inserted, spaced, justified,
+   hyphenated or kept together, and nothing scrolls sideways. */
+.rt-lzh-heading,
+.rt-lzh-text,
+.rt-lzh-char {
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    font-synthesis: none;
+    word-break: normal;
+    line-break: auto;
+    overflow-wrap: anywhere;
+    hyphens: manual;
+}
+
+.rt-lzh-heading {
+    margin: 0 0 0.75em;
+    font-size: 1.25em;
+    line-height: 1.5;
+}
+
+.rt-lzh-text {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.rt-lzh-char {
+    font-size: var(--rt-reading-size);
+}
+
+/* The pointed Hebrew demonstration (/demo/hebrew; L10N-11, RDR-14; docs/demo-samples/hebrew/MANIFEST.md). Right to left
+   inside the left-to-right page: the specimen and each of its lines carry lang="he" dir="rtl", alignment is logical
+   (start = right) and the line grid puts the page's own line numbers on the start side. Each line is one text node, and
+   nothing may pull a point away from its letter: no letter or word spacing, justification, case change, synthetic style
+   or break inside a word. A line too long for the width wraps at a space (or after the hyphen) and continues indented.
+   The Hebrew stack applies to the specimen's heading and lines only, not through a general :lang(he) rule: Hebrew quoted
+   in interface lines (<bdi>) stays in the UI font, and no other page uses the font file. The lines keep the reading
+   size; line-height 2 leaves room for the points above and below the letters. */
+.rt-he-heading,
+.rt-he-text {
+    font-family: var(--rt-font-hebrew);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    font-synthesis: none;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    line-height: 2;
+}
+
+/* Aligned with the lines' text: the line grid's number column and gap (2.25em + 0.75em of the reading size) are
+   2.4em at the heading's 1.25 times the size. */
+.rt-he-heading {
+    margin: 0 0 0.5em;
+    padding-inline-start: 2.4em;
+    font-size: 1.25em;
+}
+
+/* The hidden stanza label stands between the lists, so the sibling combinator is ~. */
+.rt-he-stanza ~ .rt-he-stanza {
+    margin-block-start: 1.25em;
+}
+
+.rt-he-line {
+    align-items: baseline;
+}
+
+.rt-he-text {
+    padding-inline-start: 1em;
+    text-indent: -1em;
+}
+
+/* M08: a division's heading text from the source (a vagga's name, a translator's chapter title) and its closing line. */
+.rt-chapter-title {
+    display: block;
+    font-size: 0.6em;
+    font-weight: 400;
+    margin-top: 0.15em;
+}
+
+.rt-chapter-closing {
+    max-width: var(--rt-reading-measure);
+    font-family: var(--rt-font-reading);
+    font-style: italic;
+    text-align: center;
+    margin: 1.2em 0 0 0;
+}
+
+/* ROADMAP M09 stage 3: a matched passage of another version or of an original-language edition in the research panel.
+   The source line is in the interface font, the passage in the reading font at a smaller size than the reading text,
+   and the link is a separate control of at least 44 px with its own icon, so source, verse and link look different
+   without relying on colour. */
+.rt-tr-list > li.rt-tr-item {
+    gap: 0.25rem;
+    padding-bottom: 0.5rem;
+}
+
+.rt-tr-source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.rt-tr-source .rt-meta {
+    font-weight: 400;
+}
+
+.rt-tr-attribution {
+    margin: 0;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.rt-tr-passage {
+    align-self: stretch;
+    margin-top: 0.35rem;
+}
+
+.rt-tr-ref {
+    margin: 0 0 0.2rem;
+    font-size: 0.875rem;
+}
+
+.rt-tr-text {
+    margin: 0;
+    padding: 0.3rem 0.75rem;
+    border-inline-start: 2px solid var(--mud-palette-lines-inputs);
+    font-family: var(--rt-font-reading);
+    font-size: calc(var(--rt-reading-size) * 0.875);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.rt-research-versions a.rt-tr-link {
+    gap: 0.25rem;
+    font-weight: 600;
+}
+
+/* Right under a shown passage (M09 UI review, 2026-11-26): its Link, then the version's "Source and licence"
+   disclosure, in one row while they fit, each a target of at least 44 px; the row wraps when the panel is narrow. */
+.rt-tr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+}
+
+.rt-tr-rights-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--mud-palette-text-primary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+}
+
+.rt-tr-rights-toggle:hover {
+    background-color: var(--rt-passage-hover);
+}
+
+.rt-tr-rights-toggle[aria-expanded="true"] .rt-tr-rights-icon {
+    transform: rotate(180deg);
+}
+
+/* The details of the disclosure, under the actions row, as an outlined panel. */
+.rt-tr-rights {
+    align-self: stretch;
+    margin-top: 0.25rem;
+    padding: 0.75rem 0.75rem 0.25rem;
+    border: 1px solid var(--mud-palette-lines-default);
+    border-radius: 6px;
+    font-size: 0.875rem;
+}
+
+.rt-tr-rights[hidden] {
+    display: none;
+}
+
+.rt-tr-rights .rt-meta-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+    margin: 0;
+}
+
+.rt-tr-rights .rt-meta-list dd {
+    margin-bottom: 0.4rem;
+}
+
+/* ROADMAP M09 stage 4: the witness cards of the research panel. Compact at every width: the panel is narrow beside the
+   text and in the sheet. A state is a chip with its own icon and its name, never colour alone. */
+.rt-wx-cards {
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rt-wx-card {
+    padding: 0.6rem 0 0.4rem;
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+.rt-wx-card-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.rt-wx-siglum {
+    font-family: var(--rt-font-reading);
+    font-size: 1.125rem;
+}
+
+.rt-wx-designation {
+    font-weight: 400;
+}
+
+.rt-wx-kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin: 0.1rem 0 0.35rem;
+    font-size: 0.875rem;
+}
+
+.rt-wx-field, .rt-wx-locus {
+    margin: 0.35rem 0;
+}
+
+.rt-wx-label {
+    display: block;
+    color: var(--mud-palette-text-secondary);
+    font-size: 0.875rem;
+}
+
+.rt-wx-dates {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.rt-wx-dates > li + li {
+    margin-top: 0.15rem;
+}
+
+.rt-wx-differ {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin: 0.3rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.rt-wx-differ .mud-icon-root {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.rt-wx-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: 100%;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: 1rem;
+    background-color: var(--mud-palette-background);
+    color: var(--mud-palette-text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.rt-wx-chip .mud-icon-root {
+    flex-shrink: 0;
+}
+
+.rt-wx-state-help {
+    margin: 0.3rem 0 0;
+    font-size: 0.875rem;
+}
+
+/* A reading: Greek text in the reading font, a little smaller than the reading text. */
+.rt-wx-text {
+    margin: 0.35rem 0 0;
+    padding: 0.25rem 0.75rem;
+    border-inline-start: 3px solid var(--rt-highlight-strong);
+    background-color: var(--rt-highlight-tint);
+    font-family: var(--rt-font-reading);
+    font-size: calc(var(--rt-reading-size) * 0.9);
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+.rt-wx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.2rem;
+}
+
+.rt-wx-actions a.rt-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.rt-wx-legend-box {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 0.875rem;
+}
+
+.rt-wx-legend-box > summary {
+    padding: 0.5rem 0.75rem;
+    min-height: 44px;
+}
+
+.rt-wx-legend-box > .rt-wx-legend, .rt-wx-legend-box > .rt-wx-legend-source {
+    margin-inline: 0.75rem;
+}
+
+.rt-wx-legend-box > .rt-wx-legend-source {
+    margin-bottom: 0.75rem;
+}
+
+.rt-wx-attribution {
+    margin: 0.4rem 0 0;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.rt-wx-attribution a.rt-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* The marks of a reading (WitnessReading). Each kind has its own treatment; the signs this site adds are secondary text,
+   hidden from screen readers, which hear the labels instead. */
+.rt-wx-sign {
+    color: var(--mud-palette-text-secondary);
+    font-family: var(--rt-font-ui);
+    font-weight: 400;
+}
+
+.rt-wx-break .rt-wx-sign {
+    margin: 0 0.15em;
+    font-size: 0.85em;
+}
+
+.rt-wx-damaged-text {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: max(1px, 0.08em);
+    text-underline-offset: 0.2em;
+}
+
+.rt-wx-supplied-text {
+    color: var(--mud-palette-text-secondary);
+    font-style: italic;
+}
+
+.rt-wx-abbr-text {
+    text-decoration-line: overline;
+    text-decoration-thickness: max(1px, 0.06em);
+}
+
+.rt-wx-gap .rt-wx-sign {
+    letter-spacing: 0.05em;
+}
+
+.rt-wx-correction {
+    padding: 0 0.1em;
+    border-radius: 3px;
+    box-shadow: inset 0 -1px 0 var(--mud-palette-lines-inputs);
+}
+
+.rt-wx-hand {
+    margin-inline-end: 0.15em;
+    font-family: var(--rt-font-ui);
+    font-size: 0.65em;
+    font-weight: 600;
+    vertical-align: 0.5em;
+    line-height: 1;
+}
+
+/* The legend of the marks. */
+.rt-wx-legend {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0 0 0.5rem;
+}
+
+.rt-wx-legend-item dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    font-weight: 600;
+}
+
+.rt-wx-legend-item dd {
+    margin: 0.1rem 0 0;
+    color: var(--mud-palette-text-secondary);
+}
+
+.rt-wx-legend-item dd code {
+    font-size: 0.95em;
+}
+
+.rt-wx-legend-example {
+    display: inline-block;
+    min-width: 3em;
+    font-family: var(--rt-font-reading);
+    font-size: var(--rt-reading-size);
+    font-weight: 400;
+}
+
+/* The witness page: details and chapter transcription. */
+.rt-wx-kicker {
+    margin: 0 0 0.25rem;
+}
+
+.rt-wx-header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0.5rem 0 0;
+}
+
+.rt-wx-header-links a.rt-link, .rt-wx-chapter-nav a.rt-link, a.rt-wx-chapter-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 44px;
+}
+
+.rt-wx-dl dd {
+    margin-bottom: 0.25rem;
+}
+
+.rt-wx-entries {
+    margin: 0.5rem 0 1rem;
+    padding: 0;
+    list-style: none;
+    max-width: 60rem;
+}
+
+.rt-wx-entry {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+.rt-wx-entry-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.rt-wx-citations {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+}
+
+.rt-wx-citations > li + li {
+    margin-top: 0.25rem;
+}
+
+a.rt-wx-external {
+    overflow-wrap: anywhere;
+}
+
+.rt-wx-external-icon.mud-icon-root {
+    width: 1em;
+    height: 1em;
+    margin-inline-start: 0.15em;
+    vertical-align: -0.1em;
+}
+
+.rt-wx-verification {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.rt-wx-verification > summary {
+    padding: 0.5rem 0.75rem;
+    min-height: 44px;
+}
+
+.rt-wx-verification > q {
+    display: block;
+    padding: 0 0.75rem 0.75rem;
+}
+
+.rt-wx-code {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+}
+
+.rt-wx-h3 {
+    font-family: var(--rt-font-reading);
+}
+
+.rt-wx-chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a.rt-wx-chapter-link {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0 0.5rem;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: var(--mud-default-borderradius);
+    text-decoration: none;
+}
+
+a.rt-wx-chapter-link[aria-current="true"] {
+    border-width: 2px;
+    border-color: var(--rt-highlight-strong);
+    font-weight: 700;
+}
+
+.rt-wx-chapter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    max-width: var(--rt-reading-measure);
+    margin: 0.5rem 0;
+}
+
+.rt-wx-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: var(--rt-reading-measure);
+}
+
+.rt-wx-row {
+    padding: 0.5rem 0.75rem;
+    border-top: 1px solid var(--mud-palette-divider);
+    scroll-margin-top: 0.5rem;
+}
+
+.rt-wx-row .rt-wx-text {
+    border-inline-start-color: var(--mud-palette-lines-inputs);
+    background-color: transparent;
+}
+
+.rt-wx-row-selected {
+    border-inline-start: 4px solid var(--rt-highlight-strong);
+    background-color: var(--rt-highlight-tint);
+}
+
+.rt-wx-row-verse {
+    display: block;
+    color: var(--mud-palette-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.rt-wx-selected-label {
+    color: var(--mud-palette-text-primary);
+}
+
+/* Search (M10, SRCH-01–SRCH-03): a labelled form in one column, then the results as a list of cards. A match in a snippet is
+   a <mark> with the reader's highlight tint, a heavier weight and an underline, so it does not depend on colour; screen
+   readers also get a "match" note before and after it. The snippet keeps the stored text and its language. */
+.rt-search-form {
+    max-width: 48rem;
+}
+
+.rt-search-modes {
+    border: 0;
+    margin: 0 0 1rem 0;
+    padding: 0;
+    min-inline-size: 0;
+}
+
+.rt-search-legend {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    padding: 0;
+}
+
+.mud-input-control.rt-search-mode-options .mud-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+}
+
+.rt-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.rt-search-input {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+.rt-search-submit {
+    min-height: 56px;
+    margin-top: 6px;
+}
+
+.rt-search-fold {
+    margin-top: 0.5rem;
+}
+
+/* M10 (SRCH-08, SRCH-10): the search area and the languages of texts below the query; on a tradition page, the search box
+   with its kind of search. The message for a missing language choice is bold text with role="alert", not colour alone. */
+.rt-search-filters {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.rt-search-scope {
+    max-width: 32rem;
+}
+
+.rt-search-languages {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+}
+
+.rt-search-language-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-inline-start: 0.5rem;
+}
+
+.rt-search-invalid {
+    color: var(--mud-palette-error);
+    font-weight: 600;
+}
+
+.rt-search-suggestions {
+    margin-top: 0.5rem;
+}
+
+.rt-search-suggestion-list {
+    margin: 0.25rem 0 0;
+    padding-inline-start: 1.25rem;
+}
+
+.rt-tradition-search {
+    max-width: 60rem;
+}
+
+.rt-tradition-search-mode {
+    flex: 0 1 16rem;
+    min-width: 12rem;
+}
+
+/* M10 (SRCH-04): how each language reads a full-text query, one line per text search configuration. */
+.rt-search-analysis {
+    margin: 0.25rem 0 0;
+    padding-inline-start: 1.25rem;
+}
+
+.rt-search-status:empty {
+    display: none;
+}
+
+.rt-search-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    max-width: 60rem;
+}
+
+.rt-search-versions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.rt-search-snippet {
+    font-family: var(--rt-font-reading);
+    font-size: var(--rt-reading-size);
+    line-height: 1.7;
+    overflow-wrap: break-word;
+    margin: 0.5rem 0;
+}
+
+.rt-search-match {
+    background-color: var(--rt-highlight-tint);
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    border-radius: 2px;
+    /* No padding: the marked text keeps the spacing of the source text. */
+}
+
+/* The global search field (UI_UX_GUIDELINES §7 item 2; M10, D-118, Bridge run 20261129-001). From 960 px it sits in the
+   app bar after the navigation; below 960 px the Search button before the language menu opens it in place of the app
+   bar's other items (they are not displayed, so they leave the tab order), and its close button closes it. The field and
+   both buttons are at least 44 px high (§14); colours come from the theme's palette only, in light and dark themes. */
+.rt-global-search {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.rt-global-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: var(--mud-default-borderradius);
+    background-color: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+    font: inherit;
+}
+
+.rt-global-search-input::placeholder {
+    color: var(--mud-palette-text-secondary);
+    opacity: 1;
+}
+
+.rt-global-search-input:focus-visible {
+    outline: 3px solid var(--mud-palette-secondary);
+    outline-offset: 2px;
+}
+
+@media (min-width: 960px) {
+    .rt-global-search {
+        display: flex;
+        flex: 0 1 18rem;
+        margin-inline-start: 1rem;
+    }
+
+    .rt-global-search-toggle,
+    .rt-global-search-close {
+        display: none !important;
+    }
+}
+
+@media (max-width: 959.98px) {
+    .rt-global-search-open {
+        display: flex;
+        flex: 1 1 auto;
+    }
+
+    .rt-appbar-search-open .rt-wordmark,
+    .rt-appbar-search-open .rt-topnav,
+    .rt-appbar-search-open .flex-grow-1,
+    .rt-appbar-search-open .rt-global-search-toggle,
+    .rt-appbar-search-open #rt-language-wide,
+    .rt-appbar-search-open #rt-language-compact,
+    .rt-appbar-search-open .rt-theme-toggle,
+    .rt-appbar-search-open .rt-appbar-item {
+        display: none !important;
+    }
+}
+
+/* The sources of the texts on a search result page (licence and terms, the attribution VRI and CNTR ask for). */
+.rt-search-sources-list {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+}
+
+.rt-search-sources-list > li + li {
+    margin-top: 0.5rem;
+}
+
+/* M11 model suggestions in the Parallels section (SimilarPassages; D-122, D-123; UI_UX_GUIDELINES §12.3, §12.4), as in
+   the owner-approved mockup v2: the two groups' titles, model tabs, the AI container (ai-surface, dashed ai-border, text
+   label), candidates outside it with a rank, a link, an AI chip with the raw score, the version line and the verse text. */
+.rt-parallels-group-title {
+    margin: 0.75rem 0 0.25rem;
+    font-family: var(--rt-font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--mud-palette-primary);
+}
+
+.rt-ai-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.625rem 0 0.5rem;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.rt-ai-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0.5rem 0.875rem;
+    border: 0;
+    border-inline-end: 1px solid var(--mud-palette-lines-inputs);
+    background: var(--mud-palette-surface);
+    color: var(--mud-palette-primary);
+    font: 500 0.9rem/1.2 var(--rt-font-ui);
+    cursor: pointer;
+}
+
+.rt-ai-tab:last-child {
+    border-inline-end: 0;
+}
+
+.rt-ai-tab[aria-selected="true"] {
+    background: var(--mud-palette-primary);
+    color: var(--mud-palette-primary-text);
+    font-weight: 600;
+}
+
+.rt-ai-tab:focus-visible {
+    outline: 3px solid var(--mud-palette-secondary);
+    outline-offset: -3px;
+}
+
+.rt-ai-tab-check.mud-icon-root {
+    font-size: 1rem;
+}
+
+.rt-ai-container {
+    margin: 0.25rem 0 0.625rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px dashed var(--rt-ai-border);
+    border-radius: 6px;
+    background: var(--rt-ai-surface);
+    color: var(--mud-palette-text-primary);
+}
+
+.rt-research-section-body .rt-ai-container p {
+    margin: 0 0 0.25rem;
+}
+
+.rt-ai-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 600;
+}
+
+.rt-ai-provenance, .rt-ai-scope {
+    font-size: 0.85rem;
+    color: var(--mud-palette-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.rt-ai-how summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--mud-palette-primary);
+    text-decoration: underline;
+}
+
+.rt-ai-how dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.125rem 0.625rem;
+    margin: 0.375rem 0 0;
+    font-size: 0.82rem;
+}
+
+.rt-ai-how dt {
+    color: var(--mud-palette-text-secondary);
+}
+
+.rt-ai-how dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.rt-ai-input {
+    display: block;
+}
+
+.rt-ai-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rt-ai-candidate {
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+.rt-ai-candidate-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.625rem;
+}
+
+.rt-ai-rank {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: 13px;
+    font: 600 0.8rem/1 var(--rt-font-ui);
+}
+
+a.rt-ai-ref {
+    font-weight: 600;
+}
+
+.rt-ai-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+    padding: 0.125rem 0.5rem;
+    border: 1px dashed var(--rt-ai-border);
+    border-radius: 12px;
+    background: var(--rt-ai-surface);
+    color: var(--mud-palette-text-primary);
+    font-size: 0.8rem;
+}
+
+.rt-ai-chip .mud-icon-root, .rt-ai-label .mud-icon-root {
+    font-size: 1rem;
+}
+
+.rt-research-section-body p.rt-ai-version {
+    margin: 0.125rem 0 0.25rem 2.25rem;
+    font-size: 0.8rem;
+}
+
+.rt-ai-excerpt {
+    margin: 0 0 0 2.25rem;
+    font-family: var(--rt-font-reading);
+    font-size: 1rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.rt-ai-state {
+    padding: 0.5rem 0.625rem;
+    border-radius: 4px;
+    background: var(--rt-info-tint);
+    color: var(--mud-palette-text-primary);
+}
+
+/* M11 text similarity (Bridge run 20261208-001, task 003): two groups per model tab, each passage with both contexts. */
+.rt-ai-group {
+    margin-top: 0.875rem;
+}
+
+.rt-ai-group + .rt-ai-group {
+    padding-top: 0.625rem;
+    border-top: 2px solid var(--mud-palette-divider);
+}
+
+.rt-ai-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0 0 0.25rem;
+    font: 600 0.95rem/1.3 var(--rt-font-ui);
+}
+
+.rt-research-section-body p.rt-ai-group-intro, .rt-research-section-body p.rt-ai-group-status {
+    margin: 0 0 0.375rem;
+}
+
+.rt-ai-excerpt.rt-ai-excerpt-prose, .rt-research-section-body p.rt-ai-context-text.rt-ai-excerpt-prose {
+    white-space: normal;
+}
+
+.rt-ai-why {
+    margin: 0.25rem 0 0 2.25rem;
+}
+
+.rt-ai-why summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--mud-palette-primary);
+    font: 500 0.9rem/1.2 var(--rt-font-ui);
+    cursor: pointer;
+}
+
+.rt-ai-why summary:focus-visible {
+    outline: 3px solid var(--mud-palette-secondary);
+    outline-offset: 2px;
+}
+
+.rt-ai-contexts {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.rt-ai-context {
+    margin: 0;
+    padding: 0.375rem 0.625rem;
+    border-inline-start: 3px solid var(--mud-palette-lines-inputs);
+}
+
+.rt-ai-context figcaption {
+    font-size: 0.8rem;
+}
+
+.rt-research-section-body p.rt-ai-context-text {
+    margin: 0.25rem 0 0;
+    font-family: var(--rt-font-reading);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.rt-ai-context-number {
+    margin-inline-end: 0.2em;
+    color: var(--mud-palette-text-secondary);
+    font: 600 0.7rem/1 var(--rt-font-ui);
+}
+
+/* The focal verse: weight, a dotted underline and the AI surface, never color alone. */
+.rt-ai-focal {
+    background: var(--rt-ai-surface);
+    font-weight: 600;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+}
+
+.rt-research-section-body p.rt-ai-why-title {
+    margin: 0.5rem 0 0.125rem;
+    font: 600 0.85rem/1.3 var(--rt-font-ui);
+}
+
+.rt-ai-checks {
+    margin: 0 0 0.375rem;
+    padding-inline-start: 1.25rem;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    .rt-ai-tabs {
+        width: 100%;
+    }
+
+    .rt-ai-tab {
+        flex: 1 1 0;
+        padding: 0.5rem 0.375rem;
+    }
+
+    .rt-ai-chip {
+        margin-inline-start: 0;
+    }
+
+    .rt-research-section-body p.rt-ai-version, .rt-ai-excerpt, .rt-ai-why {
+        margin-inline-start: 0;
+    }
+}

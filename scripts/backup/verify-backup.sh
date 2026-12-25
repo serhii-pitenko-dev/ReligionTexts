@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ReligionTexts: READ-ONLY verification of a backup directory, or of a store directory against a backup's manifest.
+# ReligiousTexts: READ-ONLY verification of a backup directory, or of a store directory against a backup's manifest.
 # Version 1 (M08, Bridge run 20261120-004; replaces the run 20261120-003 evidence script, which printed failures but
 # exited 0 in some paths). Changes nothing.
 #

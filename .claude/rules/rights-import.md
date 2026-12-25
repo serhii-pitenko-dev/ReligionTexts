@@ -1,11 +1,11 @@
 ---
 paths:
-  - "backend/ReligionTexts.Api/Curation/**"
-  - "backend/ReligionTexts.Domain/Sources/**"
-  - "backend/ReligionTexts.Application/Sources/**"
-  - "backend/ReligionTexts.Application/Ingestion/**"
-  - "backend/ReligionTexts.Infrastructure/Sources/**"
-  - "backend/ReligionTexts.Infrastructure/Ingestion/**"
+  - "backend/ReligiousTexts.Api/Curation/**"
+  - "backend/ReligiousTexts.Domain/Sources/**"
+  - "backend/ReligiousTexts.Application/Sources/**"
+  - "backend/ReligiousTexts.Application/Ingestion/**"
+  - "backend/ReligiousTexts.Infrastructure/Sources/**"
+  - "backend/ReligiousTexts.Infrastructure/Ingestion/**"
   - "scripts/migration/**"
 ---
 # Rights and import

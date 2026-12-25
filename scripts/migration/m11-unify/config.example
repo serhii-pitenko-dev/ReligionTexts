@@ -13,7 +13,7 @@ SRC_ROLE=rt_m11_reader                    # default_transaction_read_only=on (ob
 SRC_DUMP_ROLE=rt_m11                      # backup-source.sh only: the owner; the reader cannot read the sequences
 EXPECT_SRC_SYSTEM_ID=7716885870668607531  # observed
 
-# ---- target: the ReligionTexts database that receives the analysis schemas -------------------------------------------
+# ---- target: the ReligiousTexts database that receives the analysis schemas -------------------------------------------
 # First target (runbook stage 5): the M11 stand, which already serves these results and holds the D-121 embeddings
 # authorization.
 DST_CONTAINER=rt20261208-m11-postgres-1

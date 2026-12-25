@@ -1,4 +1,4 @@
-# ReligionTexts
+# Religious Texts
 
 A non-commercial platform for comparing religious texts. It is a **research tool, not a devotional application**, and **evidence-first**: it provides evidence, users form their own conclusions (D-058). It promotes no religion. AI never says which religion is true or what to believe.
 
@@ -28,7 +28,7 @@ The only repository is <https://github.com/serhii-pitenko-dev/ReligionTexts> (D-
 
 ```
 backend/      Domain, Application, Infrastructure, Api; Docker files
-frontend/     ReligionTexts.Web
+frontend/     ReligiousTexts.Web
 tests/        unit and integration tests
 scripts/      smoke check, backup, transfer of M11 results
 engineering/  check of project references

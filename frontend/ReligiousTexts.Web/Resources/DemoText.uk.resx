@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Demo.PageTitle" xml:space="preserve"><value>Демонстрація: фрагментарна транскрипція</value></data>
+  <data name="Demo.Title" xml:space="preserve"><value>Фрагментарна транскрипція</value></data>
+  <data name="Demo.Breadcrumb" xml:space="preserve"><value>Фрагментарна транскрипція (демонстрація)</value></data>
+  <data name="Demo.Label" xml:space="preserve"><value>Демонстраційні дані</value></data>
+  <data name="Demo.Intro" xml:space="preserve"><value>Ця сторінка показує, як Religious Texts відображає позначки фрагментарної транскрипції: втрачені й нерозбірливі знаки, непевні прочитання, текст, доповнений редактором, і виправлення, зроблені в рукописі.</value></data>
+  <data name="Demo.Isolation" xml:space="preserve"><value>Зразок — короткий лист на папірусі з Duke Databank of Documentary Papyri, використаний тут лише для показу цих позначок. Це не релігійний текст і не частина цієї колекції. Він не є свідком тексту чи паралеллю жодного твору, і ніщо на цій сторінці не пов’язане з текстами, які тут можна читати.</value></data>
+  <data name="Demo.NothingAdded" xml:space="preserve"><value>Ця сторінка не додає ні перекладу, ні дати, ні місця, ні прочитання, якого немає в джерелі.</value></data>
+  <data name="Demo.Transcription.Title" xml:space="preserve"><value>Транскрипція</value></data>
+  <data name="Demo.Transcription.Note" xml:space="preserve"><value>Давньогрецька мова, зліва направо, як її транскрибує джерело, з номерами рядків джерела. Рядки показують виправлений текст і написання як є; інші прочитання — у примітках.</value></data>
+  <data name="Demo.Line" xml:space="preserve"><value>Рядок {0}</value></data>
+  <data name="Demo.Mark.LostCharacters.One" xml:space="preserve"><value>лакуна: втрачено {0} знак</value></data>
+  <data name="Demo.Mark.LostCharacters.Few" xml:space="preserve"><value>лакуна: втрачено {0} знаки</value></data>
+  <data name="Demo.Mark.LostCharacters.Many" xml:space="preserve"><value>лакуна: втрачено {0} знаків</value></data>
+  <data name="Demo.Mark.Illegible.One" xml:space="preserve"><value>{0} нерозбірливий знак</value></data>
+  <data name="Demo.Mark.Illegible.Few" xml:space="preserve"><value>{0} нерозбірливі знаки</value></data>
+  <data name="Demo.Mark.Illegible.Many" xml:space="preserve"><value>{0} нерозбірливих знаків</value></data>
+  <data name="Demo.Mark.LostLines" xml:space="preserve"><value>лакуна: втрачено невідому кількість рядків</value></data>
+  <data name="Demo.Mark.Supplied.Start" xml:space="preserve"><value>доповнено редактором:</value></data>
+  <data name="Demo.Mark.Supplied.End" xml:space="preserve"><value>кінець доповнення</value></data>
+  <data name="Demo.Mark.Unclear.Start" xml:space="preserve"><value>непевне прочитання:</value></data>
+  <data name="Demo.Mark.Unclear.End" xml:space="preserve"><value>кінець непевного прочитання</value></data>
+  <data name="Demo.Mark.Above.Start" xml:space="preserve"><value>додано над рядком:</value></data>
+  <data name="Demo.Mark.Above.End" xml:space="preserve"><value>кінець додавання</value></data>
+  <data name="Demo.Mark.Erased.Start" xml:space="preserve"><value>стерто:</value></data>
+  <data name="Demo.Mark.Erased.End" xml:space="preserve"><value>кінець стертого</value></data>
+  <data name="Demo.Mark.Corrected.Start" xml:space="preserve"><value>виправлений текст:</value></data>
+  <data name="Demo.Mark.Corrected.End" xml:space="preserve"><value>кінець виправленого тексту</value></data>
+  <data name="Demo.Mark.Written.Start" xml:space="preserve"><value>написання як є:</value></data>
+  <data name="Demo.Mark.Written.End" xml:space="preserve"><value>кінець написання як є</value></data>
+  <data name="Demo.Mark.Continues" xml:space="preserve"><value>слово продовжується в наступному рядку</value></data>
+  <data name="Demo.Mark.CorrectionRef" xml:space="preserve"><value>випр. {0}</value></data>
+  <data name="Demo.Mark.CorrectionRef.Action" xml:space="preserve"><value>перейти до примітки {0}: спершу написане</value></data>
+  <data name="Demo.Mark.RegularizationRef" xml:space="preserve"><value>норм. {0}</value></data>
+  <data name="Demo.Mark.RegularizationRef.Action" xml:space="preserve"><value>перейти до примітки {0}: нормалізована форма</value></data>
+  <data name="Demo.Notes.Title" xml:space="preserve"><value>Примітки</value></data>
+  <data name="Demo.Notes.Intro" xml:space="preserve"><value>Кожна примітка належить до позначки з тим самим номером у тексті. Виберіть позначку, щоб перейти до її примітки; кожна примітка веде назад до свого рядка.</value></data>
+  <data name="Demo.Note.Correction" xml:space="preserve"><value>Рядок {0}: виправлено в папірусі</value></data>
+  <data name="Demo.Note.Correction.Corrected" xml:space="preserve"><value>Текст після виправлення</value></data>
+  <data name="Demo.Note.Correction.FirstWritten" xml:space="preserve"><value>Спершу написано</value></data>
+  <data name="Demo.Note.Correction.NoHand" xml:space="preserve"><value>Джерело не вказує, хто зробив виправлення.</value></data>
+  <data name="Demo.Note.Regularization" xml:space="preserve"><value>Рядок {0}: написання, нормалізоване редактором</value></data>
+  <data name="Demo.Note.Regularization.Written" xml:space="preserve"><value>Як написано</value></data>
+  <data name="Demo.Note.Regularization.Regularized" xml:space="preserve"><value>Нормалізована форма</value></data>
+  <data name="Demo.Note.Back" xml:space="preserve"><value>Назад до рядка {0}</value></data>
+  <data name="Demo.Legend.Title" xml:space="preserve"><value>Як показано позначки</value></data>
+  <data name="Demo.Legend.Intro" xml:space="preserve"><value>Кожен вид позначок має власний знак, тож жоден не залежить від кольору, а програми зчитування екрана оголошують кожен. Ці знаки — відображення цього сайту, а не частина джерела.</value></data>
+  <data name="Demo.Legend.LostCharacters" xml:space="preserve"><value>Лакуна</value></data>
+  <data name="Demo.Legend.LostCharacters.Help" xml:space="preserve"><value>Знаки, втрачені в папірусі: по крапці на кожен, як їх рахує джерело.</value></data>
+  <data name="Demo.Legend.IllegibleCharacters" xml:space="preserve"><value>Нерозбірливий знак</value></data>
+  <data name="Demo.Legend.IllegibleCharacters.Help" xml:space="preserve"><value>Від знака лишилися сліди, але прочитати його неможливо: по пунктирній рамці на кожен.</value></data>
+  <data name="Demo.Legend.LostLinesUnknown" xml:space="preserve"><value>Втрачені рядки</value></data>
+  <data name="Demo.Legend.LostLinesUnknown.Help" xml:space="preserve"><value>Рядки, втрачені в папірусі; джерело не вказує їхньої кількості.</value></data>
+  <data name="Demo.Legend.Supplied" xml:space="preserve"><value>Доповнений текст</value></data>
+  <data name="Demo.Legend.Supplied.Help" xml:space="preserve"><value>Втрачене в папірусі й відновлене редактором, у квадратних дужках. На папірусі цього немає.</value></data>
+  <data name="Demo.Legend.Unclear" xml:space="preserve"><value>Непевне прочитання</value></data>
+  <data name="Demo.Legend.Unclear.Help" xml:space="preserve"><value>Знаки, збережені лише частково, які поза контекстом не можна прочитати напевно. Пунктирне підкреслення.</value></data>
+  <data name="Demo.Legend.Correction" xml:space="preserve"><value>Виправлення</value></data>
+  <data name="Demo.Legend.Correction.Help" xml:space="preserve"><value>Текст виправлено в папірусі. Рядок показує виправлений текст; примітка з тим самим номером подає спершу написане. Джерело не називає того, хто виправляв.</value></data>
+  <data name="Demo.Legend.AddedAbove" xml:space="preserve"><value>Додавання над рядком</value></data>
+  <data name="Demo.Legend.AddedAbove.Help" xml:space="preserve"><value>Додано над рядком; показано піднятим між \ і /.</value></data>
+  <data name="Demo.Legend.Erased" xml:space="preserve"><value>Стерте</value></data>
+  <data name="Demo.Legend.Erased.Help" xml:space="preserve"><value>Стерто в папірусі, але ще розбірливо, між ⟦ і ⟧. Тут це частина спершу написаного, у примітці.</value></data>
+  <data name="Demo.Legend.Regularization" xml:space="preserve"><value>Нестандартне написання</value></data>
+  <data name="Demo.Legend.Regularization.Help" xml:space="preserve"><value>Рядок зберігає написання як є; примітка з тим самим номером подає форму, нормалізовану редактором.</value></data>
+  <data name="Demo.Legend.Continues" xml:space="preserve"><value>Перенесення слова</value></data>
+  <data name="Demo.Legend.Continues.Help" xml:space="preserve"><value>Дефіс у кінці рядка: слово продовжується в наступному рядку.</value></data>
+  <data name="Demo.Legend.LineNumbers" xml:space="preserve"><value>Номери рядків</value></data>
+  <data name="Demo.Legend.LineNumbers.Help" xml:space="preserve"><value>Номери рядків джерела.</value></data>
+  <data name="Demo.Source.Title" xml:space="preserve"><value>Джерело та ліцензія</value></data>
+  <data name="Demo.Source.Record" xml:space="preserve"><value>Запис</value></data>
+  <data name="Demo.Source.Identifiers" xml:space="preserve"><value>Ідентифікатори</value></data>
+  <data name="Demo.Source.Edition" xml:space="preserve"><value>Друковане видання</value></data>
+  <data name="Demo.Source.EditionValue" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Demo.Source.Transcription" xml:space="preserve"><value>Транскрипція</value></data>
+  <data name="Demo.Source.TranscriptionValue" xml:space="preserve"><value>Duke Databank of Documentary Papyri (DDbDP), papyri.info</value></data>
+  <data name="Demo.Source.Description" xml:space="preserve"><value>Опис (HGV)</value></data>
+  <data name="Demo.Source.Licence" xml:space="preserve"><value>Ліцензія</value></data>
+  <data name="Demo.Source.LicenceNotice" xml:space="preserve"><value>Примітка у файлі, як вона є:</value></data>
+  <data name="Demo.Source.LicenceLink" xml:space="preserve"><value>Creative Commons Attribution 3.0 (CC BY 3.0)</value></data>
+  <data name="Demo.Source.File" xml:space="preserve"><value>Файл джерела</value></data>
+  <data name="Demo.Source.Retrieved" xml:space="preserve"><value>Отримано {0}</value></data>
+  <data name="Demo.Source.Copy" xml:space="preserve"><value>Копія, показана тут</value></data>
+  <data name="Demo.Source.CopyLink" xml:space="preserve"><value>Відкрити незмінений XML</value></data>
+  <data name="Demo.Source.Checksum" xml:space="preserve"><value>SHA-256 {0}, такий самий, як у перевіреного запису (перевірено в цьому браузері).</value></data>
+  <data name="Demo.Source.Rendering" xml:space="preserve"><value>Це відображення</value></data>
+  <data name="Demo.Source.RenderingValue" xml:space="preserve"><value>Religious Texts відображає незмінений XML. Знаки, номери рядків і позначки походять із джерела; символи, підписи, примітки й легенда — цього сайту. Підтримано лише ті види розмітки, що є в цьому записі.</value></data>
+  <data name="Demo.Raw.Title" xml:space="preserve"><value>Незмінений XML джерела</value></data>
+  <data name="Demo.Back" xml:space="preserve"><value>Назад до налаштувань</value></data>
+  <data name="Demo.Error.Integrity" xml:space="preserve"><value>Файл демонстрації не є перевіреним записом (його SHA-256 інший), тому його не показано.</value></data>
+  <data name="Demo.Error.Unsupported" xml:space="preserve"><value>Файл демонстрації містить розмітку, яку ця сторінка не може показати точно, тому його не показано.</value></data>
+  <data name="Coptic.PageTitle" xml:space="preserve"><value>Демонстрація: коптське письмо</value></data>
+  <data name="Coptic.Title" xml:space="preserve"><value>Коптське письмо</value></data>
+  <data name="Coptic.Breadcrumb" xml:space="preserve"><value>Коптське письмо (демонстрація)</value></data>
+  <data name="Coptic.Intro" xml:space="preserve"><value>Ця сторінка показує, як Religious Texts відображає коптське письмо: коптські літери, риски над однією або двома літерами та крапки під літерами — точно так, як їх кодує джерело.</value></data>
+  <data name="Coptic.Isolation" xml:space="preserve"><value>Зразок — три рядки документального папірусу сахідською коптською мовою з Coptic SCRIPTORIUM, використані тут лише для показу письма. Він не є частиною цієї колекції, не є свідком тексту чи паралеллю жодного твору, і ніщо на цій сторінці не пов’язане з текстами, які тут можна читати.</value></data>
+  <data name="Coptic.NothingAdded" xml:space="preserve"><value>Ця сторінка не додає ні перекладу, ні дати, ні місця, ні автора, ні тлумачення.</value></data>
+  <data name="Coptic.Specimen.Title" xml:space="preserve"><value>Рядки {0}–{1}</value></data>
+  <data name="Coptic.Specimen.Note" xml:space="preserve"><value>Сахідська коптська мова, зліва направо, з номерами рядків джерела. Літери й знаки показано точно так, як їх містить файл; квадратні дужки — знаки самого видання, показані як є. На вузькому екрані рядок джерела може переноситися; його номер позначає, де він починається.</value></data>
+  <data name="Coptic.Fonts" xml:space="preserve"><value>Коптський текст використовує шрифт {0}, версія {1}, який цей сайт надає сам за ліцензією SIL Open Font License 1.1, тож текст не залежить від шрифтів, встановлених на цьому пристрої. Як він відображає ці літери й знаки, перевірено лише в Chrome на Windows. Якщо шрифт не вдається завантажити, натомість використовуються шрифти цього пристрою, і тоді риска чи крапка може виглядати відірваною від своєї літери.</value></data>
+  <data name="Coptic.Fonts.Licence" xml:space="preserve"><value>Ліцензія шрифту та повідомлення про авторське право (OFL.txt)</value></data>
+  <data name="Coptic.Marks.Title" xml:space="preserve"><value>Знаки над і під літерами</value></data>
+  <data name="Coptic.Marks.Intro" xml:space="preserve"><value>Усі комбіновані знаки цих рядків із їхніми кодами Unicode, щоб можна було перевірити, як вони відображаються. Кожен приклад узято з рядків вище.</value></data>
+  <data name="Coptic.Marks.Macron" xml:space="preserve"><value>Риска над однією літерою</value></data>
+  <data name="Coptic.Marks.MacronHalves" xml:space="preserve"><value>Риска над двома літерами, закодована як ліва й права половини</value></data>
+  <data name="Coptic.Marks.DotBelow" xml:space="preserve"><value>Крапка під літерою</value></data>
+  <data name="Coptic.Marks.CodePoints" xml:space="preserve"><value>Коди</value></data>
+  <data name="Coptic.Marks.Where" xml:space="preserve"><value>У цих рядках ({0})</value></data>
+  <data name="Coptic.Source.Edition" xml:space="preserve"><value>Показане видання</value></data>
+  <data name="Coptic.Source.Document" xml:space="preserve"><value>Корпус і документ</value></data>
+  <data name="Coptic.Source.Version" xml:space="preserve"><value>Редакція цифрового запису</value></data>
+  <data name="Coptic.Source.VersionValue" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Coptic.Source.Annotation" xml:space="preserve"><value>Анотація</value></data>
+  <data name="Coptic.Source.Language" xml:space="preserve"><value>Мова, як її вказує файл</value></data>
+  <data name="Coptic.Source.Licence" xml:space="preserve"><value>Ліцензія цього видання</value></data>
+  <data name="Coptic.Source.LicenceLink" xml:space="preserve"><value>Creative Commons Attribution 4.0 (CC BY 4.0)</value></data>
+  <data name="Coptic.Source.Underlying" xml:space="preserve"><value>Транскрипція, на якій воно ґрунтується</value></data>
+  <data name="Coptic.Source.UnderlyingValue" xml:space="preserve"><value>Файл називає таке джерело — Duke Databank of Documentary Papyri (DDbDP) на papyri.info:</value></data>
+  <data name="Coptic.Source.UnderlyingNotice" xml:space="preserve"><value>Примітка до тієї транскрипції, як її подає запис DDbDP:</value></data>
+  <data name="Coptic.Source.UnderlyingLicenceLink" xml:space="preserve"><value>Creative Commons Attribution 3.0 (CC BY 3.0)</value></data>
+  <data name="Coptic.Source.Attribution" xml:space="preserve"><value>Атрибуція</value></data>
+  <data name="Coptic.Source.AttributionValue" xml:space="preserve"><value>Коптський текст: {0} (анотація: {1}), ліцензія CC BY 4.0. На основі транскрипції {2}, ліцензія CC BY 3.0.</value></data>
+  <data name="Coptic.Source.Commit" xml:space="preserve"><value>Випуск {0}, коміт {1}</value></data>
+  <data name="Coptic.Source.Changes" xml:space="preserve"><value>Що змінює ця сторінка</value></data>
+  <data name="Coptic.Source.ChangesValue" xml:space="preserve"><value>Показано лише рядки 8–10. Файл зберігає кожне слово й частину слова окремо; ця сторінка з’єднує частини кожної зв’язаної групи, ставить один пробіл між групами й починає новий рядок із кожним рядком джерела. Жодну літеру чи знак не змінено, не додано, не вилучено й не переставлено. Файл також містить англійські переклади своїх речень, яких ця сторінка не показує.</value></data>
+  <data name="Coptic.Source.Differences" xml:space="preserve"><value>Інші видання</value></data>
+  <data name="Coptic.Source.DifferencesValue" xml:space="preserve"><value>Пізніше видання цього папірусу в DDbDP подекуди відрізняється від цього. Ця сторінка показує видання Coptic SCRIPTORIUM таким, як його опубліковано, і не узгоджує їх.</value></data>
+  <data name="Coptic.Source.RecordPage" xml:space="preserve"><value>Запис у цьому коміті:</value></data>
+  <data name="Coptic.Source.RawFile" xml:space="preserve"><value>Сам файл:</value></data>
+  <data name="Lzh.PageTitle" xml:space="preserve"><value>Демонстрація: класична китайська</value></data>
+  <data name="Lzh.Title" xml:space="preserve"><value>Класична китайська традиційними ієрогліфами</value></data>
+  <data name="Lzh.Breadcrumb" xml:space="preserve"><value>Класична китайська (демонстрація)</value></data>
+  <data name="Lzh.Intro" xml:space="preserve"><value>Ця сторінка показує, як Religious Texts відображає класичну китайську: ієрогліфи в традиційних формах, горизонтально, зліва направо, точно так, як їх передає джерело.</value></data>
+  <data name="Lzh.Isolation" xml:space="preserve"><value>Зразок — одна сторінка передмови до місцевого збірника життєписів у транскрипції з Китайських Вікіджерел, використана тут лише для показу письма. Це не релігійний текст, і він не є частиною цієї колекції. Він не є свідком тексту чи паралеллю жодного твору, і ніщо на цій сторінці не пов’язане з текстами, які ви можете тут читати.</value></data>
+  <data name="Lzh.NothingAdded" xml:space="preserve"><value>Ця сторінка не додає ні пунктуації, ні перекладу, ні дати, ні місця, ні автора, ні тлумачення.</value></data>
+  <data name="Lzh.Specimen.Title" xml:space="preserve"><value>Заголовок і текст сторінки</value></data>
+  <data name="Lzh.Specimen.Note" xml:space="preserve"><value>Класична китайська традиційними ієрогліфами, зліва направо. Заголовок і {0} знаків тексту показано точно так, як їх зберігає транскрипція; у джерелі немає пунктуації, і її не додано. Друкована сторінка складена вертикальними стовпцями. Тут текст іде горизонтально, а рядки переносяться там, де цього вимагає ширина екрана, а не там, де закінчуються друковані стовпці.</value></data>
+  <data name="Lzh.Specimen.Continues" xml:space="preserve"><value>Текст продовжується на наступній сторінці джерела, яку тут не показано.</value></data>
+  <data name="Lzh.Forms.Title" xml:space="preserve"><value>Ієрогліфи як у транскрипції</value></data>
+  <data name="Lzh.Forms.Intro" xml:space="preserve"><value>Транскрипція передає не всі друковані форми ієрогліфів. У двох місцях друкована сторінка має одну форму ієрогліфа, а транскрипція — іншу. Ця сторінка зберігає ієрогліф транскрипції й не відновлює друкований.</value></data>
+  <data name="Lzh.Forms.Printed" xml:space="preserve"><value>Друкована сторінка (в обох місцях)</value></data>
+  <data name="Lzh.Forms.Transcribed" xml:space="preserve"><value>Транскрипція і ця сторінка</value></data>
+  <data name="Lzh.Forms.Basis" xml:space="preserve"><value>Цю відмінність виявлено, коли транскрипцію для цієї демонстрації порівняли зі сканом сторінки, ієрогліф за ієрогліфом. Це порівняння не є експертною колацією; інших відмінностей воно не виявило.</value></data>
+  <data name="Lzh.Fonts" xml:space="preserve"><value>Китайський текст використовує шрифт із засічками {0}, версія {1}, у збірці для традиційної китайської (Тайвань). Цей сайт сам надає файл шрифту ({2} МБ, завантажується лише на цій сторінці) за ліцензією SIL Open Font License 1.1, тож текст не залежить від шрифтів, встановлених на цьому пристрої. Форми ієрогліфів — тайванські форми цього шрифту, а не форми друкованої сторінки. Як він їх відображає, перевірено лише в Chrome у Windows. Якщо шрифт не вдається завантажити, натомість використовується шрифт браузера, і тоді деякі ієрогліфи можуть набути інших регіональних форм або втратити засічки. Повідомлення про авторське право у файлі шрифту: {3}</value></data>
+  <data name="Lzh.Fonts.Licence" xml:space="preserve"><value>Ліцензія шрифту (LICENSE.txt)</value></data>
+  <data name="Lzh.Error.Unsupported" xml:space="preserve"><value>Демонстраційний файл має не ту форму, яку ця сторінка може показати достовірно, тому його не показано.</value></data>
+  <data name="Lzh.Source.Page" xml:space="preserve"><value>Транскрипція</value></data>
+  <data name="Lzh.Source.PageValue" xml:space="preserve"><value>Китайські Вікіджерела, сторінка, транскрибована зі скану й звірена з ним:</value></data>
+  <data name="Lzh.Source.Book" xml:space="preserve"><value>Книга, як її називає індекс Вікіджерел:</value></data>
+  <data name="Lzh.Source.Revision" xml:space="preserve"><value>Версія</value></data>
+  <data name="Lzh.Source.RevisionValue" xml:space="preserve"><value>{0}, {1}. Статус вичитки: перевірено (рівень {2}), як зазначено у файлі. На момент отримання це була остання версія сторінки.</value></data>
+  <data name="Lzh.Source.Contributors" xml:space="preserve"><value>Учасники</value></data>
+  <data name="Lzh.Source.ContributorsValue" xml:space="preserve"><value>Транскрипція й вичитка: {0} ({1}); перевірка: {2} ({3}) — за історією сторінки.</value></data>
+  <data name="Lzh.Source.History" xml:space="preserve"><value>Історія сторінки</value></data>
+  <data name="Lzh.Source.Licence" xml:space="preserve"><value>Ліцензія</value></data>
+  <data name="Lzh.Source.LicenceValue" xml:space="preserve"><value>Creative Commons Attribution-ShareAlike 3.0 Unported — ліцензія, на умовах якої внесено обидві версії сторінки (Умови використання Вікімедіа 2014–2023 років, які також пропонували GFDL). Ця сторінка дотримується її умов щодо атрибуції та поширення на тих самих умовах (ShareAlike).</value></data>
+  <data name="Lzh.Source.LicenceLink" xml:space="preserve"><value>Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)</value></data>
+  <data name="Lzh.Source.LaterLicence" xml:space="preserve"><value>Пізніша версія: CC BY-SA 3.0 дозволяє поширювати адаптації за пізнішою версією з тими самими умовами, а нижній колонтитул сторінок Вікіджерел тепер називає CC BY-SA 4.0 для текстів сайту. Ця сторінка на це не спирається й дотримується версії 3.0.</value></data>
+  <data name="Lzh.Source.AttributionValue" xml:space="preserve"><value>Текст класичною китайською: заголовок і текст сторінки «{0}», версія {1}, Китайські Вікіджерела (вичитка: {2}, перевірка: {3}), ліцензія CC BY-SA 3.0. Показано без вікірозмітки; ієрогліфи не змінено.</value></data>
+  <data name="Lzh.Source.Scan" xml:space="preserve"><value>Скан</value></data>
+  <data name="Lzh.Source.ScanValue" xml:space="preserve"><value>Сторінка транскрибує скан на Вікісховищі, отриманий від Університету Цінхуа через CADAL. Сторінка скану на Вікісховищі позначає його як суспільне надбання; це твердження самого джерела, цей проєкт його не перевіряв. Скан тут не показано.</value></data>
+  <data name="Lzh.Source.Language" xml:space="preserve"><value>Мова й напрям</value></data>
+  <data name="Lzh.Source.LanguageValue" xml:space="preserve"><value>{0} (класична китайська, традиційні ієрогліфи), зліва направо. Цей тег дав проєкт; джерело вказує лише мову книги, {1}.</value></data>
+  <data name="Lzh.Source.RevisionPage" xml:space="preserve"><value>Версія:</value></data>
+  <data name="Lzh.Source.CopyLink" xml:space="preserve"><value>Завантажити незмінений файл вікітексту (602 байти)</value></data>
+  <data name="Lzh.Source.ChangesValue" xml:space="preserve"><value>Показано: заголовок і текст сторінки. Пропущено: службову розмітку вичитки, яку вікі зберігає перед ними й після них, і порожній рядок між заголовком і текстом, що став відступом між ними. Жоден ієрогліф не змінено, не додано, не вилучено й не переставлено: не додано ні пунктуації, ні пробілів, ні поділу на рядки, і нічого не нормалізовано й не перетворено між традиційними та спрощеними ієрогліфами.</value></data>
+  <data name="He.PageTitle" xml:space="preserve"><value>Демонстрація: іврит з огласовкою</value></data>
+  <data name="He.Title" xml:space="preserve"><value>Іврит з огласовкою, справа наліво</value></data>
+  <data name="He.Breadcrumb" xml:space="preserve"><value>Іврит з огласовкою (демонстрація)</value></data>
+  <data name="He.Intro" xml:space="preserve"><value>Ця сторінка показує, як Religious Texts відображає іврит з огласовкою (знаками голосних) у своєму інтерфейсі, що читається зліва направо: текст іде справа наліво й вирівняний праворуч, а кожна літера й кожен знак огласовки — точно такі, як їх зберігає джерело.</value></data>
+  <data name="He.Isolation" xml:space="preserve"><value>Зразок — короткий вірш із зібрання текстів івритом, які Проєкт Бен-Єгуда публікує як суспільне надбання, використаний тут лише для показу письма. Це не релігійний текст, і він не є частиною цієї колекції. Він не є свідком тексту чи паралеллю жодного твору, і ніщо на цій сторінці не пов’язане з текстами, які ви можете тут читати.</value></data>
+  <data name="He.NothingAdded" xml:space="preserve"><value>Ця сторінка не додає ні перекладу, ні транслітерації, ні дати, ні тлумачення, ні пунктуації й не змінює жодної літери чи знака огласовки.</value></data>
+  <data name="He.Specimen.Title" xml:space="preserve"><value>Заголовок і рядки вірша</value></data>
+  <data name="He.Specimen.Lines.One" xml:space="preserve"><value>{0} рядок</value></data>
+  <data name="He.Specimen.Lines.Few" xml:space="preserve"><value>{0} рядки</value></data>
+  <data name="He.Specimen.Lines.Many" xml:space="preserve"><value>{0} рядків</value></data>
+  <data name="He.Specimen.Stanzas.One" xml:space="preserve"><value>{0} строфа</value></data>
+  <data name="He.Specimen.Stanzas.Few" xml:space="preserve"><value>{0} строфи</value></data>
+  <data name="He.Specimen.Stanzas.Many" xml:space="preserve"><value>{0} строф</value></data>
+  <data name="He.Specimen.Note" xml:space="preserve"><value>Іврит з огласовкою, справа наліво. Заголовок і кожен рядок показано точно так, як їх зберігає файл: один рядок вірша — один рядок тут, у двох строфах, які розділяє файл. Рядок, що не вміщується в ширину, продовжується з відступом на наступному. Номери біля рядків дала ця сторінка; джерело рядків не нумерує.</value></data>
+  <data name="He.Stanza" xml:space="preserve"><value>Строфа {0}</value></data>
+  <data name="He.Numerals" xml:space="preserve"><value>Числа на цій сторінці, як-от номери рядків і лічильники вище, — це написи інтерфейсу. У самому вірші немає ні цифр, ні знаків кантиляції, тож ця сторінка не показує, як відображаються цифри чи кантиляція всередині тексту івритом.</value></data>
+  <data name="He.Font" xml:space="preserve"><value>Текст івритом у зразку набрано шрифтом із засічками {0}, версія {1}. Цей сайт сам надає файл шрифту ({2} КБ, завантажується лише на цій сторінці) за ліцензією SIL Open Font License 1.1, тож текст не залежить від шрифтів, встановлених на цьому пристрої. Як він малює ці літери й знаки огласовки, перевірено лише в Chrome на Windows 11; інші браузери й системи не перевірялися, і вони можуть розміщувати знаки інакше. Якщо шрифт не вдається завантажити, натомість використовується власний шрифт із засічками браузера, і знаки огласовки тоді можуть бути розміщені інакше або зникнути. Заголовок, наведений у рядках інтерфейсу, набрано шрифтом інтерфейсу. Повідомлення про авторське право у файлі шрифту: {3}</value></data>
+  <data name="He.Font.Licence" xml:space="preserve"><value>Ліцензія шрифту та повідомлення про авторське право (OFL.txt)</value></data>
+  <data name="He.Error.Unsupported" xml:space="preserve"><value>Демонстраційний файл має не ту форму, яку ця сторінка може показати достовірно, тому його не показано.</value></data>
+  <data name="He.Source.Title" xml:space="preserve"><value>Джерело та права</value></data>
+  <data name="He.Source.Work" xml:space="preserve"><value>Вірш</value></data>
+  <data name="He.Source.WorkValue" xml:space="preserve"><value>заголовок файлу; такий самий заголовок у каталозі Проєкту Бен-Єгуда й на його сторінці вірша:</value></data>
+  <data name="He.Source.Author" xml:space="preserve"><value>Автор</value></data>
+  <data name="He.Source.AuthorValue" xml:space="preserve"><value>Ім’я мовою інтерфейсу — мітка з Вікіданих; ім’я івритом — як його подає Проєкт Бен-Єгуда.</value></data>
+  <data name="He.Source.Date" xml:space="preserve"><value>Дата</value></data>
+  <data name="He.Source.DateValue" xml:space="preserve"><value>Джерело не вказує дати вірша, і ця сторінка її не наводить.</value></data>
+  <data name="He.Source.Publisher" xml:space="preserve"><value>Видавець і випуск</value></data>
+  <data name="He.Source.PublisherValue" xml:space="preserve"><value>Проєкт Бен-Єгуда, у своєму вивантаженні текстів суспільного надбання на GitHub: випуск {0} (коміт {1}), файл {2}.</value></data>
+  <data name="He.Source.Rights" xml:space="preserve"><value>Права</value></data>
+  <data name="He.Source.RightsValue" xml:space="preserve"><value>Проєкт Бен-Єгуда, видавець файлу, заявляє у файлі LICENSE цього випуску:</value></data>
+  <data name="He.Source.RightsLabel" xml:space="preserve"><value>Його сторінка вірша також позначає твір як суспільне надбання.</value></data>
+  <data name="He.Source.RightsStanding" xml:space="preserve"><value>Це заяви видавця. Проєкт спирається на них лише для цієї локальної демонстрації; він не встановлював самостійно правового статусу вірша в жодній країні.</value></data>
+  <data name="He.Source.LicenceLink" xml:space="preserve"><value>Файл LICENSE випуску {0}</value></data>
+  <data name="He.Source.Credit" xml:space="preserve"><value>Зазначення авторства</value></data>
+  <data name="He.Source.CreditValue" xml:space="preserve"><value>Той самий файл просить усіх, хто зазначає авторство:</value></data>
+  <data name="He.Source.CreditGiven" xml:space="preserve"><value>Ця сторінка зазначає:</value></data>
+  <data name="He.Source.Language" xml:space="preserve"><value>Мова й напрям</value></data>
+  <data name="He.Source.LanguageValue" xml:space="preserve"><value>{0} (іврит), справа наліво. Цей тег дав проєкт; HTML-версія вірша в Проєкті Бен-Єгуда вказує той самий.</value></data>
+  <data name="He.Source.CopyLink" xml:space="preserve"><value>Завантажити незмінений текстовий файл (482 байти)</value></data>
+  <data name="He.Source.ChangesValue" xml:space="preserve"><value>Показано: заголовок і вісім рядків. Пропущено: порожні рядки й рядки лише з пробільних символів між ними, що стали відступами між заголовком, рядками й строфами, а також останній рядок файлу, який зазначає волонтерів проєкту як тих, хто підготував текст, і подає вебадресу вірша; замість нього ця сторінка подає зазначення авторства вище. Жодну літеру, знак огласовки, пробіл чи розділовий знак не змінено, не додано, не вилучено й не переставлено, і нічого не нормалізовано: файл зберігає деякі знаки огласовки в порядку, який нормалізація Unicode змінила б, і цей порядок збережено.</value></data>
+  <data name="Gp.PageTitle" xml:space="preserve"><value>Паралель, підтверджена вказаним джерелом (демонстрація)</value></data>
+  <data name="Gp.Breadcrumb" xml:space="preserve"><value>Паралель у Євангеліях</value></data>
+  <data name="Gp.Title" xml:space="preserve"><value>Паралель, підтверджена вказаним джерелом</value></data>
+  <data name="Gp.Intro" xml:space="preserve"><value>Ця сторінка показує, як розділ «Паралелі» панелі дослідження подає паралель, підтверджену вказаним джерелом. На ній один приклад: дві розповіді про нагодування п’яти тисяч, які видана гармонія Євангелій друкує поруч в одному параграфі.</value></data>
+  <data name="Gp.Isolation" xml:space="preserve"><value>Це демонстраційні дані, а не дані цієї копії. Власний розділ «Паралелі» на сторінці читання не змінено: він і далі повідомляє, що в цій копії немає даних про паралелі. Нічого звідси не додано до каталогу, сторінки читання чи сторінок традицій.</value></data>
+  <data name="Gp.NothingAdded" xml:space="preserve"><value>Показано лише два місця в тексті та бібліографічне посилання на джерело. Жодного тексту Євангелій, перекладу чи коментаря не скопійовано, і про ці два уривки не сказано нічого понад те, що джерело їх об’єднує.</value></data>
+  <data name="Gp.Example.Title" xml:space="preserve"><value>Приклад: розділ «Паралелі»</value></data>
+  <data name="Gp.Selected" xml:space="preserve"><value>Вибраний уривок</value></data>
+  <data name="Gp.Episode" xml:space="preserve"><value>Епізод</value></data>
+  <data name="Gp.Episode.Value" xml:space="preserve"><value>Нагодування п’яти тисяч</value></data>
+  <data name="Gp.Tradition" xml:space="preserve"><value>Традиція</value></data>
+  <data name="Gp.InCopy" xml:space="preserve"><value>У цій копії</value></data>
+  <data name="Gp.Work.john" xml:space="preserve"><value>Євангеліє від Івана</value></data>
+  <data name="Gp.Work.mark" xml:space="preserve"><value>Євангеліє від Марка</value></data>
+  <data name="Gp.Range" xml:space="preserve"><value>Розділ {0}, вірші {1}–{2}</value></data>
+  <data name="Gp.Anchor.Open" xml:space="preserve"><value>Читати з розділу {0}, вірша {1}</value></data>
+  <data name="Gp.Anchor.FirstVerse" xml:space="preserve"><value>Вибрати можна лише один вірш за раз, тож посилання відкриває уривок на його першому вірші.</value></data>
+  <data name="Gp.Parallels.Count.One" xml:space="preserve"><value>{0} паралель</value></data>
+  <data name="Gp.Parallels.Count.Few" xml:space="preserve"><value>{0} паралелі</value></data>
+  <data name="Gp.Parallels.Count.Many" xml:space="preserve"><value>{0} паралелей</value></data>
+  <data name="Gp.Parallels.Attested" xml:space="preserve"><value>Кожен пункт наведено тому, що його підтверджує вказане джерело. Жоден не обчислено й не виведено.</value></data>
+  <data name="Gp.Parallels.ListLabel" xml:space="preserve"><value>Паралелі, підтверджені вказаним джерелом</value></data>
+  <data name="Gp.Language" xml:space="preserve"><value>Мова</value></data>
+  <data name="Gp.Language.None" xml:space="preserve"><value>У цій копії немає жодної версії цього твору, тож мову локального тексту показати не можна.</value></data>
+  <data name="Gp.Language.SourceVersion" xml:space="preserve"><value>Джерело друкує уривок англійською, у перекладі Revised Version. Цієї версії немає в цій копії, і це не текст мовою оригіналу.</value></data>
+  <data name="Gp.Relationship" xml:space="preserve"><value>Зв’язок</value></data>
+  <data name="Gp.Relationship.Value" xml:space="preserve"><value>Розповідь про той самий епізод: вказане джерело об’єднує ці два уривки як один епізод. Нічого іншого про них не стверджується.</value></data>
+  <data name="Gp.Source" xml:space="preserve"><value>Джерело</value></data>
+  <data name="Gp.Source.Link" xml:space="preserve"><value>§ {0} на {1} (зовнішній сайт, відкривається в новій вкладці)</value></data>
+  <data name="Gp.NotInCopy" xml:space="preserve"><value>Цього твору немає в цій копії, тож відкрити його тут не можна.</value></data>
+  <data name="Gp.About.Title" xml:space="preserve"><value>Про цю демонстрацію</value></data>
+  <data name="Gp.About.Scope" xml:space="preserve"><value>Обсяг</value></data>
+  <data name="Gp.About.ScopeValue" xml:space="preserve"><value>Лише одна пара, обрана як знайомий, стандартний приклад. Параграф джерела об’єднує й інші розповіді про той самий епізод; тут їх не показано.</value></data>
+  <data name="Gp.About.Bounds" xml:space="preserve"><value>Межі віршів</value></data>
+  <data name="Gp.About.BoundsValue" xml:space="preserve"><value>Межі взято з джерела. Воно завершує цю розповідь в Івана на вірші 13 і починає наступний параграф з вірша 14. Інші гармонії можуть ділити уривки інакше.</value></data>
+  <data name="Gp.About.Edition" xml:space="preserve"><value>Прочитане видання</value></data>
+  <data name="Gp.About.EditionValue" xml:space="preserve"><value>Електронна книга Project Gutenberg № {0}, прочитано {1}.</value></data>
+  <data name="Gp.About.Rights" xml:space="preserve"><value>Заява Project Gutenberg про права:</value></data>
+  <data name="Gp.About.Copied" xml:space="preserve"><value>Показано лише бібліографічне посилання та два місця в тексті; жодного тексту книги не скопійовано.</value></data>
+  <data name="Gp.About.NotShown" xml:space="preserve"><value>Не входить до демонстрації</value></data>
+  <data name="Gp.About.NotShownValue" xml:space="preserve"><value>Немає дії «Порівняти», бо читання паралелей поруч не входить до цього прототипу, і немає оцінки схожості, бо ця паралель походить із вказаного джерела.</value></data>
+  <data name="Wd.PageTitle" xml:space="preserve"><value>Один свідок тексту і що він засвідчує (демонстрація)</value></data>
+  <data name="Wd.Breadcrumb" xml:space="preserve"><value>Свідки тексту</value></data>
+  <data name="Wd.Title" xml:space="preserve"><value>Що засвідчує один свідок тексту, рядок за рядком</value></data>
+  <data name="Wd.Intro" xml:space="preserve"><value>Ця сторінка показує, як розділ «Свідки тексту» панелі дослідження описує свідка тексту і те, що він засвідчує у вибраному місці тексту. На ній один приклад: фрагмент грецького листа на папірусі, показаний як єдиний свідок свого власного тексту, поруч із транскрипцією, яка вже демонструє позначки фрагментарного тексту. Виберіть рядок транскрипції, щоб побачити, що джерело фіксує в ньому.</value></data>
+  <data name="Wd.Isolation" xml:space="preserve"><value>Це демонстраційні дані, а не дані цієї копії. Папірус — документальний лист: він не є свідком тексту Євангелія від Іоанна чи будь-якого твору цієї бібліотеки, і тут нічого не сказано про те, чи існують інші копії його тексту. Власний розділ «Свідки тексту» читача не змінено, і він і далі повідомляє, що ця копія не містить даних про свідків тексту.</value></data>
+  <data name="Wd.NothingAdded" xml:space="preserve"><value>Кожен статус і кожен розбір прочитано з розмітки транскрипції джерела. Вони передають те, що зафіксували видавці, а не огляд папірусу цим проєктом. Жодне зображення, сиглум, почерк писаря чи зв’язок з іншими свідками тексту не показано й не вигадано.</value></data>
+  <data name="Wd.Text.Note" xml:space="preserve"><value>Давньогрецька мова, зліва направо, як її транскрибує джерело, з номерами рядків видання. Рядки показують виправлений текст і написання як є; інші прочитання — у примітках. Виберіть рядок, щоб побачити, що цей свідок тексту засвідчує в ньому; клавіші зі стрілками, Home і End переходять між рядками.</value></data>
+  <data name="Wd.LineRef" xml:space="preserve"><value>Рядок видання {0}</value></data>
+  <data name="Wd.LineRef.Note" xml:space="preserve"><value>Номери рядків видання, як їх подає транскрипція джерела. Це не номери розділів чи віршів.</value></data>
+  <data name="Wd.Document" xml:space="preserve"><value>Документ</value></data>
+  <data name="Wd.Document.Note" xml:space="preserve"><value>Документальний текст. Його немає в цій бібліотеці, і він не є свідком тексту жодного твору в ній.</value></data>
+  <data name="Wd.Transcription" xml:space="preserve"><value>Транскрипція</value></data>
+  <data name="Wd.Transcription.Value" xml:space="preserve"><value>{0}, з Duke Databank of Documentary Papyri (DDbDP)</value></data>
+  <data name="Wd.Witnesses.Count.One" xml:space="preserve"><value>{0} свідок тексту</value></data>
+  <data name="Wd.Witnesses.Count.Few" xml:space="preserve"><value>{0} свідки тексту</value></data>
+  <data name="Wd.Witnesses.Count.Many" xml:space="preserve"><value>{0} свідків тексту</value></data>
+  <data name="Wd.Witnesses.OneShown" xml:space="preserve"><value>Показано одного свідка тексту: папірус, що містить цей текст. Інших свідків тексту, а також свідків, які не охоплюють цей рядок, не наведено, і сторінка не стверджує, що вони існують чи не існують.</value></data>
+  <data name="Wd.Witnesses.ListLabel" xml:space="preserve"><value>Свідки тексту рядка видання {0}</value></data>
+  <data name="Wd.Description" xml:space="preserve"><value>Опис</value></data>
+  <data name="Wd.Date" xml:space="preserve"><value>Датування</value></data>
+  <data name="Wd.Date.Gloss" xml:space="preserve"><value>середина III&#160;ст.&#160;до&#160;н.&#160;е.</value></data>
+  <data name="Wd.Date.Attribution" xml:space="preserve"><value>Датування HGV, подане як текст; цей проєкт не встановлював його самостійно. Підстава, яку вказує HGV:</value></data>
+  <data name="Wd.Date.BasisGloss" xml:space="preserve"><value>датовано за контекстом архіву Зенона</value></data>
+  <data name="Wd.Status" xml:space="preserve"><value>У рядку видання {0}</value></data>
+  <data name="Wd.Status.Present" xml:space="preserve"><value>Наявне у збереженому тексті</value></data>
+  <data name="Wd.Status.Missing" xml:space="preserve"><value>Фізично втрачено або пошкоджено</value></data>
+  <data name="Wd.Basis.Present" xml:space="preserve"><value>Джерело транскрибує текст у цьому рядку і не позначає в ньому нічого як втрачене, нерозбірливе чи доповнене редактором.</value></data>
+  <data name="Wd.Basis.LostLines" xml:space="preserve"><value>Джерело позначає втрату, що починається з цього рядка, і не фіксує її обсягу: звідси втрачено невідому кількість рядків, а не рівно один рядок. Тексту в цьому рядку джерело не транскрибує.</value></data>
+  <data name="Wd.Basis.LostCharacters.One" xml:space="preserve"><value>Джерело позначає в цьому рядку {0} втрачений знак і не транскрибує в ньому тексту.</value></data>
+  <data name="Wd.Basis.LostCharacters.Few" xml:space="preserve"><value>Джерело позначає в цьому рядку {0} втрачені знаки і не транскрибує в ньому тексту.</value></data>
+  <data name="Wd.Basis.LostCharacters.Many" xml:space="preserve"><value>Джерело позначає в цьому рядку {0} втрачених знаків і не транскрибує в ньому тексту.</value></data>
+  <data name="Wd.Breakdown.Intro" xml:space="preserve"><value>Цей рядок містить і збережений текст, і текст, якого папірус не зберіг, тому єдиний статус не подано. Що джерело фіксує тут:</value></data>
+  <data name="Wd.Breakdown.Surviving" xml:space="preserve"><value>Збережений текст, транскрибований джерелом.</value></data>
+  <data name="Wd.Breakdown.Unclear" xml:space="preserve"><value>Літери, які воно читає як непевні:</value></data>
+  <data name="Wd.Breakdown.Supplied" xml:space="preserve"><value>Текст, доповнений редактором там, де папірус утрачено, — не збережений текст:</value></data>
+  <data name="Wd.Breakdown.Lost.One" xml:space="preserve"><value>Позначено як утрачене й не відновлено: {0} знак.</value></data>
+  <data name="Wd.Breakdown.Lost.Few" xml:space="preserve"><value>Позначено як утрачене й не відновлено: {0} знаки.</value></data>
+  <data name="Wd.Breakdown.Lost.Many" xml:space="preserve"><value>Позначено як утрачене й не відновлено: {0} знаків.</value></data>
+  <data name="Wd.Breakdown.Illegible.One" xml:space="preserve"><value>Позначено як нерозбірливе: {0} знак. Джерело не вказує причини.</value></data>
+  <data name="Wd.Breakdown.Illegible.Few" xml:space="preserve"><value>Позначено як нерозбірливе: {0} знаки. Джерело не вказує причини.</value></data>
+  <data name="Wd.Breakdown.Illegible.Many" xml:space="preserve"><value>Позначено як нерозбірливе: {0} знаків. Джерело не вказує причини.</value></data>
+  <data name="Wd.Breakdown.LostLines" xml:space="preserve"><value>З цього рядка починається втрата рядків; джерело не фіксує її обсягу.</value></data>
+  <data name="Wd.Breakdown.Reading" xml:space="preserve"><value>Пораховано в прочитанні, яке показує рядок: виправлений текст і написання як є. Інше прочитання, з власними позначками, — у примітках.</value></data>
+  <data name="Wd.Observation" xml:space="preserve"><value>За даними джерела (DDbDP), а не за оглядом папірусу цим проєктом.</value></data>
+  <data name="Wd.Reading" xml:space="preserve"><value>Прочитання в цьому рядку</value></data>
+  <data name="Wd.Reading.Notes" xml:space="preserve"><value>Пронумерований знак позначає виправлення або нестандартне написання; примітки під текстом подають обидва прочитання.</value></data>
+  <data name="Wd.Reading.None" xml:space="preserve"><value>Джерело не транскрибує тексту в цьому рядку.</value></data>
+  <data name="Wd.OpenTranscription" xml:space="preserve"><value>Відкрити транскрипцію</value></data>
+  <data name="Wd.External" xml:space="preserve"><value>Зовнішній архів: papyri.info (відкривається в новій вкладці)</value></data>
+  <data name="Wd.Details" xml:space="preserve"><value>Відомості про свідка тексту</value></data>
+  <data name="Wd.Details.Designation" xml:space="preserve"><value>Позначення</value></data>
+  <data name="Wd.Details.Designation.Note" xml:space="preserve"><value>Видання та його номер, як джерела називають папірус. Сиглума вони не фіксують, тому його не подано.</value></data>
+  <data name="Wd.Details.Identifiers" xml:space="preserve"><value>Ідентифікатори</value></data>
+  <data name="Wd.Details.Material" xml:space="preserve"><value>Матеріал</value></data>
+  <data name="Wd.Details.MaterialValue" xml:space="preserve"><value>Папірус (HGV)</value></data>
+  <data name="Wd.Details.Holding" xml:space="preserve"><value>Установа зберігання та інвентарний номер</value></data>
+  <data name="Wd.Details.Origin" xml:space="preserve"><value>Місце походження</value></data>
+  <data name="Wd.NotRecorded" xml:space="preserve"><value>Не зазначено в цьому джерелі</value></data>
+  <data name="Wd.Details.Hands" xml:space="preserve"><value>Почерки писарів</value></data>
+  <data name="Wd.Details.HandsValue" xml:space="preserve"><value>Не зазначено в цьому джерелі. Жодне виправлення не віднесено до певного почерку.</value></data>
+  <data name="Wd.Details.Coverage" xml:space="preserve"><value>Охоплення</value></data>
+  <data name="Wd.Details.CoverageValue" xml:space="preserve"><value>Транскрипція містить рядки видання {0}–{1}.</value></data>
+  <data name="Wd.Details.CoverageText" xml:space="preserve"><value>Текст папірусу транскрибовано в рядках {0}–{1}.</value></data>
+  <data name="Wd.Details.CoverageLoss" xml:space="preserve"><value>Від рядка {0} втрачено невідому кількість рядків.</value></data>
+  <data name="Wd.Details.CoverageOriginal" xml:space="preserve"><value>Якої довжини був лист, у цьому джерелі не зазначено.</value></data>
+  <data name="Wd.Details.Copies" xml:space="preserve"><value>Інші копії цього тексту</value></data>
+  <data name="Wd.Details.CopiesValue" xml:space="preserve"><value>Це джерело про них не повідомляє, і ця сторінка нічого про них не стверджує.</value></data>
+  <data name="Wd.Details.Transcription" xml:space="preserve"><value>Транскрипція і права</value></data>
+  <data name="Wd.Details.TranscriptionValue" xml:space="preserve"><value>Duke Databank of Documentary Papyri (DDbDP), papyri.info, за друкованим виданням {0} ({1}). Примітка у файлі, як вона є:</value></data>
+  <data name="Wd.Details.Metadata" xml:space="preserve"><value>Опис, матеріал і датування</value></data>
+  <data name="Wd.Details.MetadataValue" xml:space="preserve"><value>запис 1089, через papyri.info (idp.data), Creative Commons Attribution 3.0 (CC BY 3.0)</value></data>
+  <data name="Wd.Details.HgvLink" xml:space="preserve"><value>Запис HGV 1089 у зафіксованому коміті idp.data (зовнішній сайт, відкривається в новій вкладці)</value></data>
+  <data name="Wd.About.Title" xml:space="preserve"><value>Про цю демонстрацію</value></data>
+  <data name="Wd.About.Scope" xml:space="preserve"><value>Обсяг</value></data>
+  <data name="Wd.About.ScopeValue" xml:space="preserve"><value>Один свідок одного тексту: папірус P.Cair. Zen. 3 59450 як свідок свого власного тексту. Вибір рядка видання змінює те, що розділ «Свідки тексту» показує для цього рядка.</value></data>
+  <data name="Wd.About.Statuses" xml:space="preserve"><value>Статуси засвідчення</value></data>
+  <data name="Wd.About.StatusesValue" xml:space="preserve"><value>Це джерело дає підставу для двох статусів: «Наявне у збереженому тексті» і «Фізично втрачено або пошкоджено». Рядок, що містить і збережений, і втрачений чи доповнений текст, натомість описано частина за частиною. «Відсутнє (відповідний текст зберігся)», «Не охоплено рукописом» і «Недостатньо даних» не показано: для них потрібне порівняння з іншими свідками тексту або дані, яких це джерело не містить.</value></data>
+  <data name="Wd.About.NotShown" xml:space="preserve"><value>Що не входить у цю демонстрацію</value></data>
+  <data name="Wd.About.NotShownValue" xml:space="preserve"><value>Кілька свідків тексту, сортування свідків за датуванням, перелік свідків, які не охоплюють уривок, сиглуми, зображення, почерки писарів, зв’язки між свідками і хронологія. Для них потрібні дані, яких ця копія не містить.</value></data>
+  <data name="Wd.About.Sources" xml:space="preserve"><value>Джерела і права</value></data>
+  <data name="Wd.About.SourcesValue" xml:space="preserve"><value>Транскрипція: DDbDP через papyri.info, CC BY 3.0, той самий перевірений за SHA-256 файл, що й у демонстрації транскрипції. Опис, матеріал і датування: запис HGV 1089 через papyri.info (idp.data), CC BY 3.0. Обидва зафіксовано на тому самому коміті idp.data.</value></data>
+  <data name="Tl.PageTitle" xml:space="preserve"><value>Один датований папірус на хронології (демонстрація)</value></data>
+  <data name="Tl.Breadcrumb" xml:space="preserve"><value>Хронологія</value></data>
+  <data name="Tl.Title" xml:space="preserve"><value>Хронологія з одним датованим папірусом</value></data>
+  <data name="Tl.Intro" xml:space="preserve"><value>Ця сторінка показує, як історична хронологія зображує датований запис. На ній один приклад: грецький лист на папірусі P.Cair. Zen. 3 59450, розміщений за датуванням, яке для нього фіксує папірологічний каталог HGV. Спершу датування показано так, як його записує HGV, а потім — з межами, які фіксує HGV, як приблизний проміжок.</value></data>
+  <data name="Tl.Isolation" xml:space="preserve"><value>Це демонстраційні дані, а не дані цієї копії. Папірус — документальний лист. У цій бібліотеці його не віднесено до жодної традиції, і ця сторінка не стверджує жодного зв’язку між ним і будь-якою традицією чи твором. Сторінки традицій не змінено, і вони й далі повідомляють, що ця копія не містить даних про датування.</value></data>
+  <data name="Tl.NothingAdded" xml:space="preserve"><value>Датування належить HGV і наведене з його запису. Цей проєкт не встановлював його самостійно. Жоден точний рік, імовірність, інша подія чи інше датування не показано й не вигадано.</value></data>
+  <data name="Tl.Timeline.Title" xml:space="preserve"><value>Історична хронологія</value></data>
+  <data name="Tl.Timeline.Note" xml:space="preserve"><value>Один запис на лінійній осі. Це не хронологія традиції.</value></data>
+  <data name="Tl.Legend.Title" xml:space="preserve"><value>Умовні позначення</value></data>
+  <data name="Tl.Legend.Range" xml:space="preserve"><value>Суцільна смуга: проміжок дат, від початку першого зафіксованого року до кінця останнього</value></data>
+  <data name="Tl.Legend.Approximate" xml:space="preserve"><value>Пунктирні кінці: приблизні межі, а не тверді</value></data>
+  <data name="Tl.Legend.Witness" xml:space="preserve"><value>Ромб: датування збереженого свідка тексту, фізичного об’єкта, а не дата створення твору. Він позначає тип події, а не рік.</value></data>
+  <data name="Tl.Legend.NoOtherTypes" xml:space="preserve"><value>У цій демонстрації немає дат створення, редакцій, перекладів чи видань, окремих приблизних років і дат «до» чи «після», тому їхні позначки не показано.</value></data>
+  <data name="Tl.Figure.Caption" xml:space="preserve"><value>Лінійна вісь від початку {0} до початку {1}&#160;р.&#160;до&#160;н.&#160;е., з поділкою кожні {2} років; кожна поділка позначає початок свого року. Один запис.</value></data>
+  <data name="Tl.Event.Witness" xml:space="preserve"><value>Датування збереженого свідка тексту: папірусу</value></data>
+  <data name="Tl.Date.Recorded" xml:space="preserve"><value>Межі, зафіксовані HGV: {0}, приблизно.</value></data>
+  <data name="Tl.Date.Range" xml:space="preserve"><value>між {0} і {1}&#160;рр.&#160;до&#160;н.&#160;е.</value></data>
+  <data name="Tl.Date.Gloss" xml:space="preserve"><value>середина III&#160;ст.&#160;до&#160;н.&#160;е.</value></data>
+  <data name="Tl.Axis.Year" xml:space="preserve"><value>{0}&#160;до&#160;н.&#160;е.</value></data>
+  <data name="Tl.Band.Start" xml:space="preserve"><value>Початок {0}&#160;р.&#160;до&#160;н.&#160;е.</value></data>
+  <data name="Tl.Band.End" xml:space="preserve"><value>Кінець {0}&#160;р.&#160;до&#160;н.&#160;е.</value></data>
+  <data name="Tl.Graphic.Name" xml:space="preserve"><value>Хронологія від початку {0} до початку {1}&#160;р.&#160;до&#160;н.&#160;е. у лінійному масштабі з одним записом: {2}, датування HGV «{3}», зображене смугою від початку {4} до кінця {5}&#160;р.&#160;до&#160;н.&#160;е. з пунктирними кінцями для приблизних меж.</value></data>
+  <data name="Tl.Details.Summary" xml:space="preserve"><value>Подробиці датування: {0}</value></data>
+  <data name="Tl.Details.Phrase" xml:space="preserve"><value>Датування, як його записує HGV</value></data>
+  <data name="Tl.Details.PhraseNote" xml:space="preserve"><value>Датування HGV, подане як текст. Цей проєкт не встановлював його самостійно.</value></data>
+  <data name="Tl.Details.Bounds" xml:space="preserve"><value>Межі, зафіксовані HGV</value></data>
+  <data name="Tl.Details.BoundsNote" xml:space="preserve"><value>Приблизні: запис позначає це датування як низькоточне. Ці межі не є точною датою, і ця сторінка не наводить імовірності для жодного року в них.</value></data>
+  <data name="Tl.Details.Raw" xml:space="preserve"><value>Значення в записі</value></data>
+  <data name="Tl.Details.RawNote" xml:space="preserve"><value>Запис подає роки до нашої ери від’ємними числами без року 0, тож «{0}» — це {1}, а «{2}» — {3}; це умовність TEI та XML Schema 1.0, якої дотримується формат HGV.</value></data>
+  <data name="Tl.Details.Basis" xml:space="preserve"><value>Підстава, яку вказує HGV</value></data>
+  <data name="Tl.Details.Event" xml:space="preserve"><value>Тип події</value></data>
+  <data name="Tl.Details.EventNote" xml:space="preserve"><value>Датування фізичного папірусу, як його фіксує HGV. Воно не подається як дата створення будь-якого твору.</value></data>
+  <data name="Tl.Details.Claim" xml:space="preserve"><value>Вид датування</value></data>
+  <data name="Tl.Claim.Catalogue" xml:space="preserve"><value>Каталожне датування (HGV)</value></data>
+  <data name="Tl.Details.ClaimNote" xml:space="preserve"><value>Датування папірологічного каталогу: не традиційна версія і не наукова гіпотеза, оцінена цим проєктом. Інших датувань у цьому джерелі не зафіксовано, тому жодне не показано; це не означає, що інших датувань не існує.</value></data>
+  <data name="Tl.Details.Source" xml:space="preserve"><value>Джерело і права</value></data>
+  <data name="Tl.Details.Related" xml:space="preserve"><value>Пов’язана демонстрація</value></data>
+  <data name="Tl.Details.WitnessesLink" xml:space="preserve"><value>Той самий папірус у демонстрації свідків тексту</value></data>
+  <data name="Tl.Table.Caption" xml:space="preserve"><value>Хронологія у вигляді таблиці, упорядкована за датою: один запис</value></data>
+  <data name="Tl.Table.Object" xml:space="preserve"><value>Об’єкт</value></data>
+  <data name="Tl.Table.Event" xml:space="preserve"><value>Подія</value></data>
+  <data name="Tl.Table.Date" xml:space="preserve"><value>Датування</value></data>
+  <data name="Tl.Table.Claim" xml:space="preserve"><value>Вид датування</value></data>
+  <data name="Tl.Table.Source" xml:space="preserve"><value>Джерело</value></data>
+  <data name="Tl.Table.SourceValue" xml:space="preserve"><value>Запис HGV 1089 (зовнішній сайт, відкривається в новій вкладці)</value></data>
+  <data name="Tl.About.Title" xml:space="preserve"><value>Про цю демонстрацію</value></data>
+  <data name="Tl.About.Scope" xml:space="preserve"><value>Обсяг</value></data>
+  <data name="Tl.About.ScopeValue" xml:space="preserve"><value>Один запис: датування, яке HGV фіксує для одного папірусу. Він показує проміжок дат із приблизними межами, тип події, локалізовані позначення ери і таблицю, що повторює графік. Це не хронологія традиції, і вона нічого не говорить про датування творів будь-якої традиції.</value></data>
+  <data name="Tl.About.Convention" xml:space="preserve"><value>Роки і масштаб</value></data>
+  <data name="Tl.About.ConventionValue" xml:space="preserve"><value>Роки лічено так, як їх лічить формат джерела, без року 0. Вісь лінійна й охоплює {0} років, від початку {1} до початку {2}&#160;р.&#160;до&#160;н.&#160;е.; цей проміжок обрано, щоб залишити місце навколо запису. Нічого не стиснено.</value></data>
+  <data name="Tl.About.NotShown" xml:space="preserve"><value>Що не входить у цю демонстрацію</value></data>
+  <data name="Tl.About.NotShownValue" xml:space="preserve"><value>Інші записи й типи подій, окремі приблизні роки, дати «до» і «після», альтернативні датування, дати, що перетинають межу між до&#160;н.&#160;е. і н.&#160;е., посилання на твори, масштабування, фільтри і відображення довгих періодів. Для них потрібні дані про датування, яких ця копія не містить.</value></data>
+  <data name="Tl.About.Sources" xml:space="preserve"><value>Джерела і права</value></data>
+  <data name="Tl.About.SourcesValue" xml:space="preserve"><value>Датування, підстава й опис: запис HGV 1089 через papyri.info (idp.data), CC BY 3.0, зафіксований на тому самому коміті idp.data, що й у демонстраціях транскрипції та свідків тексту. Інших джерел не використано.</value></data>
+</root>

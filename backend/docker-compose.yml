@@ -1,4 +1,4 @@
-# ReligionTexts local deployment (DOCKER_DEPLOYMENT, R-36, D-098). Run from backend/:
+# ReligiousTexts local deployment (DOCKER_DEPLOYMENT, R-36, D-098). Run from backend/:
 #   docker compose build
 #   docker compose up -d postgres
 #   docker compose run --rm migrate

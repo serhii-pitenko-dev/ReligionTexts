@@ -4,7 +4,7 @@
 #
 # usage: backup-source.sh --config <file> --out <dir> [--result <file>]
 #
-# scripts/backup/backup.sh covers a ReligionTexts database and its file store; the M11 store has another schema and no
+# scripts/backup/backup.sh covers a ReligiousTexts database and its file store; the M11 store has another schema and no
 # file store, so it has this one. Steps: the canonical digest (sql/source-digest.sql) in a read-only transaction;
 # pg_dump in custom format as SRC_DUMP_ROLE (the read-only role cannot read the sequences), in its own read-only
 # snapshot; the digest again (must be identical: nothing was written during the dump); the dump's table of contents;

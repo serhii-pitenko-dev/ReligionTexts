@@ -1,0 +1,265 @@
+@page "/traditions/{Key}"
+@implements IDisposable
+@inject ReaderApi Api
+@inject IStringLocalizer<TraditionText> T
+@inject IStringLocalizer<ShellText> Shell
+@inject IStringLocalizer<SharedText> S
+@inject IStringLocalizer<StateText> States
+@inject Preferences Prefs
+@inject IStringLocalizer<SearchText> SearchT
+@inject NavigationManager Navigation
+@inject SearchSubmission Submission
+
+@* A tradition page: name, the editorial introduction, the timeline area and the works of this collection. The tradition,
+   its name and its works come from the catalogue API (GET /api/traditions/{key}, M07-A), which lists only works with a
+   readable text version and only their readable versions. M10 (SRCH-10, UI_UX_GUIDELINES §9): the search box searches
+   this tradition; the search page opens with it as the search area, which can be changed there. *@
+@if (_result is null)
+{
+    <PageTitle>Religious Texts</PageTitle>
+    <MudSkeleton SkeletonType="SkeletonType.Text" Width="40%" Height="3rem" />
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="6" />
+}
+else if (_result.Outcome == ApiOutcome.NotFound || _result.StatusCode == 400)
+{
+    @* 400: a key the API cannot accept (for example longer than 200 characters); the UI language is always supported. *@
+    <PageTitle>@States["State.NotFound.Title"] · Religious Texts</PageTitle>
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mb-4">@States["State.NotFound.Title"]</MudText>
+    <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@States["State.TraditionNotFound"]"
+                ActionText="@States["State.GoHome"]" ActionHref="" />
+}
+else if (_result is not { Outcome: ApiOutcome.Ok, Value: { } tradition })
+{
+    @* A failed request is never shown as an unknown tradition or an empty collection. *@
+    <PageTitle>Religious Texts</PageTitle>
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == ApiOutcome.Unreachable)"
+                StatusCode="_result.StatusCode" TraceId="@_result.TraceId" OnRetry="LoadAsync" />
+}
+else
+{
+    var name = tradition.Name;
+    <PageTitle>@name.Value · Religious Texts</PageTitle>
+
+    <nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+        <ol>
+            <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+            <li aria-current="page" lang="@name.Language">@name.Value</li>
+        </ol>
+    </nav>
+
+    <header class="mb-8">
+        <div class="rt-tradition-title">
+            @if (TraditionPresentation.SymbolFor(tradition.Key) is { } symbol)
+            {
+                <TraditionSymbol Kind="symbol" Size="40" />
+            }
+            <MudText Typo="Typo.h1" tabindex="-1" lang="@name.Language">@name.Value</MudText>
+        </div>
+        @if (name.Language != Preferences.CurrentCulture)
+        {
+            <div class="mt-2"><LanguageBadge Tag="@name.Language" /></div>
+        }
+        @* M07-F: the introduction comes from the reviewed-description API, as on the home page: a reviewed description; the
+           labelled draft of the UI resources only when the API confirms that none is reviewed; an error state with a retry
+           when the request failed (TraditionIntroduction). A draft is never shown as reviewed, and nothing reviewed is
+           shown as a draft. *@
+        <TraditionIntroduction TraditionKey="@tradition.Key" Description="_description" OnRetry="RetryDescriptionAsync" Detailed="true" />
+    </header>
+
+    @* M10 (SRCH-10): a reference, exact text, a phrase or all words, in this tradition's works. A reference that resolves to
+       one passage opens the reader at once, as on the search page; Back then returns to the result on the search page. *@
+    <section aria-labelledby="tradition-search" class="mb-8">
+        <MudText Typo="Typo.h2" id="tradition-search" Class="rt-heading mb-2">@T["Tradition.Search.Title"]</MudText>
+        <form class="rt-tradition-search" role="search" aria-labelledby="tradition-search" @onsubmit="() => Search(tradition.Key)" @onsubmit:preventDefault="true">
+            <div class="rt-search-row">
+                <MudSelect T="string" @bind-Value="_searchMode" Label="@T["Tradition.Search.Mode"]" Variant="Variant.Outlined" Class="rt-tradition-search-mode">
+                    @foreach (var mode in SearchModes)
+                    {
+                        <MudSelectItem T="string" Value="mode">@SearchT[$"Search.Mode.{mode}"]</MudSelectItem>
+                    }
+                </MudSelect>
+                <MudTextField T="string" @bind-Value="_searchQuery" Immediate="true" Variant="Variant.Outlined" Class="rt-search-input"
+                              Label="@T["Tradition.Search.Query"]" HelperText="@T["Tradition.Search.Help"]" MaxLength="200"
+                              spellcheck="false" autocomplete="off" />
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="rt-search-submit"
+                           StartIcon="@Icons.Material.Outlined.Search">@T["Tradition.Search.Submit"]</MudButton>
+            </div>
+        </form>
+    </section>
+
+    @* UI_UX_GUIDELINES §9, §10 (UX-07, TL-01). Neither the catalogue nor any other API holds dating data for any work,
+       so there is no axis, event, date, range or control: only the no-data state, worded for this copy. Undated works
+       are never placed on a timeline; the list below shows them. *@
+    <section aria-labelledby="tradition-timeline" class="mb-8">
+        <MudText Typo="Typo.h2" id="tradition-timeline" Class="rt-heading mb-2">@T["Tradition.Timeline.Title"]</MudText>
+        <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Tradition.Timeline.Unavailable"]" Detail="@T["Tradition.Timeline.NotAClaim"]" />
+        @if (tradition.Works.Count > 0)
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta">@T["Tradition.Timeline.Undated"]</MudText>
+        }
+    </section>
+
+    <section aria-labelledby="tradition-texts" class="mb-8">
+        <MudText Typo="Typo.h2" id="tradition-texts" Class="rt-heading mb-2">@T["Tradition.Texts.Title"]</MudText>
+        @if (tradition.Works.Count == 0)
+        {
+            <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Tradition.Texts.Empty"]" />
+        }
+        else
+        {
+            <MudText Typo="Typo.body2" Class="rt-meta mb-1">
+                @S.Plural("Works", tradition.Works.Count) · @S.Plural("TextVersions", tradition.Works.Sum(w => w.Versions.Count))
+            </MudText>
+            @* Every association in the catalogue is editorial (made by the project), so the list says so once. *@
+            <MudText Typo="Typo.body2" Class="rt-meta mb-4">@T["Tradition.Texts.Assignment"]</MudText>
+            @foreach (var work in tradition.Works)
+            {
+                <section class="mb-6" aria-labelledby="@($"work-{work.WorkKey}")">
+                    <MudText Typo="Typo.h3" id="@($"work-{work.WorkKey}")" Class="rt-heading" lang="@work.Title.Language">@work.Title.Value</MudText>
+                    <WorkTitleNotes Title="work.Title" />
+                    @* The work-level entry chooses a version by the preferred language of texts (D-039); each card below
+                       opens one specific version and is never re-chosen. *@
+                    <div class="mt-2">
+                        <MudButton Href="@VersionSelection.WorkHref(work.WorkKey)" Variant="Variant.Outlined" Color="Color.Primary"
+                                   EndIcon="@Icons.Material.Outlined.MenuBook" aria-label="@T["Tradition.Work.ReadLabel", work.Title.Value]"
+                                   aria-describedby="@($"work-{work.WorkKey}-entry")">
+                            @T["Tradition.Work.Read"]
+                        </MudButton>
+                        <MudText Typo="Typo.body2" Class="rt-meta mt-1" id="@($"work-{work.WorkKey}-entry")">@T["Tradition.Work.ReadHelp", PreferredLabel]</MudText>
+                        <a href="settings" class="rt-link">@T["Tradition.Work.ChangePreference"]</a>
+                    </div>
+                    @* ROADMAP M09 item 2: the preferred language of texts first, then by language in the order of the
+                       interface language selector, then the other languages; every version stays listed. *@
+                    <MudGrid Spacing="4" Class="mt-1">
+                        @foreach (var version in VersionSelection.OrderForPreference(work.Versions, Prefs.PreferredContentLanguage))
+                        {
+                            <MudItem xs="12" md="6">
+                                <TextVersionCard Version="version" ShowWorkTitle="false" />
+                            </MudItem>
+                        }
+                    </MudGrid>
+                </section>
+            }
+        }
+    </section>
+
+    <nav aria-label="@T["Tradition.Paths"]">
+        <MudText Typo="Typo.body1" Class="mb-3">@T["Tradition.Texts.Library"]</MudText>
+        <div class="rt-page-links">
+            <MudButton Href="library" Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.LocalLibrary">
+                @T["Tradition.Texts.OpenLibrary"]
+            </MudButton>
+            <MudButton Href="./" Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.ArrowBack">
+                @T["Tradition.BackHome"]
+            </MudButton>
+        </div>
+    </nav>
+}
+
+@code {
+    private static readonly string[] SearchModes = ["reference", "exact", "phrase", "fulltext"];
+    private CancellationTokenSource _cancellation = new();
+    private string _searchMode = "reference";
+    private string _searchQuery = "";
+    private CancellationTokenSource? _descriptionRetry;
+    private string? _shownKey;
+    private ApiResult<TraditionDetailsDto>? _result;
+    private ApiResult<TraditionDescriptionDto>? _description;
+
+    [Parameter] public string Key { get; set; } = "";
+
+    private string PreferredLabel => LanguageBadge.LanguageLabel(S, Prefs.PreferredContentLanguage);
+
+    // The search page carries out the search in this tradition (SRCH-10), as if it had been submitted there.
+    private void Search(string traditionKey)
+    {
+        var query = _searchQuery.Trim().Length == 0 ? "" : _searchQuery;
+        Submission.Submit();
+        Navigation.NavigateTo($"search?mode={_searchMode}&q={Uri.EscapeDataString(query)}{new SearchFilter("tradition", traditionKey, "").Query()}");
+    }
+
+    // The same component instance serves every /traditions/{key} route, so a change of key cancels the previous request
+    // and clears its result: data of one tradition never appears under another or under an unknown key.
+    protected override Task OnParametersSetAsync()
+    {
+        if (_shownKey == Key)
+        {
+            return Task.CompletedTask;
+        }
+
+        _shownKey = Key;
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        CancelDescriptionRetry();
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _result = null;
+        _description = null;
+
+        ApiResult<TraditionDetailsDto> result;
+        ApiResult<TraditionDescriptionDto> description;
+        try
+        {
+            // Both requests run together; the page waits for both, so no introduction flashes before the description's
+            // answer. A failed description request gets its own error state and retry, never the draft in its place.
+            var details = Api.GetTraditionAsync(Key, Preferences.CurrentCulture, token);
+            var reviewed = Api.GetTraditionDescriptionAsync(Key, Preferences.CurrentCulture, token);
+            result = await details;
+            description = await reviewed;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (!token.IsCancellationRequested)
+        {
+            _description = description;
+            _result = result;
+        }
+    }
+
+    // Requests only the description again after its failure. A newer retry, a changed route (LoadAsync) or a left page
+    // cancels it, so an older answer never replaces a newer one or appears under another tradition.
+    private async Task RetryDescriptionAsync()
+    {
+        CancelDescriptionRetry();
+        _descriptionRetry = CancellationTokenSource.CreateLinkedTokenSource(_cancellation.Token);
+        var token = _descriptionRetry.Token;
+        _description = null;
+
+        ApiResult<TraditionDescriptionDto> description;
+        try
+        {
+            description = await Api.GetTraditionDescriptionAsync(Key, Preferences.CurrentCulture, token);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (!token.IsCancellationRequested)
+        {
+            _description = description;
+        }
+    }
+
+    private void CancelDescriptionRetry()
+    {
+        _descriptionRetry?.Cancel();
+        _descriptionRetry?.Dispose();
+        _descriptionRetry = null;
+    }
+
+    public void Dispose()
+    {
+        CancelDescriptionRetry();
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

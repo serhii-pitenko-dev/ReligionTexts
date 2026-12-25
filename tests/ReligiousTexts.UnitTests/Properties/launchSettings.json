@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "ReligiousTexts.UnitTests": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "TESTINGPLATFORM_TELEMETRY_OPTOUT": "1"
+      }
+    }
+  }
+}

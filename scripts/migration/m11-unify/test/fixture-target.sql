@@ -1,4 +1,4 @@
--- M12.1 isolated tests: synthetic catalogue in a disposable ReligionTexts test database. Version 1.
+-- M12.1 isolated tests: synthetic catalogue in a disposable ReligiousTexts test database. Version 1.
 -- Run as the database owner after `migrate` applied every migration. psql variable id_offset: added to the segment
 -- ids (0 = the same ids as the synthetic source; any other value forces the transfer to map ids).
 -- Every key, UUID and text is synthetic; nothing comes from a real store.

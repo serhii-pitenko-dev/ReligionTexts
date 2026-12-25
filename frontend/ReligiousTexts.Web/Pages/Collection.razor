@@ -1,0 +1,222 @@
+@page "/collections/{Key}"
+@implements IDisposable
+@inject ReaderApi Api
+@inject IStringLocalizer<CollectionText> T
+@inject IStringLocalizer<ShellText> Shell
+@inject IStringLocalizer<SharedText> S
+@inject IStringLocalizer<StateText> States
+@inject Preferences Prefs
+
+@* One collection (M07-B) from GET /api/collections/{key}: its direct members in their recorded order, then the readable
+   works reached only through the collections nested in it. The API lists only works with a readable text version and
+   only their readable versions. A work can be in several collections; none of them is its canonical parent, so the
+   reader's breadcrumb does not change. *@
+@if (_result is null)
+{
+    <PageTitle>Religious Texts</PageTitle>
+    <MudSkeleton SkeletonType="SkeletonType.Text" Width="40%" Height="3rem" />
+    <StatePanel Kind="StatePanel.StateKind.Loading" Lines="6" />
+}
+else if (_result.Outcome == ApiOutcome.NotFound || _result.StatusCode == 400)
+{
+    @* 400: a key the API cannot accept (for example longer than 200 characters); the UI language is always supported. *@
+    <PageTitle>@States["State.NotFound.Title"] · Religious Texts</PageTitle>
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mb-4">@States["State.NotFound.Title"]</MudText>
+    <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@States["State.CollectionNotFound"]"
+                ActionText="@T["Collection.AllCollections"]" ActionHref="collections" />
+}
+else if (_result is not { Outcome: ApiOutcome.Ok, Value: { } collection })
+{
+    @* A failed request is never shown as an unknown or an empty collection. *@
+    <PageTitle>Religious Texts</PageTitle>
+    <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == ApiOutcome.Unreachable)"
+                StatusCode="_result.StatusCode" TraceId="@_result.TraceId" OnRetry="LoadAsync" />
+}
+else
+{
+    var name = collection.Name;
+    <PageTitle>@name.Value · Religious Texts</PageTitle>
+
+    <nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+        <ol>
+            <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+            <li><a href="collections" class="rt-link">@T["Collections.Title"]</a></li>
+            @foreach (var ancestor in collection.Ancestors)
+            {
+                <li><a href="@CollectionPresentation.Href(ancestor.Key)" class="rt-link" lang="@ancestor.Name.Language">@ancestor.Name.Value</a></li>
+            }
+            <li aria-current="page" lang="@name.Language">@name.Value</li>
+        </ol>
+    </nav>
+
+    <header class="mb-6">
+        <MudText Typo="Typo.h1" tabindex="-1" lang="@name.Language">@name.Value</MudText>
+        @if (name.Language != Preferences.CurrentCulture)
+        {
+            <div class="mt-2"><LanguageBadge Tag="@name.Language" /></div>
+        }
+        @if (collection.Contents == CollectionPresentation.PartialSelection)
+        {
+            <MudText Typo="Typo.body1" Class="rt-collection-note mt-3">@T["Collection.Partial"]</MudText>
+        }
+    </header>
+
+    <section aria-labelledby="collection-members" class="mb-8">
+        <MudText Typo="Typo.h2" id="collection-members" Class="rt-heading mb-2">@T["Collection.Members.Title"]</MudText>
+        @if (collection.Members.Count == 0 && collection.NestedWorks.Count == 0)
+        {
+            <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Collection.Members.Empty"]" />
+        }
+        else
+        {
+            @* Every membership in the catalogue is editorial (made by the project), so the page says so once. *@
+            <MudText Typo="Typo.body2" Class="rt-meta rt-collection-note mb-4">@T["Collection.Assignment"]</MudText>
+            @foreach (var member in collection.Members)
+            {
+                if (member.Work is { } work)
+                {
+                    @WorkEntry(work.WorkKey, work.Title, work.Versions, member.Label, null)
+                }
+                else if (member.Collection is { } child)
+                {
+                    <section class="mb-6" aria-labelledby="@($"collection-{child.Key}")">
+                        <MudText Typo="Typo.overline" Class="rt-meta d-block">@T["Collection.Child"]</MudText>
+                        <MudText Typo="Typo.h3" id="@($"collection-{child.Key}")" Class="rt-heading">
+                            <a href="@CollectionPresentation.Href(child.Key)" class="rt-link" lang="@child.Name.Language">@child.Name.Value</a>
+                        </MudText>
+                        @if (member.Label is { } label)
+                        {
+                            <MudText Typo="Typo.body2" Class="rt-meta">@T["Collection.Label", label]</MudText>
+                        }
+                        <MudText Typo="Typo.body2" Class="rt-meta">
+                            @T["Collections.Readable", S.Plural("Works", child.ReadableWorkCount)]@if (child.Contents == CollectionPresentation.PartialSelection)
+                            {
+                                <text> · @T["Collections.PartialShort"]</text>
+                            }
+                        </MudText>
+                    </section>
+                }
+            }
+        }
+    </section>
+
+    @if (collection.NestedWorks.Count > 0)
+    {
+        <section aria-labelledby="collection-nested" class="mb-8">
+            <MudText Typo="Typo.h2" id="collection-nested" Class="rt-heading mb-4">@T["Collection.Nested.Title"]</MudText>
+            @foreach (var work in collection.NestedWorks)
+            {
+                @WorkEntry(work.WorkKey, work.Title, work.Versions, null, work.Via)
+            }
+        </section>
+    }
+
+    <nav aria-label="@T["Collection.Paths"]">
+        <div class="rt-page-links">
+            <MudButton Href="collections" Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.ArrowBack">
+                @T["Collection.AllCollections"]
+            </MudButton>
+            <MudButton Href="library" Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.LocalLibrary">
+                @Shell["Shell.Library"]
+            </MudButton>
+        </div>
+    </nav>
+}
+
+@code {
+    private CancellationTokenSource _cancellation = new();
+    private string? _shownKey;
+    private ApiResult<CollectionDetailsDto>? _result;
+
+    [Parameter] public string Key { get; set; } = "";
+
+    private string PreferredLabel => LanguageBadge.LanguageLabel(S, Prefs.PreferredContentLanguage);
+
+    // As on a tradition page: the work-level entry chooses a version by the preferred language of texts (D-039); each card
+    // opens one specific version.
+    private RenderFragment WorkEntry(
+        string workKey, LocalizedValueDto title, IReadOnlyList<TextVersionSummaryDto> versions, string? label,
+        IReadOnlyList<CollectionRefDto>? via) => __builder =>
+    {
+        var id = $"work-{workKey}";
+        <section class="mb-6" aria-labelledby="@id">
+            <MudText Typo="Typo.h3" id="@id" Class="rt-heading" lang="@title.Language">@title.Value</MudText>
+            <WorkTitleNotes Title="title" />
+            @if (label is not null)
+            {
+                <MudText Typo="Typo.body2" Class="rt-meta">@T["Collection.Label", label]</MudText>
+            }
+            @if (via is { Count: > 0 })
+            {
+                <MudText Typo="Typo.body2" Class="rt-meta">
+                    @T["Collection.Nested.Via"]
+                    @for (var i = 0; i < via.Count; i++)
+                    {
+                        var each = via[i];
+                        @(i > 0 ? ", " : "")<a href="@CollectionPresentation.Href(each.Key)" class="rt-link" lang="@each.Name.Language">@each.Name.Value</a>
+                    }
+                </MudText>
+            }
+            <div class="mt-2">
+                <MudButton Href="@VersionSelection.WorkHref(workKey)" Variant="Variant.Outlined" Color="Color.Primary"
+                           EndIcon="@Icons.Material.Outlined.MenuBook" aria-label="@T["Collection.Work.ReadLabel", title.Value]"
+                           aria-describedby="@($"{id}-entry")">
+                    @T["Collection.Work.Read"]
+                </MudButton>
+                <MudText Typo="Typo.body2" Class="rt-meta mt-1" id="@($"{id}-entry")">@T["Collection.Work.ReadHelp", PreferredLabel]</MudText>
+            </div>
+            @* The same version order as on tradition pages (ROADMAP M09 item 2); every version stays listed. *@
+            <MudGrid Spacing="4" Class="mt-1">
+                @foreach (var version in VersionSelection.OrderForPreference(versions, Prefs.PreferredContentLanguage))
+                {
+                    <MudItem xs="12" md="6">
+                        <TextVersionCard Version="version" ShowWorkTitle="false" />
+                    </MudItem>
+                }
+            </MudGrid>
+        </section>
+    };
+
+    // The same component instance serves every /collections/{key} route, so a change of key cancels the previous request
+    // and clears its result: data of one collection never appears under another or under an unknown key.
+    protected override Task OnParametersSetAsync()
+    {
+        if (_shownKey == Key)
+        {
+            return Task.CompletedTask;
+        }
+
+        _shownKey = Key;
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var token = _cancellation.Token;
+        _result = null;
+
+        ApiResult<CollectionDetailsDto> result;
+        try
+        {
+            result = await Api.GetCollectionAsync(Key, Preferences.CurrentCulture, token);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (!token.IsCancellationRequested)
+        {
+            _result = result;
+        }
+    }
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

@@ -9,16 +9,16 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:20ea3ff66cb468380b277c332b64cf816a
 WORKDIR /src
 
 COPY nuget.config Directory.Build.props Directory.Packages.props ./
-COPY backend/ReligionTexts.Domain/ReligionTexts.Domain.csproj backend/ReligionTexts.Domain/
-COPY backend/ReligionTexts.Application/ReligionTexts.Application.csproj backend/ReligionTexts.Application/
-COPY backend/ReligionTexts.Infrastructure/ReligionTexts.Infrastructure.csproj backend/ReligionTexts.Infrastructure/
-COPY backend/ReligionTexts.Api/ReligionTexts.Api.csproj backend/ReligionTexts.Api/
-COPY frontend/ReligionTexts.Web/ReligionTexts.Web.csproj frontend/ReligionTexts.Web/
-RUN dotnet restore backend/ReligionTexts.Api/ReligionTexts.Api.csproj
+COPY backend/ReligiousTexts.Domain/ReligiousTexts.Domain.csproj backend/ReligiousTexts.Domain/
+COPY backend/ReligiousTexts.Application/ReligiousTexts.Application.csproj backend/ReligiousTexts.Application/
+COPY backend/ReligiousTexts.Infrastructure/ReligiousTexts.Infrastructure.csproj backend/ReligiousTexts.Infrastructure/
+COPY backend/ReligiousTexts.Api/ReligiousTexts.Api.csproj backend/ReligiousTexts.Api/
+COPY frontend/ReligiousTexts.Web/ReligiousTexts.Web.csproj frontend/ReligiousTexts.Web/
+RUN dotnet restore backend/ReligiousTexts.Api/ReligiousTexts.Api.csproj
 
 COPY backend/ backend/
 COPY frontend/ frontend/
-RUN dotnet publish backend/ReligionTexts.Api/ReligionTexts.Api.csproj --configuration Release --no-restore --output /app
+RUN dotnet publish backend/ReligiousTexts.Api/ReligiousTexts.Api.csproj --configuration Release --no-restore --output /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:482bca7e7729e4a3231f67968b91a9ae167943e8d9f1c9b3e8f4ec0216c3afeb AS runtime
 WORKDIR /app
@@ -31,5 +31,5 @@ EXPOSE 8080
 USER $APP_UID
 
 HEALTHCHECK --interval=10s --timeout=5s --start-period=20s --retries=5 \
-    CMD ["dotnet", "ReligionTexts.Api.dll", "probe", "http://127.0.0.1:8080/health/live"]
-ENTRYPOINT ["dotnet", "ReligionTexts.Api.dll"]
+    CMD ["dotnet", "ReligiousTexts.Api.dll", "probe", "http://127.0.0.1:8080/health/live"]
+ENTRYPOINT ["dotnet", "ReligiousTexts.Api.dll"]

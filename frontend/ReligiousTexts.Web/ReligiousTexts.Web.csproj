@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <!-- Web references no backend project; it talks to the Api over HTTP only (M04 blueprint §3, §6). -->
+
+  <PropertyGroup>
+    <!-- The UI culture (en, uk, ru) is applied before the app starts; dates and numbers need its data (D-041, D-042). -->
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+  </PropertyGroup>
+
+  <!-- API contracts are compiled from the Application sources (blueprint §6). They use BCL types only, so a contract
+       that touches a Domain or EF Core type fails this build. -->
+  <ItemGroup>
+    <Compile Include="..\..\backend\ReligiousTexts.Application\Contracts\**\*.cs" LinkBase="Contracts" />
+  </ItemGroup>
+
+  <!-- The demonstrations are disabled in the working UI (ROADMAP M09 stage 5): their sample files stay in the repository
+       but are not part of the app, so no address serves them. -->
+  <ItemGroup>
+    <Content Remove="wwwroot\demo\**" />
+    <None Include="wwwroot\demo\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
+    <PackageReference Include="MudBlazor" />
+    <PackageReference Include="Microsoft.Extensions.Localization" />
+  </ItemGroup>
+
+</Project>

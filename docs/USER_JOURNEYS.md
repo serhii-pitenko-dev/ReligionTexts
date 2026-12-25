@@ -1,11 +1,11 @@
-# User Journeys — ReligionTexts
+# User Journeys — Religious Texts
 
 **Status:** v1.2 (scope updated in Prompt 02A; J-08 localization note for D-101, 2026-10-25) · **Last updated:** 2026-10-25
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [UI_UX_GUIDELINES](UI_UX_GUIDELINES.md) · [ROADMAP](history/ROADMAP.md)
 
 ## 1. Purpose
 
-These journeys describe how representative users move through ReligionTexts. They guide UI design, smoke checks and, in Phase 2, UI tests. Work names are examples of real works used to illustrate structure. They are **not** a commitment to import those works. Availability statements such as "assume no Ukrainian translation exists" are **hypothetical** scenarios.
+These journeys describe how representative users move through Religious Texts. They guide UI design, smoke checks and, in Phase 2, UI tests. Work names are examples of real works used to illustrate structure. They are **not** a commitment to import those works. Availability statements such as "assume no Ukrainian translation exists" are **hypothetical** scenarios.
 
 **Personas** (see [PRODUCT_VISION §3](PRODUCT_VISION.md)):
 - **R**: independent researcher

@@ -1,4 +1,4 @@
-# UI/UX Guidelines — ReligionTexts
+# UI/UX Guidelines — Religious Texts
 
 **Status:** v1.2 (scope updated in Prompt 02A; §12.5 localization note for D-101, 2026-10-25) · **Last updated:** 2026-10-25
 Related: [REQUIREMENTS](REQUIREMENTS.md) (UX, RDR, TL, TXH, TRA, L10N, CLP) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DECISIONS](DECISIONS.md) · [OPEN_QUESTIONS](OPEN_QUESTIONS.md)
@@ -13,7 +13,7 @@ This is the practical design specification for the Blazor + MudBlazor frontend. 
 
 ## 1. Modern Academic design philosophy
 
-ReligionTexts should feel like a **modern scholarly research platform**: a digital humanities reading room. It must not look like a religious promotional site or an enterprise admin dashboard (D-009).
+Religious Texts should feel like a **modern scholarly research platform**: a digital humanities reading room. It must not look like a religious promotional site or an enterprise admin dashboard (D-009).
 
 **The interface communicates:** academic credibility · neutrality · clarity · readability · historical depth · modern technology · research orientation.
 
@@ -270,7 +270,7 @@ Dark theme rules: elevation is shown with slightly lighter surfaces, not shadows
 ## 7. Navigation
 
 **App bar (top, all pages), left to right:**
-1. Wordmark *ReligionTexts*, linking home.
+1. Wordmark *Religious Texts*, linking home.
 2. *(From M10)* global search field. **Not shown before search exists** (D-038).
 3. Spacer.
 4. Language selector (§18).
@@ -288,7 +288,7 @@ The active item uses a Primary indicator bar together with a weight change, not 
 **As built after the M09 UI review (owner request of 2026-11-26; run 20261124-002, task 005; not yet accepted):** from 1280 px there is no left panel. The same destinations (Home, the traditions of the catalogue, Collections, Library), in the same order and with the same current state, sit in the app bar right after the wordmark, as a named `<nav>` landmark: text links at least 44 px high, the current one bold with a 3 px Primary bar under it. Nothing is reserved beside the content. Below 1280 px the temporary drawer opened by the menu button is unchanged; only one of the two is ever displayed. The language, theme and Settings controls keep their place at the end of the app bar.
 
 **As built for the header layout the owner approved on 2026-11-29 (run 20261129-002, task 001; implemented and verified in isolation, not yet accepted):**
-- **Home:** there is no Home item. The wordmark links home from every route, with the accessible name *ReligionTexts: home page* (localized) and `aria-current="page"` on the home page.
+- **Home:** there is no Home item. The wordmark links home from every route, with the accessible name *Religious Texts: home page* (localized) and `aria-current="page"` on the home page.
 - **Menu:** in Home's former place, a localized *Menu* button opens a list of Collections, Library and Search, in that order; on phones Settings follows, after a divider, because the app bar has no room for its icon there. It is a disclosure (`aria-expanded`, `aria-controls`), not an ARIA menu: Enter or Space opens it, Tab moves through the links, Escape closes it and returns focus to the button, and focus or a press outside closes it. The button shows the current state when one of its destinations is current.
 - **Traditions:** after Menu, Christianity, then Buddhism, as direct text links with their localized names, each after its monochrome line symbol (a simple cross; an eight-spoked Dharma wheel) at 20 px with the same stroke. The symbols are decorative (`aria-hidden`); the name is the link's name. This order is the owner's for the header; the home page keeps the OQ-23 alphabetical order.
 - **Placement:** from 1280 px in the app bar between the wordmark and the global search field. Below 1280 px the same navigation is a second row fixed under the app bar; it replaced the temporary drawer and its menu button. Focused elements scroll clear of both rows. The row fits at 320 px in en, uk and ru.
@@ -326,7 +326,7 @@ Three unequal areas (UX-05). Only the center is functional in the first iteratio
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│ ReligionTexts                                        [English ▾]  [◐]  [⚙]        │ app bar
+│ Religious Texts                                      [English ▾]  [◐]  [⚙]        │ app bar
 ├─────────────┬────────────────────────────────────────────────────┬───────────────┤
 │ Home        │  Religious traditions                   (H1 serif) │  RIGHT PANEL  │
 │ Traditions  │  Short neutral introduction to the platform        │  (reserved)   │
@@ -348,7 +348,7 @@ Three unequal areas (UX-05). Only the center is functional in the first iteratio
 - **Card order [R]:** alphabetical by localized name, as a neutral rule. That gives Buddhism, Christianity in en, uk and ru alike. The alternative is the order used in the owner's scope decision (Christianity, Buddhism; D-059). Owner to confirm in M05.
 - **Right panel (reserved for facts and quotations):**
   - It must not contain interactive controls (D-038).
-  - **[R]** Phase 1: keep the column to preserve the approved proportions, and fill it with a short static, localized *About ReligionTexts* note (research tool, neutrality, provenance), or leave it visually empty.
+  - **[R]** Phase 1: keep the column to preserve the approved proportions, and fill it with a short static, localized *About Religious Texts* note (research tool, neutrality, provenance), or leave it visually empty.
   - Quotations may appear only later, and only as authentic, sourced passages linked to the reader (INT-03).
 - **Tablet:** the left panel becomes a rail or drawer. The two cards stay side by side if they fit, otherwise they stack. The right panel moves below the cards.
 - **Phone:** cards stack in one column. The right panel follows below or is hidden.
@@ -675,7 +675,7 @@ All states are localized, neutral in tone and use the shared `StatePanel` (UX-12
 | Not yet analyzed | No AI analysis for a passage | Neutral statement; never implies absence of relations | "This passage has not been analyzed yet." |
 | AI unavailable | Runtime down | Notice; stored results still shown | "AI features are temporarily unavailable. Stored results are still shown." |
 | Restricted (public mode) | License forbids display | Statement plus license info | "This text can't be displayed under its license." |
-| Server unreachable | API down | Full-page state plus Retry | "Cannot reach the ReligionTexts server." |
+| Server unreachable | API down | Full-page state plus Retry | "Cannot reach the Religious Texts server." |
 | No witness data | No witness transcriptions cover the passage | Neutral statement; never implies the passage is unattested | "No manuscript witness data is available for this passage." |
 | No parallels recorded | No source-attested parallels | Neutral statement | "No parallels are recorded for this passage." |
 

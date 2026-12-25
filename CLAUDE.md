@@ -1,4 +1,4 @@
-# ReligionTexts
+# Religious Texts
 
 Evidence-first platform for comparing religious texts. Non-commercial, local, private.
 Context of the main session. Subagents do not get this file; their rules are in `.claude/agents/<role>.md`.
@@ -21,9 +21,9 @@ Keep under 5,000 characters.
 - MSTest on Microsoft.Testing.Platform, Testcontainers. Docker Compose for the running site.
 
 ## Repository map
-- `backend/ReligionTexts.Domain`, `.Application`, `.Infrastructure`, `.Api`; `frontend/ReligionTexts.Web`. Business areas are folders, not projects. A sixth production project needs the owner.
-- `tests/`: `ReligionTexts.UnitTests`, `ReligionTexts.IntegrationTests` (needs Docker). `scripts/`: smoke checks, backup, M11 transfer. `engineering/check-references.ps1`: allowed project references.
-- `backend/ReligionTexts.Api/Curation/`: curated source and rights records. `data/` (git-ignored): source packages and evidence.
+- `backend/ReligiousTexts.Domain`, `.Application`, `.Infrastructure`, `.Api`; `frontend/ReligiousTexts.Web`. Business areas are folders, not projects. A sixth production project needs the owner.
+- `tests/`: `ReligiousTexts.UnitTests`, `ReligiousTexts.IntegrationTests` (needs Docker). `scripts/`: smoke checks, backup, M11 transfer. `engineering/check-references.ps1`: allowed project references.
+- `backend/ReligiousTexts.Api/Curation/`: curated source and rights records. `data/` (git-ignored): source packages and evidence.
 - `.claude/rules/`: rules by area, loaded with matching files; read the one you need before the first write.
 - `.review/` (git-ignored): file exchange with the external reviewer Codex, by [this scheme](.claude/skills/architect/stages/spec-review.md#transport). Its answers are never an approval.
 - `docs/`, search first, never read the long ones whole:
@@ -37,9 +37,9 @@ Keep under 5,000 characters.
 
 ## Commands
 ```
-dotnet build ReligionTexts.sln
-dotnet test --project tests/ReligionTexts.UnitTests
-dotnet test --solution ReligionTexts.sln
+dotnet build ReligiousTexts.sln
+dotnet test --project tests/ReligiousTexts.UnitTests
+dotnet test --solution ReligiousTexts.sln
 pwsh -NoProfile -File engineering/check-references.ps1
 ```
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Religious Texts</title>
+    <base href="/" />
+    <!-- No favicon yet; the empty icon stops browsers from requesting /favicon.ico. -->
+    <link rel="icon" href="data:," />
+    <!-- Applies the stored UI language and theme to <html> before anything renders: no flash of the wrong theme
+         (UI_UX_GUIDELINES §3) and the right lang attribute from the first paint. -->
+    <script src="js/preferences.js"></script>
+    <link rel="stylesheet" href="_content/MudBlazor/MudBlazor.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress" aria-hidden="true">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+    </div>
+
+    <!-- The Api serves Web's files through static-asset endpoints, which also answer the unfingerprinted
+         _framework names, so this page needs no build-time placeholders (M04 blueprint §5, step 7). -->
+    <script src="js/shell.js"></script>
+    <script src="js/reader.js"></script>
+    <script src="js/popover.js"></script>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script src="_content/MudBlazor/MudBlazor.min.js"></script>
+</body>
+
+</html>

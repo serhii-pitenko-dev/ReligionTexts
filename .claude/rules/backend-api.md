@@ -1,6 +1,6 @@
 ---
 paths:
-  - "backend/ReligionTexts.Api/**"
+  - "backend/ReligiousTexts.Api/**"
   - "backend/Dockerfile"
   - "backend/docker-compose*.yml"
 ---

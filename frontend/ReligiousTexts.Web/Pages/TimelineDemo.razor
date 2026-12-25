@@ -1,0 +1,209 @@
+@* Disabled in the working UI (ROADMAP M09 stage 5, Bridge run 20261124-002 task 005): no route (it was /demo/timeline), no
+   entry in Settings and no registered provider, so it cannot be reached, also not by its address. The code stays until
+   the owner decides whether to remove it (task 001, OD-8). *@
+@inject TimelineDemoProvider Provider
+@inject IStringLocalizer<DemoText> T
+@inject IStringLocalizer<ShellText> Shell
+
+@* One isolated M05 demonstration of a populated timeline (INT-03, TL-02, TL-03, TL-04, TL-07; UI_UX_GUIDELINES §10):
+   one entry, HGV's dating of the papyrus P.Cair. Zen. 3 59450, from the provider's static record
+   (docs/demo-samples/timeline/MANIFEST.md). The papyrus is not assigned to a tradition in this library, so this is not a
+   tradition timeline: the tradition pages keep their no-dating-data state. It is reached only from Settings and requests
+   nothing.
+   The phrase HGV writes comes first; the bounds it records follow as an approximate range, never as an exact year or a
+   probability. On the axis they are a solid band whose two ends are dashed caps (approximate bounds), each labelled with
+   its recorded year. The diamond names the event type in the label, the legend and the table; it is never placed on the
+   band, where it would read as a year. The graphic is one image with a name; its only control is the native disclosure
+   below it, and the table holds the same information. The phrase's gloss is the Witnesses demonstration's, held under a
+   timeline key with no-break spaces so that this page can keep era abbreviations whole without changing that page. *@
+
+<PageTitle>@T["Tl.PageTitle"] · Religious Texts</PageTitle>
+
+<nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+    <ol>
+        <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+        <li><a href="settings" class="rt-link">@Shell["Shell.Settings"]</a></li>
+        <li aria-current="page">@T["Tl.Breadcrumb"]</li>
+    </ol>
+</nav>
+
+<header class="rt-demo-header mb-6">
+    <DemonstrationLabel />
+    <MudText Typo="Typo.h1" tabindex="-1" Class="mt-2">@T["Tl.Title"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-3">@T["Tl.Intro"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-2">@T["Tl.Isolation"]</MudText>
+    <MudText Typo="Typo.body2" Class="rt-meta mt-2">@T["Tl.NothingAdded"]</MudText>
+</header>
+
+<section aria-labelledby="tl-title" class="rt-tl mb-8" data-demo="timeline">
+    <MudText Typo="Typo.h2" id="tl-title" Class="rt-heading mb-2">@T["Tl.Timeline.Title"]</MudText>
+    <MudText Typo="Typo.body2" Class="rt-meta mb-4">@T["Tl.Timeline.Note"]</MudText>
+
+    <h3 class="rt-tl-subheading" id="tl-legend">@T["Tl.Legend.Title"]</h3>
+    <ul class="rt-tl-legend" aria-labelledby="tl-legend">
+        <li data-legend="range">
+            <svg class="rt-tl-key" viewBox="0 0 40 20" aria-hidden="true" focusable="false"><rect class="rt-tl-band" x="2" y="5" width="36" height="10" /></svg>
+            <span>@T["Tl.Legend.Range"]</span>
+        </li>
+        <li data-legend="approximate">
+            <svg class="rt-tl-key" viewBox="0 0 40 20" aria-hidden="true" focusable="false"><line class="rt-tl-cap" x1="4" y1="1" x2="4" y2="19" /><line class="rt-tl-cap" x1="36" y1="1" x2="36" y2="19" /></svg>
+            <span>@T["Tl.Legend.Approximate"]</span>
+        </li>
+        <li data-legend="witness">
+            <svg class="rt-tl-key" viewBox="0 0 40 20" aria-hidden="true" focusable="false"><path class="rt-tl-diamond" d="M20 2 L28 10 L20 18 L12 10 Z" /></svg>
+            <span>@T["Tl.Legend.Witness"]</span>
+        </li>
+    </ul>
+    <p class="rt-meta mb-4" data-legend="absent">@T["Tl.Legend.NoOtherTypes"]</p>
+
+    <figure class="rt-tl-figure" aria-labelledby="tl-caption">
+        <figcaption id="tl-caption" class="rt-meta">@T["Tl.Figure.Caption", Provider.WindowStart.EraYear, Provider.WindowEdge.EraYear, Provider.TickStep]</figcaption>
+        <div class="rt-tl-lane" data-entry="hgv-1089">
+            <p class="rt-tl-lane-label">
+                <svg class="rt-tl-key rt-tl-key-diamond" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="rt-tl-diamond" d="M10 2 L18 10 L10 18 L2 10 Z" /></svg>
+                <span class="rt-tl-designation" translate="no">@TimelineDemoProvider.Designation</span>
+                <span class="rt-tl-event" data-field="event">@T["Tl.Event.Witness"]</span>
+            </p>
+            <p class="rt-tl-date" data-field="date">
+                <span lang="de" translate="no" data-value="phrase">@Dating.Phrase</span> (@T["Tl.Date.Gloss"])
+                <span class="rt-tl-bounds" data-value="bounds">@T["Tl.Date.Recorded", Range]</span>
+            </p>
+            <div class="rt-tl-plot">
+                <svg class="rt-tl-svg" role="img" aria-labelledby="tl-graphic-name" focusable="false" width="100%" height="108">
+                    <title id="tl-graphic-name">@T["Tl.Graphic.Name", Provider.WindowStart.EraYear, Provider.WindowEdge.EraYear, TimelineDemoProvider.Designation, Dating.Phrase, Dating.Earliest.EraYear, Dating.Latest.EraYear]</title>
+                    @* The title says everything the drawing shows, so the drawing is hidden and its labels are not read twice. *@
+                    <g aria-hidden="true">
+                        <line class="rt-tl-axis" x1="0%" y1="80" x2="100%" y2="80" />
+                        @foreach (var tick in Provider.Ticks)
+                        {
+                            var x = Percent(Provider.StartOf(tick));
+                            var major = tick.EraYear % 50 == 0;
+                            @* A group, so Razor reads the SVG text element as markup rather than as its own <text> tag. *@
+                            <g data-tick="@tick.EraYear">
+                                <line class="rt-tl-tick" x1="@x" y1="80" x2="@x" y2="@(major ? 88 : 85)" />
+                                <text class="@(major ? "rt-tl-tick-label" : "rt-tl-tick-label rt-tl-tick-minor")" x="@x" y="104" text-anchor="middle">@AxisYear(tick)</text>
+                            </g>
+                        }
+                        @* The band runs from the start of the first recorded year to the end of the last; each end is a dashed cap. *@
+                        <rect class="rt-tl-band" x="@Percent(BandStart)" y="46" width="@Percent(BandEnd - BandStart)" height="20" data-start="@Dating.Earliest.EraYear" data-end="@Dating.Latest.EraYear" />
+                        <line class="rt-tl-cap" x1="@Percent(BandStart)" y1="38" x2="@Percent(BandStart)" y2="74" data-cap="start" />
+                        <line class="rt-tl-cap" x1="@Percent(BandEnd)" y1="38" x2="@Percent(BandEnd)" y2="74" data-cap="end" />
+                        @* Each end named by its recorded year, edge to edge with its cap. The end of 226 BCE stands on the 225 BCE tick,
+                           so the label says "end of", and the two labels take a row each so they never meet on a narrow band. *@
+                        <text class="rt-tl-end-label" x="@Percent(BandStart)" y="13" text-anchor="start" data-label="start">@T["Tl.Band.Start", Dating.Earliest.EraYear]</text>
+                        <text class="rt-tl-end-label" x="@Percent(BandEnd)" y="30" text-anchor="end" data-label="end">@T["Tl.Band.End", Dating.Latest.EraYear]</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        @* The entry's one control: a native disclosure, operable with Enter and Space, announced as expanded or collapsed. *@
+        <details class="rt-disclosure rt-tl-details" data-details="entry">
+            <summary>
+                <span>@T["Tl.Details.Summary", TimelineDemoProvider.Designation]</span>
+                <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Class="rt-disclosure-icon" aria-hidden="true" />
+            </summary>
+            <div class="rt-disclosure-content">
+                <dl class="rt-meta-list rt-tl-detail-list">
+                    <dt>@T["Tl.Details.Phrase"]</dt>
+                    <dd data-detail="phrase"><span lang="de" translate="no">@Dating.Phrase</span> (@T["Tl.Date.Gloss"])<div class="rt-meta">@T["Tl.Details.PhraseNote"]</div></dd>
+                    <dt>@T["Tl.Details.Bounds"]</dt>
+                    <dd data-detail="bounds">@Range<div class="rt-meta">@T["Tl.Details.BoundsNote"]</div></dd>
+                    <dt>@T["Tl.Details.Raw"]</dt>
+                    <dd data-detail="raw">
+                        <code class="rt-mono" translate="no" data-raw="notBefore">notBefore="@Dating.NotBefore"</code>,
+                        <code class="rt-mono" translate="no" data-raw="notAfter">notAfter="@Dating.NotAfter"</code>,
+                        <code class="rt-mono" translate="no" data-raw="precision">precision="@Dating.Precision"</code>
+                        <div class="rt-meta">@T["Tl.Details.RawNote", Dating.NotBefore, AxisYear(Dating.Earliest), Dating.NotAfter, AxisYear(Dating.Latest)]</div>
+                    </dd>
+                    <dt>@T["Tl.Details.Basis"]</dt>
+                    <dd data-detail="basis"><q lang="de">@Dating.Basis</q> (@T["Wd.Date.BasisGloss"])</dd>
+                    <dt>@T["Tl.Details.Event"]</dt>
+                    <dd data-detail="event">@T["Tl.Event.Witness"]<div class="rt-meta">@T["Tl.Details.EventNote"]</div></dd>
+                    <dt>@T["Tl.Details.Claim"]</dt>
+                    <dd data-detail="claim">@T["Tl.Claim.Catalogue"]<div class="rt-meta">@T["Tl.Details.ClaimNote"]</div></dd>
+                    <dt>@T["Tl.Details.Source"]</dt>
+                    <dd data-detail="source">
+                        <div><span lang="de">@HgvWitnessRecord.Name</span> (HGV), @T["Wd.Details.MetadataValue"]</div>
+                        <a href="@FragmentaryDemoSampleProvider.HgvRecordUrl" class="rt-link rt-demo-link" target="_blank" rel="noopener noreferrer" data-link="hgv">@T["Wd.Details.HgvLink"]</a>
+                        <div><a href="@FragmentaryDemoSampleProvider.LicenceUrl" class="rt-link rt-demo-link" target="_blank" rel="license noopener noreferrer" data-link="licence">@T["Demo.Source.LicenceLink"]</a></div>
+                    </dd>
+                    <dt>@T["Tl.Details.Related"]</dt>
+                    <dd data-detail="related"><a href="demo/witness-attestation" class="rt-link rt-demo-link" data-link="witnesses">@T["Tl.Details.WitnessesLink"]</a></dd>
+                </dl>
+            </div>
+        </details>
+    </figure>
+
+    @* TL-07: the same entry as a table, always shown. The explicit roles keep the table's semantics when narrow screens
+       draw each row as a stack of labelled cells. *@
+    <table class="rt-tl-table" role="table" data-table="entries">
+        <caption>@T["Tl.Table.Caption"]</caption>
+        <thead role="rowgroup">
+            <tr role="row">
+                <th role="columnheader" scope="col">@T["Tl.Table.Object"]</th>
+                <th role="columnheader" scope="col">@T["Tl.Table.Event"]</th>
+                <th role="columnheader" scope="col">@T["Tl.Table.Date"]</th>
+                <th role="columnheader" scope="col">@T["Tl.Table.Claim"]</th>
+                <th role="columnheader" scope="col">@T["Tl.Table.Source"]</th>
+            </tr>
+        </thead>
+        <tbody role="rowgroup">
+            <tr role="row" data-entry="hgv-1089">
+                <th role="rowheader" scope="row" data-cell="object">
+                    <span class="rt-tl-cell-label" aria-hidden="true">@T["Tl.Table.Object"]</span>
+                    <span><span translate="no">@TimelineDemoProvider.Designation</span><span class="rt-tl-cell-note"><q lang="en">@FragmentaryDemoSampleProvider.HgvDescription</q> (HGV)</span></span>
+                </th>
+                <td role="cell" data-cell="event">
+                    <span class="rt-tl-cell-label" aria-hidden="true">@T["Tl.Table.Event"]</span>
+                    <span class="rt-tl-cell-event"><svg class="rt-tl-key rt-tl-key-diamond" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="rt-tl-diamond" d="M10 2 L18 10 L10 18 L2 10 Z" /></svg><span>@T["Tl.Event.Witness"]</span></span>
+                </td>
+                <td role="cell" data-cell="date">
+                    <span class="rt-tl-cell-label" aria-hidden="true">@T["Tl.Table.Date"]</span>
+                    <span><span lang="de" translate="no">@Dating.Phrase</span> (@T["Tl.Date.Gloss"])<span class="rt-tl-cell-note">@T["Tl.Date.Recorded", Range]</span></span>
+                </td>
+                <td role="cell" data-cell="claim">
+                    <span class="rt-tl-cell-label" aria-hidden="true">@T["Tl.Table.Claim"]</span>
+                    <span>@T["Tl.Claim.Catalogue"]</span>
+                </td>
+                <td role="cell" data-cell="source">
+                    <span class="rt-tl-cell-label" aria-hidden="true">@T["Tl.Table.Source"]</span>
+                    <span><a href="@FragmentaryDemoSampleProvider.HgvRecordUrl" class="rt-link rt-demo-link" target="_blank" rel="noopener noreferrer" data-link="hgv-table">@T["Tl.Table.SourceValue"]</a><span class="rt-tl-cell-note"><q lang="de">@Dating.Basis</q> (@T["Wd.Date.BasisGloss"])</span></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section aria-labelledby="tl-about" class="mb-8">
+    <MudText Typo="Typo.h2" id="tl-about" Class="rt-heading mb-2">@T["Tl.About.Title"]</MudText>
+    <dl class="rt-meta-list rt-demo-source">
+        <dt>@T["Tl.About.Scope"]</dt>
+        <dd data-about="scope">@T["Tl.About.ScopeValue"]</dd>
+        <dt>@T["Tl.About.Convention"]</dt>
+        <dd data-about="convention">@T["Tl.About.ConventionValue", Provider.WindowYears, Provider.WindowStart.EraYear, Provider.WindowEdge.EraYear]</dd>
+        <dt>@T["Tl.About.NotShown"]</dt>
+        <dd data-about="not-shown">@T["Tl.About.NotShownValue"]</dd>
+        <dt>@T["Tl.About.Sources"]</dt>
+        <dd data-about="sources">@T["Tl.About.SourcesValue"]</dd>
+    </dl>
+</section>
+
+<p class="mt-6"><a href="settings" class="rt-link rt-demo-link">@T["Demo.Back"]</a></p>
+
+@code {
+    private HgvDating Dating => Provider.Dating;
+
+    private double BandStart => Provider.StartOf(Dating.Earliest);
+
+    private double BandEnd => Provider.EndOf(Dating.Latest);
+
+    // HGV's recorded bounds in the UI_UX_GUIDELINES §17 year-range pattern ("between 275 and 226 BCE"), marked approximate.
+    private string Range => T["Tl.Date.Range", Dating.Earliest.EraYear, Dating.Latest.EraYear];
+
+    // Every year on this axis is BCE (TL-02: localized era labels).
+    private string AxisYear(HgvYear year) => T["Tl.Axis.Year", year.EraYear];
+
+    // SVG lengths in the invariant culture, so a uk or ru decimal comma never reaches an attribute.
+    private static string Percent(double value) => value.ToString("0.###", CultureInfo.InvariantCulture) + "%";
+}

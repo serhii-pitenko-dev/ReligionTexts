@@ -1,0 +1,114 @@
+@page "/collections"
+@implements IDisposable
+@inject ReaderApi Api
+@inject IStringLocalizer<CollectionText> T
+@inject IStringLocalizer<ShellText> Shell
+@inject IStringLocalizer<SharedText> S
+@inject IStringLocalizer<StateText> States
+
+@* The collections (M07-B): the recorded collection tree from GET /api/collections. A collection is an organisation of
+   this library, not a canonical or religious statement; a collection nested in another is listed under it, a work is
+   never placed under one canonical parent. The counts are of readable works only (the rights-aware selection). *@
+<PageTitle>@T["Collections.Title"] · Religious Texts</PageTitle>
+
+<nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
+    <ol>
+        <li><a href="" class="rt-link">@Shell["Shell.Home"]</a></li>
+        <li aria-current="page">@T["Collections.Title"]</li>
+    </ol>
+</nav>
+
+<header class="mb-6">
+    <MudText Typo="Typo.h1" tabindex="-1">@T["Collections.Title"]</MudText>
+    <MudText Typo="Typo.body1" Class="mt-3">@T["Collections.Intro"]</MudText>
+</header>
+
+<section aria-labelledby="collections-list" class="mb-8">
+    <MudText Typo="Typo.h2" id="collections-list" Class="rt-heading mb-2">@T["Collections.List"]</MudText>
+    @if (_result is null)
+    {
+        <StatePanel Kind="StatePanel.StateKind.Loading" Lines="3" />
+    }
+    else if (_result is not { Outcome: ApiOutcome.Ok, Value: { } collections })
+    {
+        @* A failed request is never shown as an empty list. *@
+        <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == ApiOutcome.Unreachable)"
+                    StatusCode="_result.StatusCode" TraceId="@_result.TraceId" OnRetry="LoadAsync" />
+    }
+    else if (collections.Count == 0)
+    {
+        <StatePanel Kind="StatePanel.StateKind.Empty" Message="@T["Collections.Empty"]" />
+    }
+    else
+    {
+        @Branch(collections, null)
+    }
+</section>
+
+<nav aria-label="@T["Collection.Paths"]">
+    <div class="rt-page-links">
+        <MudButton Href="library" Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.LocalLibrary">
+            @Shell["Shell.Library"]
+        </MudButton>
+    </div>
+</nav>
+
+@code {
+    private readonly CancellationTokenSource _cancellation = new();
+    private ApiResult<IReadOnlyList<CollectionSummaryDto>>? _result;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _result = null;
+        try
+        {
+            _result = await Api.GetCollectionsAsync(Preferences.CurrentCulture, _cancellation.Token);
+        }
+        catch (OperationCanceledException) when (_cancellation.IsCancellationRequested)
+        {
+        }
+    }
+
+    // The top of the tree in the API's order (by key), each collection's children in their recorded position order.
+    // The API never returns a cycle; a collection already shown is not shown again.
+    private RenderFragment Branch(IReadOnlyList<CollectionSummaryDto> all, string? parentKey, HashSet<string>? shown = null) => __builder =>
+    {
+        shown ??= new HashSet<string>(StringComparer.Ordinal);
+        var level = all.Where(c => c.ParentKey == parentKey && !shown.Contains(c.Key))
+            .OrderBy(c => c.Position ?? 0).ThenBy(c => c.Key, StringComparer.Ordinal).ToList();
+        if (level.Count == 0)
+        {
+            return;
+        }
+
+        <ul class="rt-collection-tree">
+            @foreach (var collection in level)
+            {
+                shown.Add(collection.Key);
+                <li class="mb-3">
+                    <a href="@CollectionPresentation.Href(collection.Key)" class="rt-link rt-collection-link"
+                       lang="@collection.Name.Language">@collection.Name.Value</a>
+                    @if (collection.Name.Language != Preferences.CurrentCulture)
+                    {
+                        <LanguageBadge Tag="@collection.Name.Language" />
+                    }
+                    <MudText Typo="Typo.body2" Class="rt-meta">
+                        @T["Collections.Readable", S.Plural("Works", collection.ReadableWorkCount)]@if (collection.Contents == CollectionPresentation.PartialSelection)
+                        {
+                            <text> · @T["Collections.PartialShort"]</text>
+                        }
+                    </MudText>
+                    @Branch(all, collection.Key, shown)
+                </li>
+            }
+        </ul>
+    };
+
+    public void Dispose()
+    {
+        _cancellation.Cancel();
+        _cancellation.Dispose();
+    }
+}

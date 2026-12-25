@@ -1,4 +1,4 @@
-// ReligionTexts backup scripts: order-independent check of a directory tree against a sha256sum list. Written and verified
+// ReligiousTexts backup scripts: order-independent check of a directory tree against a sha256sum list. Written and verified
 // (17 fixture cases) in Bridge run 20261122-001, where it replaced an order- and locale-dependent list comparison; moved
 // here unchanged apart from these header lines and the tool name in run 20261122-002 (M08 release).
 // READ-ONLY. Compares a directory tree with an expected list in `sha256sum` format ("<64 hex> <space|*><path>"), as an

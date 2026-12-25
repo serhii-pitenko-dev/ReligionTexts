@@ -1,4 +1,4 @@
--- ReligionTexts backup scripts, version 1 (M08, Bridge run 20261120-004; first used in run 20261120-003): READ-ONLY
+-- ReligiousTexts backup scripts, version 1 (M08, Bridge run 20261120-004; first used in run 20261120-003): READ-ONLY
 -- extraction of the release-corpus facts of one database. Writes nothing: everything runs in one READ ONLY transaction.
 -- Version 1 adds authorization restatements and the manuscript records (holdings and production date claims).
 -- usage: psql -X -At -d <db> < release-facts.sql  → one JSON document on stdout.

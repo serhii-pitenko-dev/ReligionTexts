@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Demo.PageTitle" xml:space="preserve"><value>Demonstration: fragmentary transcription</value></data>
+  <data name="Demo.Title" xml:space="preserve"><value>Fragmentary transcription</value></data>
+  <data name="Demo.Breadcrumb" xml:space="preserve"><value>Fragmentary transcription (demonstration)</value></data>
+  <data name="Demo.Label" xml:space="preserve"><value>Demonstration data</value></data>
+  <data name="Demo.Intro" xml:space="preserve"><value>This page shows how Religious Texts displays the markings of a fragmentary transcription: lost and illegible characters, uncertain readings, text supplied by the editor, and corrections made in the manuscript.</value></data>
+  <data name="Demo.Isolation" xml:space="preserve"><value>The sample is a short letter on papyrus from the Duke Databank of Documentary Papyri, used here only to show these markings. It is not a religious text and not part of this collection. It is not a witness or a parallel of any work, and nothing on this page is linked to the texts you can read here.</value></data>
+  <data name="Demo.NothingAdded" xml:space="preserve"><value>This page adds no translation, date or place, and no reading that the source does not give.</value></data>
+  <data name="Demo.Transcription.Title" xml:space="preserve"><value>Transcription</value></data>
+  <data name="Demo.Transcription.Note" xml:space="preserve"><value>Ancient Greek, left to right, as the source transcribes it, with the source’s line numbers. The lines show the corrected text and the spelling as written; the other readings are in the notes.</value></data>
+  <data name="Demo.Line" xml:space="preserve"><value>Line {0}</value></data>
+  <data name="Demo.Mark.LostCharacters.One" xml:space="preserve"><value>lacuna: {0} character lost</value></data>
+  <data name="Demo.Mark.LostCharacters.Other" xml:space="preserve"><value>lacuna: {0} characters lost</value></data>
+  <data name="Demo.Mark.Illegible.One" xml:space="preserve"><value>{0} illegible character</value></data>
+  <data name="Demo.Mark.Illegible.Other" xml:space="preserve"><value>{0} illegible characters</value></data>
+  <data name="Demo.Mark.LostLines" xml:space="preserve"><value>lacuna: an unknown number of lines lost</value></data>
+  <data name="Demo.Mark.Supplied.Start" xml:space="preserve"><value>supplied by the editor:</value></data>
+  <data name="Demo.Mark.Supplied.End" xml:space="preserve"><value>end of supplied text</value></data>
+  <data name="Demo.Mark.Unclear.Start" xml:space="preserve"><value>uncertain reading:</value></data>
+  <data name="Demo.Mark.Unclear.End" xml:space="preserve"><value>end of uncertain reading</value></data>
+  <data name="Demo.Mark.Above.Start" xml:space="preserve"><value>added above the line:</value></data>
+  <data name="Demo.Mark.Above.End" xml:space="preserve"><value>end of addition</value></data>
+  <data name="Demo.Mark.Erased.Start" xml:space="preserve"><value>erased:</value></data>
+  <data name="Demo.Mark.Erased.End" xml:space="preserve"><value>end of erasure</value></data>
+  <data name="Demo.Mark.Corrected.Start" xml:space="preserve"><value>corrected text:</value></data>
+  <data name="Demo.Mark.Corrected.End" xml:space="preserve"><value>end of corrected text</value></data>
+  <data name="Demo.Mark.Written.Start" xml:space="preserve"><value>spelling as written:</value></data>
+  <data name="Demo.Mark.Written.End" xml:space="preserve"><value>end of spelling as written</value></data>
+  <data name="Demo.Mark.Continues" xml:space="preserve"><value>the word continues on the next line</value></data>
+  <data name="Demo.Mark.CorrectionRef" xml:space="preserve"><value>corr. {0}</value></data>
+  <data name="Demo.Mark.CorrectionRef.Action" xml:space="preserve"><value>go to note {0}: what was written first</value></data>
+  <data name="Demo.Mark.RegularizationRef" xml:space="preserve"><value>reg. {0}</value></data>
+  <data name="Demo.Mark.RegularizationRef.Action" xml:space="preserve"><value>go to note {0}: the regularized form</value></data>
+  <data name="Demo.Notes.Title" xml:space="preserve"><value>Notes</value></data>
+  <data name="Demo.Notes.Intro" xml:space="preserve"><value>Each note belongs to the marker with the same number in the text. Select a marker to go to its note; each note leads back to its line.</value></data>
+  <data name="Demo.Note.Correction" xml:space="preserve"><value>Line {0}: corrected in the papyrus</value></data>
+  <data name="Demo.Note.Correction.Corrected" xml:space="preserve"><value>Text after the correction</value></data>
+  <data name="Demo.Note.Correction.FirstWritten" xml:space="preserve"><value>Written first</value></data>
+  <data name="Demo.Note.Correction.NoHand" xml:space="preserve"><value>The source does not say who made the correction.</value></data>
+  <data name="Demo.Note.Regularization" xml:space="preserve"><value>Line {0}: spelling regularized by the editor</value></data>
+  <data name="Demo.Note.Regularization.Written" xml:space="preserve"><value>As written</value></data>
+  <data name="Demo.Note.Regularization.Regularized" xml:space="preserve"><value>Regularized form</value></data>
+  <data name="Demo.Note.Back" xml:space="preserve"><value>Back to line {0}</value></data>
+  <data name="Demo.Legend.Title" xml:space="preserve"><value>How the markings are shown</value></data>
+  <data name="Demo.Legend.Intro" xml:space="preserve"><value>Each kind of marking has its own sign, so none depends on colour, and screen readers announce each one. The signs are this site’s display, not part of the source.</value></data>
+  <data name="Demo.Legend.LostCharacters" xml:space="preserve"><value>Lacuna</value></data>
+  <data name="Demo.Legend.LostCharacters.Help" xml:space="preserve"><value>Characters lost from the papyrus: one dot for each, as the source counts them.</value></data>
+  <data name="Demo.Legend.IllegibleCharacters" xml:space="preserve"><value>Illegible character</value></data>
+  <data name="Demo.Legend.IllegibleCharacters.Help" xml:space="preserve"><value>Traces of a character remain but cannot be read: one dotted box for each.</value></data>
+  <data name="Demo.Legend.LostLinesUnknown" xml:space="preserve"><value>Lost lines</value></data>
+  <data name="Demo.Legend.LostLinesUnknown.Help" xml:space="preserve"><value>Lines lost from the papyrus; the source does not give their number.</value></data>
+  <data name="Demo.Legend.Supplied" xml:space="preserve"><value>Supplied text</value></data>
+  <data name="Demo.Legend.Supplied.Help" xml:space="preserve"><value>Lost from the papyrus and restored by the editor, in square brackets. The papyrus does not show it.</value></data>
+  <data name="Demo.Legend.Unclear" xml:space="preserve"><value>Uncertain reading</value></data>
+  <data name="Demo.Legend.Unclear.Help" xml:space="preserve"><value>Characters only partly preserved, which could not be read with certainty outside their context. Dotted underline.</value></data>
+  <data name="Demo.Legend.Correction" xml:space="preserve"><value>Correction</value></data>
+  <data name="Demo.Legend.Correction.Help" xml:space="preserve"><value>The text was corrected in the papyrus. The line shows the corrected text; the note with the same number gives what was written first. The source does not name a corrector.</value></data>
+  <data name="Demo.Legend.AddedAbove" xml:space="preserve"><value>Addition above the line</value></data>
+  <data name="Demo.Legend.AddedAbove.Help" xml:space="preserve"><value>Added above the line, shown raised between \ and /.</value></data>
+  <data name="Demo.Legend.Erased" xml:space="preserve"><value>Erasure</value></data>
+  <data name="Demo.Legend.Erased.Help" xml:space="preserve"><value>Erased in the papyrus but still legible, between ⟦ and ⟧. Here it is part of what was written first, in a note.</value></data>
+  <data name="Demo.Legend.Regularization" xml:space="preserve"><value>Irregular spelling</value></data>
+  <data name="Demo.Legend.Regularization.Help" xml:space="preserve"><value>The line keeps the spelling as written; the note with the same number gives the editor’s regularized form.</value></data>
+  <data name="Demo.Legend.Continues" xml:space="preserve"><value>Word divided across lines</value></data>
+  <data name="Demo.Legend.Continues.Help" xml:space="preserve"><value>A hyphen at the end of a line: the word continues on the next line.</value></data>
+  <data name="Demo.Legend.LineNumbers" xml:space="preserve"><value>Line numbers</value></data>
+  <data name="Demo.Legend.LineNumbers.Help" xml:space="preserve"><value>The source’s line numbers.</value></data>
+  <data name="Demo.Source.Title" xml:space="preserve"><value>Source and licence</value></data>
+  <data name="Demo.Source.Record" xml:space="preserve"><value>Record</value></data>
+  <data name="Demo.Source.Identifiers" xml:space="preserve"><value>Identifiers</value></data>
+  <data name="Demo.Source.Edition" xml:space="preserve"><value>Printed edition</value></data>
+  <data name="Demo.Source.EditionValue" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Demo.Source.Transcription" xml:space="preserve"><value>Transcription</value></data>
+  <data name="Demo.Source.TranscriptionValue" xml:space="preserve"><value>Duke Databank of Documentary Papyri (DDbDP), papyri.info</value></data>
+  <data name="Demo.Source.Description" xml:space="preserve"><value>Description (HGV)</value></data>
+  <data name="Demo.Source.Licence" xml:space="preserve"><value>Licence</value></data>
+  <data name="Demo.Source.LicenceNotice" xml:space="preserve"><value>The notice in the file, as given:</value></data>
+  <data name="Demo.Source.LicenceLink" xml:space="preserve"><value>Creative Commons Attribution 3.0 (CC BY 3.0)</value></data>
+  <data name="Demo.Source.File" xml:space="preserve"><value>Source file</value></data>
+  <data name="Demo.Source.Retrieved" xml:space="preserve"><value>Retrieved {0}</value></data>
+  <data name="Demo.Source.Copy" xml:space="preserve"><value>Copy shown here</value></data>
+  <data name="Demo.Source.CopyLink" xml:space="preserve"><value>Open the unmodified XML</value></data>
+  <data name="Demo.Source.Checksum" xml:space="preserve"><value>SHA-256 {0}, the same as the reviewed record (checked in this browser).</value></data>
+  <data name="Demo.Source.Rendering" xml:space="preserve"><value>This display</value></data>
+  <data name="Demo.Source.RenderingValue" xml:space="preserve"><value>Religious Texts renders the unmodified XML. The characters, their line numbers and their markings come from the source; the signs, labels, notes and legend are this site’s. Only the kinds of markup in this record are supported.</value></data>
+  <data name="Demo.Raw.Title" xml:space="preserve"><value>Unmodified source XML</value></data>
+  <data name="Demo.Back" xml:space="preserve"><value>Back to Settings</value></data>
+  <data name="Demo.Error.Integrity" xml:space="preserve"><value>The demonstration file is not the reviewed record (its SHA-256 differs), so it is not shown.</value></data>
+  <data name="Demo.Error.Unsupported" xml:space="preserve"><value>The demonstration file holds markup this page cannot show faithfully, so it is not shown.</value></data>
+  <data name="Coptic.PageTitle" xml:space="preserve"><value>Demonstration: Coptic script</value></data>
+  <data name="Coptic.Title" xml:space="preserve"><value>Coptic script</value></data>
+  <data name="Coptic.Breadcrumb" xml:space="preserve"><value>Coptic script (demonstration)</value></data>
+  <data name="Coptic.Intro" xml:space="preserve"><value>This page shows how Religious Texts displays Coptic script: Coptic letters, strokes above one or two letters and dots below letters, exactly as the source encodes them.</value></data>
+  <data name="Coptic.Isolation" xml:space="preserve"><value>The sample is three lines of a documentary papyrus in Sahidic Coptic from Coptic SCRIPTORIUM, used here only to show the script. It is not part of this collection and is not a witness or parallel of any work, and nothing on this page is connected to the texts you can read here.</value></data>
+  <data name="Coptic.NothingAdded" xml:space="preserve"><value>This page adds no translation, date, place, author or interpretation.</value></data>
+  <data name="Coptic.Specimen.Title" xml:space="preserve"><value>Lines {0}–{1}</value></data>
+  <data name="Coptic.Specimen.Note" xml:space="preserve"><value>Sahidic Coptic, left to right, with the source’s line numbers. Letters and marks are shown exactly as the file holds them; the square brackets are the edition’s own signs, shown as they are. On a narrow screen a source line may wrap; its number marks where it begins.</value></data>
+  <data name="Coptic.Fonts" xml:space="preserve"><value>The Coptic text uses the font {0}, version {1}, which this site serves itself under the SIL Open Font License 1.1, so the text does not depend on the fonts installed on this device. How it draws these letters and marks was checked only in Chrome on Windows. If the font cannot be loaded, this device’s own fonts are used instead, and a stroke or a dot may then look detached from its letter.</value></data>
+  <data name="Coptic.Fonts.Licence" xml:space="preserve"><value>Font licence and copyright notice (OFL.txt)</value></data>
+  <data name="Coptic.Marks.Title" xml:space="preserve"><value>Marks above and below letters</value></data>
+  <data name="Coptic.Marks.Intro" xml:space="preserve"><value>Every combining mark in these lines, with its Unicode code point, so that its display can be checked. Each example is taken from the lines above.</value></data>
+  <data name="Coptic.Marks.Macron" xml:space="preserve"><value>A stroke above one letter</value></data>
+  <data name="Coptic.Marks.MacronHalves" xml:space="preserve"><value>A stroke above two letters, encoded as a left half and a right half</value></data>
+  <data name="Coptic.Marks.DotBelow" xml:space="preserve"><value>A dot below a letter</value></data>
+  <data name="Coptic.Marks.CodePoints" xml:space="preserve"><value>Code points</value></data>
+  <data name="Coptic.Marks.Where" xml:space="preserve"><value>In these lines ({0})</value></data>
+  <data name="Coptic.Source.Edition" xml:space="preserve"><value>Edition shown</value></data>
+  <data name="Coptic.Source.Document" xml:space="preserve"><value>Corpus and document</value></data>
+  <data name="Coptic.Source.Version" xml:space="preserve"><value>Revision of the digital record</value></data>
+  <data name="Coptic.Source.VersionValue" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Coptic.Source.Annotation" xml:space="preserve"><value>Annotation</value></data>
+  <data name="Coptic.Source.Language" xml:space="preserve"><value>Language, as the file gives it</value></data>
+  <data name="Coptic.Source.Licence" xml:space="preserve"><value>Licence of this edition</value></data>
+  <data name="Coptic.Source.LicenceLink" xml:space="preserve"><value>Creative Commons Attribution 4.0 (CC BY 4.0)</value></data>
+  <data name="Coptic.Source.Underlying" xml:space="preserve"><value>Transcription it is based on</value></data>
+  <data name="Coptic.Source.UnderlyingValue" xml:space="preserve"><value>The file names this source, the Duke Databank of Documentary Papyri (DDbDP) on papyri.info:</value></data>
+  <data name="Coptic.Source.UnderlyingNotice" xml:space="preserve"><value>The notice of that transcription, as the DDbDP record gives it:</value></data>
+  <data name="Coptic.Source.UnderlyingLicenceLink" xml:space="preserve"><value>Creative Commons Attribution 3.0 (CC BY 3.0)</value></data>
+  <data name="Coptic.Source.Attribution" xml:space="preserve"><value>Attribution</value></data>
+  <data name="Coptic.Source.AttributionValue" xml:space="preserve"><value>Coptic text: {0} (annotation: {1}), licensed under CC BY 4.0. Based on the transcription of the {2}, licensed under CC BY 3.0.</value></data>
+  <data name="Coptic.Source.Commit" xml:space="preserve"><value>Release {0}, commit {1}</value></data>
+  <data name="Coptic.Source.Changes" xml:space="preserve"><value>What this page changes</value></data>
+  <data name="Coptic.Source.ChangesValue" xml:space="preserve"><value>Only lines 8–10 are shown. The file stores each word and word part separately; this page joins the parts of each bound group, puts one space between bound groups and starts a new line at each line of the source. No letter or mark is changed, added, removed or reordered. The file also contains English translations of its sentences, which this page does not show.</value></data>
+  <data name="Coptic.Source.Differences" xml:space="preserve"><value>Other editions</value></data>
+  <data name="Coptic.Source.DifferencesValue" xml:space="preserve"><value>The later DDbDP edition of this papyrus differs from this one in a few places. This page shows the Coptic SCRIPTORIUM edition as published and does not harmonize the two.</value></data>
+  <data name="Coptic.Source.RecordPage" xml:space="preserve"><value>The record at that commit:</value></data>
+  <data name="Coptic.Source.RawFile" xml:space="preserve"><value>The file itself:</value></data>
+  <data name="Lzh.PageTitle" xml:space="preserve"><value>Demonstration: Classical Chinese</value></data>
+  <data name="Lzh.Title" xml:space="preserve"><value>Classical Chinese in Traditional characters</value></data>
+  <data name="Lzh.Breadcrumb" xml:space="preserve"><value>Classical Chinese (demonstration)</value></data>
+  <data name="Lzh.Intro" xml:space="preserve"><value>This page shows how Religious Texts displays Classical Chinese: Han characters in their Traditional forms, set horizontally from left to right, exactly as the source transcribes them.</value></data>
+  <data name="Lzh.Isolation" xml:space="preserve"><value>The sample is one page of a preface to a local biographical compilation, as transcribed on Chinese Wikisource, used here only to show the script. It is not a religious text and not part of this collection. It is not a witness or parallel of any work, and nothing on this page is connected to the texts you can read here.</value></data>
+  <data name="Lzh.NothingAdded" xml:space="preserve"><value>This page adds no punctuation, translation, date, place, author or interpretation.</value></data>
+  <data name="Lzh.Specimen.Title" xml:space="preserve"><value>The page’s heading and text</value></data>
+  <data name="Lzh.Specimen.Note" xml:space="preserve"><value>Classical Chinese in Traditional characters, left to right. The heading and the {0} characters of the text are shown exactly as the transcription stores them; the source has no punctuation, and none is added. The printed page is set in vertical columns. Here the text runs horizontally, and lines break wherever the width of the screen requires, not where the printed columns end.</value></data>
+  <data name="Lzh.Specimen.Continues" xml:space="preserve"><value>The text continues on the next page of the source, which is not shown here.</value></data>
+  <data name="Lzh.Forms.Title" xml:space="preserve"><value>Characters as transcribed</value></data>
+  <data name="Lzh.Forms.Intro" xml:space="preserve"><value>The transcription does not reproduce every printed character form. In two places the printed page has one form of a character and the transcription another. This page keeps the transcription’s character and does not restore the printed one.</value></data>
+  <data name="Lzh.Forms.Printed" xml:space="preserve"><value>Printed page (in both places)</value></data>
+  <data name="Lzh.Forms.Transcribed" xml:space="preserve"><value>Transcription, and this page</value></data>
+  <data name="Lzh.Forms.Basis" xml:space="preserve"><value>This difference was found when the transcription was compared with the scan of the page for this demonstration, character by character. That comparison is not an expert collation; it found no other difference.</value></data>
+  <data name="Lzh.Fonts" xml:space="preserve"><value>The Chinese text uses the serif font {0}, version {1}, in its Traditional Chinese (Taiwan) build. This site serves the font file itself ({2} MB, loaded only on this page) under the SIL Open Font License 1.1, so the text does not depend on the fonts installed on this device. The shapes of the characters are the font’s Taiwan forms, not those of the printed page. How it draws them was checked only in Chrome on Windows. If the font cannot be loaded, the browser’s own font is used instead, and some characters may then take other regional forms or lose their serifs. Copyright notice in the font file: {3}</value></data>
+  <data name="Lzh.Fonts.Licence" xml:space="preserve"><value>Font licence (LICENSE.txt)</value></data>
+  <data name="Lzh.Error.Unsupported" xml:space="preserve"><value>The demonstration file is not in the shape this page can show faithfully, so it is not shown.</value></data>
+  <data name="Lzh.Source.Page" xml:space="preserve"><value>Transcription</value></data>
+  <data name="Lzh.Source.PageValue" xml:space="preserve"><value>Chinese Wikisource, a page transcribed from a scan and checked against it:</value></data>
+  <data name="Lzh.Source.Book" xml:space="preserve"><value>Book, as Wikisource’s index names it:</value></data>
+  <data name="Lzh.Source.Revision" xml:space="preserve"><value>Revision</value></data>
+  <data name="Lzh.Source.RevisionValue" xml:space="preserve"><value>{0}, {1}. Proofreading status: validated (level {2}), as the file states. It was still the page’s latest revision when retrieved.</value></data>
+  <data name="Lzh.Source.Contributors" xml:space="preserve"><value>Contributors</value></data>
+  <data name="Lzh.Source.ContributorsValue" xml:space="preserve"><value>Transcribed and proofread by {0} ({1}); validated by {2} ({3}), as the page history lists them.</value></data>
+  <data name="Lzh.Source.History" xml:space="preserve"><value>Page history</value></data>
+  <data name="Lzh.Source.Licence" xml:space="preserve"><value>Licence</value></data>
+  <data name="Lzh.Source.LicenceValue" xml:space="preserve"><value>Creative Commons Attribution-ShareAlike 3.0 Unported, the licence under which both revisions of the page were contributed (the Wikimedia Terms of Use of 2014–2023, which also offered the GFDL). This page follows its attribution and ShareAlike conditions.</value></data>
+  <data name="Lzh.Source.LicenceLink" xml:space="preserve"><value>Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)</value></data>
+  <data name="Lzh.Source.LaterLicence" xml:space="preserve"><value>Later version: CC BY-SA 3.0 lets adaptations be shared under a later version with the same conditions, and the footer of Wikisource’s pages now names CC BY-SA 4.0 for the site’s text. This page does not rely on that and keeps to 3.0.</value></data>
+  <data name="Lzh.Source.AttributionValue" xml:space="preserve"><value>Classical Chinese text: the heading and text of “{0}”, revision {1}, Chinese Wikisource (proofread by {2}, validated by {3}), licensed under CC BY-SA 3.0. Shown without the wiki markup; characters unchanged.</value></data>
+  <data name="Lzh.Source.Scan" xml:space="preserve"><value>Scan</value></data>
+  <data name="Lzh.Source.ScanValue" xml:space="preserve"><value>The page transcribes a scan on Wikimedia Commons, from Tsinghua University via CADAL. The scan’s Commons page marks it as public domain; that is the source’s own statement, not checked by this project. The scan is not shown here.</value></data>
+  <data name="Lzh.Source.Language" xml:space="preserve"><value>Language and direction</value></data>
+  <data name="Lzh.Source.LanguageValue" xml:space="preserve"><value>{0} (Literary Chinese, Traditional Han characters), left to right. The tag is this project’s; the source gives only the book’s language, {1}.</value></data>
+  <data name="Lzh.Source.RevisionPage" xml:space="preserve"><value>The revision:</value></data>
+  <data name="Lzh.Source.CopyLink" xml:space="preserve"><value>Download the unmodified wikitext file (602 bytes)</value></data>
+  <data name="Lzh.Source.ChangesValue" xml:space="preserve"><value>Shown: the page’s heading and text. Left out: the proofreading markup that the wiki stores before and after them, and the empty line between heading and text, which becomes the space between them. No character is changed, added, removed or reordered: no punctuation, spaces or line divisions are added, and nothing is normalized or converted between Traditional and Simplified characters.</value></data>
+  <data name="He.PageTitle" xml:space="preserve"><value>Demonstration: pointed Hebrew</value></data>
+  <data name="He.Title" xml:space="preserve"><value>Pointed Hebrew, right to left</value></data>
+  <data name="He.Breadcrumb" xml:space="preserve"><value>Pointed Hebrew (demonstration)</value></data>
+  <data name="He.Intro" xml:space="preserve"><value>This page shows how Religious Texts displays Hebrew with vowel points inside its left-to-right interface: the text runs from right to left and is aligned to the right, with every letter and vowel point exactly as the source stores it.</value></data>
+  <data name="He.Isolation" xml:space="preserve"><value>The sample is a short poem from Project Ben-Yehuda’s collection of Hebrew texts that it publishes as public domain, used here only to show the script. It is not a religious text and not part of this collection. It is not a witness or parallel of any work, and nothing on this page is connected to the texts you can read here.</value></data>
+  <data name="He.NothingAdded" xml:space="preserve"><value>This page adds no translation, transliteration, date, interpretation or punctuation, and changes no letter or vowel point.</value></data>
+  <data name="He.Specimen.Title" xml:space="preserve"><value>The poem’s heading and lines</value></data>
+  <data name="He.Specimen.Lines.One" xml:space="preserve"><value>{0} line</value></data>
+  <data name="He.Specimen.Lines.Other" xml:space="preserve"><value>{0} lines</value></data>
+  <data name="He.Specimen.Stanzas.One" xml:space="preserve"><value>{0} stanza</value></data>
+  <data name="He.Specimen.Stanzas.Other" xml:space="preserve"><value>{0} stanzas</value></data>
+  <data name="He.Specimen.Note" xml:space="preserve"><value>Hebrew with vowel points, right to left. The heading and each line are shown exactly as the file stores them: one line of the poem is one line here, in the two stanzas the file separates. A line that does not fit the width continues, indented, on the next line. The numbers beside the lines are this page’s; the source does not number its lines.</value></data>
+  <data name="He.Stanza" xml:space="preserve"><value>Stanza {0}</value></data>
+  <data name="He.Numerals" xml:space="preserve"><value>The numbers on this page, such as the line numbers and the counts above, are interface labels. The poem itself has no digits and no cantillation marks, so this page does not show how numerals or cantillation inside Hebrew text are displayed.</value></data>
+  <data name="He.Font" xml:space="preserve"><value>The Hebrew text of the specimen uses the serif font {0}, version {1}. This site serves the font file itself ({2} KB, loaded only on this page) under the SIL Open Font License 1.1, so the text does not depend on the fonts installed on this device. How it draws these letters and vowel points was checked only in Chrome on Windows 11; other browsers and systems were not tested and may place the points differently. If the font cannot be loaded, the browser’s own serif font is used instead, and the vowel points may then be placed differently or be missing. The heading quoted in the interface lines uses the interface font. Copyright notice in the font file: {3}</value></data>
+  <data name="He.Font.Licence" xml:space="preserve"><value>Font licence and copyright notice (OFL.txt)</value></data>
+  <data name="He.Error.Unsupported" xml:space="preserve"><value>The demonstration file is not in the shape this page can show faithfully, so it is not shown.</value></data>
+  <data name="He.Source.Title" xml:space="preserve"><value>Source and rights</value></data>
+  <data name="He.Source.Work" xml:space="preserve"><value>Poem</value></data>
+  <data name="He.Source.WorkValue" xml:space="preserve"><value>the file’s heading, which is also the title in Project Ben-Yehuda’s catalogue and on its page for the poem:</value></data>
+  <data name="He.Source.Author" xml:space="preserve"><value>Author</value></data>
+  <data name="He.Source.AuthorValue" xml:space="preserve"><value>The name in the interface language is Wikidata’s label; the name in Hebrew is as Project Ben-Yehuda gives it.</value></data>
+  <data name="He.Source.Date" xml:space="preserve"><value>Date</value></data>
+  <data name="He.Source.DateValue" xml:space="preserve"><value>The source gives no date for the poem, and this page gives none.</value></data>
+  <data name="He.Source.Publisher" xml:space="preserve"><value>Publisher and release</value></data>
+  <data name="He.Source.PublisherValue" xml:space="preserve"><value>Project Ben-Yehuda, in its public-domain dump on GitHub: release {0} (commit {1}), file {2}.</value></data>
+  <data name="He.Source.Rights" xml:space="preserve"><value>Rights</value></data>
+  <data name="He.Source.RightsValue" xml:space="preserve"><value>Project Ben-Yehuda, the publisher of the file, states in the release’s LICENSE file:</value></data>
+  <data name="He.Source.RightsLabel" xml:space="preserve"><value>Its page for the poem also labels the work public domain.</value></data>
+  <data name="He.Source.RightsStanding" xml:space="preserve"><value>These are the publisher’s statements. This project relies on them for this local demonstration only; it has not independently established the poem’s legal status in any country.</value></data>
+  <data name="He.Source.LicenceLink" xml:space="preserve"><value>The LICENSE file of release {0}</value></data>
+  <data name="He.Source.Credit" xml:space="preserve"><value>Credit</value></data>
+  <data name="He.Source.CreditValue" xml:space="preserve"><value>The same file asks anyone who gives credit:</value></data>
+  <data name="He.Source.CreditGiven" xml:space="preserve"><value>This page credits:</value></data>
+  <data name="He.Source.Language" xml:space="preserve"><value>Language and direction</value></data>
+  <data name="He.Source.LanguageValue" xml:space="preserve"><value>{0} (Hebrew), right to left. The tag is this project’s; Project Ben-Yehuda’s HTML version of the poem declares the same.</value></data>
+  <data name="He.Source.CopyLink" xml:space="preserve"><value>Download the unmodified text file (482 bytes)</value></data>
+  <data name="He.Source.ChangesValue" xml:space="preserve"><value>Shown: the heading and the eight lines. Left out: the empty lines and the lines of whitespace only between them, which become the spacing between heading, lines and stanzas, and the file’s last line, which credits the project’s volunteers as the producers of the text and gives the poem’s web address; this page gives the credit above instead. No letter, vowel point, space or punctuation mark is changed, added, removed or reordered, and nothing is normalized: the file stores some vowel points in an order that Unicode normalization would change, and that order is kept.</value></data>
+  <data name="Gp.PageTitle" xml:space="preserve"><value>Parallel attested by a cited source (demonstration)</value></data>
+  <data name="Gp.Breadcrumb" xml:space="preserve"><value>Gospel parallel</value></data>
+  <data name="Gp.Title" xml:space="preserve"><value>A parallel attested by a cited source</value></data>
+  <data name="Gp.Intro" xml:space="preserve"><value>This page shows how the Parallels section of the research panel lists a parallel attested by a cited source. It holds one example: two accounts of the feeding of the five thousand, which a published harmony of the Gospels prints side by side in one section.</value></data>
+  <data name="Gp.Isolation" xml:space="preserve"><value>This is demonstration data, not data of this copy. The reader’s own Parallels section is unchanged and still says that this copy holds no parallel data. Nothing here is added to the catalogue, the reader or the tradition pages.</value></data>
+  <data name="Gp.NothingAdded" xml:space="preserve"><value>Only the two references and the bibliographic reference to the source are shown. No Gospel text, translation or commentary is copied, and nothing is said about the two passages beyond the source’s grouping.</value></data>
+  <data name="Gp.Example.Title" xml:space="preserve"><value>Example: the Parallels section</value></data>
+  <data name="Gp.Selected" xml:space="preserve"><value>Selected passage</value></data>
+  <data name="Gp.Episode" xml:space="preserve"><value>Episode</value></data>
+  <data name="Gp.Episode.Value" xml:space="preserve"><value>The feeding of the five thousand</value></data>
+  <data name="Gp.Tradition" xml:space="preserve"><value>Tradition</value></data>
+  <data name="Gp.InCopy" xml:space="preserve"><value>In this copy</value></data>
+  <data name="Gp.Work.john" xml:space="preserve"><value>Gospel of John</value></data>
+  <data name="Gp.Work.mark" xml:space="preserve"><value>Gospel of Mark</value></data>
+  <data name="Gp.Range" xml:space="preserve"><value>Chapter {0}, verses {1}–{2}</value></data>
+  <data name="Gp.Anchor.Open" xml:space="preserve"><value>Read from chapter {0}, verse {1}</value></data>
+  <data name="Gp.Anchor.FirstVerse" xml:space="preserve"><value>Only one verse can be selected at a time, so this link opens the passage at its first verse.</value></data>
+  <data name="Gp.Parallels.Count.One" xml:space="preserve"><value>{0} parallel</value></data>
+  <data name="Gp.Parallels.Count.Other" xml:space="preserve"><value>{0} parallels</value></data>
+  <data name="Gp.Parallels.Attested" xml:space="preserve"><value>Each item is listed because the cited source attests it. None is computed or inferred.</value></data>
+  <data name="Gp.Parallels.ListLabel" xml:space="preserve"><value>Parallels attested by a cited source</value></data>
+  <data name="Gp.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Gp.Language.None" xml:space="preserve"><value>No version of this work is in this copy, so no language of a local text can be shown.</value></data>
+  <data name="Gp.Language.SourceVersion" xml:space="preserve"><value>The source prints the passage in English, in the Revised Version. That version is not in this copy, and it is not the original-language text.</value></data>
+  <data name="Gp.Relationship" xml:space="preserve"><value>Relationship</value></data>
+  <data name="Gp.Relationship.Value" xml:space="preserve"><value>An account of the same episode: the cited source groups the two passages as one episode. Nothing else about them is stated.</value></data>
+  <data name="Gp.Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Gp.Source.Link" xml:space="preserve"><value>§ {0} on {1} (external site, opens in a new tab)</value></data>
+  <data name="Gp.NotInCopy" xml:space="preserve"><value>This work is not in this copy, so it cannot be opened here.</value></data>
+  <data name="Gp.About.Title" xml:space="preserve"><value>About this demonstration</value></data>
+  <data name="Gp.About.Scope" xml:space="preserve"><value>Scope</value></data>
+  <data name="Gp.About.ScopeValue" xml:space="preserve"><value>One pair only, chosen as a familiar, standard example. The source’s section groups further accounts of the same episode; they are not shown here.</value></data>
+  <data name="Gp.About.Bounds" xml:space="preserve"><value>Verse ranges</value></data>
+  <data name="Gp.About.BoundsValue" xml:space="preserve"><value>The ranges are the source’s own. It ends this account in John at verse 13 and begins its next section at verse 14. Other harmonies may divide the passages differently.</value></data>
+  <data name="Gp.About.Edition" xml:space="preserve"><value>Edition read</value></data>
+  <data name="Gp.About.EditionValue" xml:space="preserve"><value>Project Gutenberg eBook #{0}, read on {1}.</value></data>
+  <data name="Gp.About.Rights" xml:space="preserve"><value>Project Gutenberg’s rights statement:</value></data>
+  <data name="Gp.About.Copied" xml:space="preserve"><value>Only the bibliographic reference and the two references are shown; no text of the book is copied.</value></data>
+  <data name="Gp.About.NotShown" xml:space="preserve"><value>Not part of this demonstration</value></data>
+  <data name="Gp.About.NotShownValue" xml:space="preserve"><value>There is no Compare action, because reading parallels side by side is not part of this prototype, and no similarity score, because this parallel comes from a cited source.</value></data>
+  <data name="Wd.PageTitle" xml:space="preserve"><value>One witness and what it attests (demonstration)</value></data>
+  <data name="Wd.Breadcrumb" xml:space="preserve"><value>Witnesses</value></data>
+  <data name="Wd.Title" xml:space="preserve"><value>What one witness attests, line by line</value></data>
+  <data name="Wd.Intro" xml:space="preserve"><value>This page shows how the Witnesses section of the research panel describes a witness and what it attests at a selected place in a text. It holds one example: a fragment of a Greek letter on papyrus, shown as the one witness of its own text, beside the transcription already used to demonstrate fragmentary markings. Select a line of the transcription to see what the source records there.</value></data>
+  <data name="Wd.Isolation" xml:space="preserve"><value>This is demonstration data, not data of this copy. The papyrus is a documentary letter: it is not a witness of the Gospel of John or of any work in this library, and nothing here says whether other copies of its text exist. The reader’s own Witnesses section is unchanged and still says that this copy holds no witness data.</value></data>
+  <data name="Wd.NothingAdded" xml:space="preserve"><value>Each status and breakdown is read from the markup of the source transcription. It reports what the editors recorded, not an examination of the papyrus by this project. No image, siglum, scribal hand or relationship to other witnesses is shown or invented.</value></data>
+  <data name="Wd.Text.Note" xml:space="preserve"><value>Ancient Greek, left to right, as the source transcribes it, with the edition’s line numbers. The lines show the corrected text and the spelling as written; the other readings are in the notes. Select a line to show what this witness attests there; the arrow keys, Home and End move between lines.</value></data>
+  <data name="Wd.LineRef" xml:space="preserve"><value>Edition line {0}</value></data>
+  <data name="Wd.LineRef.Note" xml:space="preserve"><value>The edition’s line numbers, as the source transcription gives them. They are not chapter or verse numbers.</value></data>
+  <data name="Wd.Document" xml:space="preserve"><value>Document</value></data>
+  <data name="Wd.Document.Note" xml:space="preserve"><value>A documentary text. It is not in this library and is not a witness of any work in it.</value></data>
+  <data name="Wd.Transcription" xml:space="preserve"><value>Transcription</value></data>
+  <data name="Wd.Transcription.Value" xml:space="preserve"><value>{0}, from the Duke Databank of Documentary Papyri (DDbDP)</value></data>
+  <data name="Wd.Witnesses.Count.One" xml:space="preserve"><value>{0} witness</value></data>
+  <data name="Wd.Witnesses.Count.Other" xml:space="preserve"><value>{0} witnesses</value></data>
+  <data name="Wd.Witnesses.OneShown" xml:space="preserve"><value>One witness is shown: the papyrus that carries this text. No other witnesses, and no witnesses that do not cover this line, are listed, and the page does not say whether any exist.</value></data>
+  <data name="Wd.Witnesses.ListLabel" xml:space="preserve"><value>Witnesses of edition line {0}</value></data>
+  <data name="Wd.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Wd.Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Wd.Date.Gloss" xml:space="preserve"><value>middle of the 3rd century&#160;BCE</value></data>
+  <data name="Wd.Date.Attribution" xml:space="preserve"><value>HGV’s dating, given as text; this project has not established it independently. HGV’s stated basis:</value></data>
+  <data name="Wd.Date.BasisGloss" xml:space="preserve"><value>dated by the context of the Zenon archive</value></data>
+  <data name="Wd.Status" xml:space="preserve"><value>At edition line {0}</value></data>
+  <data name="Wd.Status.Present" xml:space="preserve"><value>Present in surviving text</value></data>
+  <data name="Wd.Status.Missing" xml:space="preserve"><value>Physically missing or damaged</value></data>
+  <data name="Wd.Basis.Present" xml:space="preserve"><value>The source transcribes text at this line and marks nothing there as lost, illegible or supplied by the editor.</value></data>
+  <data name="Wd.Basis.LostLines" xml:space="preserve"><value>The source marks a loss that begins at this line and does not record its extent: an unknown number of lines is lost from here, not exactly one line. It transcribes no text at this line.</value></data>
+  <data name="Wd.Basis.LostCharacters.One" xml:space="preserve"><value>The source marks {0} lost character at this line and transcribes no text there.</value></data>
+  <data name="Wd.Basis.LostCharacters.Other" xml:space="preserve"><value>The source marks {0} lost characters at this line and transcribes no text there.</value></data>
+  <data name="Wd.Breakdown.Intro" xml:space="preserve"><value>This line holds both surviving text and text the papyrus does not preserve, so no single status is given. What the source records here:</value></data>
+  <data name="Wd.Breakdown.Surviving" xml:space="preserve"><value>Surviving text, transcribed by the source.</value></data>
+  <data name="Wd.Breakdown.Unclear" xml:space="preserve"><value>Letters it reads as uncertain:</value></data>
+  <data name="Wd.Breakdown.Supplied" xml:space="preserve"><value>Text supplied by the editor where the papyrus is lost, not surviving text:</value></data>
+  <data name="Wd.Breakdown.Lost.One" xml:space="preserve"><value>Marked as lost and not restored: {0} character.</value></data>
+  <data name="Wd.Breakdown.Lost.Other" xml:space="preserve"><value>Marked as lost and not restored: {0} characters.</value></data>
+  <data name="Wd.Breakdown.Illegible.One" xml:space="preserve"><value>Marked as illegible: {0} character. The source gives no cause.</value></data>
+  <data name="Wd.Breakdown.Illegible.Other" xml:space="preserve"><value>Marked as illegible: {0} characters. The source gives no cause.</value></data>
+  <data name="Wd.Breakdown.LostLines" xml:space="preserve"><value>A loss of lines begins at this line; the source does not record its extent.</value></data>
+  <data name="Wd.Breakdown.Reading" xml:space="preserve"><value>Counted in the reading the line shows: the corrected text and the spelling as written. The other reading, with its own markings, is in the notes.</value></data>
+  <data name="Wd.Observation" xml:space="preserve"><value>Reported by the source (DDbDP), not an examination of the papyrus by this project.</value></data>
+  <data name="Wd.Reading" xml:space="preserve"><value>Reading at this line</value></data>
+  <data name="Wd.Reading.Notes" xml:space="preserve"><value>A numbered sign marks a correction or a non-standard spelling; the notes under the text give both readings.</value></data>
+  <data name="Wd.Reading.None" xml:space="preserve"><value>The source transcribes no text at this line.</value></data>
+  <data name="Wd.OpenTranscription" xml:space="preserve"><value>Open transcription</value></data>
+  <data name="Wd.External" xml:space="preserve"><value>External archive: papyri.info (opens in a new tab)</value></data>
+  <data name="Wd.Details" xml:space="preserve"><value>Witness details</value></data>
+  <data name="Wd.Details.Designation" xml:space="preserve"><value>Designation</value></data>
+  <data name="Wd.Details.Designation.Note" xml:space="preserve"><value>The edition and its number, as the sources name the papyrus. They record no siglum, so none is given.</value></data>
+  <data name="Wd.Details.Identifiers" xml:space="preserve"><value>Identifiers</value></data>
+  <data name="Wd.Details.Material" xml:space="preserve"><value>Material</value></data>
+  <data name="Wd.Details.MaterialValue" xml:space="preserve"><value>Papyrus (HGV)</value></data>
+  <data name="Wd.Details.Holding" xml:space="preserve"><value>Holding institution and inventory number</value></data>
+  <data name="Wd.Details.Origin" xml:space="preserve"><value>Place of origin</value></data>
+  <data name="Wd.NotRecorded" xml:space="preserve"><value>Not recorded in this source</value></data>
+  <data name="Wd.Details.Hands" xml:space="preserve"><value>Scribal hands</value></data>
+  <data name="Wd.Details.HandsValue" xml:space="preserve"><value>Not recorded in this source. No correction is assigned to a hand.</value></data>
+  <data name="Wd.Details.Coverage" xml:space="preserve"><value>Coverage</value></data>
+  <data name="Wd.Details.CoverageValue" xml:space="preserve"><value>The transcription has edition lines {0}–{1}.</value></data>
+  <data name="Wd.Details.CoverageText" xml:space="preserve"><value>Text of the papyrus is transcribed in lines {0}–{1}.</value></data>
+  <data name="Wd.Details.CoverageLoss" xml:space="preserve"><value>From line {0} an unknown number of lines is lost.</value></data>
+  <data name="Wd.Details.CoverageOriginal" xml:space="preserve"><value>How long the letter was is not recorded in this source.</value></data>
+  <data name="Wd.Details.Copies" xml:space="preserve"><value>Other copies of this text</value></data>
+  <data name="Wd.Details.CopiesValue" xml:space="preserve"><value>This source does not say, and this page makes no claim either way.</value></data>
+  <data name="Wd.Details.Transcription" xml:space="preserve"><value>Transcription and rights</value></data>
+  <data name="Wd.Details.TranscriptionValue" xml:space="preserve"><value>Duke Databank of Documentary Papyri (DDbDP), papyri.info, after the printed edition {0} ({1}). The notice in the file, as given:</value></data>
+  <data name="Wd.Details.Metadata" xml:space="preserve"><value>Description, material and date</value></data>
+  <data name="Wd.Details.MetadataValue" xml:space="preserve"><value>record 1089, through papyri.info (idp.data), Creative Commons Attribution 3.0 (CC BY 3.0)</value></data>
+  <data name="Wd.Details.HgvLink" xml:space="preserve"><value>HGV record 1089 at the pinned idp.data commit (external site, opens in a new tab)</value></data>
+  <data name="Wd.About.Title" xml:space="preserve"><value>About this demonstration</value></data>
+  <data name="Wd.About.Scope" xml:space="preserve"><value>Scope</value></data>
+  <data name="Wd.About.ScopeValue" xml:space="preserve"><value>One witness of one text: the papyrus P.Cair. Zen. 3 59450 as the witness of its own text. Selecting an edition line changes what the Witnesses section shows for that line.</value></data>
+  <data name="Wd.About.Statuses" xml:space="preserve"><value>Attestation statuses</value></data>
+  <data name="Wd.About.StatusesValue" xml:space="preserve"><value>This source supports two statuses: “Present in surviving text” and “Physically missing or damaged”. A line that holds both surviving and lost or supplied text is described part by part instead. “Absent where corresponding text survives”, “Outside manuscript coverage” and “Insufficient evidence” are not shown: they need a comparison with other witnesses or data this source does not hold.</value></data>
+  <data name="Wd.About.NotShown" xml:space="preserve"><value>Not part of this demonstration</value></data>
+  <data name="Wd.About.NotShownValue" xml:space="preserve"><value>Several witnesses, sorting witnesses by date, the list of witnesses that do not cover a passage, sigla, images, scribal hands, relationships between witnesses and a timeline. They need data this copy does not hold.</value></data>
+  <data name="Wd.About.Sources" xml:space="preserve"><value>Sources and rights</value></data>
+  <data name="Wd.About.SourcesValue" xml:space="preserve"><value>Transcription: DDbDP through papyri.info, CC BY 3.0, the same SHA-256-checked file as the transcription demonstration. Description, material and date: HGV record 1089 through papyri.info (idp.data), CC BY 3.0. Both are pinned at the same idp.data commit.</value></data>
+  <data name="Tl.PageTitle" xml:space="preserve"><value>One dated papyrus on a timeline (demonstration)</value></data>
+  <data name="Tl.Breadcrumb" xml:space="preserve"><value>Timeline</value></data>
+  <data name="Tl.Title" xml:space="preserve"><value>A timeline with one dated papyrus</value></data>
+  <data name="Tl.Intro" xml:space="preserve"><value>This page shows how the historical timeline draws a dated entry. It holds one example: the Greek papyrus letter P.Cair. Zen. 3 59450, placed by the dating that the papyrological catalogue HGV records for it. The dating is shown first as HGV writes it, then with the bounds HGV records, as an approximate range.</value></data>
+  <data name="Tl.Isolation" xml:space="preserve"><value>This is demonstration data, not data of this copy. The papyrus is a documentary letter. It is not assigned to a tradition in this library, and this page claims no connection between it and any tradition or work. The tradition pages are unchanged and still say that this copy holds no dating data.</value></data>
+  <data name="Tl.NothingAdded" xml:space="preserve"><value>The dating is HGV’s, quoted from its record. This project has not established it independently. No exact year, probability, other event or other dating is shown or invented.</value></data>
+  <data name="Tl.Timeline.Title" xml:space="preserve"><value>Historical timeline</value></data>
+  <data name="Tl.Timeline.Note" xml:space="preserve"><value>One entry on a linear axis. This is not the timeline of a tradition.</value></data>
+  <data name="Tl.Legend.Title" xml:space="preserve"><value>Legend</value></data>
+  <data name="Tl.Legend.Range" xml:space="preserve"><value>Solid band: a range of dates, from the start of the first recorded year to the end of the last</value></data>
+  <data name="Tl.Legend.Approximate" xml:space="preserve"><value>Dashed ends: approximate bounds, not firm limits</value></data>
+  <data name="Tl.Legend.Witness" xml:space="preserve"><value>Diamond: the date of a surviving witness, a physical object, never the composition date of a work. It marks the type of event, not a year.</value></data>
+  <data name="Tl.Legend.NoOtherTypes" xml:space="preserve"><value>This demonstration has no composition, redaction, translation or edition dates, no single approximate years and no “before” or “after” dates, so their marks are not shown.</value></data>
+  <data name="Tl.Figure.Caption" xml:space="preserve"><value>Linear axis from the start of {0} to the start of {1}&#160;BCE, with a tick every {2} years; each tick marks the start of its year. One entry.</value></data>
+  <data name="Tl.Event.Witness" xml:space="preserve"><value>Date of a surviving witness: the papyrus</value></data>
+  <data name="Tl.Date.Recorded" xml:space="preserve"><value>Bounds recorded by HGV: {0}, approximate.</value></data>
+  <data name="Tl.Date.Range" xml:space="preserve"><value>between {0} and {1}&#160;BCE</value></data>
+  <data name="Tl.Date.Gloss" xml:space="preserve"><value>middle of the 3rd century&#160;BCE</value></data>
+  <data name="Tl.Axis.Year" xml:space="preserve"><value>{0}&#160;BCE</value></data>
+  <data name="Tl.Band.Start" xml:space="preserve"><value>Start of {0}&#160;BCE</value></data>
+  <data name="Tl.Band.End" xml:space="preserve"><value>End of {0}&#160;BCE</value></data>
+  <data name="Tl.Graphic.Name" xml:space="preserve"><value>Timeline from the start of {0} to the start of {1}&#160;BCE on a linear scale, with one entry: {2}, dated by HGV “{3}”, drawn as a band from the start of {4} to the end of {5}&#160;BCE with dashed ends for approximate bounds.</value></data>
+  <data name="Tl.Details.Summary" xml:space="preserve"><value>Date details: {0}</value></data>
+  <data name="Tl.Details.Phrase" xml:space="preserve"><value>Date as HGV writes it</value></data>
+  <data name="Tl.Details.PhraseNote" xml:space="preserve"><value>HGV’s dating, given as text. This project has not established it independently.</value></data>
+  <data name="Tl.Details.Bounds" xml:space="preserve"><value>Bounds recorded by HGV</value></data>
+  <data name="Tl.Details.BoundsNote" xml:space="preserve"><value>Approximate: the record marks this dating as of low precision. The bounds are not an exact date, and this page gives no probability for any year within them.</value></data>
+  <data name="Tl.Details.Raw" xml:space="preserve"><value>Values in the record</value></data>
+  <data name="Tl.Details.RawNote" xml:space="preserve"><value>The record writes years before the Common Era as negative numbers with no year 0, so “{0}” is {1} and “{2}” is {3}. This is the convention of TEI and XML Schema 1.0, which HGV’s format follows.</value></data>
+  <data name="Tl.Details.Basis" xml:space="preserve"><value>Basis stated by HGV</value></data>
+  <data name="Tl.Details.Event" xml:space="preserve"><value>Event type</value></data>
+  <data name="Tl.Details.EventNote" xml:space="preserve"><value>The date of the physical papyrus as HGV records it. It is not presented as the composition date of any work.</value></data>
+  <data name="Tl.Details.Claim" xml:space="preserve"><value>Kind of dating</value></data>
+  <data name="Tl.Claim.Catalogue" xml:space="preserve"><value>Catalogue dating (HGV)</value></data>
+  <data name="Tl.Details.ClaimNote" xml:space="preserve"><value>A papyrological catalogue’s dating: neither a traditional account nor a scholarly hypothesis assessed by this project. No other dating is recorded in this source, so none is shown; that does not mean that no other dating exists.</value></data>
+  <data name="Tl.Details.Source" xml:space="preserve"><value>Source and rights</value></data>
+  <data name="Tl.Details.Related" xml:space="preserve"><value>Related demonstration</value></data>
+  <data name="Tl.Details.WitnessesLink" xml:space="preserve"><value>The same papyrus in the Witnesses demonstration</value></data>
+  <data name="Tl.Table.Caption" xml:space="preserve"><value>The timeline as a table, sorted by date: one entry</value></data>
+  <data name="Tl.Table.Object" xml:space="preserve"><value>Object</value></data>
+  <data name="Tl.Table.Event" xml:space="preserve"><value>Event</value></data>
+  <data name="Tl.Table.Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Tl.Table.Claim" xml:space="preserve"><value>Kind of dating</value></data>
+  <data name="Tl.Table.Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Tl.Table.SourceValue" xml:space="preserve"><value>HGV record 1089 (external site, opens in a new tab)</value></data>
+  <data name="Tl.About.Title" xml:space="preserve"><value>About this demonstration</value></data>
+  <data name="Tl.About.Scope" xml:space="preserve"><value>Scope</value></data>
+  <data name="Tl.About.ScopeValue" xml:space="preserve"><value>One entry: the dating HGV records for one papyrus. It shows a range of dates with approximate bounds, its event type, localized era labels and the table that repeats the graphic. It is not a tradition’s timeline, and it says nothing about how the works of any tradition are dated.</value></data>
+  <data name="Tl.About.Convention" xml:space="preserve"><value>Years and scale</value></data>
+  <data name="Tl.About.ConventionValue" xml:space="preserve"><value>Years are counted as the source’s format counts them, with no year 0. The axis is linear and spans {0} years, from the start of {1} to the start of {2}&#160;BCE; the window is chosen to leave room around the entry. Nothing is compressed.</value></data>
+  <data name="Tl.About.NotShown" xml:space="preserve"><value>Not part of this demonstration</value></data>
+  <data name="Tl.About.NotShownValue" xml:space="preserve"><value>Other entries and event types, single approximate years, “before” and “after” dates, alternative datings, dates that cross from BCE to CE, links to works, zoom, filters and scaling for long periods. They need dating data this copy does not hold.</value></data>
+  <data name="Tl.About.Sources" xml:space="preserve"><value>Sources and rights</value></data>
+  <data name="Tl.About.SourcesValue" xml:space="preserve"><value>Date, basis and description: HGV record 1089 through papyri.info (idp.data), CC BY 3.0, pinned at the same idp.data commit as the transcription and Witnesses demonstrations. No other source is used.</value></data>
+</root>

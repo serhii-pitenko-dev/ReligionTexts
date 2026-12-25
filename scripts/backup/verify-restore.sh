@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ReligionTexts: verification of a restored target against its backup. Version 1 (M08, Bridge run 20261120-004;
+# ReligiousTexts: verification of a restored target against its backup. Version 1 (M08, Bridge run 20261120-004;
 # replaces the run 20261120-003 evidence script, which printed failures but exited 0). Writes no database row and no
 # stored file: SQL runs in read-only transactions, the API is only read (GET), and the CLI runs only 'import validate',
 # which writes nothing (the fingerprint is taken again afterwards to prove it).

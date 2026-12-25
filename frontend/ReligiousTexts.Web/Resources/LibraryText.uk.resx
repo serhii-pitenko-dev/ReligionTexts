@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Library.Title" xml:space="preserve"><value>Бібліотека</value></data>
+  <data name="Library.Intro" xml:space="preserve"><value>Тексти, доступні для читання в цій локальній копії Religious Texts.</value></data>
+  <data name="Library.Read" xml:space="preserve"><value>Читати</value></data>
+  <data name="Library.ReadTitle" xml:space="preserve"><value>Читати: {0}</value></data>
+  <data name="Library.Source" xml:space="preserve"><value>Джерело: {0}</value></data>
+  <data name="Library.Terms" xml:space="preserve"><value>Умови в джерелі:</value></data>
+  <data name="Library.Empty" xml:space="preserve"><value>Поки що немає текстів, доступних для читання.</value></data>
+  <data name="Library.List" xml:space="preserve"><value>Доступні тексти</value></data>
+  <data name="Library.ReadVersion" xml:space="preserve"><value>Читати {0}: {1}</value></data>
+</root>

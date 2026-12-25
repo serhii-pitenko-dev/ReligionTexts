@@ -10,21 +10,21 @@
 $ErrorActionPreference = 'Stop'
 
 $allowed = @{
-    'ReligionTexts.Domain'           = @()
-    'ReligionTexts.Application'      = @('ReligionTexts.Domain')
-    'ReligionTexts.Infrastructure'   = @('ReligionTexts.Application', 'ReligionTexts.Domain')
-    'ReligionTexts.Api'              = @('ReligionTexts.Application', 'ReligionTexts.Infrastructure', 'ReligionTexts.Web')
-    'ReligionTexts.Web'              = @()
-    'ReligionTexts.UnitTests'        = @('ReligionTexts.Domain', 'ReligionTexts.Application')
-    'ReligionTexts.IntegrationTests' = @('ReligionTexts.Domain', 'ReligionTexts.Application', 'ReligionTexts.Infrastructure', 'ReligionTexts.Api')
+    'ReligiousTexts.Domain'           = @()
+    'ReligiousTexts.Application'      = @('ReligiousTexts.Domain')
+    'ReligiousTexts.Infrastructure'   = @('ReligiousTexts.Application', 'ReligiousTexts.Domain')
+    'ReligiousTexts.Api'              = @('ReligiousTexts.Application', 'ReligiousTexts.Infrastructure', 'ReligiousTexts.Web')
+    'ReligiousTexts.Web'              = @()
+    'ReligiousTexts.UnitTests'        = @('ReligiousTexts.Domain', 'ReligiousTexts.Application')
+    'ReligiousTexts.IntegrationTests' = @('ReligiousTexts.Domain', 'ReligiousTexts.Application', 'ReligiousTexts.Infrastructure', 'ReligiousTexts.Api')
 }
 
 $required = @(
-    'ReligionTexts.Domain'
-    'ReligionTexts.Application'
-    'ReligionTexts.Infrastructure'
-    'ReligionTexts.Api'
-    'ReligionTexts.Web'
+    'ReligiousTexts.Domain'
+    'ReligiousTexts.Application'
+    'ReligiousTexts.Infrastructure'
+    'ReligiousTexts.Api'
+    'ReligiousTexts.Web'
 )
 
 # Application uses the provider-independent EF Core only; the database provider belongs to Infrastructure (D-081).
@@ -64,10 +64,10 @@ $violations = @(
         }
 
         foreach ($package in Get-Items $xml 'PackageReference') {
-            if ($name -eq 'ReligionTexts.Domain') {
+            if ($name -eq 'ReligiousTexts.Domain') {
                 "${name}: must have no packages, found $package"
             }
-            elseif ($name -eq 'ReligionTexts.Application' -and $package -match $databaseProvider) {
+            elseif ($name -eq 'ReligiousTexts.Application' -and $package -match $databaseProvider) {
                 "${name}: must have no database provider, found $package"
             }
         }

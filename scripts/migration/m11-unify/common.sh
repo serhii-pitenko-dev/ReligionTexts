@@ -8,7 +8,7 @@
 # socket, so no credential passes through these scripts or their logs.
 #
 #   SRC_CONTAINER SRC_DB SRC_ROLE   the M11 analysis store (read-only role)
-#   DST_CONTAINER DST_DB DST_ROLE   the ReligionTexts database (its owner role, for the load)
+#   DST_CONTAINER DST_DB DST_ROLE   the ReligiousTexts database (its owner role, for the load)
 #   EXPECT_SRC_SYSTEM_ID            the source cluster's system identifier (pg_control_system), pinned by the operator
 #   EXPECT_DST_SYSTEM_ID            the target cluster's system identifier; load.sh refuses any other cluster
 #   WORK_DIR                        export directory on the host: new, outside every container; under data/ (gitignored)
