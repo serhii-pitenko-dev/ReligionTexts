@@ -4,15 +4,16 @@ The plan: order of features and their dependencies. This table is the only place
 
 - Order in the table is the order of work. A feature starts only when its spec is approved and the features in "Depends on" are `done`.
 - No status here, except `proposed` for a feature whose place the owner has not confirmed. Status is derived: no `specs/<feature>/` folder means planned; otherwise `status` in `spec.md`, `stage` and `status` in `state.md`.
+- Order of the owner (2026-12-25): 0002, then 0011, then the project folder and the GitHub repository are renamed (a step of the owner, not a feature), all before the next release.
 
 | Id | Name | Depends on | Open owner decisions |
 |---|---|---|---|
 | 0001 | Rename to Religious Texts in the code: solution, projects, namespaces, UI texts, current documents. Database, role, volume and Compose project keep their names. Pilot of the workflow | | Folder and GitHub repository are renamed by the owner |
 | 0002 | Test foundation: wider unit and integration tests, useful checks from `data/verification` ported, analyzers | 0001 | |
+| 0011 | Restore check accepts the known parentheses difference: an M10 backup restores completely, but the scripts report a failure | 0001, 0002 | |
 | 0008 | Block TRUNCATE on published text: `TRUNCATE ... CASCADE` on `segment` or `text_version_revision` bypasses the row triggers. **Proposed**, order to be confirmed | 0002 | O-1 |
 | 0010 | Import retries follow D-144: an unknown error stops the import instead of being retried. **Proposed**, order to be confirmed | 0002 | |
 | 0009 | Move to .NET 11. **Proposed**, place to be confirmed | 0002 | |
-| 0011 | Restore check accepts the known parentheses difference: an M10 backup restores completely, but the scripts report a failure. **Proposed**, before the next release | 0001 | |
 | 0012 | Header focus and skip link on narrow screens: two small older defects. **Proposed**, order to be confirmed | 0002 | |
 | 0003 | Similar passages (M11) and the unified database (M12.1): acceptance, transfer, release. [Draft spec](0003-similar-passages-unified-database/spec.md); the [runbook](../docs/M12_1_MIGRATION_RUNBOOK.md) must not be executed as written | 0002, 0011 | N1, N2, N3, N4, N5; OQ-56 |
 | 0004 | Local executor for long analysis runs (D-135, D-136) | 0003 | O-3 |
@@ -47,6 +48,7 @@ Scope and criteria that the old roadmap held for 0004 to 0007 and the later goal
   - `scripts/backup/restore.sh` fails first, `verify-restore.sh` makes the same comparison twice more; all three need the same rule.
   - Exactly one difference is known, a pair of hashes in one line of the fingerprint: [releases.md §3](../docs/releases.md#known-failure-message-for-post). Everything else must still fail, also next to the known difference.
   - It can be reproduced and tested without corpus data: migrate an empty database to M10, dump and restore it.
+  - From 0002 it uses the test support: a database at a named migration, an SQL script inside the container, the container name for the backup scripts.
   - Also found by the reviews of 0001: the fingerprint does not see a disabled trigger, and there is no tried procedure for switching the site to a restored database.
   - Open for its spec: whether it may be tried on the real backup, and whether the switch procedure belongs to it.
 - **0012** (seen in the browser checks of 0001 on 2026-12-25, both older than the rename, [review 2](0001-religious-texts/reports/review-2.md)), `frontend/ReligiousTexts.Web/wwwroot/css/app.css`:
