@@ -233,6 +233,13 @@ a.rt-link {
     white-space: nowrap;
 }
 
+/* Below 336 px the longer name would push the theme button to the edge and cut its focus ring (0001). */
+@media (max-width: 335.98px) {
+    .rt-wordmark {
+        font-size: 1.125rem;
+    }
+}
+
 .mud-button-root.mud-button {
     min-height: 44px;
 }
