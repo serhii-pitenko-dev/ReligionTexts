@@ -136,3 +136,8 @@ Image `rt0001-new:db4a49d`, own container, network and port, invented data. Scri
 **TD-1, minor, AC-9.** In a desktop window 320 to 328 px wide the 10 px scrollbar covers up to 9 px of the empty right edge of the theme button. Its icon stays whole (it ends at 306.6 of 310 px), and phones have no such scrollbar. The baseline has 5.6 px left there; the new wordmark is 14 px wider. The owner decides (spec, assumptions).
 
 Seen, not part of this feature: at 320 px the Russian skip link shows its lower edge above the header; the baseline does the same.
+
+### Corrections after review 1
+- **OC-10 header, RV-1, RV-2:** the check was red, not passed. It ended with three FAIL lines (en, uk and ru at 320 px, "app bar scrolls 319>310"); I judged them by hand as TD-1 and did not look at the focus ring. With keyboard focus the ring of the theme button is cut at 320 px, so **AC-9 is not met at 320 px**. Output: `checks/ui-header-new.txt`, `checks/w320.txt`, `checks/ring.txt`.
+- **Trial of a fix,** in the browser only, nothing in the repository: `.rt-wordmark { font-size: 1.125rem }` below 336 px. 30 of 30 measurements pass (three languages, five widths, desktop and phone); the ring ends at 309.6 of 310 px. From 336 px nothing changes.
+- **OC-11, RV-3:** the first run wrote the values into the browser storage directly. Repeated with a new profile: all four values chosen through the language menu and the Settings page of the baseline build, then the new build at the same address. Same result, pass. Output: `checks/ui-ac10-controls.txt`.
