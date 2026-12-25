@@ -1,20 +1,20 @@
 # State: 0001-religious-texts
 
-stage: review          # spec | spec-review | preflight | plan | implement | test | review | done
-status: waiting for user # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
+stage: test          # spec | spec-review | preflight | plan | implement | test | review | done
+status: in progress # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0001-religious-texts
 from: main             # main (plus merged dependency branches)
 base commit: 88a9500dbd159738117c3cae1d2f214ea994ad1e  # HEAD after the dependency merges; the reviewer diffs against it
 reviewed commit: e3beabce0528f5b22aab4afe3f240162faefdf5c  # commit of the last complete review; empty before round 1 and after a reopened spec
-test round: 1          # max 6
+test round: 2          # max 6
 review round: 1        # max 6
 baseline: 64 passed, all green  # unit tests before the feature, e.g. "64 passed, all green"
 accepted:              # <date> of the user's yes to the merge; not a release approval
 updated: 2026-12-25
 
 ## Next step
-Wait for the owner's answer on RV-1 (see Blocker). Then:
-1. Implement round 2: RV-1 by the answer, and RV-4. The tried fix is in `reports/test-1.md`, *Corrections after review 1*.
+Work goes on with a provisional choice for RV-1 (see Blocker).
+1. Implement round 2: RV-1 by the provisional choice, in a commit of its own, and RV-4. The tried fix is in `reports/test-1.md`, *Corrections after review 1*.
 2. Test round 2: header check at the seven widths with focus on the theme button, and the full test run. Review round 2 from `reviewed commit`.
 3. AC-15 with the owner, the final record for AC-14 (`site/compare.sh` in the evidence folder), then done.
 
@@ -33,10 +33,10 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 | Id | Round | Severity | Summary | Status (open/fixed/minor-left) |
 |---|---|---|---|---|
 | TD-1 | 1 | minor | Desktop window of 320 to 328 px: the scrollbar covers the empty edge of the theme button, its icon stays whole | replaced by RV-1 |
-| RV-1 | 1 | major | AC-9: at 320 px the focus ring of the theme button is cut (13.6 px in a desktop window, 3.6 px on a phone) | open, owner decides |
+| RV-1 | 1 | major | AC-9: at 320 px the focus ring of the theme button is cut (13.6 px in a desktop window, 3.6 px on a phone) | fixed provisionally, awaiting the owner |
 | RV-2 | 1 | minor | Test report did not name the three FAIL lines at 320 px | fixed |
 | RV-3 | 1 | minor | AC-10 values were not set through the controls | fixed |
-| RV-4 | 1 | minor | M12.1 runbook line 8: "unchanged" is no longer exact | open |
+| RV-4 | 1 | minor | M12.1 runbook line 8: "unchanged" is no longer exact | fixed |
 | RV-5 | 1 | minor | "Next step" was out of date | fixed |
 
 ## Manual checks
@@ -45,7 +45,7 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 | AC-15 | Look at the wordmark and the *About* text on the home page in en, uk and ru (three screenshots or an own address of the new image) | pending |
 
 ## Blocker
-- Stage review, RV-1. The spec leaves the header at 320 px to the owner: fix it by a slightly smaller wordmark below 336 px (recommended), or accept the cut focus ring.
+- None that stops the work. Open for the owner, RV-1: the spec leaves the header at 320 px to them. **Provisional, awaiting the owner's confirmation with AC-15:** wordmark 18 px instead of 20 px below 336 px. Chosen by Claude (relayed note of the coordinating session, 2026-12-25), not by the owner. To undo it, revert its own commit.
 
 ## Log
 - 2026-12-24: created. Draft written on this branch, not on `main`, by the task order; the stage file expects drafts on `main`.
@@ -61,3 +61,5 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 - 2026-12-25: T-1 to T-4 done (`reports/implement-1.md`). Architect: 422 exact renames, every changed line a plain replacement except one aligned drawing line in UI_UX_GUIDELINES; build without warning, checker passed, 64 of 64 unit tests. Test round 1 started.
 - 2026-12-25: test round 1: no defect from the tester (OC-1 to OC-9, full run 64 + 16 tests); OC-10 and OC-11 passed, TD-1 minor. Review round 1 started.
 - 2026-12-25: review round 1: changes required, RV-1 major, RV-2 to RV-5 minor (`reports/review-1.md`). RV-2, RV-3 and RV-5 fixed. Waiting for the owner on RV-1.
+- 2026-12-25: no answer of the owner on RV-1 yet. Implement round 2 started with a provisional choice by Claude: wordmark 18 px below 336 px. Not an owner decision.
+- 2026-12-25: implement round 2 done (`reports/implement-2.md`); Architect: build without warning, checker passed, 64 of 64 unit tests. Test round 2 started.
