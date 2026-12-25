@@ -1,13 +1,13 @@
 # State: 0001-religious-texts
 
-stage: test            # spec | spec-review | preflight | plan | implement | test | review | done
+stage: review          # spec | spec-review | preflight | plan | implement | test | review | done
 status: in progress    # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0001-religious-texts
 from: main             # main (plus merged dependency branches)
 base commit: 88a9500dbd159738117c3cae1d2f214ea994ad1e  # HEAD after the dependency merges; the reviewer diffs against it
 reviewed commit:       # commit of the last complete review; empty before round 1 and after a reopened spec
 test round: 1          # max 6
-review round: 0        # max 6
+review round: 1        # max 6
 baseline: 64 passed, all green  # unit tests before the feature, e.g. "64 passed, all green"
 accepted:              # <date> of the user's yes to the merge; not a release approval
 updated: 2026-12-25
@@ -31,10 +31,12 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 ## Findings
 | Id | Round | Severity | Summary | Status (open/fixed/minor-left) |
 |---|---|---|---|---|
+| TD-1 | 1 | minor | Desktop window of 320 to 328 px: the scrollbar covers the empty edge of the theme button, its icon stays whole | minor-left |
 
 ## Manual checks
 | AC | Steps | Status (pending/confirmed <date>/failed/waived <date>) |
 |---|---|---|
+| AC-15 | Look at the wordmark and the *About* text on the home page in en, uk and ru (three screenshots or an own address of the new image) | pending |
 
 ## Blocker
 - None / reason, stage, what the user must decide.
@@ -51,3 +53,4 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 - 2026-12-25: preflight without FAIL or WARN (SDK 11.0.101, 64 of 64 unit tests, checker passed). Baseline of the running site for AC-14 recorded read-only in `data/verification/0001-religious-texts/site` (git-ignored).
 - 2026-12-25: plan written. All feasibility checks confirmed on own containers with invented data. The owner's approval of the work through all stages (relayed brief, 2026-12-25) covers the plan; no question came up.
 - 2026-12-25: T-1 to T-4 done (`reports/implement-1.md`). Architect: 422 exact renames, every changed line a plain replacement except one aligned drawing line in UI_UX_GUIDELINES; build without warning, checker passed, 64 of 64 unit tests. Test round 1 started.
+- 2026-12-25: test round 1: no defect from the tester (OC-1 to OC-9, full run 64 + 16 tests); OC-10 and OC-11 passed, TD-1 minor. Review round 1 started.
