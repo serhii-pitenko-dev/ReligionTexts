@@ -16,6 +16,7 @@ The plan: order of features and their dependencies. This table is the only place
 | 0009 | Move to .NET 11. **Proposed**, place to be confirmed | 0002 | |
 | 0012 | Header focus and skip link on narrow screens: two small older defects. **Proposed**, order to be confirmed | 0002 | |
 | 0013 | Two small input checks: search refuses a NUL character (U+0000) with a validation answer instead of a database error; a return address with dot segments is dropped. **Proposed**, order to be confirmed | 0002 | |
+| 0014 | Gaps of three approved requirements (INF-09, INF-10, INF-11): optional settings documented, one full check for secrets, AI availability reported, job number in the error log of the import worker. **Proposed**, order to be confirmed | 0002 | |
 | 0003 | Similar passages (M11) and the unified database (M12.1): acceptance, transfer, release. [Draft spec](0003-similar-passages-unified-database/spec.md); the [runbook](../docs/M12_1_MIGRATION_RUNBOOK.md) must not be executed as written | 0002, 0011 | N1, N2, N3, N4, N5; OQ-56 |
 | 0004 | Local executor for long analysis runs (D-135, D-136) | 0003 | O-3 |
 | 0005 | Speaker determination and its verification (D-128) | 0004 | O-2 |
@@ -56,7 +57,12 @@ Scope and criteria that the old roadmap held for 0004 to 0007 and the later goal
 - **0012** (seen in the browser checks of 0001 on 2026-12-25, both older than the rename, [review 2](0001-religious-texts/reports/review-2.md)), `frontend/ReligiousTexts.Web/wwwroot/css/app.css`:
   - In Russian at 320 px the skip link wraps to two lines (68 px high) and is hidden by only 48 px, so without focus it covers the top 20 px of the header.
   - From 320 to 360 px the top of the focus ring in the header is cut: 5 px at the search and theme buttons, 3 px at the wordmark and the language button. At 768 px it is whole; the widths between were not measured.
-- **0013** (tried on 2026-12-25 for 0002, below the HTTP layer): exact search with U+0000 in the query, and the `tradition` filter with it (tried in exact mode), end in PostgreSQL error 22021. Over HTTP this would be status 500, not tried. Phrase and full-text search answer normally. No text is damaged or shown. A lone surrogate in exact search fails too, in the encoder; whether HTTP can deliver one, and the `work` filter and the reference search, were not checked. Return address (found by the review of 0002, read in the code): `WitnessFormat.SafeBack` accepts `read/../1`, which the browser resolves to an address of this site outside the reader. It cannot lead to another site.
+- **0013** (tried on 2026-12-25 for 0002, below the HTTP layer): exact search with U+0000 in the query, and the `tradition` filter with it (tried in exact mode), end in PostgreSQL error 22021. Over HTTP this would be status 500, not tried. Phrase and full-text search answer normally. No text is damaged or shown. A lone surrogate in exact search fails too, in the encoder; whether HTTP can deliver one, and the `work` filter and the reference search, were not checked. Return address (found by the review of 0002, read in the code): `WitnessFormat.SafeBack` accepts `read/../1`, which the browser resolves to an address of this site outside the reader. It cannot lead to another site. It is the known gap of SEC-03, approved on 2026-12-25.
+- **0014** (seen in the code on 2026-12-25; the requirements were approved that day, [REQUIREMENTS §29](../docs/REQUIREMENTS.md#29-review-notes-four-requirements-approved-2026-12-25)):
+  - INF-09: `backend/.env.example` does not name the optional settings of the app: `ConnectionStrings:Analysis`, `SourceFiles:Root` and the section `ImportJobs` with `Worker:Enabled`. The Compose file does not pass them on from `.env`, so the spec decides where they are documented.
+  - INF-09: no record of a check that all files and the whole history are free of secrets. One such check, its result recorded without the values found.
+  - INF-10: `/health/ready` covers the database only; nothing reports whether an AI runtime can be reached. The site needs none, so the spec decides what is reported while no feature uses one.
+  - INF-11: the entry `ImportWorkerError` in `backend/ReligiousTexts.Api/Background/ImportJobWorker.cs` has only the type of the error, not the job, also when a job was already claimed.
 
 ## Later goals
 
