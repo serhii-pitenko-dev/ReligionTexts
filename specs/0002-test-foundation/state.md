@@ -1,7 +1,7 @@
 # State: 0002-test-foundation
 
-stage: spec            # spec | spec-review | preflight | plan | implement | test | review | done
-status: waiting for user # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
+stage: spec-review     # spec | spec-review | preflight | plan | implement | test | review | done
+status: waiting for external review # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0002-test-foundation
 from: main             # main (plus merged dependency branches)
 base commit:           # HEAD after the dependency merges; the reviewer diffs against it
@@ -13,7 +13,7 @@ accepted:              # <date> of the user's yes to the merge; not a release ap
 updated: 2026-12-25
 
 ## Next step
-- The spec goes to Codex (`spec-review`). The owner still answers the open question in `spec.md`.
+- Wait for `.review/0002-spec-r1-response.md`, then continue with step 4 of `stages/spec-review.md`. The owner still answers the open question in `spec.md`.
 
 Known, so that nobody has to find it again (tried in a scratch copy on 2026-12-25):
 - A test project that references both Application and Web needs `Aliases="web"` on the reference and `extern alias web;`, as the Api does.
@@ -37,3 +37,4 @@ Known, so that nobody has to find it again (tried in a scratch copy on 2026-12-2
 ## Log
 - 2026-12-25: created, draft of the spec
 - 2026-12-25: the NUL character error moved from the open questions to the queue as 0013
+- 2026-12-25: review round 1 requested for 688e95ea84691983a1c68cff049fdd89e4764bcf, in a new Codex session started with `codex exec` at the wish of the owner
