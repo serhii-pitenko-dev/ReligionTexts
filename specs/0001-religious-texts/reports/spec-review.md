@@ -122,3 +122,88 @@ Require a proven raw mismatch that passes the fallback, an exact match, and inde
 
 ### Summary of round 1
 No finding was rejected as a whole. The owner's answers of 2026-12-24: in the migration files only names change; the running site gets the new name with the next release that is due anyway. Rows for `docs/review-log.md` are written at approval.
+
+## Round 2
+
+Review id: 0001-spec-r2, round 2
+Reviewed commit: 72c5ef720279fb7a7e13cb0e710648c253998609
+
+### SR-11 — blocker — Recovery after the known difference, docs/releases.md §3
+
+**Problem.** The instructions for switching to a verified restore point to a different database. This affects even an operator who identifies the known constraint difference correctly.
+
+**Evidence.** `docs/releases.md:59–64` restores to a new database and sends both backups to §2 steps 3–6. Those steps at lines 50–53 promote the retained `religiontexts_m09_20261206` database, expect 14 migrations, retag M09 and compare against a pre-release capture. The recorded M10 target has 16 migrations (lines 16–19). The instruction to select the matching image leaves the database, migration count and comparison baseline wrong.
+
+**Why it matters.** An operator could rename the current database and promote the M09 rollback copy while leaving the newly checked M10 restore unused. The identity error precedes the final checks.
+
+**Change.** Remove the generic jump to §2. Distinguish M09 rollback from recovery of either backup. Before any switch, require the exact verified restore target and matching store, image, migration count and reference evidence for the selected backup. Until the recovery path is unambiguous, stop after isolated verification and retain the target for an owner-approved recovery decision.
+
+**Decision: accepted.** Confirmed: step 4 of section 3 sent both backups to steps that rename the kept M09 copy and expect 14 migrations. The error is older than this branch, but the new warning led more readers to it. Section 3 now stops after the check and asks the owner, with image and number of migrations per backup. A switch procedure is named as an open point of feature 0011. The spec is not affected.
+
+### SR-12 — major — Meaning of the fingerprint warning, docs/releases.md §3 and queue 0011
+
+**Problem.** The exact pair of constraint hashes explains one difference. It cannot certify that protections are active or that the failing checks completed normally.
+
+**Evidence.** `docs/releases.md:64–80` describes a harmless failure and names three expected failed checks. `scripts/backup/restore.sh:50–52` and `verify-restore.sh:36–37,69` combine SQL execution, file checks and comparison under each failure label. `fingerprint.sql:28–30` records trigger definitions but omits their enabled state. PostgreSQL 18 stores that state in [pg_trigger.tgenabled](https://www.postgresql.org/docs/18/catalog-pg-trigger.html) and [pg_dump handles it separately](https://github.com/postgres/postgres/blob/REL_18_STABLE/src/bin/pg_dump/pg_dump.c#L18120-L18141). The published-segment guard is defined in `backend/ReligionTexts.Infrastructure/Persistence/Migrations/20261026092328_InitialSlice.cs:748–750`.
+
+**Why it matters.** A restored database with that guard disabled could show the exact documented difference and unchanged rows. Read-only import validation would not exercise the guard. This is a counterexample, not an observation about the running database. The reported empty-M10 experiment in `specs/0001-religious-texts/reports/spec-review.md:32` supports a reproducible reference for SR-2 but does not rule out a simultaneous fault.
+
+**Change.** Describe the pair as a diagnostic for the constraint line only. Require fresh, successfully completed fingerprint queries for the same verified target, the exact three comparisons and no other errors. Confirm the protective triggers are enabled against the known M10 schema before promotion. If these conditions cannot be established, stop. Keep the script repair in 0011.
+
+**Decision: accepted (partly).** Confirmed: `fingerprint.sql` takes the trigger definitions, which do not contain the enabled state. The warning now has a query for it, says that the pair explains only one line, and treats missing lines and `psql` errors as real failures. Not shared: that an aborted query could look like the harmless case, because its output would lack lines, so the comparison would show more than one. A restore does not switch a trigger off by itself; the case needs a trigger that was already off when the backup was made. The query was not run, Docker was off.
+
+### SR-13 — major — AC-9 requires an unavailable route
+
+**Problem and evidence.** `specs/0001-religious-texts/spec.md:81` requires opening a demonstration page in a browser. `frontend/README.md:22` says all seven have no route. See also `frontend/ReligionTexts.Web/Pages/WitnessDemo.razor:1–3` and `ReligionTexts.Web.csproj:16–20` in the Web project. The round 1 disposition at `reports/spec-review.md:102` assigns disabled text to AC-5.
+
+**Why it matters.** The production build cannot display the required demo content. Accepting the fallback page would test the wrong screen. Enabling a demo would change behavior outside scope.
+
+**Change.** Use a routed page such as `Pages/WitnessPage.razor:1–2` with neutral data for the positive case. Keep demo text under AC-5 and check that disabled routes remain unavailable.
+
+**Decision: accepted.** Confirmed: the seven demonstration pages have no `@page` line. AC-9 opens a witness page instead and checks that the old addresses stay unavailable.
+
+### SR-14 — major — AC-10 conflates persistence with a deliberate change
+
+**Problem and evidence.** `spec.md:82` includes UI language among the saved values, changes language and then requires the stored values to be kept. `frontend/ReligionTexts.Web/Services/Preferences.cs:86–106` and `wwwroot/js/preferences.js:56–67` write the new culture before reloading.
+
+**Why it matters.** The correct implementation changes one of the four values. Checking only after the switch can also hide a lost initial language because the switch writes it again.
+
+**Change.** First verify all four nondefault choices on initial load of the renamed app. Then select a different UI language and require the new value and translated UI after reload, the other three choices unchanged, restored focus and the same passage.
+
+**Decision: accepted.** Confirmed in `Preferences.cs`: changing the language stores the new value. AC-10 checks the four values first and the change afterwards.
+
+### SR-15 — major — AC-12 requires equality of request-specific data
+
+**Problem and evidence.** `spec.md:84` requires equal response bodies for an unknown key. `backend/ReligionTexts.Application/Library/Queries/CatalogueQueries.cs:50` throws for a missing tradition. `backend/ReligionTexts.Api/Errors/ProblemDetailsExceptionHandler.cs:32–37` maps that to 404 and `Program.cs:98–101` includes the request-specific `traceId`. `scripts/backup/api-compare.js:7–16` already accounts for this difference.
+
+**Why it matters.** Two correct images can return different error bodies. A comparison that drops the entire error body would miss a changed error contract.
+
+**Change.** Require the expected 404 and a present, valid trace ID on each response. Exclude only the request-specific ID value from equality and compare all remaining expected fields. Preserve full equality for deterministic responses.
+
+**Decision: accepted.** Confirmed: `Program.cs` adds a `traceId` per request. AC-12 allows only this value to differ.
+
+### SR-16 — major — AC-7 contradicts required absent output paths
+
+**Problem and evidence.** `spec.md:79` requires every path named by a script, rule or project file to exist. `scripts/backup/backup.sh:17–25` rejects an existing output directory. `scripts/backup/restore.sh:19–24` rejects an existing target store. `scripts/migration/m11-unify/config.example:29` names a future export directory.
+
+**Why it matters.** The literal criterion conflicts with safe backup and restore preconditions. Creating those paths to satisfy the check prevents the scripts from running.
+
+**Change.** Require existing tracked inputs and references to resolve after the rename, including glob matches where applicable. For generated outputs, runtime arguments and example placeholders, require the script’s own preconditions, including absence where specified.
+
+**Decision: accepted.** Confirmed: `backup.sh` and `restore.sh` demand that their output does not exist yet. AC-7 is limited to tracked files and to patterns in rules.
+
+### SR-17 — major — AC-13 can pass without detecting corruption
+
+**Problem and evidence.** `spec.md:85` requires failure with a changed stored file but does not distinguish an integrity failure from a refused rerun. `scripts/backup/restore.sh:21,27–33` stops on an existing store or populated database before verifying any backup artifact. `scripts/backup/common.sh:73–84` distinguishes FAIL from STOP, and `selftest.sh:123–128` tests them separately.
+
+**Why it matters.** Repeating the successful restore against its original target produces a nonzero result even with an intact backup. That result cannot show the changed file was detected.
+
+**Change.** Require the intact control to pass and the mutated copy to fail specifically on the altered file’s integrity check with exit 1. An unrelated error or STOP does not count. Use a fresh eligible restore target for the negative case.
+
+**Decision: accepted.** Confirmed: a second restore into the same target ends with STOP before any check of the files. AC-13 demands FAIL, the named check and a new target.
+
+### Verdict of round 2
+Not ready for the owner's approval because the recovery instructions can promote the wrong database and several revised criteria cannot distinguish correct behavior from failure.
+
+### Summary of round 2
+All findings confirmed, one in part. No third round: the blocker concerned `docs/releases.md`, not the spec; the scope is unchanged, and the five criteria were corrected as the reviewer proposed.

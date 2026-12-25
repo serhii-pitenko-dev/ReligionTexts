@@ -47,7 +47,8 @@ Scope and criteria that the old roadmap held for 0004 to 0007 and the later goal
   - `scripts/backup/restore.sh` fails first, `verify-restore.sh` makes the same comparison twice more; all three need the same rule.
   - Exactly one difference is known, a pair of hashes in one line of the fingerprint: [releases.md §3](../docs/releases.md#known-failure-message-for-post). Everything else must still fail, also next to the known difference.
   - It can be reproduced and tested without corpus data: migrate an empty database to M10, dump and restore it.
-  - Open for its spec: whether it may be tried on the real backup.
+  - Also found by the reviews of 0001: the fingerprint does not see a disabled trigger, and there is no tried procedure for switching the site to a restored database.
+  - Open for its spec: whether it may be tried on the real backup, and whether the switch procedure belongs to it.
 
 ## Later goals
 
