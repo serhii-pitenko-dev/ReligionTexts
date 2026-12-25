@@ -1,6 +1,6 @@
 # State: 0001-religious-texts
 
-stage: plan            # spec | spec-review | preflight | plan | implement | test | review | done
+stage: implement       # spec | spec-review | preflight | plan | implement | test | review | done
 status: in progress    # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0001-religious-texts
 from: main             # main (plus merged dependency branches)
@@ -49,3 +49,4 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 - 2026-12-25: round 2 answered with 7 findings, all confirmed, one in part, and applied. No third round, reason in `reports/spec-review.md`.
 - 2026-12-25: spec approved by the owner (decision card, 10:10 UTC), with D-146, the workflow changes, the queue and releases.md. Merge into `main` and push covered by the same yes.
 - 2026-12-25: preflight without FAIL or WARN (SDK 11.0.101, 64 of 64 unit tests, checker passed). Baseline of the running site for AC-14 recorded read-only in `data/verification/0001-religious-texts/site` (git-ignored).
+- 2026-12-25: plan written. All feasibility checks confirmed on own containers with invented data. The owner's approval of the work through all stages (relayed brief, 2026-12-25) covers the plan; no question came up.
