@@ -160,3 +160,112 @@ Line references to the spec mean `specs/0002-test-foundation/spec.md`. C# filena
 **Change.** Reuse scenarios only. Require a tracked fixture inventory and review of payloads, identifiers, permissions, analysis links and expected output, all synthetic and reproducible without local verification files. Use the committed neutral SQL placeholders directly. Split after D for independent unit delivery, move integration-only support with E–I, and keep 0002 open through the support needed by 0011. Specify one meaningful mutation per group, a passing baseline and the expected assertion failure. Build errors, fixture failures and timeouts do not count.
 
 **Decision: accepted (partly).** Only scenarios are reused, the test files are new and listed (requirements 3 and 4); AC-41 says what counts as a caught error. One round is given up: three steps, each committed on its own. Not taken: two features, because the unit tests alone do not give 0011 what it needs.
+
+## Round 2
+
+The criteria have the numbers of d9c1454, which did not change after it.
+
+Review id: 0002-spec-r2, round 2
+Reviewed commit: d9c1454eb1f9f48ab3a8273d02aa00dd7b36ad17
+
+Both required Git checks exited 0. Git reported permission denied reading the user-level ignore file. I did not retry that access. This review uses committed files only. I did not run the reported trials.
+
+### SR-16 · major · C, AC-9 — USFX does not reject a wrong number at this boundary
+
+**Problem and evidence.** The per-format minimum in `spec.md:95` still demands a wrong-number refusal from USFX. Both readers check for missing IDs and locators, then preserve nonempty labels (`EbibleUsfxAdapter.cs:225–229,259–262,289`, `EbibleUsfxAdapter.Version3.cs:108–116,128–134,322`). Chapter order, verse order and locator agreement are checked by `ImportAttempt.cs:646–652,684–693`. The decision on SR-6 says numbering gaps moved to F (`reports/spec-review.md:72`).
+
+**Impact.** A correctly parsed file with a wrong verse number fails the proposed unit criterion. Removing the ID instead tests a different defect.
+
+**Change.** Require the wrong-number refusal only where the adapter validates that number. For USFX require refusal of a missing milestone attribute in C and the wrong number or mismatched locator at import in F.
+
+**Decision: accepted.** Confirmed: the USFX reader checks only that number and locator exist; the order is checked in `ImportAttempt.Validate`. AC-9 and AC-27.
+
+### SR-17 · major · F, AC-29 — Three distinct statuses can still reverse the evidence
+
+**Problem and evidence.** `spec.md:121` requires different statuses and no segment for the missing line. Swapping the statuses of the coded absence and the missing line preserves both assertions. The mapping and segment lookup are separate operations (`Transcriptions.cs:208–225`, `ImportAttempt.cs:499–507`). The database allows five status values (`20261120115554_WitnessTranscriptions.cs:107–111`).
+
+**Impact.** Missing evidence could be presented as affirmative evidence of absence while the test passes.
+
+**Change.** Assert each stored locus against its source code and meaning. Require `text` → `PresentInSurvivingText`, `-` → `AbsentWhereCorrespondingTextSurvives`, and `no-line` → `InsufficientEvidence`. Check the segment link for both recorded lines and its absence for the third.
+
+**Decision: accepted.** Confirmed in `Transcriptions.Attest`. AC-29 names the status of each verse and the link to its segment.
+
+### SR-18 · major · E, AC-19–20 — A missing result can predate revocation
+
+**Problem and evidence.** `spec.md:80,109–110` requires two indexed texts and a surviving control. That does not establish that the withdrawn text was ever a reference target or a similarity candidate. Reference search depends on schemes and locators (`SearchReference.cs:14–17,25–35`). Similarity also requires prepared results and embedding permission (`GetSimilarPassages.cs:61–90,107–112,123–151`). AC-20 drops AC-19's explicit checks of all three modes, totals and sources.
+
+**Impact.** A candidate already excluded by its embedding verdict stays invisible even if the private-reading check is removed. A lexical revocation that hides rows but leaks counts or attribution can also pass.
+
+**Change.** Require positive results for the affected text on each claimed surface immediately before revocation, with the independent permissions still allowed afterward. Check the withdrawn candidate from a still-readable source, including scope and context. Apply the three-mode, total and source assertions to both revocations.
+
+**Decision: accepted.** AC-19 and AC-20 first assert that the text is shown in each place, and both check all three searches with totals and sources.
+
+### SR-19 · major · F, AC-23 — Current permission and historical attribution are conflated
+
+**Problem and evidence.** `spec.md:115` expects a hit after superseding an evaluation. Earlier approvals cease to apply, and curated approvals can be recorded again under the new evaluation (`Dataset.cs:64–83`, `AcquireSourcePackage.cs:181–184,222–226,272–305`). Search requires current reading and indexing verdicts. The page's source list exposes the acquisition licence and terms URL, not the verbatim statement (`SearchableTextVersions.cs:33–48`, `SearchText.cs:416–437`).
+
+**Impact.** Correct denial can fail AC-23. Changing only the verbatim terms lets a join to the wrong evaluation pass.
+
+**Change.** Specify that the new evaluation has effective storage, reading and indexing approvals and a different licence or terms URL. Require the hit's page source to retain the old visible values. Without renewed permissions the expected outcome is exclusion.
+
+**Decision: accepted.** Confirmed: superseding an evaluation ends its permissions. AC-23 has both steps.
+
+### SR-20 · major · F, AC-25 — Search can hide an improperly indexed held revision
+
+**Problem and evidence.** `spec.md:117` tests the visible revision after rebuilding. The builder selects current published revisions, and the query independently selects current published revisions (`BuildSearchData.cs:48–54,105–121`, `SearchableTextVersions.cs:33–48`). The stored-data assertion from SR-3 remains absent (`reports/spec-review.md:40–42`).
+
+**Impact.** A builder that also indexes the held revision can return exactly the expected reader and search results. The staged content has nevertheless entered the index.
+
+**Change.** Check that the old revision retains its search data and that the held revision has neither a revision header nor segment search rows after the build. This is separate from the repeat-file decision deferred to 0010.
+
+**Decision: accepted.** AC-25 checks the stored search data as well.
+
+### SR-21 · major · G, AC-33 — Tie-breaking alone passes the preference test
+
+**Problem and evidence.** `spec.md:127` checks equal relevance and a clearly stronger alternative. Full-text ordering multiplies the preferred score by 1.25 and separately favors the preferred language on ties (`SearchText.cs:56–60`, `PostgresFullTextSearch.cs:44–61`). SRCH-07 covers comparable relevance (`docs/REQUIREMENTS.md:483–486`).
+
+**Impact.** Changing the factor to 1 while retaining the tie-break passes both cases and loses the preference for close results.
+
+**Change.** Require one unequal pair where the nonpreferred hit leads by less than 25% without preference and the order reverses with preference. Keep the stronger-hit control.
+
+**Decision: accepted.** AC-33 has a pair within the 25%.
+
+### SR-22 · minor · G, AC-32 — Stop words qualify the all-words rule
+
+**Problem and evidence.** `spec.md:126` requires every query word. English and Russian discard stop words, and a configuration with no surviving terms returns no matches for its languages (`FullTextForms.cs:14–26,30–35`, `SearchText.cs:249–254`).
+
+**Impact.** A correct hit can omit a query stop word. An implementation requiring that word literally could pass examples containing only content words.
+
+**Change.** Require all terms surviving analysis in each configuration. Distinguish a mixed query from an all-stop-word query for that configuration.
+
+**Decision: accepted.** AC-32.
+
+### SR-23 · minor · H, AC-37 and constraints — Database count conflicts
+
+**Problem and evidence.** `spec.md:51,133` requires a second empty database and an unchanged first database. Line 147 specifies one database per test without exception.
+
+**Impact.** AC-37 cannot satisfy the literal count. Borrowing another test's database would break parallel isolation.
+
+**Change.** Specify exclusive ownership per test, with two databases for AC-37. This requires no feature split.
+
+**Decision: accepted.** Constraints: a test owns its databases alone.
+
+### SR-24 · major · Transport — The first request precedes the required check
+
+**Problem and evidence.** `.claude/skills/architect/stages/spec-review.md:35,42–54,56–64` requires model and effort checks before every request, yet starts a new process with the request already on standard input and checks its log afterward. The text also requires an immediate stop for a missing entry without establishing that the first token-count entry exists at startup.
+
+**Impact.** Stopping after dispatch cannot guarantee the request was withheld from a mismatched session. The timing of the first token-count entry is unverified.
+
+**Change.** Separate new-session initialization from review dispatch. Use a harmless initialization turn, check the required entries once it completes, and send the review only after a match. Distinguish a missing session from an existing session with missing or mismatched evidence so the restart and stop rules at lines 38 and 54 have one outcome each.
+
+**Decision: accepted.** It also is what the owner asked for on 2026-12-25: the model is checked before a request is sent. A new session is started with a harmless message first. Tried the same day: the log then has all entries of the table.
+
+### SR-25 · major · Transport — The owner-session callback conflicts with the review limits
+
+**Problem and evidence.** `.claude/skills/architect/stages/spec-review.md:51,66,68–73` requires an owner-opened reviewer to notify a cloud session while imposing a closed network and a no-network instruction. The message definition supplies no callback identifier. The stage already describes a Claude-side file wait.
+
+**Impact.** Delivery of a completed review can depend on an action the reviewer is forbidden to perform. A missing notification can be mistaken for an unfinished review.
+
+**Change.** Make the response file the completion signal for owner-opened sessions and let Claude own the bounded wait. Keep process completion for Claude-started sessions. On timeout or missing response report the failure before step 4.
+
+**Decision: accepted.** The notification of the owner's session is removed; the response file is the signal.

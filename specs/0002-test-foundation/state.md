@@ -1,7 +1,7 @@
 # State: 0002-test-foundation
 
 stage: spec-review     # spec | spec-review | preflight | plan | implement | test | review | done
-status: waiting for external review # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
+status: waiting for user # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0002-test-foundation
 from: main             # main (plus merged dependency branches)
 base commit:           # HEAD after the dependency merges; the reviewer diffs against it
@@ -13,7 +13,7 @@ accepted:              # <date> of the user's yes to the merge; not a release ap
 updated: 2026-12-25
 
 ## Next step
-- Round 2 of the review checks the changed spec: wait for `.review/0002-spec-r2-response.md`, then step 4 of `stages/spec-review.md`. After that the owner approves the spec and answers its open question.
+- The owner approves the spec and answers its open question (step 10 of `stages/spec-review.md`).
 
 Known, so that nobody has to find it again (tried in a scratch copy on 2026-12-25):
 - A test project that references both Application and Web needs `Aliases="web"` on the reference and `extern alias web;`, as the Api does.
@@ -41,3 +41,4 @@ Known, so that nobody has to find it again (tried in a scratch copy on 2026-12-2
 - 2026-12-25: review round 1 answered, 15 findings (13 major, 2 minor), none rejected as a whole; spec changed, round 2 requested because the criteria changed a lot
 - 2026-12-25: rules for Codex sessions changed in `stages/spec-review.md` (owner, same day)
 - 2026-12-25: review round 2 requested for d9c1454eb1f9f48ab3a8273d02aa00dd7b36ad17, in the Codex session of round 1
+- 2026-12-25: review round 2 answered, 10 findings (8 major, 2 minor), all accepted; no round 3, the changes are exact corrections of single criteria
