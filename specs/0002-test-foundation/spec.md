@@ -25,7 +25,9 @@ Chosen by one question: which error would damage texts, rights, provenance or se
 | Retry of unknown import errors | The code contradicts D-144; feature 0010 changes and tests it |
 | `TRUNCATE` on published text | Known gap; feature 0008 |
 | Backup and restore | Feature 0011 |
-| Search with a NUL character (U+0000) | Known error, a database error instead of a validation answer; feature 0013 |
+| Search with a NUL character (U+0000); a return address with dot segments (`read/../1`) | Known errors, both harmless for the texts; feature 0013 |
+| A stored file damaged after its import, when the same import is repeated | The repeat answers "unchanged" without reading the file. Whether it should is a decision for 0010 |
+| Visibility of filters, explanations on the search page | UI; checked by hand in M10 |
 | The M11 transfer scripts and the separate M11 store | They have their own isolated test (`scripts/migration/m11-unify/test/`) and are used once, by 0003 |
 | Two imports at the same time, a crash during an import | Checked once by hand in M08; a permanent test is slow and depends on timing. 0010 decides again |
 | The real corpus, speed, ranking quality | Needs the downloaded texts or a measurement; smoke script and one-off checks |
@@ -34,8 +36,8 @@ No production code changes. If a test shows wrong behaviour, the implementer sto
 
 ## Requirements
 1. The tests cover the groups A to I below. Each integration test names the risk it covers.
-2. Existing requirements that the tests check, as approved in [REQUIREMENTS.md](../../docs/REQUIREMENTS.md): IMP-03, IMP-05, SRCH-02, SRCH-03, SRCH-04, SRCH-07, SRCH-08, SRCH-09. IMP-06 (same input imported again) is only recommended there; the tests check it as built in M08.
-3. Old checks are reused first, rewritten in C#:
+2. Existing requirements that the tests check, as approved in [REQUIREMENTS.md](../../docs/REQUIREMENTS.md): IMP-03, IMP-05, SRCH-02, SRCH-03, SRCH-04, SRCH-07, SRCH-08, SRCH-09. IMP-06 (same input imported again) is only recommended there; the tests check it as built in M08. The coverage is partial: of IMP-05 the encoding, structure and expected counts; of SRCH-08 and SRCH-09 not the parts that are only visible in the UI.
+3. Old checks are reused first. Only their scenarios are taken from `data/verification`, never its files; every test file is new, committed, and works without that folder:
 
 | Old check | Used for |
 |---|---|
@@ -44,11 +46,13 @@ No production code changes. If a test shows wrong behaviour, the implementer sto
 | `scripts/migration/m11-unify/test/fixture-texts.sql` | Group H, run from its place, not copied |
 | `data/verification`: seed for analysis results | Group I |
 
-4. Test data is invented, neutral and marked as such ("Placeholder ...", "The green lantern hangs."). Words in Hebrew, Greek, Russian and Ukrainian are everyday words. The old Pali-looking and Greek test files are rewritten where they could be taken for a source. Nothing comes from the downloaded corpus.
-5. Test support in the integration project: the application with all handlers, a fake download without network, a file store of its own that is removed afterwards, a database at a named migration, an SQL script run inside the container. 0011 needs the last two, and the name of the container for the backup scripts.
+4. Test data is invented, neutral and marked as such ("Placeholder ...", "The green lantern hangs."). Words in Hebrew, Greek, Russian and Ukrainian are everyday words. The old Pali-looking and Greek test files are replaced. Nothing comes from the downloaded corpus. A `README.md` beside the test files lists each one: what it is for, and that text, names, licences, permissions and analysis results in it are invented. The reviewer reads them all.
+5. Test support in the integration project: the application with all handlers, a fake download without network, a file store of its own that is removed afterwards, a database at a named migration, and an SQL script run inside the container.
+   For 0011 the support also gives: the id of the container, the real role and database name (never the password), a second empty database, and a script run that takes input and arguments and returns output, error text and exit code. Group H uses all of this except the second database, which has a small test of its own. Dump, restore and the files that the full backup scripts need belong to 0011.
+   Tests in parallel use folders of their own, which are removed also after a failure.
 6. One unit and one integration test project stay (ADR 0001). The unit test project may also reference Infrastructure (source adapters) and Web (frontend services). `engineering/check-references.ps1` and `.claude/rules/tests.md` are changed for this. The unit tests still need no Docker, database, browser or network.
 7. No new package.
-8. Analyzers: `AnalysisMode` `Recommended` for all projects, analyzer warnings are errors, and the rules in the table below are off. No code is changed for them. This is the last step, with a commit of its own.
+8. Analyzers, set in `Directory.Build.props`, which the image build also reads: `AnalysisLevel` 10.0, `AnalysisMode` `Recommended`, analyzer warnings are errors, and exactly the ten rules in the table below are off. No code is changed for them. This is the last step, with a commit of its own that can be reverted alone.
 
 ### Inventory
 Analyzer warnings at b1ad7f4, whole solution, each place counted once:
@@ -60,7 +64,7 @@ Analyzer warnings at b1ad7f4, whole solution, each place counted once:
 
 | Rule in `Recommended` | Count | Proposal |
 |---|---|---|
-| CA1861 constant arrays | 78 | off: 76 in generated migrations |
+| CA1861 constant arrays | 78 | off everywhere: 76 in generated migrations, and it is a speed rule like the next row |
 | CA1859 concrete types; CA1873, CA1848 logging; CA1826, CA1845, CA1822 small speed gains | 9; 5, 1; 2, 1, 1 | off: speed without a measured need |
 | CA1711, CA1716, CA1720 names | 3, 1, 1 | off: a rename for style only |
 | All other rules of `Recommended` | 0 | **on, as errors** |
@@ -73,6 +77,8 @@ Not affected. No source is acquired, read or shipped. All test texts, sources, l
 - AI output of this feature: none. The analysis results in group I are invented numbers.
 
 ## Acceptance criteria
+Every test asserts the specific refusal or result, not only that something failed. Where a rule removes something, a second text that must stay visible is checked in the same test.
+
 **A. Search forms** (unit)
 - AC-1 [test]: Given word pairs that differ only in case, accents, Hebrew points, final sigma, or ё/е, й/и, ї/і, when both are folded for exact search, then they are equal; a pair that differs in a base letter stays different.
 - AC-2 [test]: Given a text whose length changes by folding, when a match is found in the folded text, then its position points to the same characters in the unchanged original.
@@ -81,64 +87,80 @@ Not affected. No source is acquired, read or shipped. All test texts, sources, l
 
 **B. Markup** (unit)
 - AC-5 [test]: Given a segment whose text differs from its markup in one character, when it is created, then it is refused; note text does not count as segment text.
-- AC-6 [test]: Given markup that breaks one rule of its schema (1, 2 or 3), when it is created, then it is refused; valid markup of each schema is accepted.
+- AC-6 [test]: Given valid markup of each schema (1, 2, 3) and, per schema, markup that breaks one named rule, when it is created, then the valid one is accepted and the other refused.
+- AC-7 [test]: Given a witness text with damaged, supplied and corrected letters, when its strings are read, then the first hand and the final reading are the expected, different ones, and supplied letters are in neither.
 
 **C. Source adapters** (unit)
-- AC-7 [test]: Given one valid invented file per format (`ebible-usfx`, `vri-cst`, `gutenberg-text`, `cntr-mes`), when it is read, then keys, order and text are exactly the expected ones, including double spaces and line breaks.
-- AC-8 [test]: Given files with one defect each (unsupported element, wrong number, broken encoding, external entity, unknown sign), when they are read, then each is refused with a finding that names the defect; nothing is skipped or guessed.
+- AC-8 [test]: Given one valid invented file for `ebible-usfx` 1, 2 and 3, `vri-cst`, `gutenberg-text` and `cntr-mes`, when it is read, then labels, locators, order, text, markup nodes and the list of parts left out equal values written by hand, including double spaces and line breaks.
+- AC-9 [test]: Given a table of format, defect and expected failure (at least per format: an unsupported element or sign, a wrong number, a broken encoding; for both XML formats a DTD without any outside address), when each file is read, then it is refused with that failure.
 
 **D. Frontend services** (unit)
-- AC-9 [test]: Given a catalogue, when a work is opened without a version, then the choice is the preferred language, else English, else the first by language and key, with the matching reason; Ukrainian never matches Russian.
-- AC-10 [test]: Given return addresses, when one leads outside the reader and search pages of this site, then it is dropped.
-- AC-11 [test]: Given a search filter, when it is written to an address and read back, then scope and languages are the same.
-- AC-12 [test]: Given the numbers 0, 1, 2, 5, 11, 21, 22 and 25, when a counted text is shown in en, uk and ru, then the plural form is the right one.
+- AC-10 [test]: Given a catalogue, when a work is opened without a version, then the choice is the preferred language, else English, else the first by language and key, with the matching reason; Ukrainian never matches Russian.
+- AC-11 [test]: Given return addresses, when they are checked, then valid reader and search addresses stay unchanged, and addresses with a scheme, a host, a leading slash or another page are dropped.
+- AC-12 [test]: Given a search filter, when it is written to an address and read back, then scope and languages are the same.
+- AC-13 [test]: Given the numbers 0, 1, 2, 5, 11, 12, 14, 21, 22, 24 and 25, when a counted text is shown in en, uk and ru, then the plural form is the right one.
+- AC-14 [test]: Given a query and a fixed preferred language, when it is sent with the UI in en, uk and ru, then the request carries the query unchanged each time (SRCH-09).
 
 **E. Rights gates** (integration)
-- AC-13 [test]: Given a source without a rights evaluation or without permission for local storage, when it is acquired or imported, then this is refused and no text is stored.
-- AC-14 [test]: Given permission for local storage and private reading only, when the search index is built, then the text is not indexed and not found.
-- AC-15 [test]: Given a searchable text, when its permission for lexical indexing is revoked, then search stops showing it at once, before any rebuild, and the next index run removes its rows.
+- AC-15 [test]: Given an otherwise valid source, when local storage is unknown, or permitted by the evaluation but not authorized by the owner, then acquiring is refused before any download and no file, version or job is recorded.
+- AC-16 [test]: Given a registered dataset without a rights evaluation, or a profile outside the authorized scope, when an import is requested, then it is refused with that reason and no job is created.
+- AC-17 [test]: Given a terms page that no longer contains the evaluated statement, when the source is acquired, then the package is not downloaded.
+- AC-18 [test]: Given a revoked permission, when the same source is acquired again, then the permission stays revoked.
+- AC-19 [test]: Given two indexed texts that match the same query, when private reading alone is revoked for one, then before any rebuild that text is gone from the reader, reference search, all three text searches with their totals and sources, and similar passages, and the other text stays; the next index run removes its search data.
+- AC-20 [test]: Given the same two texts, when lexical indexing alone is revoked for one, then text search stops showing it before any rebuild, reader and reference search still show it, and the next index run removes its search data.
 
 **F. Import** (integration)
-- AC-16 [test]: Given an invented package, when it is acquired and imported, then the stored text and markup equal the source exactly, and file hash, adapter version and import report are stored.
-- AC-17 [test]: Given an imported text, when the same package is imported again, then nothing is added and the identifiers stay.
-- AC-18 [test]: Given an imported text, when a changed package is imported, then the new revision is held and the published text stays the one that is read and searched.
-- AC-19 [test]: Given a package with a gap in the numbering or an empty passage, or a stored file that was changed after the download, when it is imported, then the import fails with a report and publishes nothing.
+- AC-21 [test]: Given an invented package with nested markup, when it is acquired and imported, then the text and markup read back equal values written by hand.
+- AC-22 [test]: Given that import, when its provenance is followed from the revision to the run, the dataset version, the file and the evaluation, then the file hash computed by the test, address, retrieval time, version anchor, adapter and its version, licence and the nine decisions are the expected ones, and the parts left out are named in the job record.
+- AC-23 [test]: Given an imported text, when the evaluation is superseded by one with other terms, then a search hit still names the terms at the time of the acquisition.
+- AC-24 [test]: Given an imported or a held text, when the same package is imported again, then no content is added, the identifiers and the original provenance stay, and a new run says "unchanged".
+- AC-25 [test]: Given an imported and indexed text, when a changed package with a new version anchor is imported, then the new revision is held; reading and search, also after an index run, still use the old one.
+- AC-26 [test]: Given changed bytes under the same version anchor, when the source is acquired, then this is refused and nothing is stored.
+- AC-27 [test]: Given a package with a numbering gap, an empty verse in an ordinary edition, a duplicate locator, or fewer verses than the profile expects, or a newly acquired file changed at the same length before its first import, when it is imported, then the run fails with the matching reason and nothing is published.
+- AC-28 [test]: Given an imported text and a changed package of two chapters written in two batches, when local storage is revoked after the first batch is stored, then the import ends with that reason, its partial content is removed and the published text stays current.
+- AC-29 [test]: Given an invented witness with a line of text, a verse marked absent and a verse without a line, when it is imported and indexed, then the three statuses are stored as three different ones, the verse without a line has no segment, a first-hand word is found with the witness named, and words that are only supplied or only a later correction are not found.
 
 **G. Search** (integration)
-- AC-20 [test]: Given indexed texts in several languages, when they are searched, then exact search finds a part of a word and takes `%` and `_` literally, phrase search finds only adjacent words in order, and full-text search finds inflected forms in English and Russian.
-- AC-21 [test]: Given equally relevant hits in two languages, when one language is preferred, then its hits come first and the others stay; a language filter leaves only the chosen languages.
-- AC-22 [test]: Given an empty or too long query, a malformed language tag or a page out of range, when it is searched, then the answer is a validation error or the documented "problem" result, not a database error.
+- AC-30 [test]: Given indexed texts with near misses, when exact search is used, then it finds a part of a word, takes `%`, `_` and `\` literally, tells literal from folded search apart, and marks the match at the right place of the original text.
+- AC-31 [test]: Given the same texts, when a phrase is searched, then only adjacent words in order are found, not reversed or separated ones.
+- AC-32 [test]: Given the same texts, when full-text search is used, then English and Russian find inflected forms, another language finds whole words only, every word of the query is required, and the more relevant passage comes first.
+- AC-33 [test]: Given hits in two languages, when one is preferred, then its hit comes first at equal relevance, a clearly more relevant hit in the other language still comes before it, and nothing is left out; the total is the same on every page.
+- AC-34 [test]: Given texts in three languages, when one, two or all languages are chosen, then exactly those are searched.
+- AC-35 [test]: Given one wrong input at a time, when it is searched, then the answer is the documented one: blank query `Empty`, more than 200 characters `Invalid/TooLong`, page or size out of range and a malformed language tag a validation error on that field; the limits themselves and a page after the last hit are valid.
 
 **H. Upgrade** (integration)
-- AC-23 [test]: Given a database at the migration of M10 with the fixture texts, when it is migrated to the newest version, then every segment is unchanged by count and checksum.
+- AC-36 [test]: Given a database at the migration of M10 with the 12 segments of the three fixture revisions, and the next migration pending, when it is migrated to the newest version, then identifiers, order, keys, exact text and provenance links are the same, the analysis tables exist and no migration is pending.
 
 **I. Similar passages** (integration)
-- AC-24 [test]: Given invented analysis results, when similar passages are read, then the results belong to the analyzed revision; for another revision the state says that it is not analyzed.
-- AC-25 [test]: Given results between two sources, when embeddings are not allowed for the source of the passage, then nothing is shown; when they are not allowed for the other source, then its results are left out and counted as withheld.
+- AC-37 [test]: Given invented analysis results in the database, when similar passages are read, then candidate, rank, context, model and run are the stored ones.
+- AC-38 [test]: Given these results, when a new revision with the same passage keys is published, then the state is "not analyzed", no old candidate is shown and the old results stay linked to the old revision.
+- AC-39 [test]: Given candidates from two other sources, when embeddings are not allowed for one of them, then it is left out and counted as withheld per model and the other stays; when they are not allowed for the source of the passage, then the answer is "not authorized".
 
 **The whole feature**
-- AC-26 [one-off]: Given a scratch copy, when one rule is broken on purpose in each of the groups A to I, then at least one test of that group fails; the report names rule and test.
-- AC-27 [one-off]: Given the solution with the analyzers on, when it is built, also with the SDK image of `backend/Dockerfile`, then there are no warnings or errors; one deliberate violation of an active rule fails the build.
-- AC-28 [one-off]: Given the finished branch, when it is compared with the base, then `backend/` and `frontend/` are unchanged and there is no new package.
-- AC-29 [one-off]: Given no Docker, when the unit tests run, then all pass in less than 10 seconds of test time.
+- AC-40 [one-off]: Given a scratch copy in which all tests pass, when one rule is broken on purpose per group A to I, chosen where the damage would be worst, then a test of that group fails with its own assertion. A build error, a broken fixture or a timeout does not count. The report names rule, change and test.
+- AC-41 [one-off]: Given the finished tests and the analyzers on, when the solution is built with the local SDK and with the SDK of `backend/Dockerfile`, and the image build publishes the Api, then there are no warnings or errors; a deliberate violation fails by its rule id with both SDKs.
+- AC-42 [one-off]: Given the finished branch, when it is compared with the base, then `backend/` and `frontend/` are unchanged and there is no new package.
+- AC-43 [one-off]: Given no Docker, when the unit tests run, then all pass in less than 10 seconds of test time.
 
 ## Constraints and assumptions
 - Constraints: integration tests share one container, one database per test, and run in parallel. All tests together stay under about 2 minutes on the owner's computer (today 14 seconds); this is a guide, not a criterion.
 - Decisions that apply: D-020, D-050 (integration tests by risk), D-141, D-144; [ADR 0001](../../docs/adr/0001-modular-monolith-five-projects.md) (one integration test project).
-- Size: one implementation round, in this order: support and unit tests, integration tests, analyzers. If the first round shows that this is too much, the line for a split is after group D: the unit tests are useful alone.
+- Size: more than one round, because the review added cases. One feature in three steps, each built, tested and committed before the next: (1) unit tests A to D, (2) integration support and E to I, (3) analyzers. Not split into two features: step 1 alone does not give 0011 what it needs, and a second spec and review would cost more than it saves.
 - Trial build: not needed, no change of the architecture. A trial in a scratch copy was made for feasibility, see below.
 - Assumptions that can change the design:
   - Unit tests can reference Infrastructure and Web without Docker, a new package or a change of production code: `verified` 2026-12-25. Web needs the alias `web`, because it compiles the contracts of Application a second time.
   - Acquire, import, index, search, revoke and a changed package work in the test container with a fake download: `verified` 2026-12-25.
   - Upgrade from M10 with the fixture texts keeps all 12 segments: `verified` 2026-12-25.
   - Old one-defect files are refused by the adapters as documented: `verified` for VRI, Gutenberg and MES; the USFX files were not run.
-  - The proposed analyzer setting builds without a warning, and a deliberate violation (CA2200) fails: `verified` 2026-12-25 with the local SDK 11.0.101.
+  - The analyzer setting builds the solution without a warning with the local SDK 11.0.101 and with the SDK image of the Dockerfile (10.0.405), the image build publishes with it, and a deliberate violation (CA2200) fails with both: `verified` 2026-12-25, before the new tests exist.
 - Feasibility checks for the plan stage:
-  - The analyzer setting with the .NET 10 SDK of the Docker image, which can report other rules. If it does, the setting is adapted before the step starts.
-  - AC-25: the fixture has one source; a second one is needed. Not tried.
+  - AC-28: revoking the permission between two batches without a change of production code, for example with a wrapper around the public `IImportJobLeases` in the test registration. Not tried.
+  - AC-38 and AC-39: a new revision on top of the fixture, and two more sources. Not tried.
+  - AC-29: an invented witness through the whole import. Not tried.
+  - The USFX defect files were never run; their expected failures are fixed from the documented rules of the adapter.
 
 ## Release
 Not needed. No image, migration or data changes. The next image is built with the analyzers on; they do not change the compiled code.
 
 ## Open questions
-- **SEC-03, INF-09, INF-10, INF-11** (input validation, configuration, health checks, logging) were built in M06 but never approved; the backlog names 0002 as the place to decide. Recommendation: approve them as written. 0002 then checks only the search inputs of SEC-03 (AC-22).
+- **SEC-03, INF-09, INF-10, INF-11** (input validation, configuration, health checks, logging) were built in M06 but never approved; the backlog names 0002 as the place to decide. Recommendation: approve them as written. 0002 then checks only the search inputs of SEC-03 (AC-35).
