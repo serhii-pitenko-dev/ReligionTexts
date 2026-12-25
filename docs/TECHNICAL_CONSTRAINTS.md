@@ -236,7 +236,7 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 | `ai-runtime` | Local inference runtime (embeddings and generation) | Introduced in M11, possibly as an optional Compose profile. GPU passthrough to be verified. Runtime **[O]** [OQ-29](OPEN_QUESTIONS.md#oq-29--local-inference-runtime). **Local AI processing only** ([D-100](history/architecture/ARCHITECTURE_DECISIONS.md#d-100)); never part of the initial public deployment ([D-099](history/architecture/ARCHITECTURE_DECISIONS.md#d-099)) |
 
 - Volumes: database data, source files, model cache (local AI processing only).
-- **[R]** (INF-09) Configuration through `appsettings` plus environment variables, with a committed `.env.example` that documents every variable. Secrets are never committed ([D-048](DECISIONS.md#d-048)).
+- **[A]** (INF-09) Configuration through `appsettings` plus environment variables, with a committed `.env.example` that documents every variable. Secrets are never committed ([D-048](DECISIONS.md#d-048)).
 - Same-origin hosting (reverse proxy) or CORS between `web` and `api` is **[O]** *(unregistered open point)*, decided in M04; the M04A blueprint baseline serves the app from the same origin, with no CORS ([OQ-02](OPEN_QUESTIONS.md#oq-02--blazor-hosting-model), [DECISIONS §4](DECISIONS.md#4-choices-without-a-decision-record)). A reverse proxy is only added if needed.
 - Excluded from the MVP ([D-035](history/architecture/ARCHITECTURE_DECISIONS.md#d-035)): Redis, RabbitMQ, Elasticsearch/OpenSearch, Neo4j, separate vector databases, Kubernetes, microservices.
 
@@ -246,7 +246,7 @@ NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM), Intel Core i7-14650HX, about 32 
 - **[A]** Authentication and authorization arrive in Phase 2. Until then:
   - **[R]** ([R-13](DECISIONS.md#21-provisional-recommendations-not-approved)) the public API surface is read-only. Import and administrative operations are **not exposed publicly**: local-only binding, CLI, or disabled by configuration (SEC-01).
   - **[R]** (SEC-05) imported files are untrusted input: size limits, XML parsing without DTD or external-entity resolution, archive extraction protected against path traversal, nothing executed.
-  - **[R]** (SEC-03) SQL is always parameterized, including hand-written search SQL.
+  - **[A]** (SEC-03) SQL is always parameterized, including hand-written search SQL.
   - **[R]** (SEC-02) secrets come from environment variables or user secrets.
   - **[R]** (SEC-04) license-aware exposure: texts whose license forbids public redistribution are flagged, and a public deployment mode can exclude them ([OQ-14](OPEN_QUESTIONS.md#oq-14--licensing-policy-and-deployment-mode)).
   - **[R]** (SEC-06) AI prompt hygiene: source texts and retrieved passages go into prompts as clearly delimited data. Model output is untrusted and rendered as text, never as raw HTML.

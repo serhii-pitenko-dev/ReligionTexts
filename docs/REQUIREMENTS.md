@@ -1,9 +1,9 @@
 # Requirements — Religious Texts
 
-**Status:** v1.7 (M03: LIB-13 and IMP-03 aligned with D-084 and D-094; LIB-14 with D-096; TXH-02 with D-095; DATA-01, DATA-02, INF-05, CAI-06 and CAI-18 annotated for D-098–D-101) · **Last updated:** 2026-11-07, navigation only: the dated notes below and in §21, and the TERMINOLOGY link in L10N-15. No requirement was changed then; the v1.7 summary above is of 2026-10-25
+**Status:** v1.7 (M03: LIB-13 and IMP-03 aligned with D-084 and D-094; LIB-14 with D-096; TXH-02 with D-095; DATA-01, DATA-02, INF-05, CAI-06 and CAI-18 annotated for D-098–D-101) · **Last updated:** 2026-12-25: SEC-03, INF-09, INF-10 and INF-11 approved with their texts unchanged (§29). The v1.7 summary above is of 2026-10-25
 Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](history/DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](history/ROADMAP.md)
 
-> **Reading this document** *(dated note, 2026-11-07)*. §3–§19 are the current requirements, with the conventions in §1 and the assumptions in §2; §20 counts them. §21–§27 are dated review notes: the change history of this document, each recorded at its review and kept as written. They say what changed then and why, and they add no requirement. Where a review note and a requirement now read differently, the requirement in §3–§19 is the current text. The decisions they cite are in [DECISIONS](DECISIONS.md), and the project's current state is in [STATUS](history/STATUS.md).
+> **Reading this document** *(dated note, 2026-11-07)*. §3–§19 are the current requirements, with the conventions in §1 and the assumptions in §2; §20 counts them. §21–§29 are dated review notes: the change history of this document, each recorded at its review and kept as written. They say what changed then and why, and they add no requirement. Where a review note and a requirement now read differently, the requirement in §3–§19 is the current text. The decisions they cite are in [DECISIONS](DECISIONS.md), and the project's current state is in [STATUS](history/STATUS.md).
 
 ## 1. Conventions
 
@@ -50,7 +50,7 @@ Requirement IDs are stable. The section numbers shifted by two in Prompt 02A, wh
 
 ### Recommended and never approved
 
-These 20 were proposed in M01 and the owner has not decided on them, although some are built. They stay *Recommended* until the feature that touches them asks the owner (added 2026-12-24).
+These 16 were proposed in M01 and the owner has not decided on them, although some are built. They stay *Recommended* until the feature that touches them asks the owner (added 2026-12-24; four approved on 2026-12-25, §29).
 
 | Id | Requirement | Needed by |
 |---|---|---|
@@ -58,16 +58,12 @@ These 20 were proposed in M01 and the owner has not decided on them, although so
 | IMP-10 | Reference-based alignment | the next import of a version with another scheme; built in M08 |
 | TL-07 | Accessible list alternative | the first real timeline; no feature in the queue |
 | CAI-17 | Quality evaluation before exposure | 0006, 0007 |
-| INF-09 | Configuration and secrets | 0002; built in M06 |
-| INF-10 | Health checks | 0002; built in M06 |
-| INF-11 | Structured logging | 0002; built in M06 |
 | INF-16 | Local performance baseline | the next release; measured for M10 |
 | DATA-08 | Versioned migrations | 0008, 0009; in use |
 | DATA-09 | Backup and restore | the next release; scripts exist, no copy outside the computer (OQ-49) |
 | L10N-15 | Terminology consistency | 0003, 0007 (OQ-39) |
 | SEC-01 | Administrative operations protected before authentication | a public server; today everything that writes is a local command |
 | SEC-02 | Secrets management | a public server |
-| SEC-03 | Input validation and injection safety | 0002 |
 | SEC-04 | License-aware exposure | a public server |
 | SEC-05 | Safe processing of imported files | the next new source format |
 | SEC-06 | AI prompt hygiene | 0005, 0006 |
@@ -905,15 +901,15 @@ The Phase 1 data model already supports the citations, epistemic categories, pro
 **Acceptance:** No excluded component (D-035) is present without a decision record.
 
 #### INF-09 · Configuration and secrets
-`NF` · Must · P1 · Recommended
+`NF` · Must · P1 · Approved (owner, 2026-12-25; §29)
 **Acceptance:** `.env.example` documents every variable. The repository contains no secrets. Configuration is validated at startup, and failures stop startup with clear messages.
 
 #### INF-10 · Health checks
-`NF` · Should · P1 · Recommended
+`NF` · Should · P1 · Approved (owner, 2026-12-25; §29)
 **Acceptance:** The API exposes liveness and readiness endpoints, with readiness covering database connectivity. AI runtime reachability is reported separately.
 
 #### INF-11 · Structured logging
-`NF` · Should · P1 · Recommended
+`NF` · Should · P1 · Approved (owner, 2026-12-25; §29)
 **Acceptance:** Logs are structured and correlated per request and per job. No secrets or personal data are logged.
 
 #### INF-12 · Verification strategy
@@ -1241,7 +1237,7 @@ These criteria are mandatory, not optional enhancements.
 **Acceptance:** The repository contains no secrets. Secrets come from environment variables or user secrets.
 
 #### SEC-03 · Input validation and injection safety
-`NF` · Must · P1 · Recommended
+`NF` · Must · P1 · Approved (owner, 2026-12-25; §29)
 **Acceptance:** The API validates inputs (reference strings, pagination parameters, filters). SQL is always parameterized. Source and AI text is never rendered as raw, unsanitized HTML.
 
 #### SEC-04 · License-aware exposure
@@ -1437,3 +1433,9 @@ Covers font size, panel layout and theme.
 | 12. Constrained, checked citations with coordinates | D-138 | INT-03, INT-09, CAI-09 | Planned; anchor (`analysis_unit`) implemented | — |
 | 13. Inter-work relationships as separate research | D-139 | CAI-08, CAI-13 | Planned research | — |
 | 14. No scheduled reproducibility reruns | D-140 | INT-06, CAI-12 | **Applied in the transfer design** (not executed): the tooling copies the M11 results with their provenance and recomputes nothing | runbook §6 |
+
+## 29. Review notes (four requirements approved, 2026-12-25)
+
+- **Owner decision (2026-12-25):** SEC-03, INF-09, INF-10 and INF-11 are approved as written; what is still missing goes into the queue. They were proposed in M01 and built in M06.
+- **No IDs added or removed** (still 221). No text, priority or phase changed, only the status.
+- **Known gaps:** of INF-09, INF-10 and INF-11 in feature 0014, of SEC-03 (the NUL character in search) in feature 0013, both in the [queue](../specs/queue.md).
