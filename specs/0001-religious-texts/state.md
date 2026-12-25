@@ -1,13 +1,13 @@
 # State: 0001-religious-texts
 
-stage: test          # spec | spec-review | preflight | plan | implement | test | review | done
+stage: review          # spec | spec-review | preflight | plan | implement | test | review | done
 status: in progress # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0001-religious-texts
 from: main             # main (plus merged dependency branches)
 base commit: 88a9500dbd159738117c3cae1d2f214ea994ad1e  # HEAD after the dependency merges; the reviewer diffs against it
 reviewed commit: e3beabce0528f5b22aab4afe3f240162faefdf5c  # commit of the last complete review; empty before round 1 and after a reopened spec
 test round: 2          # max 6
-review round: 1        # max 6
+review round: 2        # max 6
 baseline: 64 passed, all green  # unit tests before the feature, e.g. "64 passed, all green"
 accepted:              # <date> of the user's yes to the merge; not a release approval
 updated: 2026-12-25
@@ -63,3 +63,4 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 - 2026-12-25: review round 1: changes required, RV-1 major, RV-2 to RV-5 minor (`reports/review-1.md`). RV-2, RV-3 and RV-5 fixed. Waiting for the owner on RV-1.
 - 2026-12-25: no answer of the owner on RV-1 yet. Implement round 2 started with a provisional choice by Claude: wordmark 18 px below 336 px. Not an owner decision.
 - 2026-12-25: implement round 2 done (`reports/implement-2.md`); Architect: build without warning, checker passed, 64 of 64 unit tests. Test round 2 started.
+- 2026-12-25: test round 2 passed (`reports/test-2.md`): full run 64 + 16 tests, AC-5 with the listed deviations, header 33 of 33, focus ring 30 of 30, pages 102 of 102. Review round 2 started.
