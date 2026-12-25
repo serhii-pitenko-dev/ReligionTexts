@@ -1,11 +1,11 @@
 # State: 0001-religious-texts
 
 stage: review          # spec | spec-review | preflight | plan | implement | test | review | done
-status: in progress # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
+status: waiting for user # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0001-religious-texts
 from: main             # main (plus merged dependency branches)
 base commit: 88a9500dbd159738117c3cae1d2f214ea994ad1e  # HEAD after the dependency merges; the reviewer diffs against it
-reviewed commit: e3beabce0528f5b22aab4afe3f240162faefdf5c  # commit of the last complete review; empty before round 1 and after a reopened spec
+reviewed commit: a69d814b9051ad3149e2c1f9c740ef3c98de1688  # commit of the last complete review; empty before round 1 and after a reopened spec
 test round: 2          # max 6
 review round: 2        # max 6
 baseline: 64 passed, all green  # unit tests before the feature, e.g. "64 passed, all green"
@@ -13,19 +13,18 @@ accepted:              # <date> of the user's yes to the merge; not a release ap
 updated: 2026-12-25
 
 ## Next step
-Work goes on with a provisional choice for RV-1 (see Blocker).
-1. Implement round 2: RV-1 by the provisional choice, in a commit of its own, and RV-4. The tried fix is in `reports/test-1.md`, *Corrections after review 1*.
-2. Test round 2: header check at the seven widths with focus on the theme button, and the full test run. Review round 2 from `reviewed commit`.
-3. AC-15 with the owner, the final record for AC-14 (`site/compare.sh` in the evidence folder), then done.
+Implement, test and review are finished (two rounds, verdict: approve). Open:
+1. The owner: AC-15 together with RV-1 (see *Manual checks*). On a no to RV-1: revert 1c46861, repeat the header check, short review.
+2. Then *Done* in the stage file `review.md`. Merge, push and release each on the owner's own word.
 
-Own resources still there: containers `rt0001-pg` and `rt0001-ui-new` (127.0.0.1:19082), network `rt0001-net`, images `rt0001-base:88a9500` and `rt0001-new:db4a49d`. Remove by name at the end.
+The own containers, network, images and temporary clones are removed. To look at the site again, build an image from a clean clone and use the seed files in the evidence folder (`checks/`).
 
 Known, so that nobody has to find it again:
 - A scripted trial rename of the code took a few minutes and passed build, unit tests, checker and all SQL comparisons (see the assumptions in `spec.md`). The replacements: `ReligionTexts` to `ReligiousTexts`; in `*.resx`, page titles and `index.html` to `Religious Texts`. Left out: `Curation/`, `wwwroot/demo/`, `wwwroot/fonts/`, folder paths. The trial also changed the one comment in the migration `UnifiedAnalysisSchemas`, which must stay. Documents were not tried.
 - The trial left two clones in a temporary folder, old name and new name, with builds and SQL. Their paths are in the project memory of Claude. They can vanish; then make them again from 4d4d1fa.
 - To read `/var/lib/...` paths in Docker commands from Git Bash, set `MSYS_NO_PATHCONV=1`.
 - PostgreSQL for checks: own container with the image digest of `docker-compose.yml`, `--network none` or a loopback port, `--tmpfs /var/lib/postgresql`. Named volumes are a poor choice, because `docker volume rm` is forbidden by the permission rules.
-- The trigger query in `docs/releases.md` section 3 was never run. Run it once on an own container.
+- The trigger query in `docs/releases.md` section 3 was run on an own container (2026-12-25): it works and returned no rows.
 
 Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts, the browser. `git push` and `docker compose up | run | stop | down` always ask.
 
@@ -38,11 +37,15 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 | RV-3 | 1 | minor | AC-10 values were not set through the controls | fixed |
 | RV-4 | 1 | minor | M12.1 runbook line 8: "unchanged" is no longer exact | fixed |
 | RV-5 | 1 | minor | "Next step" was out of date | fixed |
+| RV-6 | 2 | minor | "Next step" and the list of own resources out of date | fixed |
+| RV-7 | 2 | minor | AC-15 row did not show the provisional size and the deviation from AC-5 | fixed |
+| RV-8 | 2 | minor | Ring check covers only the right edge; the top is cut from 320 to 360 px, also in the baseline | report fixed; older defect left |
 
 ## Manual checks
 | AC | Steps | Status (pending/confirmed <date>/failed/waived <date>) |
 |---|---|---|
-| AC-15 | Look at the wordmark and the *About* text on the home page in en, uk and ru (three screenshots or an own address of the new image) | pending |
+| AC-15 | Look at the wordmark and the *About* text on the home page in en, uk and ru (three screenshots or an own address of the new image). Pictures in the evidence folder: `checks/round2/ac15/ac15-{en,uk,ru}.png` | pending |
+| AC-15, RV-1 | Look at the header at 320 px: old name `checks/ui-base/header-uk-320.png`, new name at 20 px `checks/ui-new/header-uk-320.png`, new name at 18 px `checks/round2/header/header-uk-320.png`. A yes confirms the provisional size below 336 px and accepts this one CSS rule as a deviation from AC-5 | pending |
 
 ## Blocker
 - None that stops the work. Open for the owner, RV-1: the spec leaves the header at 320 px to them. **Provisional, awaiting the owner's confirmation with AC-15:** wordmark 18 px instead of 20 px below 336 px. Chosen by Claude (relayed note of the coordinating session, 2026-12-25), not by the owner. To undo it, revert its own commit.
@@ -64,3 +67,5 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 - 2026-12-25: no answer of the owner on RV-1 yet. Implement round 2 started with a provisional choice by Claude: wordmark 18 px below 336 px. Not an owner decision.
 - 2026-12-25: implement round 2 done (`reports/implement-2.md`); Architect: build without warning, checker passed, 64 of 64 unit tests. Test round 2 started.
 - 2026-12-25: test round 2 passed (`reports/test-2.md`): full run 64 + 16 tests, AC-5 with the listed deviations, header 33 of 33, focus ring 30 of 30, pages 102 of 102. Review round 2 started.
+- 2026-12-25: review round 2: approve, RV-6 to RV-8 minor (`reports/review-2.md`), records corrected. Older points seen, outside this feature: the Russian skip link covers the top of the header at 320 px; the top of the focus ring is cut from 320 to 360 px. Waiting for the owner on AC-15 with RV-1.
+- 2026-12-25: final AC-14 record after the cleanup: fingerprint, containers, images, volumes and source files equal to the record before the work.

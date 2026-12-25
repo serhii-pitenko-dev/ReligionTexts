@@ -93,3 +93,8 @@ Image `rt0001-new:629c231`, built from a clean clone of 629c231, on own containe
 - **OC-11 (AC-10):** the pass of round 1 counts. Only one CSS rule changed since then; no script, key or stored value.
 - **RV-1 is a provisional choice by Claude,** awaiting the owner's confirmation with AC-15.
 - **Seen, not part of this feature:** in Russian at 320 px the unfocused skip link wraps to two lines (68 px high, hidden by only 48 px), so it covers the top 20 px of the header. Neither its style nor its text was changed by this feature, and the baseline shows the same (`checks/skip.js`, `round2/skip/`).
+
+### Corrections after review 2
+- **RV-7, AC-5:** strictly read, AC-5 allows deviations only in reworded documents. The 7 added CSS lines of RV-1 are code, so AC-5 passes **except for this one deviation**, which the owner has to accept together with RV-1.
+- **RV-8, focus ring:** the 30 measurements cover only the **right edge**. From 320 to 360 px the top of the ring is cut (5 px at the search and theme buttons, 3 px at the wordmark and the language button), with identical values in the baseline. Not caused by this feature, not changed here.
+- **Skip link:** the picture of the baseline is `checks/ui-base/header-ru-320.png`.
