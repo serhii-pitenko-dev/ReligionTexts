@@ -1,7 +1,7 @@
 ---
 id: 0002-test-foundation
-status: draft          # draft | approved
-approved:              # date, set by the architect only after the user's explicit approval
+status: approved       # draft | approved
+approved: 2026-12-25   # date, set by the architect only after the user's explicit approval
 ---
 # Test foundation
 
