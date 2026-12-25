@@ -5,7 +5,7 @@
 > - **The API comparison can pass falsely.** `api-sweep.sh` accepts the same address twice, a short list and identical "unavailable" answers, and deletes the bodies that stage 8 needs.
 > - The reviewer of stage 0 no longer exists.
 >
-> The corrected sequence is part of feature 0003: [known defects](../specs/0003-similar-passages-unified-database/spec.md#known-defects-of-the-runbook). The text below is unchanged. Its facts and criteria (§1 to §3) are the input of that feature.
+> The corrected sequence is part of feature 0003: [known defects](../specs/0003-similar-passages-unified-database/spec.md#known-defects-of-the-runbook). The text below is unchanged, apart from the project name (0001). Its facts and criteria (§1 to §3) are the input of that feature.
 
 **Status: prepared, NOT executed. It authorizes nothing.** Written in Bridge run 20261224-001, task 001 (2026-12-24).
 No stage below has been run against a live container, database or deployment. Each stage that writes needs the owner's
