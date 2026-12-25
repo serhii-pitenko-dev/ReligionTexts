@@ -1,7 +1,7 @@
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Analysis;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Analysis;
 
 /// <summary>
-/// The functional schemas of the one ReligionTexts database (D-127, M12.1). <c>public</c> keeps the canonical catalogue,
+/// The functional schemas of the one ReligiousTexts database (D-127, M12.1). <c>public</c> keeps the canonical catalogue,
 /// texts and rights and is unchanged. The analysis schemas hold derived data only and refer to the canonical segments of
 /// immutable published revisions; they never copy authentic text. Planned, not created: <c>verification</c> (speaker
 /// verification, review and reconciliation, D-128, D-132) — see docs/architecture/UNIFIED_DATABASE_SCHEMA.md.

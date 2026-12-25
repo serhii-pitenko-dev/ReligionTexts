@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>Which coverage a <see cref="RevisionCoverage"/> describes (DOMAIN_MODEL §6.5).</summary>
 public enum CoverageKind

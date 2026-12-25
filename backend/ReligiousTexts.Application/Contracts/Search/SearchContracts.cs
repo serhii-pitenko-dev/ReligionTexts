@@ -1,8 +1,8 @@
-// API contracts (M04 blueprint §6). BCL types and other contract types only: ReligionTexts.Web compiles this file as a
+// API contracts (M04 blueprint §6). BCL types and other contract types only: ReligiousTexts.Web compiles this file as a
 // linked source file, so any other dependency breaks its build.
-using ReligionTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Contracts.Corpus;
 
-namespace ReligionTexts.Application.Contracts.Search;
+namespace ReligiousTexts.Application.Contracts.Search;
 
 /// <summary>
 /// The answer of reference search (M10, SRCH-01): how the submitted reference was understood, in the works' own reference

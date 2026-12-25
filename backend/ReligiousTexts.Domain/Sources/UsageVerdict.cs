@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 public enum UsageVerdictOutcome
 {

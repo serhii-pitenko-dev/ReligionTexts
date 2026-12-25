@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Ingestion.Jobs;
-using ReligionTexts.Domain.Ingestion;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Ingestion.Jobs;
+using ReligiousTexts.Domain.Ingestion;
 
-namespace ReligionTexts.Application.Ingestion.Commands;
+namespace ReligiousTexts.Application.Ingestion.Commands;
 
 /// <summary>Queues an import job without running it (<c>jobs enqueue</c>); a worker (<c>jobs work</c> or the hosted worker) runs it.</summary>
 public sealed record EnqueueImportJob(string ProfileKey) : ICommand<EnqueuedJob>;

@@ -2,15 +2,15 @@ using System.Buffers;
 using System.Globalization;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Search;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Search;
+using ReligiousTexts.Application.Common;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Search;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Search;
 
-namespace ReligionTexts.Application.Search.Queries;
+namespace ReligiousTexts.Application.Search.Queries;
 
 /// <summary>
 /// Text search (M10): <c>exact</c> finds the query as a literal substring of a passage's stored text (SRCH-02);

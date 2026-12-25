@@ -1,5 +1,5 @@
-// ReligionTexts backup scripts, version 1 (M08, Bridge run 20261120-004; first used in run 20261120-003): READ-ONLY
-// comparison of two running ReligionTexts APIs (GET requests only), for example a backup source and its restore.
+// ReligiousTexts backup scripts, version 1 (M08, Bridge run 20261120-004; first used in run 20261120-003): READ-ONLY
+// comparison of two running ReligiousTexts APIs (GET requests only), for example a backup source and its restore.
 // Version 1 adds the witness records (/api/witnesses) of run 20261120-004.
 // It discovers the text versions from the list endpoint, then reads every version's card, character counts, locators
 // and every reader page of every division (paging with nextAfter), plus the catalogue, traditions, collections,

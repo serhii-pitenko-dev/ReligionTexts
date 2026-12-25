@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>
 /// A recorded research assessment of a dataset's terms, with one decision for each of the nine uses

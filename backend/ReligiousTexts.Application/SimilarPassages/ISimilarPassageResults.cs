@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.SimilarPassages;
+namespace ReligiousTexts.Application.SimilarPassages;
 
 /// <summary>
 /// The prepared results of the local text-similarity analysis (M11, D-122): for a passage, the similar-meaning and

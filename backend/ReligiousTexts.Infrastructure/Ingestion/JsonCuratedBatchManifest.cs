@@ -1,9 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ReligionTexts.Application.Ingestion.Batch;
-using ReligionTexts.Application.Sources.Curation;
+using ReligiousTexts.Application.Ingestion.Batch;
+using ReligiousTexts.Application.Sources.Curation;
 
-namespace ReligionTexts.Infrastructure.Ingestion;
+namespace ReligiousTexts.Infrastructure.Ingestion;
 
 /// <summary>
 /// Reads the version-controlled corpus batch manifest (M08). Unknown properties and missing values fail instead of being

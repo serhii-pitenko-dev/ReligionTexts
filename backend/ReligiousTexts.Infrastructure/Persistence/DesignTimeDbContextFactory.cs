@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace ReligionTexts.Infrastructure.Persistence;
+namespace ReligiousTexts.Infrastructure.Persistence;
 
 /// <summary>
 /// Used by <c>dotnet ef migrations add</c> and <c>migrations script</c>, which need the model but no database. The

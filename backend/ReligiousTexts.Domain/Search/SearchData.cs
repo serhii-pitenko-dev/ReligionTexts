@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Search;
+namespace ReligiousTexts.Domain.Search;
 
 /// <summary>
 /// The lexical search data of one published revision (M10): derived data built only while the revision's dataset allows

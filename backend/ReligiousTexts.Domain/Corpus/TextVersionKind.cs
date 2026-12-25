@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>The kind of a text version (DOMAIN_MODEL §6.2).</summary>
 public enum TextVersionKind

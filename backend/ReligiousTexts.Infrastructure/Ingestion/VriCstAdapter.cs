@@ -3,10 +3,10 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
-using ReligionTexts.Application.Ingestion;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Application.Ingestion;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Infrastructure.Ingestion;
+namespace ReligiousTexts.Infrastructure.Ingestion;
 
 /// <summary>
 /// Reads one book of the Vipassana Research Institute's Chaṭṭha Saṅgāyana Tipiṭaka XML (repository

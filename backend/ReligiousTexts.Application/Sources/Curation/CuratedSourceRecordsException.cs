@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Sources.Curation;
+namespace ReligiousTexts.Application.Sources.Curation;
 
 /// <summary>
 /// The curated source records cannot be used: their folder is missing or unreadable, a file cannot be read or parsed,

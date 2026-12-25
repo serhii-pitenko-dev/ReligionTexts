@@ -3,14 +3,14 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging.Console;
 using Microsoft.Extensions.Logging.EventLog;
 using Microsoft.Extensions.Logging.EventSource;
-using ReligionTexts.Api.Configuration;
-using ReligionTexts.Api.Diagnostics;
-using ReligionTexts.Api.Endpoints;
-using ReligionTexts.Api.Errors;
-using ReligionTexts.Api.Health;
-using ReligionTexts.Api.Tools;
-using ReligionTexts.Application;
-using ReligionTexts.Infrastructure;
+using ReligiousTexts.Api.Configuration;
+using ReligiousTexts.Api.Diagnostics;
+using ReligiousTexts.Api.Endpoints;
+using ReligiousTexts.Api.Errors;
+using ReligiousTexts.Api.Health;
+using ReligiousTexts.Api.Tools;
+using ReligiousTexts.Application;
+using ReligiousTexts.Infrastructure;
 
 // Local commands (migrate, acquire, import, catalogue, rights, probe) share this composition root but never start the web server.
 // probe, help and malformed command lines (exit 2) are handled first, without reading any configuration.
@@ -52,7 +52,7 @@ if (settings is null)
 builder.Services.AddSingleton(jobOptions);
 if (runsWorker)
 {
-    builder.Services.AddHostedService<ReligionTexts.Api.Background.ImportJobWorker>();
+    builder.Services.AddHostedService<ReligiousTexts.Api.Background.ImportJobWorker>();
 }
 
 builder.Services.AddApplication();
@@ -139,7 +139,7 @@ app.MapSourcesEndpoints();
 app.MapSearchEndpoints();
 app.MapFallback("/api/{**path}", () => Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Not found."));
 
-// The Blazor WebAssembly app (ReligionTexts.Web); every other path falls back to it (M04 blueprint §5). Static-asset
+// The Blazor WebAssembly app (ReligiousTexts.Web); every other path falls back to it (M04 blueprint §5). Static-asset
 // endpoints serve Web's files, including _framework with compression negotiation; UseBlazorFrameworkFiles is not used,
 // because its separate _framework branch conflicts with these endpoints in .NET 10.
 app.MapStaticAssets();

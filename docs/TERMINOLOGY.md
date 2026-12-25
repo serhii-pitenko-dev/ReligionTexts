@@ -1,4 +1,4 @@
-# Terminology — ReligionTexts (en / uk / ru)
+# Terminology — Religious Texts (en / uk / ru)
 
 **Status: provisional. No term in this register is approved.** · **Created:** 2026-11-06, in the documentation migration (run 20261106-002, step 1; updated in step 2) · Related: [UI_UX_GUIDELINES §17](UI_UX_GUIDELINES.md#17-english-ukrainian-and-russian-ui-localization) · [Domain glossary](history/DOMAIN_GLOSSARY.md) · [M05 terminology review](history/M05_TERMINOLOGY_REVIEW.md) · [Documentation map](README.md)
 
@@ -24,7 +24,7 @@ This is the working register of the interface's terms in English, Ukrainian and 
 ## How to read the tables
 
 - **Proposed:** a form in the [R] term table that UI_UX §17 held until 2026-11-06 and that is now §1 below, or a provisional addition recorded by an M05 task (§2). A proposal, not an approval.
-- **In the UI:** the form in the resources (`frontend/ReligionTexts.Web/Resources/*.resx`) as the M05 review recorded it: compiled in task 049 and updated for the changes applied in task 050 (2026-11-01). "same" means the UI uses the proposed forms. This register did not re-read the resources.
+- **In the UI:** the form in the resources (`frontend/ReligiousTexts.Web/Resources/*.resx`) as the M05 review recorded it: compiled in task 049 and updated for the changes applied in task 050 (2026-11-01). "same" means the UI uses the proposed forms. This register did not re-read the resources.
 - **Applied consistency choice:** T1 and T2. The review of task 049 delegated them, and task 050 applied them. They are implementer choices, not an owner, native-speaker or specialist approval, and the review may still change them.
 - **Open:** T3–T10. Applying a choice for any of them is a later, small resource change.
 - **Section references in copied text:** "§17" is UI_UX_GUIDELINES §17, and "§10.1" in T2 is UI_UX_GUIDELINES §10.1.
@@ -244,7 +244,7 @@ Read from the resources by the M05 review (task 049, §3).
 | English | Українська | Русский | Notes |
 |---|---|---|---|
 | Menu | Меню | Меню | The main navigation's button that opens Collections, Library and Search (UI_UX_GUIDELINES §7) |
-| ⟨ReligionTexts⟩: home page | ⟨ReligionTexts⟩: головна сторінка | ⟨ReligionTexts⟩: главная страница | The wordmark link's accessible name; the wordmark itself stays untranslated |
+| ⟨Religious Texts⟩: home page | ⟨Religious Texts⟩: головна сторінка | ⟨Religious Texts⟩: главная страница | The wordmark link's accessible name; the wordmark itself stays untranslated |
 
 ## 4. Dates and era labels in the UI
 

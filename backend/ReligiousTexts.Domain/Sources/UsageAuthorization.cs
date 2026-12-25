@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>The state of an owner authorization. A use without an authorization is pending, and pending is denied.</summary>
 public enum UsageAuthorizationStatus

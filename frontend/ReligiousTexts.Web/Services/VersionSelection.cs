@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
-using ReligionTexts.Application.Contracts.Corpus;
-using ReligionTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Contracts.Library;
 
-namespace ReligionTexts.Web.Services;
+namespace ReligiousTexts.Web.Services;
 
 /// <summary>Why a version was chosen when a work was opened without one (D-039).</summary>
 public enum SelectionReason

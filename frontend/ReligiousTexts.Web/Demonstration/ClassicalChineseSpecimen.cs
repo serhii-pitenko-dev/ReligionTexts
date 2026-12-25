@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 // The model and the parser of ONE isolated M05 demonstration (INT-03, L10N-11, RDR-14): the heading and the text of one
 // validated Chinese Wikisource page, revision 2125439 of "Page:CADAL01060126 四明叢書·四明人鑑.djvu/10", shown as a

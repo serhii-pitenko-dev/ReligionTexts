@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace ReligionTexts.Domain.Common;
+namespace ReligiousTexts.Domain.Common;
 
 /// <summary>
 /// Checks shared by the domain types. A failed check throws <see cref="DomainInvariantException"/>; a null argument

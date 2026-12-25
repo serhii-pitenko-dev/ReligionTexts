@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>
 /// One acquired file of a dataset version: the exact bytes as downloaded, kept in the local file store

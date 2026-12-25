@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
-using ReligionTexts.Api.Diagnostics;
+using ReligiousTexts.Api.Diagnostics;
 
-namespace ReligionTexts.Api.Errors;
+namespace ReligiousTexts.Api.Errors;
 
 /// <summary>
 /// The last exception handler. Every exception that <see cref="ProblemDetailsExceptionHandler"/> does not map, such as a

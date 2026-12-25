@@ -1,7 +1,7 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Domain.Library;
+namespace ReligiousTexts.Domain.Library;
 
 /// <summary>
 /// A dated claim (DOMAIN_MODEL §5.1, §6.10; R-30): which event it dates, the <see cref="HistoricalDate"/>, what kind of

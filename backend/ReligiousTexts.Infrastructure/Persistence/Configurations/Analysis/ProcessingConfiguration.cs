@@ -1,12 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Embeddings;
-using ReligionTexts.Domain.Processing;
-using ReligionTexts.Domain.Semantics;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Embeddings;
+using ReligiousTexts.Domain.Processing;
+using ReligiousTexts.Domain.Semantics;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Analysis;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Analysis;
 
 /// <summary>
 /// A revision admitted to analysis (M12.1): it must be a revision of the catalogue, and nothing may delete it while

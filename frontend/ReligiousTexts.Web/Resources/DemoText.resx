@@ -8,7 +8,7 @@
   <data name="Demo.Title" xml:space="preserve"><value>Fragmentary transcription</value></data>
   <data name="Demo.Breadcrumb" xml:space="preserve"><value>Fragmentary transcription (demonstration)</value></data>
   <data name="Demo.Label" xml:space="preserve"><value>Demonstration data</value></data>
-  <data name="Demo.Intro" xml:space="preserve"><value>This page shows how ReligionTexts displays the markings of a fragmentary transcription: lost and illegible characters, uncertain readings, text supplied by the editor, and corrections made in the manuscript.</value></data>
+  <data name="Demo.Intro" xml:space="preserve"><value>This page shows how Religious Texts displays the markings of a fragmentary transcription: lost and illegible characters, uncertain readings, text supplied by the editor, and corrections made in the manuscript.</value></data>
   <data name="Demo.Isolation" xml:space="preserve"><value>The sample is a short letter on papyrus from the Duke Databank of Documentary Papyri, used here only to show these markings. It is not a religious text and not part of this collection. It is not a witness or a parallel of any work, and nothing on this page is linked to the texts you can read here.</value></data>
   <data name="Demo.NothingAdded" xml:space="preserve"><value>This page adds no translation, date or place, and no reading that the source does not give.</value></data>
   <data name="Demo.Transcription.Title" xml:space="preserve"><value>Transcription</value></data>
@@ -87,7 +87,7 @@
   <data name="Demo.Source.CopyLink" xml:space="preserve"><value>Open the unmodified XML</value></data>
   <data name="Demo.Source.Checksum" xml:space="preserve"><value>SHA-256 {0}, the same as the reviewed record (checked in this browser).</value></data>
   <data name="Demo.Source.Rendering" xml:space="preserve"><value>This display</value></data>
-  <data name="Demo.Source.RenderingValue" xml:space="preserve"><value>ReligionTexts renders the unmodified XML. The characters, their line numbers and their markings come from the source; the signs, labels, notes and legend are this site’s. Only the kinds of markup in this record are supported.</value></data>
+  <data name="Demo.Source.RenderingValue" xml:space="preserve"><value>Religious Texts renders the unmodified XML. The characters, their line numbers and their markings come from the source; the signs, labels, notes and legend are this site’s. Only the kinds of markup in this record are supported.</value></data>
   <data name="Demo.Raw.Title" xml:space="preserve"><value>Unmodified source XML</value></data>
   <data name="Demo.Back" xml:space="preserve"><value>Back to Settings</value></data>
   <data name="Demo.Error.Integrity" xml:space="preserve"><value>The demonstration file is not the reviewed record (its SHA-256 differs), so it is not shown.</value></data>
@@ -95,7 +95,7 @@
   <data name="Coptic.PageTitle" xml:space="preserve"><value>Demonstration: Coptic script</value></data>
   <data name="Coptic.Title" xml:space="preserve"><value>Coptic script</value></data>
   <data name="Coptic.Breadcrumb" xml:space="preserve"><value>Coptic script (demonstration)</value></data>
-  <data name="Coptic.Intro" xml:space="preserve"><value>This page shows how ReligionTexts displays Coptic script: Coptic letters, strokes above one or two letters and dots below letters, exactly as the source encodes them.</value></data>
+  <data name="Coptic.Intro" xml:space="preserve"><value>This page shows how Religious Texts displays Coptic script: Coptic letters, strokes above one or two letters and dots below letters, exactly as the source encodes them.</value></data>
   <data name="Coptic.Isolation" xml:space="preserve"><value>The sample is three lines of a documentary papyrus in Sahidic Coptic from Coptic SCRIPTORIUM, used here only to show the script. It is not part of this collection and is not a witness or parallel of any work, and nothing on this page is connected to the texts you can read here.</value></data>
   <data name="Coptic.NothingAdded" xml:space="preserve"><value>This page adds no translation, date, place, author or interpretation.</value></data>
   <data name="Coptic.Specimen.Title" xml:space="preserve"><value>Lines {0}–{1}</value></data>
@@ -133,7 +133,7 @@
   <data name="Lzh.PageTitle" xml:space="preserve"><value>Demonstration: Classical Chinese</value></data>
   <data name="Lzh.Title" xml:space="preserve"><value>Classical Chinese in Traditional characters</value></data>
   <data name="Lzh.Breadcrumb" xml:space="preserve"><value>Classical Chinese (demonstration)</value></data>
-  <data name="Lzh.Intro" xml:space="preserve"><value>This page shows how ReligionTexts displays Classical Chinese: Han characters in their Traditional forms, set horizontally from left to right, exactly as the source transcribes them.</value></data>
+  <data name="Lzh.Intro" xml:space="preserve"><value>This page shows how Religious Texts displays Classical Chinese: Han characters in their Traditional forms, set horizontally from left to right, exactly as the source transcribes them.</value></data>
   <data name="Lzh.Isolation" xml:space="preserve"><value>The sample is one page of a preface to a local biographical compilation, as transcribed on Chinese Wikisource, used here only to show the script. It is not a religious text and not part of this collection. It is not a witness or parallel of any work, and nothing on this page is connected to the texts you can read here.</value></data>
   <data name="Lzh.NothingAdded" xml:space="preserve"><value>This page adds no punctuation, translation, date, place, author or interpretation.</value></data>
   <data name="Lzh.Specimen.Title" xml:space="preserve"><value>The page’s heading and text</value></data>
@@ -170,7 +170,7 @@
   <data name="He.PageTitle" xml:space="preserve"><value>Demonstration: pointed Hebrew</value></data>
   <data name="He.Title" xml:space="preserve"><value>Pointed Hebrew, right to left</value></data>
   <data name="He.Breadcrumb" xml:space="preserve"><value>Pointed Hebrew (demonstration)</value></data>
-  <data name="He.Intro" xml:space="preserve"><value>This page shows how ReligionTexts displays Hebrew with vowel points inside its left-to-right interface: the text runs from right to left and is aligned to the right, with every letter and vowel point exactly as the source stores it.</value></data>
+  <data name="He.Intro" xml:space="preserve"><value>This page shows how Religious Texts displays Hebrew with vowel points inside its left-to-right interface: the text runs from right to left and is aligned to the right, with every letter and vowel point exactly as the source stores it.</value></data>
   <data name="He.Isolation" xml:space="preserve"><value>The sample is a short poem from Project Ben-Yehuda’s collection of Hebrew texts that it publishes as public domain, used here only to show the script. It is not a religious text and not part of this collection. It is not a witness or parallel of any work, and nothing on this page is connected to the texts you can read here.</value></data>
   <data name="He.NothingAdded" xml:space="preserve"><value>This page adds no translation, transliteration, date, interpretation or punctuation, and changes no letter or vowel point.</value></data>
   <data name="He.Specimen.Title" xml:space="preserve"><value>The poem’s heading and lines</value></data>

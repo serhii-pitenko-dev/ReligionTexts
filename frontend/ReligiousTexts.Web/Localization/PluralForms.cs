@@ -1,7 +1,7 @@
 using System.Globalization;
 using Microsoft.Extensions.Localization;
 
-namespace ReligionTexts.Web.Localization;
+namespace ReligiousTexts.Web.Localization;
 
 /// <summary>
 /// Plural selection for whole numbers by the CLDR rules (UI_UX_GUIDELINES §17): English <c>One</c>/<c>Other</c>;

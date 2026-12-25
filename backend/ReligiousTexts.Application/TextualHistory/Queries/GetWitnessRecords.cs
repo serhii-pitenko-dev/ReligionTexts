@@ -1,20 +1,20 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Contracts.TextualHistory;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Application.Library.Queries;
-using ReligionTexts.Application.Sources.Citations;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Domain.TextualHistory;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Contracts.TextualHistory;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Application.Library.Queries;
+using ReligiousTexts.Application.Sources.Citations;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Domain.TextualHistory;
 
-namespace ReligionTexts.Application.TextualHistory.Queries;
+namespace ReligiousTexts.Application.TextualHistory.Queries;
 
 /// <summary>The recorded witnesses with their manuscript facts, or only the witness <paramref name="Key"/> (404 when it is not recorded).</summary>
 public sealed record GetWitnessRecords(string? Key) : IQuery<WitnessRecordsDto>;

@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Ingestion;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Ingestion;
 
 /// <summary>
 /// The durable import job table (M08, R-37): claimed with <c>FOR UPDATE SKIP LOCKED</c>, leased with a fencing token,

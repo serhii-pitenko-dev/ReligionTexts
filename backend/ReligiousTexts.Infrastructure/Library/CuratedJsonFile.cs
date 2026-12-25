@@ -1,10 +1,10 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ReligionTexts.Application.Corpus.Curation;
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Application.TextualHistory.Curation;
+using ReligiousTexts.Application.Corpus.Curation;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Application.TextualHistory.Curation;
 
-namespace ReligionTexts.Infrastructure.Library;
+namespace ReligiousTexts.Infrastructure.Library;
 
 /// <summary>
 /// Reads one version-controlled curated catalogue file strictly, as <see cref="JsonCuratedCatalogueSource"/> does: unknown

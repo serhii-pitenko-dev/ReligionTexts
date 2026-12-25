@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ReligionTexts: restore a backup into a NEW, EMPTY database and a NEW, EMPTY store directory. Version 1 (M08, Bridge
+# ReligiousTexts: restore a backup into a NEW, EMPTY database and a NEW, EMPTY store directory. Version 1 (M08, Bridge
 # run 20261120-004; replaces the run 20261120-003 evidence script, which printed some failures but exited 0).
 #
 # usage: bash scripts/backup/restore.sh --target <target.sh> <backup-dir> [--result <file.json>]

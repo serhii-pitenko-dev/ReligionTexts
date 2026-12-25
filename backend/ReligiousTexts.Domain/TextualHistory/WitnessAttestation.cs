@@ -1,7 +1,7 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Domain.TextualHistory;
+namespace ReligiousTexts.Domain.TextualHistory;
 
 /// <summary>The five attestation statuses of D-063 (TXH-02). No other status exists.</summary>
 public enum AttestationStatus

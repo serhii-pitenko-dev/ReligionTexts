@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 public sealed record CopticSampleResult(
     DemoSampleOutcome Outcome,

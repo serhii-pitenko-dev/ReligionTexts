@@ -16,14 +16,14 @@
    this tradition; the search page opens with it as the search area, which can be changed there. *@
 @if (_result is null)
 {
-    <PageTitle>ReligionTexts</PageTitle>
+    <PageTitle>Religious Texts</PageTitle>
     <MudSkeleton SkeletonType="SkeletonType.Text" Width="40%" Height="3rem" />
     <StatePanel Kind="StatePanel.StateKind.Loading" Lines="6" />
 }
 else if (_result.Outcome == ApiOutcome.NotFound || _result.StatusCode == 400)
 {
     @* 400: a key the API cannot accept (for example longer than 200 characters); the UI language is always supported. *@
-    <PageTitle>@States["State.NotFound.Title"] · ReligionTexts</PageTitle>
+    <PageTitle>@States["State.NotFound.Title"] · Religious Texts</PageTitle>
     <MudText Typo="Typo.h1" tabindex="-1" Class="mb-4">@States["State.NotFound.Title"]</MudText>
     <StatePanel Kind="StatePanel.StateKind.NotFound" Message="@States["State.TraditionNotFound"]"
                 ActionText="@States["State.GoHome"]" ActionHref="" />
@@ -31,14 +31,14 @@ else if (_result.Outcome == ApiOutcome.NotFound || _result.StatusCode == 400)
 else if (_result is not { Outcome: ApiOutcome.Ok, Value: { } tradition })
 {
     @* A failed request is never shown as an unknown tradition or an empty collection. *@
-    <PageTitle>ReligionTexts</PageTitle>
+    <PageTitle>Religious Texts</PageTitle>
     <StatePanel Kind="StatePanel.StateKind.Error" Unreachable="@(_result.Outcome == ApiOutcome.Unreachable)"
                 StatusCode="_result.StatusCode" TraceId="@_result.TraceId" OnRetry="LoadAsync" />
 }
 else
 {
     var name = tradition.Name;
-    <PageTitle>@name.Value · ReligionTexts</PageTitle>
+    <PageTitle>@name.Value · Religious Texts</PageTitle>
 
     <nav class="rt-breadcrumb mb-3" aria-label="@Shell["Shell.Breadcrumb"]">
         <ol>

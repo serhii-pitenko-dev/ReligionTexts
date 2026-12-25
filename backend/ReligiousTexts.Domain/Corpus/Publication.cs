@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// A publication: the bibliographic object that text versions come from, such as an edition or a translation edition

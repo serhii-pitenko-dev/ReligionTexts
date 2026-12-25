@@ -1,15 +1,15 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Application.Sources.Citations;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Application.Common;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Application.Sources.Citations;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Application.Library.Queries;
+namespace ReligiousTexts.Application.Library.Queries;
 
 /// <summary>
 /// The reviewed description of one tradition for a UI language (M07-F). An unknown tradition answers 404, as

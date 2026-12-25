@@ -1,15 +1,15 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Application.Sources.Citations;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Application.Sources.Citations;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Application.Library.Commands;
+namespace ReligiousTexts.Application.Library.Commands;
 
 /// <summary>
 /// Records the curated editorial texts of traditions (M07-F). The file's shape and every value that needs no database

@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Library;
+namespace ReligiousTexts.Domain.Library;
 
 /// <summary>
 /// A religious tradition as a catalogue record (DOMAIN_MODEL §5.3, LIB-01): a stable key and localized names. The first

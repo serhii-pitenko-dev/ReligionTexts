@@ -1,8 +1,8 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// One acquired state of a text version, from one dataset version, created by one import run

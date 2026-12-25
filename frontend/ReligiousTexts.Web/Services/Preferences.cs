@@ -2,7 +2,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
-namespace ReligionTexts.Web.Services;
+namespace ReligiousTexts.Web.Services;
 
 /// <summary>The theme choice (UI_UX_GUIDELINES §3). <see cref="System"/> follows the OS or browser setting.</summary>
 public enum ThemePreference

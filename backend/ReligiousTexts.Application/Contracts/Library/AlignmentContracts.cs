@@ -1,5 +1,5 @@
 // API contracts (M04 blueprint §6). BCL types and other contract types only.
-namespace ReligionTexts.Application.Contracts.Library;
+namespace ReligiousTexts.Application.Contracts.Library;
 
 /// <summary>
 /// The reference-based, passage-level alignment of a work's readable text versions in one reference scheme (IMP-10,

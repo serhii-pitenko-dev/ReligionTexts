@@ -1,8 +1,8 @@
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Library.Queries;
-using ReligionTexts.Application.TextualHistory.Queries;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Library.Queries;
+using ReligiousTexts.Application.TextualHistory.Queries;
 
-namespace ReligionTexts.Api.Endpoints;
+namespace ReligiousTexts.Api.Endpoints;
 
 /// <summary>
 /// Read-only catalogue API: traditions, the works listed under them and single works (M07-A), collections (M07-B) and

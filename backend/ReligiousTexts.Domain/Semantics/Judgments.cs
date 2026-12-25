@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Semantics;
+namespace ReligiousTexts.Domain.Semantics;
 
 /// <summary>
 /// An NLI classifier configuration (schema <c>semantics</c>, M12.1, D-127): the model at an exact revision, its license,

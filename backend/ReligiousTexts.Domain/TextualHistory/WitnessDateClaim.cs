@@ -1,8 +1,8 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Domain.TextualHistory;
+namespace ReligiousTexts.Domain.TextualHistory;
 
 /// <summary>
 /// A dated claim about when a manuscript witness was produced (DOMAIN_MODEL §5.5, §6.10: event <c>W</c>; LIB-11; M08,

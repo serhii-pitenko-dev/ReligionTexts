@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Library;
+namespace ReligiousTexts.Domain.Library;
 
 /// <summary>
 /// A collection: an organisational grouping of works and of other collections, such as the New Testament or the

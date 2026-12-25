@@ -1,7 +1,7 @@
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Sources.Curation;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Sources.Curation;
 
-namespace ReligionTexts.Application.Ingestion;
+namespace ReligiousTexts.Application.Ingestion;
 
 /// <summary>
 /// The source adapters of this build, by adapter id (M08): <c>ebible-usfx</c> (eBible.org USFX packages), <c>vri-cst</c>

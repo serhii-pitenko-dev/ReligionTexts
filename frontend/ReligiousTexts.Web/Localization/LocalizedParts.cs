@@ -1,7 +1,7 @@
 using System.Globalization;
 using Microsoft.Extensions.Localization;
 
-namespace ReligionTexts.Web.Localization;
+namespace ReligiousTexts.Web.Localization;
 
 /// <summary>
 /// A localized format string split around one of its arguments, so that the page can render that argument in its own

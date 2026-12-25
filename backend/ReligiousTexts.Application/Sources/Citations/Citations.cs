@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Sources;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Sources.Citations;
+namespace ReligiousTexts.Application.Sources.Citations;
 
 /// <summary>
 /// A citation as the owners' curated files will write it (M07-E onward): the cited reference's key, the locator exactly as

@@ -64,7 +64,7 @@ premise form, premise and hypothesis), `schema_version`, and the four reporting 
 ## Tests (`test/`)
 
 `run-isolated-tests.sh` refuses to start if any `rt-m121-test-*` resource or its ports (15491, 15492, 18791, 18792)
-exist. It creates a target from the live ReligionTexts PostgreSQL image, a source and a restore container from the M11
+exist. It creates a target from the live Religious Texts PostgreSQL image, a source and a restore container from the M11
 pgvector image, the live API images for backward compatibility and the new build on the host, all labelled
 `rt.test=m12.1-20261224-001`, with tmpfs data directories; it removes them at the end. Synthetic texts and results come
 from `fixture-texts.sql`, `fixture-target.sql` (catalogue; variables for each negative case) and `fixture-source.sql`

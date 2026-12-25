@@ -8,7 +8,7 @@
   <data name="Demo.Title" xml:space="preserve"><value>Фрагментарна транскрипція</value></data>
   <data name="Demo.Breadcrumb" xml:space="preserve"><value>Фрагментарна транскрипція (демонстрація)</value></data>
   <data name="Demo.Label" xml:space="preserve"><value>Демонстраційні дані</value></data>
-  <data name="Demo.Intro" xml:space="preserve"><value>Ця сторінка показує, як ReligionTexts відображає позначки фрагментарної транскрипції: втрачені й нерозбірливі знаки, непевні прочитання, текст, доповнений редактором, і виправлення, зроблені в рукописі.</value></data>
+  <data name="Demo.Intro" xml:space="preserve"><value>Ця сторінка показує, як Religious Texts відображає позначки фрагментарної транскрипції: втрачені й нерозбірливі знаки, непевні прочитання, текст, доповнений редактором, і виправлення, зроблені в рукописі.</value></data>
   <data name="Demo.Isolation" xml:space="preserve"><value>Зразок — короткий лист на папірусі з Duke Databank of Documentary Papyri, використаний тут лише для показу цих позначок. Це не релігійний текст і не частина цієї колекції. Він не є свідком тексту чи паралеллю жодного твору, і ніщо на цій сторінці не пов’язане з текстами, які тут можна читати.</value></data>
   <data name="Demo.NothingAdded" xml:space="preserve"><value>Ця сторінка не додає ні перекладу, ні дати, ні місця, ні прочитання, якого немає в джерелі.</value></data>
   <data name="Demo.Transcription.Title" xml:space="preserve"><value>Транскрипція</value></data>
@@ -89,7 +89,7 @@
   <data name="Demo.Source.CopyLink" xml:space="preserve"><value>Відкрити незмінений XML</value></data>
   <data name="Demo.Source.Checksum" xml:space="preserve"><value>SHA-256 {0}, такий самий, як у перевіреного запису (перевірено в цьому браузері).</value></data>
   <data name="Demo.Source.Rendering" xml:space="preserve"><value>Це відображення</value></data>
-  <data name="Demo.Source.RenderingValue" xml:space="preserve"><value>ReligionTexts відображає незмінений XML. Знаки, номери рядків і позначки походять із джерела; символи, підписи, примітки й легенда — цього сайту. Підтримано лише ті види розмітки, що є в цьому записі.</value></data>
+  <data name="Demo.Source.RenderingValue" xml:space="preserve"><value>Religious Texts відображає незмінений XML. Знаки, номери рядків і позначки походять із джерела; символи, підписи, примітки й легенда — цього сайту. Підтримано лише ті види розмітки, що є в цьому записі.</value></data>
   <data name="Demo.Raw.Title" xml:space="preserve"><value>Незмінений XML джерела</value></data>
   <data name="Demo.Back" xml:space="preserve"><value>Назад до налаштувань</value></data>
   <data name="Demo.Error.Integrity" xml:space="preserve"><value>Файл демонстрації не є перевіреним записом (його SHA-256 інший), тому його не показано.</value></data>
@@ -97,7 +97,7 @@
   <data name="Coptic.PageTitle" xml:space="preserve"><value>Демонстрація: коптське письмо</value></data>
   <data name="Coptic.Title" xml:space="preserve"><value>Коптське письмо</value></data>
   <data name="Coptic.Breadcrumb" xml:space="preserve"><value>Коптське письмо (демонстрація)</value></data>
-  <data name="Coptic.Intro" xml:space="preserve"><value>Ця сторінка показує, як ReligionTexts відображає коптське письмо: коптські літери, риски над однією або двома літерами та крапки під літерами — точно так, як їх кодує джерело.</value></data>
+  <data name="Coptic.Intro" xml:space="preserve"><value>Ця сторінка показує, як Religious Texts відображає коптське письмо: коптські літери, риски над однією або двома літерами та крапки під літерами — точно так, як їх кодує джерело.</value></data>
   <data name="Coptic.Isolation" xml:space="preserve"><value>Зразок — три рядки документального папірусу сахідською коптською мовою з Coptic SCRIPTORIUM, використані тут лише для показу письма. Він не є частиною цієї колекції, не є свідком тексту чи паралеллю жодного твору, і ніщо на цій сторінці не пов’язане з текстами, які тут можна читати.</value></data>
   <data name="Coptic.NothingAdded" xml:space="preserve"><value>Ця сторінка не додає ні перекладу, ні дати, ні місця, ні автора, ні тлумачення.</value></data>
   <data name="Coptic.Specimen.Title" xml:space="preserve"><value>Рядки {0}–{1}</value></data>
@@ -135,7 +135,7 @@
   <data name="Lzh.PageTitle" xml:space="preserve"><value>Демонстрація: класична китайська</value></data>
   <data name="Lzh.Title" xml:space="preserve"><value>Класична китайська традиційними ієрогліфами</value></data>
   <data name="Lzh.Breadcrumb" xml:space="preserve"><value>Класична китайська (демонстрація)</value></data>
-  <data name="Lzh.Intro" xml:space="preserve"><value>Ця сторінка показує, як ReligionTexts відображає класичну китайську: ієрогліфи в традиційних формах, горизонтально, зліва направо, точно так, як їх передає джерело.</value></data>
+  <data name="Lzh.Intro" xml:space="preserve"><value>Ця сторінка показує, як Religious Texts відображає класичну китайську: ієрогліфи в традиційних формах, горизонтально, зліва направо, точно так, як їх передає джерело.</value></data>
   <data name="Lzh.Isolation" xml:space="preserve"><value>Зразок — одна сторінка передмови до місцевого збірника життєписів у транскрипції з Китайських Вікіджерел, використана тут лише для показу письма. Це не релігійний текст, і він не є частиною цієї колекції. Він не є свідком тексту чи паралеллю жодного твору, і ніщо на цій сторінці не пов’язане з текстами, які ви можете тут читати.</value></data>
   <data name="Lzh.NothingAdded" xml:space="preserve"><value>Ця сторінка не додає ні пунктуації, ні перекладу, ні дати, ні місця, ні автора, ні тлумачення.</value></data>
   <data name="Lzh.Specimen.Title" xml:space="preserve"><value>Заголовок і текст сторінки</value></data>
@@ -172,7 +172,7 @@
   <data name="He.PageTitle" xml:space="preserve"><value>Демонстрація: іврит з огласовкою</value></data>
   <data name="He.Title" xml:space="preserve"><value>Іврит з огласовкою, справа наліво</value></data>
   <data name="He.Breadcrumb" xml:space="preserve"><value>Іврит з огласовкою (демонстрація)</value></data>
-  <data name="He.Intro" xml:space="preserve"><value>Ця сторінка показує, як ReligionTexts відображає іврит з огласовкою (знаками голосних) у своєму інтерфейсі, що читається зліва направо: текст іде справа наліво й вирівняний праворуч, а кожна літера й кожен знак огласовки — точно такі, як їх зберігає джерело.</value></data>
+  <data name="He.Intro" xml:space="preserve"><value>Ця сторінка показує, як Religious Texts відображає іврит з огласовкою (знаками голосних) у своєму інтерфейсі, що читається зліва направо: текст іде справа наліво й вирівняний праворуч, а кожна літера й кожен знак огласовки — точно такі, як їх зберігає джерело.</value></data>
   <data name="He.Isolation" xml:space="preserve"><value>Зразок — короткий вірш із зібрання текстів івритом, які Проєкт Бен-Єгуда публікує як суспільне надбання, використаний тут лише для показу письма. Це не релігійний текст, і він не є частиною цієї колекції. Він не є свідком тексту чи паралеллю жодного твору, і ніщо на цій сторінці не пов’язане з текстами, які ви можете тут читати.</value></data>
   <data name="He.NothingAdded" xml:space="preserve"><value>Ця сторінка не додає ні перекладу, ні транслітерації, ні дати, ні тлумачення, ні пунктуації й не змінює жодної літери чи знака огласовки.</value></data>
   <data name="He.Specimen.Title" xml:space="preserve"><value>Заголовок і рядки вірша</value></data>

@@ -465,8 +465,8 @@ else
     private DivisionDto? CurrentDivision => _details?.Divisions.FirstOrDefault(d => d.Ordinal == ChapterNumber);
 
     private string PageTitle => _details is null
-        ? "ReligionTexts"
-        : $"{_details.Summary.WorkTitle.Value} · {T["Reader.Chapter", ChapterNumber]} · ReligionTexts";
+        ? "Religious Texts"
+        : $"{_details.Summary.WorkTitle.Value} · {T["Reader.Chapter", ChapterNumber]} · Religious Texts";
 
     protected override async Task OnParametersSetAsync()
     {

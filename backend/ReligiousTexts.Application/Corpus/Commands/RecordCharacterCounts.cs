@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Application.Corpus.Commands;
+namespace ReligiousTexts.Application.Corpus.Commands;
 
 /// <summary>
 /// Computes and stores the base-layer character count (D-096, LIB-14; <see cref="CharacterCounting"/>) of every revision with

@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Sources;
+namespace ReligiousTexts.Application.Sources;
 
 internal static class DatasetLoading
 {

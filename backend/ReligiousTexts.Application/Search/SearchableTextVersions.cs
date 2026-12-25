@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Search;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Search;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Search;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Search;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Search;
+namespace ReligiousTexts.Application.Search;
 
 /// <summary>One text version that text search may scan: readable, lexical indexing allowed, search data built.</summary>
 internal sealed record SearchableTextVersion(

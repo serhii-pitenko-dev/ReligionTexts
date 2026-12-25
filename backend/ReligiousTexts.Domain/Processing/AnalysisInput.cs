@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Domain.Processing;
+namespace ReligiousTexts.Domain.Processing;
 
 /// <summary>
 /// A published, immutable revision admitted to local analysis (schema <c>processing</c>, M12.1, D-127). The revision's

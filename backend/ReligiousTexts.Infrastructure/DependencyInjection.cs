@@ -4,30 +4,30 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Npgsql;
-using ReligionTexts.Application.Common.Files;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Search;
-using ReligionTexts.Application.SimilarPassages;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Corpus.Curation;
-using ReligionTexts.Application.Ingestion;
-using ReligionTexts.Application.Ingestion.Batch;
-using ReligionTexts.Application.Ingestion.Jobs;
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Application.Sources.Acquisition;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Application.TextualHistory.Curation;
-using ReligionTexts.Infrastructure.Files;
-using ReligionTexts.Infrastructure.Ingestion;
-using ReligionTexts.Infrastructure.Library;
-using ReligionTexts.Infrastructure.Persistence;
-using ReligionTexts.Infrastructure.SimilarPassages;
-using ReligionTexts.Infrastructure.Sources;
+using ReligiousTexts.Application.Common.Files;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Search;
+using ReligiousTexts.Application.SimilarPassages;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Corpus.Curation;
+using ReligiousTexts.Application.Ingestion;
+using ReligiousTexts.Application.Ingestion.Batch;
+using ReligiousTexts.Application.Ingestion.Jobs;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Application.Sources.Acquisition;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Application.TextualHistory.Curation;
+using ReligiousTexts.Infrastructure.Files;
+using ReligiousTexts.Infrastructure.Ingestion;
+using ReligiousTexts.Infrastructure.Library;
+using ReligiousTexts.Infrastructure.Persistence;
+using ReligiousTexts.Infrastructure.SimilarPassages;
+using ReligiousTexts.Infrastructure.Sources;
 
-namespace ReligionTexts.Infrastructure;
+namespace ReligiousTexts.Infrastructure;
 
 /// <param name="ConnectionString">
-/// The connection string of the dedicated ReligionTexts database (D-098), already accepted by
+/// The connection string of the dedicated ReligiousTexts database (D-098), already accepted by
 /// <see cref="ConnectionStringCheck"/>.
 /// </param>
 /// <param name="SourceFilesRoot">
@@ -167,7 +167,7 @@ public static class DependencyInjection
         {
             Timeout = TimeSpan.FromMinutes(5),
         };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("ReligionTexts/0.1 (local research reader; single owner-authorized download)");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("ReligiousTexts/0.1 (local research reader; single owner-authorized download)");
         return client;
     }
 }

@@ -1,8 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ReligionTexts.Application.Library.Curation;
+using ReligiousTexts.Application.Library.Curation;
 
-namespace ReligionTexts.Infrastructure.Library;
+namespace ReligiousTexts.Infrastructure.Library;
 
 /// <summary>
 /// Reads the version-controlled catalogue record (<c>Curation/Library/catalogue.json</c>). Unknown properties and missing

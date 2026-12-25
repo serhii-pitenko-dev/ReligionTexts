@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Common.Locking;
+namespace ReligiousTexts.Application.Common.Locking;
 
 /// <summary>
 /// A named lock held across processes for the duration of an acquisition or import, so that two runs of the same

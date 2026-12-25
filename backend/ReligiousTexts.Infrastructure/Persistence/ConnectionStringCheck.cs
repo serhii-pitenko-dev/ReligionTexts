@@ -1,7 +1,7 @@
 using System.Data.Common;
 using Npgsql;
 
-namespace ReligionTexts.Infrastructure.Persistence;
+namespace ReligiousTexts.Infrastructure.Persistence;
 
 /// <summary>
 /// Checks a connection string with Npgsql's own parser and the validation that building a data source runs, the same

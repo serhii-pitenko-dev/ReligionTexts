@@ -10,7 +10,7 @@
   <!-- API contracts are compiled from the Application sources (blueprint §6). They use BCL types only, so a contract
        that touches a Domain or EF Core type fails this build. -->
   <ItemGroup>
-    <Compile Include="..\..\backend\ReligionTexts.Application\Contracts\**\*.cs" LinkBase="Contracts" />
+    <Compile Include="..\..\backend\ReligiousTexts.Application\Contracts\**\*.cs" LinkBase="Contracts" />
   </ItemGroup>
 
   <!-- The demonstrations are disabled in the working UI (ROADMAP M09 stage 5): their sample files stay in the repository

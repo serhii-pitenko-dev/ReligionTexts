@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Ingestion;
 
-namespace ReligionTexts.Application.Ingestion.Jobs;
+namespace ReligiousTexts.Application.Ingestion.Jobs;
 
 /// <summary>A job claimed by a worker: the lease token fences every later change of the job.</summary>
 public sealed record ClaimedJob(Guid JobId, string ProfileKey, Guid LeaseToken, int Attempt, int MaxAttempts, bool Reclaimed);

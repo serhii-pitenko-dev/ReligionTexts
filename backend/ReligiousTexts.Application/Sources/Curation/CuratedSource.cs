@@ -1,8 +1,8 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Sources.Curation;
+namespace ReligiousTexts.Application.Sources.Curation;
 
 /// <summary>
 /// A curated, version-controlled source record (IMP-09, ONION_CQRS_MODULES §5.1): the dataset, the package to acquire,

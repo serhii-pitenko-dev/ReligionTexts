@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Search;
+namespace ReligiousTexts.Application.Search;
 
 /// <summary>
 /// The full-text strategy of text search (M10, SRCH-04, SRCH-12): PostgreSQL's built-in text search over the vectors of the

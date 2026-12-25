@@ -1,9 +1,9 @@
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Ingestion.Jobs;
-using ReligionTexts.Domain.Ingestion;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Ingestion.Jobs;
+using ReligiousTexts.Domain.Ingestion;
 
-namespace ReligionTexts.Application.Ingestion.Commands;
+namespace ReligiousTexts.Application.Ingestion.Commands;
 
 /// <summary>
 /// Imports one work from the acquired package of a curated source, as a durable import job run in the foreground

@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Library;
+namespace ReligiousTexts.Domain.Library;
 
 /// <summary>
 /// A work: the language- and version-independent identity of a text, such as a Gospel or a sutta

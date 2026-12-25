@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using ReligionTexts.Infrastructure.Persistence;
+using ReligiousTexts.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace ReligionTexts.Infrastructure.Persistence.Migrations
+namespace ReligiousTexts.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261026092328_InitialSlice")]
@@ -26,7 +26,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.Division", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.Division", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -64,7 +64,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.Publication", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.Publication", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -102,7 +102,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.Segment", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.Segment", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -161,7 +161,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.TextVersion", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.TextVersion", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -217,7 +217,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.TextVersionRevision", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.TextVersionRevision", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -281,7 +281,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Ingestion.ImportRun", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Ingestion.ImportRun", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -364,7 +364,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Library.Work", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Library.Work", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -385,7 +385,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.ToTable("work", "public");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.Dataset", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.Dataset", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -423,7 +423,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.DatasetVersion", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.DatasetVersion", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -471,7 +471,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.RightsEvaluation", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.RightsEvaluation", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -536,7 +536,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.SourceFile", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.SourceFile", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -594,7 +594,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.UsageAuthorization", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.UsageAuthorization", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -663,7 +663,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.UsageVerdict", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.UsageVerdict", b =>
                 {
                     b.Property<Guid>("DatasetId")
                         .HasColumnType("uuid")
@@ -709,9 +709,9 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.Division", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.Division", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
+                    b.HasOne("ReligiousTexts.Domain.Corpus.TextVersionRevision", null)
                         .WithMany()
                         .HasForeignKey("RevisionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -719,9 +719,9 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_division_revisions_revision_id");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.Publication", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.Publication", b =>
                 {
-                    b.OwnsOne("ReligionTexts.Domain.Corpus.TranslationBasis", "TranslationBasis", b1 =>
+                    b.OwnsOne("ReligiousTexts.Domain.Corpus.TranslationBasis", "TranslationBasis", b1 =>
                         {
                             b1.Property<Guid>("PublicationId")
                                 .HasColumnType("uuid")
@@ -749,16 +749,16 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.Navigation("TranslationBasis");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.Segment", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.Segment", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Corpus.Division", "Division")
+                    b.HasOne("ReligiousTexts.Domain.Corpus.Division", "Division")
                         .WithMany()
                         .HasForeignKey("DivisionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_segment_division_division_id");
 
-                    b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
+                    b.HasOne("ReligiousTexts.Domain.Corpus.TextVersionRevision", null)
                         .WithMany()
                         .HasForeignKey("RevisionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -768,22 +768,22 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.Navigation("Division");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.TextVersion", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.TextVersion", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
+                    b.HasOne("ReligiousTexts.Domain.Corpus.TextVersionRevision", null)
                         .WithMany()
                         .HasForeignKey("CurrentRevisionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_text_version_revisions_current_revision_id");
 
-                    b.HasOne("ReligionTexts.Domain.Corpus.Publication", null)
+                    b.HasOne("ReligiousTexts.Domain.Corpus.Publication", null)
                         .WithMany()
                         .HasForeignKey("PublicationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_text_version_publication_publication_id");
 
-                    b.HasOne("ReligionTexts.Domain.Library.Work", null)
+                    b.HasOne("ReligiousTexts.Domain.Library.Work", null)
                         .WithMany()
                         .HasForeignKey("WorkId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -791,23 +791,23 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_text_version_works_work_id");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Corpus.TextVersionRevision", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Corpus.TextVersionRevision", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Sources.DatasetVersion", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.DatasetVersion", null)
                         .WithMany()
                         .HasForeignKey("DatasetVersionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_text_version_revision_dataset_versions_dataset_version_id");
 
-                    b.HasOne("ReligionTexts.Domain.Ingestion.ImportRun", null)
+                    b.HasOne("ReligiousTexts.Domain.Ingestion.ImportRun", null)
                         .WithMany()
                         .HasForeignKey("ImportRunId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_text_version_revision_import_runs_import_run_id");
 
-                    b.HasOne("ReligionTexts.Domain.Corpus.TextVersion", null)
+                    b.HasOne("ReligiousTexts.Domain.Corpus.TextVersion", null)
                         .WithMany()
                         .HasForeignKey("TextVersionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -815,25 +815,25 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_text_version_revision_text_version_text_version_id");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Ingestion.ImportRun", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Ingestion.ImportRun", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Sources.DatasetVersion", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.DatasetVersion", null)
                         .WithMany()
                         .HasForeignKey("DatasetVersionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_import_run_dataset_versions_dataset_version_id");
 
-                    b.HasOne("ReligionTexts.Domain.Corpus.TextVersionRevision", null)
+                    b.HasOne("ReligiousTexts.Domain.Corpus.TextVersionRevision", null)
                         .WithMany()
                         .HasForeignKey("RevisionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_import_run_text_version_revision_revision_id");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Library.Work", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Library.Work", b =>
                 {
-                    b.OwnsMany("ReligionTexts.Domain.Common.LocalizedText", "Titles", b1 =>
+                    b.OwnsMany("ReligiousTexts.Domain.Common.LocalizedText", "Titles", b1 =>
                         {
                             b1.Property<long>("Id")
                                 .ValueGeneratedOnAdd()
@@ -882,16 +882,16 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.Navigation("Titles");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.DatasetVersion", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.DatasetVersion", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Sources.Dataset", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.Dataset", null)
                         .WithMany("Versions")
                         .HasForeignKey("DatasetId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_dataset_version_dataset_dataset_id");
 
-                    b.HasOne("ReligionTexts.Domain.Sources.RightsEvaluation", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.RightsEvaluation", null)
                         .WithMany()
                         .HasForeignKey("RightsEvaluationId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -899,16 +899,16 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_dataset_version_rights_evaluations_rights_evaluation_id");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.RightsEvaluation", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.RightsEvaluation", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Sources.Dataset", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.Dataset", null)
                         .WithMany("RightsEvaluations")
                         .HasForeignKey("DatasetId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_rights_evaluation_dataset_dataset_id");
 
-                    b.OwnsMany("ReligionTexts.Domain.Sources.UsageDecision", "Decisions", b1 =>
+                    b.OwnsMany("ReligiousTexts.Domain.Sources.UsageDecision", "Decisions", b1 =>
                         {
                             b1.Property<Guid>("RightsEvaluationId")
                                 .HasColumnType("uuid")
@@ -946,9 +946,9 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.Navigation("Decisions");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.SourceFile", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.SourceFile", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Sources.DatasetVersion", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.DatasetVersion", null)
                         .WithMany("Files")
                         .HasForeignKey("DatasetVersionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -956,16 +956,16 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_source_file_dataset_version_dataset_version_id");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.UsageAuthorization", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.UsageAuthorization", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Sources.Dataset", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.Dataset", null)
                         .WithMany("Authorizations")
                         .HasForeignKey("DatasetId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_usage_authorization_datasets_dataset_id");
 
-                    b.HasOne("ReligionTexts.Domain.Sources.RightsEvaluation", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.RightsEvaluation", null)
                         .WithMany()
                         .HasForeignKey("RightsEvaluationId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -973,23 +973,23 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_usage_authorization_rights_evaluation_rights_evaluation_id");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.UsageVerdict", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.UsageVerdict", b =>
                 {
-                    b.HasOne("ReligionTexts.Domain.Sources.Dataset", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.Dataset", null)
                         .WithMany("Verdicts")
                         .HasForeignKey("DatasetId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_usage_verdict_dataset_dataset_id");
 
-                    b.HasOne("ReligionTexts.Domain.Sources.RightsEvaluation", null)
+                    b.HasOne("ReligiousTexts.Domain.Sources.RightsEvaluation", null)
                         .WithMany()
                         .HasForeignKey("RightsEvaluationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_usage_verdict_rights_evaluation_rights_evaluation_id");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.Dataset", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.Dataset", b =>
                 {
                     b.Navigation("Authorizations");
 
@@ -1000,7 +1000,7 @@ namespace ReligionTexts.Infrastructure.Persistence.Migrations
                     b.Navigation("Versions");
                 });
 
-            modelBuilder.Entity("ReligionTexts.Domain.Sources.DatasetVersion", b =>
+            modelBuilder.Entity("ReligiousTexts.Domain.Sources.DatasetVersion", b =>
                 {
                     b.Navigation("Files");
                 });

@@ -1,4 +1,4 @@
-# Requirements — ReligionTexts
+# Requirements — Religious Texts
 
 **Status:** v1.7 (M03: LIB-13 and IMP-03 aligned with D-084 and D-094; LIB-14 with D-096; TXH-02 with D-095; DATA-01, DATA-02, INF-05, CAI-06 and CAI-18 annotated for D-098–D-101) · **Last updated:** 2026-11-07, navigation only: the dated notes below and in §21, and the TERMINOLOGY link in L10N-15. No requirement was changed then; the v1.7 summary above is of 2026-10-25
 Related: [PRODUCT_VISION](PRODUCT_VISION.md) · [USER_JOURNEYS](USER_JOURNEYS.md) · [DOMAIN_GLOSSARY](history/DOMAIN_GLOSSARY.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](history/ROADMAP.md)
@@ -964,7 +964,7 @@ Phase 1 is local-first and private, but nothing in the architecture may prevent 
 #### DATA-01 · PostgreSQL as primary database
 `NF` · Must · P1 · Approved
 **Acceptance:** All structured data lives in a single PostgreSQL database (D-003).
-*Scope (D-127, 2026-12-24):* the analysis results also live in this database, in the functional schemas `processing`, `embeddings` and `semantics` (implemented in source, not applied; [§28](#28-review-notes-the-owners-14-decisions-m121-2026-12-24)). *Scope (D-098, D-100, 2026-10-25):* this is the one PostgreSQL database dedicated to ReligionTexts, not shared with another application. Future local AI processing may keep its embeddings, intermediate results, job state and model metadata in its own storage (OQ-55). The prepared results it publishes live in this database.
+*Scope (D-127, 2026-12-24):* the analysis results also live in this database, in the functional schemas `processing`, `embeddings` and `semantics` (implemented in source, not applied; [§28](#28-review-notes-the-owners-14-decisions-m121-2026-12-24)). *Scope (D-098, D-100, 2026-10-25):* this is the one PostgreSQL database dedicated to Religious Texts, not shared with another application. Future local AI processing may keep its embeddings, intermediate results, job state and model metadata in its own storage (OQ-55). The prepared results it publishes live in this database.
 
 #### DATA-02 · pgvector for embeddings
 `NF` · Must · P1 · Approved
@@ -1159,7 +1159,7 @@ All requirements in this group are **mandatory Phase 1** requirements. None may 
 #### L10N-14 · Phase 1 localization acceptance criteria
 `F` · Must · P1 · Approved
 Multilingual support is mandatory from the first functional UI implementation (D-055). Every UI milestone, from the M05 prototype onward, must let a user:
-1. Open ReligionTexts.
+1. Open Religious Texts.
 2. Switch the interface between English, Ukrainian and Russian.
 3. See navigation and other implemented UI elements translated.
 4. Open a religious tradition.
@@ -1404,7 +1404,7 @@ Covers font size, panel layout and theme.
 
 - **No IDs added or removed** (still 221). No priority, phase or acceptance criterion changed.
 - **Annotated with scope notes:**
-  - DATA-01: the single database is the one dedicated to ReligionTexts (D-098). Future local AI processing may have its own storage (D-100).
+  - DATA-01: the single database is the one dedicated to Religious Texts (D-098). Future local AI processing may have its own storage (D-100).
   - DATA-02: pgvector applies where embeddings are stored, in local AI processing. It is not required in the initial public database (D-099, OQ-55).
   - INF-05: the Compose configuration lives under `backend/`. The AI runtime belongs to local processing (D-098–D-100).
   - CAI-06: the public deployment shows published, prepared results (OQ-56).

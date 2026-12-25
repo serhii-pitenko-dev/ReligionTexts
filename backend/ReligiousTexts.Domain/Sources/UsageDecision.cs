@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>The assessment of one use within a rights evaluation, with a one-line reason (RIGHTS_EVALUATION_TEMPLATE §D).</summary>
 public sealed class UsageDecision

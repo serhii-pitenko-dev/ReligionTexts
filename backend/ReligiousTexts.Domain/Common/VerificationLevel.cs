@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Common;
+namespace ReligiousTexts.Domain.Common;
 
 /// <summary>
 /// How a recorded statement was checked, with the three levels the M02 research defined (CHRISTIAN_SOURCES §2 legend,

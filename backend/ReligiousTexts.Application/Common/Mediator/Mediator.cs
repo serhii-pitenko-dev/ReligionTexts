@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ReligionTexts.Application.Common.Mediator;
+namespace ReligiousTexts.Application.Common.Mediator;
 
 /// <summary>
 /// Sends each request to its one handler, resolved from the current DI scope.
@@ -45,7 +45,7 @@ internal sealed class Mediator(IServiceProvider serviceProvider) : IMediator
                 1 => handlers[0].Handle((TRequest)request, cancellationToken),
                 0 => throw new InvalidOperationException(
                     $"No handler is registered for request '{typeof(TRequest).FullName}'. " +
-                    "Request handlers in the ReligionTexts.Application assembly are registered by AddApplication()."),
+                    "Request handlers in the ReligiousTexts.Application assembly are registered by AddApplication()."),
                 _ => throw new InvalidOperationException(
                     $"Request '{typeof(TRequest).FullName}' has {handlers.Length} registered handlers " +
                     $"({string.Join(", ", handlers.Select(h => h.GetType().FullName))}). Each request must have exactly one handler."),

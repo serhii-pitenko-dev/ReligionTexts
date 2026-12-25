@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\ReligionTexts.Domain\ReligionTexts.Domain.csproj" />
+    <ProjectReference Include="..\ReligiousTexts.Domain\ReligiousTexts.Domain.csproj" />
   </ItemGroup>
 
   <!-- Provider-independent EF Core only, for IAppDbContext (OQ-53, R-32). No database provider, ASP.NET Core or AI SDK. -->

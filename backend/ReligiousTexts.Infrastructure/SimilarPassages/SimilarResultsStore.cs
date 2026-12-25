@@ -1,4 +1,4 @@
-namespace ReligionTexts.Infrastructure.SimilarPassages;
+namespace ReligiousTexts.Infrastructure.SimilarPassages;
 
 /// <summary>
 /// Where <see cref="PostgresSimilarPassageResults"/> reads the prepared similarity results: the SQL of one store layout.

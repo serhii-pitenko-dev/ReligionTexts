@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="State.Loading" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="State.Error.Title" xml:space="preserve"><value>При загрузке страницы произошла ошибка.</value></data>
-  <data name="State.Error.Unreachable" xml:space="preserve"><value>Не удаётся связаться с сервером ReligionTexts.</value></data>
+  <data name="State.Error.Unreachable" xml:space="preserve"><value>Не удаётся связаться с сервером Religious Texts.</value></data>
   <data name="State.Error.Retry" xml:space="preserve"><value>Повторить</value></data>
   <data name="State.Error.Details" xml:space="preserve"><value>Технические подробности</value></data>
   <data name="State.Error.Status" xml:space="preserve"><value>HTTP-статус {0}</value></data>

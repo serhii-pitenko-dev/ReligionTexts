@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 // The model and the parser of ONE isolated M05 demonstration (INT-03, RDR-24, UI_UX_GUIDELINES §12.9): the edition of
 // the DDbDP record P.Cair. Zen. 3 59450 (docs/demo-samples/fragmentary-greek/MANIFEST.md). This is not a general EpiDoc

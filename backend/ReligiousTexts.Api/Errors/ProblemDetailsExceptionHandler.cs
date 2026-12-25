@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Api.Errors;
+namespace ReligiousTexts.Api.Errors;
 
 /// <summary>
 /// Maps the Application and Domain exceptions to Problem Details (M04 blueprint §7, §12.1): invalid input 400, not

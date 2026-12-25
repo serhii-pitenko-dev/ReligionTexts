@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations;
 
 /// <summary>
 /// Stores a <see cref="LanguageTag"/> as its text in the recommended case. Reading parses it again, so a malformed

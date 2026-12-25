@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>The eligibility class of a rights evaluation (LICENSING_ASSESSMENT §2).</summary>
 public enum RightsClassification

@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 
-namespace ReligionTexts.Domain.Common;
+namespace ReligiousTexts.Domain.Common;
 
 /// <summary>
 /// A BCP 47 language tag, such as <c>en</c>, <c>uk</c>, <c>ru</c>, <c>grc</c>, <c>cop</c>, <c>pli</c>,

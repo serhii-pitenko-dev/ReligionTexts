@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
-using ReligionTexts.Application.Common.Files;
+using ReligiousTexts.Application.Common.Files;
 
-namespace ReligionTexts.Infrastructure.Files;
+namespace ReligiousTexts.Infrastructure.Files;
 
 /// <summary>
 /// The original-file store in a local directory (TEXT_STORAGE_STRATEGY §10): <c>sha256/&lt;2 hex&gt;/&lt;sha256&gt;&lt;ext&gt;</c>

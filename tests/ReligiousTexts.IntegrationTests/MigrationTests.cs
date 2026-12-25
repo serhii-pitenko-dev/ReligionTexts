@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using ReligionTexts.Infrastructure.Persistence;
+using ReligiousTexts.Infrastructure.Persistence;
 
-namespace ReligionTexts.IntegrationTests;
+namespace ReligiousTexts.IntegrationTests;
 
 /// <summary>Risk: a migration that works only on a database that already has data or objects from elsewhere.</summary>
 [TestClass]

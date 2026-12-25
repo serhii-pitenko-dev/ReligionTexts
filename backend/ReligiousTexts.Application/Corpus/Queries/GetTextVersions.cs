@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Corpus;
 
-namespace ReligionTexts.Application.Corpus.Queries;
+namespace ReligiousTexts.Application.Corpus.Queries;
 
 /// <summary>The readable text versions (catalogue), with work titles chosen for the UI language <paramref name="Lang"/>.</summary>
 public sealed record GetTextVersions(string? Lang) : IQuery<IReadOnlyList<TextVersionSummaryDto>>;

@@ -1,7 +1,7 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Domain.TextualHistory;
+namespace ReligiousTexts.Domain.TextualHistory;
 
 /// <summary>
 /// Where a manuscript witness, or one part of it, is held (DOMAIN_MODEL §5.5 <c>Holding</c>; LIB-11; M08, Bridge run

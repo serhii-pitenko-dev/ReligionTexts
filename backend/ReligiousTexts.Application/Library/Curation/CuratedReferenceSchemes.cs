@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Library.Curation;
+namespace ReligiousTexts.Application.Library.Curation;
 
 /// <summary>
 /// The version-controlled reference-scheme record (<c>Curation/Library/reference-schemes.json</c>, M07-C): the schemes

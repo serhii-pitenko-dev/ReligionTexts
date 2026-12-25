@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Ingestion.Jobs;
+namespace ReligiousTexts.Application.Ingestion.Jobs;
 
 /// <summary>
 /// Timing of durable import jobs (M08). The defaults suit the local single-owner deployment; the isolated verification

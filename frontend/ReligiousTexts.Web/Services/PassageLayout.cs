@@ -1,4 +1,4 @@
-namespace ReligionTexts.Web.Services;
+namespace ReligiousTexts.Web.Services;
 
 /// <summary>
 /// How a passage quoted on its own is laid out: the research panel's selected text (UI_UX_GUIDELINES §11, §12). That text

@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Semantics;
+namespace ReligiousTexts.Domain.Semantics;
 
 /// <summary>
 /// A relation method (M11 task 003): how candidate pools are fused from verse and context scores, which NLI checks a

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations;
 
 /// <summary>
 /// Enums are stored as snake_case text with a check constraint (PERSISTENCE_DESIGN §2), for example

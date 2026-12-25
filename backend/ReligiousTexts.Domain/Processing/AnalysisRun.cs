@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Processing;
+namespace ReligiousTexts.Domain.Processing;
 
 /// <summary>
 /// One run of a local analysis step (schema <c>processing</c>, M12.1, D-127): encoding, retrieval, contextual retrieval,

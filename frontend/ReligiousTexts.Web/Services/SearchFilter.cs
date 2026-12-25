@@ -1,4 +1,4 @@
-namespace ReligionTexts.Web.Services;
+namespace ReligiousTexts.Web.Services;
 
 /// <summary>
 /// The scope and content-language filter of a search (M10, SRCH-08, SRCH-10), as the search page's URL and the search API

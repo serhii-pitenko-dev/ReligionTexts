@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Common;
+namespace ReligiousTexts.Domain.Common;
 
 /// <summary>
 /// Thrown when a value or a state change violates a domain rule, for example a blank key, a malformed language tag

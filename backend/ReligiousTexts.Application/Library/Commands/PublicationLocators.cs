@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Application.Library.Commands;
+namespace ReligiousTexts.Application.Library.Commands;
 
 /// <summary>
 /// The segment locators a revision gets at the moment it is published (M08): every curated locator mapping of its text

@@ -1,7 +1,7 @@
 using System.Globalization;
-using ReligionTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Contracts.Library;
 
-namespace ReligionTexts.Web.Traditions;
+namespace ReligiousTexts.Web.Traditions;
 
 public enum TraditionSymbolKind
 {

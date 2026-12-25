@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>
 /// One recorded state of a dataset, identified by its version anchor (DOMAIN_MODEL §5.2), with the files acquired for

@@ -1,14 +1,14 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Search;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Application.TextualHistory.Queries;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Search;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Application.TextualHistory.Queries;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Search.Queries;
+namespace ReligiousTexts.Application.Search.Queries;
 
 /// <summary>
 /// Reference search (M10, SRCH-01): reads a passage reference such as <c>John 3:16</c>, <c>Ин 3:16</c>,

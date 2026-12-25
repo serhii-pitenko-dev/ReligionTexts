@@ -1,16 +1,16 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Files;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Sources;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Files;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Sources;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Sources;
 
-using ReligionTexts.Application.Library.Curation;
+using ReligiousTexts.Application.Library.Curation;
 
-namespace ReligionTexts.Application.Ingestion.Batch;
+namespace ReligiousTexts.Application.Ingestion.Batch;
 
 /// <summary>
 /// The state of every entry of the curated batch manifest against the curated profiles and the database (<c>batch

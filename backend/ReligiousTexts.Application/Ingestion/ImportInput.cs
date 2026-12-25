@@ -2,12 +2,12 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Ingestion;
+namespace ReligiousTexts.Application.Ingestion;
 
 /// <summary>
 /// The input of an import (M08): the curated profile, the adapter and its version, and the dataset version with its file.

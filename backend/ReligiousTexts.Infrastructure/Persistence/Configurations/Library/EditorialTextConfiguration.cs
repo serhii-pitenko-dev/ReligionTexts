@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Infrastructure.Persistence.Configurations.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Infrastructure.Persistence.Configurations.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Library;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Library;
 
 /// <summary>
 /// <c>editorial_text</c> (M07-F; PERSISTENCE_DESIGN §7.2): one row per revision of a tradition's description in one

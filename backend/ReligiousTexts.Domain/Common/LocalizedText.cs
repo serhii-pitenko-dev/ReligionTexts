@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Common;
+namespace ReligiousTexts.Domain.Common;
 
 /// <summary>
 /// A localized metadata value, such as a work title in one language, with the origin of that value

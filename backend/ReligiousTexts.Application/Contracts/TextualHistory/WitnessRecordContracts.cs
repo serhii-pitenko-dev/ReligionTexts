@@ -1,9 +1,9 @@
-// API contracts (M04 blueprint §6). BCL types and other contract types only: ReligionTexts.Web compiles this file as a
+// API contracts (M04 blueprint §6). BCL types and other contract types only: ReligiousTexts.Web compiles this file as a
 // linked source file, so any other dependency breaks its build.
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Contracts.Sources;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Contracts.Sources;
 
-namespace ReligionTexts.Application.Contracts.TextualHistory;
+namespace ReligiousTexts.Application.Contracts.TextualHistory;
 
 /// <summary>
 /// The recorded manuscript witnesses (M08, Bridge run 20261120-004), each with its sourced holdings and production date

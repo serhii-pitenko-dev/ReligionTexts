@@ -1,4 +1,4 @@
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 // The isolated Witnesses demonstration (INT-03, RDR-23, TXH-02, UI_UX_GUIDELINES §12.7): the papyrus of P.Cair. Zen. 3
 // 59450 as the one witness of its own text, never of John or of any catalogue work, and with no claim about other copies

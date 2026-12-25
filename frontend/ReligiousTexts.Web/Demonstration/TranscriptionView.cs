@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.Extensions.Localization;
-using ReligionTexts.Web.Localization;
-using ReligionTexts.Web.Resources;
+using ReligiousTexts.Web.Localization;
+using ReligiousTexts.Web.Resources;
 
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 /// <summary>
 /// Renders transcription nodes for the fragmentary-transcription demonstration (RDR-24, UI_UX_GUIDELINES §12.9). The

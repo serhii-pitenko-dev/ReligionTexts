@@ -2,10 +2,10 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// The locators of every segment of one revision in one reference scheme (M07-C), derived by a named and versioned

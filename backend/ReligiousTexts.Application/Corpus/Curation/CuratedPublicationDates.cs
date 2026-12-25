@@ -1,8 +1,8 @@
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Application.Sources.Citations;
-using ReligionTexts.Application.Sources.Curation;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Application.Sources.Citations;
+using ReligiousTexts.Application.Sources.Curation;
 
-namespace ReligionTexts.Application.Corpus.Curation;
+namespace ReligiousTexts.Application.Corpus.Curation;
 
 /// <summary>
 /// The version-controlled record of publication date claims (M07, Bridge run 20261115-001;

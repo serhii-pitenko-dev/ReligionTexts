@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Extensions.Logging;
-using ReligionTexts.Application.Common.Files;
-using ReligionTexts.Application.Sources.Acquisition;
+using ReligiousTexts.Application.Common.Files;
+using ReligiousTexts.Application.Sources.Acquisition;
 
-namespace ReligionTexts.Infrastructure.Files;
+namespace ReligiousTexts.Infrastructure.Files;
 
 /// <summary>
 /// Plain HTTPS GET of one published file or terms page at a time: no crawling, a size cap and an identifying User-Agent.

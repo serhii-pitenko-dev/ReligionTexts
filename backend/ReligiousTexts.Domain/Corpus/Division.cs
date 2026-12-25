@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// A structural division of a revision's content, such as a chapter (DOMAIN_MODEL §5.4, TEXT_STORAGE_STRATEGY §4.1).

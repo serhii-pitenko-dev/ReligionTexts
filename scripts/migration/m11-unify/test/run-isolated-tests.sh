@@ -4,7 +4,7 @@
 # usage: run-isolated-tests.sh <evidence-dir>
 #
 # Creates ONLY its own resources, all named rt-m121-test-* and labelled rt.test=m12.1: one network, a target container
-# from the live ReligionTexts PostgreSQL image (no pgvector), a source container from the local M11 pgvector image, an
+# from the live ReligiousTexts PostgreSQL image (no pgvector), a source container from the local M11 pgvector image, an
 # API container from the live API image (backward compatibility), and the newly built API on the host (loopback only).
 # Data directories are tmpfs: no volume is created. Refuses to start if any such resource or port already exists, and
 # removes exactly these resources at the end. Never connects to a live container or database.
@@ -18,7 +18,7 @@ EVIDENCE=${1:?usage: run-isolated-tests.sh <evidence-dir>}
 HERE=$(cd "$(dirname "$0")" && { pwd -W 2>/dev/null || pwd; })
 TOOLS=$(cd "$HERE/.." && { pwd -W 2>/dev/null || pwd; })
 REPO=$(cd "$HERE/../../../.." && { pwd -W 2>/dev/null || pwd; })
-API_DLL="$REPO/backend/ReligionTexts.Api/bin/Debug/net10.0/ReligionTexts.Api.dll"
+API_DLL="$REPO/backend/ReligiousTexts.Api/bin/Debug/net10.0/ReligiousTexts.Api.dll"
 M11_SCHEMA_DUMP=${M11_SCHEMA_DUMP:?set M11_SCHEMA_DUMP to the schema-only dump of the M11 analysis store}
 
 TARGET_IMAGE=sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6   # live religiontexts-postgres-1 image
@@ -102,8 +102,8 @@ tpsql rt_fx_migrated -At -c "SELECT extname FROM pg_extension ORDER BY 1" > "$EV
 
 # public schema identical before and after the new migration: a database at FullTextSearch vs one at UnifiedAnalysisSchemas.
 tpsql postgres -c "CREATE DATABASE rt_fx_previous"
-ef_update() { (cd "$REPO" && Logging__EventLog__LogLevel__Default=None dotnet ef database update "$2" --project backend/ReligionTexts.Infrastructure \
-  --startup-project backend/ReligionTexts.Api --no-build --connection "$(api_env "$1")"); }
+ef_update() { (cd "$REPO" && Logging__EventLog__LogLevel__Default=None dotnet ef database update "$2" --project backend/ReligiousTexts.Infrastructure \
+  --startup-project backend/ReligiousTexts.Api --no-build --connection "$(api_env "$1")"); }
 expect T03a 0 "migrate a second database only up to FullTextSearch (the live state)" ef_update rt_fx_previous 20261127102340_FullTextSearch
 docker exec "$TGT" pg_dump -U religiontexts -s -n public --no-owner rt_fx_previous | grep -v '^\\\(un\)\?restrict ' > "$EVIDENCE/T03-public-previous.sql"
 docker exec "$TGT" pg_dump -U religiontexts -s -n public --no-owner rt_fx_migrated | grep -v '^\\\(un\)\?restrict ' > "$EVIDENCE/T03-public-migrated.sql"

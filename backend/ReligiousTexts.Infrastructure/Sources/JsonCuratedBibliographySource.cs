@@ -1,7 +1,7 @@
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Infrastructure.Library;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Infrastructure.Library;
 
-namespace ReligionTexts.Infrastructure.Sources;
+namespace ReligiousTexts.Infrastructure.Sources;
 
 /// <summary>
 /// Reads the curated bibliography record (<c>Curation/Sources/bibliography.json</c>, M07-D) with the same strict reader as

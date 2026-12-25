@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>What identifies a dataset version (DOMAIN_MODEL §5.2).</summary>
 public enum DatasetVersionAnchorKind

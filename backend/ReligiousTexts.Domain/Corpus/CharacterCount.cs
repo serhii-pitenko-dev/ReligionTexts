@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// The user-facing character count of a text (D-096, R-08, LIB-14): per revision and reading layer, as the reader

@@ -1,10 +1,10 @@
 using System.IO.Compression;
 using System.Text;
 using System.Xml;
-using ReligionTexts.Application.Ingestion;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Application.Ingestion;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Infrastructure.Ingestion;
+namespace ReligiousTexts.Infrastructure.Ingestion;
 
 /// <summary>
 /// Reads one book of an eBible.org USFX package (<c>*_usfx.zip</c>, SOURCE_FORMAT_ANALYSIS §1). Three rule versions; each

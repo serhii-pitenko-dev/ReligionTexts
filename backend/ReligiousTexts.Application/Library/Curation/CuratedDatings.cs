@@ -1,7 +1,7 @@
-using ReligionTexts.Application.Sources.Citations;
-using ReligionTexts.Application.Sources.Curation;
+using ReligiousTexts.Application.Sources.Citations;
+using ReligiousTexts.Application.Sources.Curation;
 
-namespace ReligionTexts.Application.Library.Curation;
+namespace ReligiousTexts.Application.Library.Curation;
 
 /// <summary>
 /// The version-controlled dating record (M07-E, <c>Curation/Library/datings.json</c>): dating hypotheses of existing works,

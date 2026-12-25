@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Embeddings;
+namespace ReligiousTexts.Domain.Embeddings;
 
 /// <summary>
 /// One encoding configuration (schema <c>embeddings</c>, M12.1, D-127): an embedding model at an exact revision with

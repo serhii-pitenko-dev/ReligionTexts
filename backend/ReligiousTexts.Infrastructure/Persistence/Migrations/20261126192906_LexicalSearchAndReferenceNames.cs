@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace ReligionTexts.Infrastructure.Persistence.Migrations
+namespace ReligiousTexts.Infrastructure.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class LexicalSearchAndReferenceNames : Migration

@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// The structured content of a segment whose source has inline structure (TEXT_STORAGE_STRATEGY §3.1–3.2): an ordered

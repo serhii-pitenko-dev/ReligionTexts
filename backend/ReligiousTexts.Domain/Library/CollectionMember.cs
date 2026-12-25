@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Library;
+namespace ReligiousTexts.Domain.Library;
 
 /// <summary>
 /// One ordered member of a collection: an existing work, or another collection nested in it (DOMAIN_MODEL §5.3).

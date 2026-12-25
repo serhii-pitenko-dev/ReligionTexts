@@ -1,13 +1,13 @@
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Files;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Sources.Acquisition;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Files;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Sources.Acquisition;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Sources.Commands;
+namespace ReligiousTexts.Application.Sources.Commands;
 
 /// <summary>
 /// Registers a curated source with its rights records, then acquires its package (TEXT_STORAGE_STRATEGY §9):

@@ -1,4 +1,4 @@
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 // The model and the parser of ONE isolated M05 demonstration (INT-03, L10N-11, RDR-14): the heading and the eight lines of
 // one pointed Hebrew poem, file txt/p89/m954.txt of Project Ben-Yehuda's public-domain dump, release 2026-03, shown as a

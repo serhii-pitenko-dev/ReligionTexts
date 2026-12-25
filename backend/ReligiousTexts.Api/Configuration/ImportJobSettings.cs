@@ -1,7 +1,7 @@
 using System.Globalization;
-using ReligionTexts.Application.Ingestion.Jobs;
+using ReligiousTexts.Application.Ingestion.Jobs;
 
-namespace ReligionTexts.Api.Configuration;
+namespace ReligiousTexts.Api.Configuration;
 
 /// <summary>
 /// The <c>ImportJobs</c> configuration section (M08): job timing, and the hosted worker switch. Every key is optional; a

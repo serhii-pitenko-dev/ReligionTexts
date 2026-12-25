@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>The kinds of a publication (DOMAIN_MODEL §5.4).</summary>
 public enum PublicationKind

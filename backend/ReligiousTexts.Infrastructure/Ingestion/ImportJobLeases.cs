@@ -2,12 +2,12 @@ using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Npgsql;
-using ReligionTexts.Application.Ingestion.Jobs;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Infrastructure.Persistence;
-using ReligionTexts.Infrastructure.Persistence.Configurations;
+using ReligiousTexts.Application.Ingestion.Jobs;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Infrastructure.Persistence;
+using ReligiousTexts.Infrastructure.Persistence.Configurations;
 
-namespace ReligionTexts.Infrastructure.Ingestion;
+namespace ReligiousTexts.Infrastructure.Ingestion;
 
 /// <summary>
 /// <see cref="IImportJobLeases"/> in PostgreSQL (M08, R-37). Every time comes from the database clock

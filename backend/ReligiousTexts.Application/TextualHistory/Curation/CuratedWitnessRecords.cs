@@ -1,8 +1,8 @@
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Application.Sources.Citations;
-using ReligionTexts.Application.Sources.Curation;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Application.Sources.Citations;
+using ReligiousTexts.Application.Sources.Curation;
 
-namespace ReligionTexts.Application.TextualHistory.Curation;
+namespace ReligiousTexts.Application.TextualHistory.Curation;
 
 /// <summary>
 /// The version-controlled record of manuscript facts (M08, Bridge run 20261120-004; <c>Curation/Library/witnesses.json</c>):

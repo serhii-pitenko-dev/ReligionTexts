@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Common;
+namespace ReligiousTexts.Domain.Common;
 
 /// <summary>
 /// A historical date as a source states it (DOMAIN_MODEL §5.1, §6.10; R-07, R-30; DATA-12): its kind, its earliest and

@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Library.Curation;
+namespace ReligiousTexts.Application.Library.Curation;
 
 /// <summary>
 /// The version-controlled catalogue record (M07-A): the traditions with their names, and the work–tradition associations.

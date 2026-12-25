@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>
 /// A dataset: a distributable body of data whose provenance and rights are tracked (DOMAIN_MODEL §5.2). It is the

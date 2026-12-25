@@ -1,7 +1,7 @@
-using ReligionTexts.Application.Contracts.Corpus;
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Application.Common;
+namespace ReligiousTexts.Application.Common;
 
 /// <summary>Chooses one localized metadata value, such as a work title or a tradition name, for a UI language (L10N-09).</summary>
 internal static class LocalizedValues

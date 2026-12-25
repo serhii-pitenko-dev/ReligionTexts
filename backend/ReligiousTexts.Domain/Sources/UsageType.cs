@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>
 /// The nine separately decided uses of a dataset (D-084, D-094; PROVENANCE_AND_RIGHTS §4.2).

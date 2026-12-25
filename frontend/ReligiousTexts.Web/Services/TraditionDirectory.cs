@@ -1,6 +1,6 @@
-using ReligionTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Contracts.Library;
 
-namespace ReligionTexts.Web.Services;
+namespace ReligiousTexts.Web.Services;
 
 /// <summary>
 /// The tradition list of the catalogue API (<c>GET /api/traditions</c>) in the UI language, requested once and shared by

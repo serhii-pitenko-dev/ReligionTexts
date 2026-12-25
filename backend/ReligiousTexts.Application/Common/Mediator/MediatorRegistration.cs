@@ -1,7 +1,7 @@
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ReligionTexts.Application.Common.Mediator;
+namespace ReligiousTexts.Application.Common.Mediator;
 
 internal static class MediatorRegistration
 {

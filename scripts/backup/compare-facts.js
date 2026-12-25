@@ -1,4 +1,4 @@
-// ReligionTexts backup scripts, version 1 (M08, Bridge run 20261120-004; first used in run 20261120-003): compares two
+// ReligiousTexts backup scripts, version 1 (M08, Bridge run 20261120-004; first used in run 20261120-003): compares two
 // release-facts JSON documents (release-facts.sql) by content, with object keys
 // sorted (json_object_agg key order is not significant) and the database name ignored. Exit 0 when equal.
 // usage: node compare-facts.js <a.json> <b.json>

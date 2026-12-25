@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Library.Curation;
+namespace ReligiousTexts.Application.Library.Curation;
 
 /// <summary>
 /// The version-controlled collections record (M07-B, <c>Curation/Library/collections.json</c>): collections, their names

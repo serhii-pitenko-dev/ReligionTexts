@@ -1,5 +1,5 @@
 // API contracts (M04 blueprint §6). BCL types and other contract types only.
-namespace ReligionTexts.Application.Contracts.TextualHistory;
+namespace ReligiousTexts.Application.Contracts.TextualHistory;
 
 /// <summary>
 /// One passage of a work in its manuscript witnesses (M08): per locus and witness what the witness's published

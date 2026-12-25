@@ -1,6 +1,6 @@
 ---
 paths:
-  - "backend/ReligionTexts.Infrastructure/**"
+  - "backend/ReligiousTexts.Infrastructure/**"
 ---
 # Infrastructure
 

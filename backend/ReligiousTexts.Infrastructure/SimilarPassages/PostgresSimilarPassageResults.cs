@@ -3,9 +3,9 @@ using System.Net.Sockets;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Npgsql;
-using ReligionTexts.Application.SimilarPassages;
+using ReligiousTexts.Application.SimilarPassages;
 
-namespace ReligionTexts.Infrastructure.SimilarPassages;
+namespace ReligiousTexts.Infrastructure.SimilarPassages;
 
 /// <summary>
 /// Reads the prepared M11 text-similarity results from one store (<see cref="SimilarResultsStore"/>): the units, the

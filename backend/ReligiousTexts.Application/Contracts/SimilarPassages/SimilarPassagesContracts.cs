@@ -1,6 +1,6 @@
-using ReligionTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Contracts.Corpus;
 
-namespace ReligionTexts.Application.Contracts.SimilarPassages;
+namespace ReligiousTexts.Application.Contracts.SimilarPassages;
 
 /// <summary>
 /// The prepared text-similarity results of one passage (M11, D-122, D-123; ROADMAP M11 "Text similarity"): per embedding

@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Npgsql;
 using NpgsqlTypes;
-using ReligionTexts.Application.Search;
-using ReligionTexts.Domain.Search;
+using ReligiousTexts.Application.Search;
+using ReligiousTexts.Domain.Search;
 
-namespace ReligionTexts.Infrastructure.Persistence;
+namespace ReligiousTexts.Infrastructure.Persistence;
 
 /// <summary>
 /// PostgreSQL's built-in text search for <see cref="IFullTextSearch"/> (M10, SRCH-04): <c>to_tsvector</c>,

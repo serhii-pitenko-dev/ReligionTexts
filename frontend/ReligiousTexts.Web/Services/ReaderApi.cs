@@ -3,14 +3,14 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
-using ReligionTexts.Application.Contracts.Corpus;
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Contracts.Search;
-using ReligionTexts.Application.Contracts.SimilarPassages;
-using ReligionTexts.Application.Contracts.Sources;
-using ReligionTexts.Application.Contracts.TextualHistory;
+using ReligiousTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Contracts.Search;
+using ReligiousTexts.Application.Contracts.SimilarPassages;
+using ReligiousTexts.Application.Contracts.Sources;
+using ReligiousTexts.Application.Contracts.TextualHistory;
 
-namespace ReligionTexts.Web.Services;
+namespace ReligiousTexts.Web.Services;
 
 public enum ApiOutcome
 {

@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Embeddings;
+namespace ReligiousTexts.Domain.Embeddings;
 
 /// <summary>A vector retrieval method (M11: exact cosine top 10 in each other work), identified by the SHA-256 of its parameters.</summary>
 public sealed class RetrievalMethod

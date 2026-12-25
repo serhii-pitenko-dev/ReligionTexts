@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>
 /// A bibliographic reference: a work of secondary scholarship or a catalogue that the library cites as evidence, such as

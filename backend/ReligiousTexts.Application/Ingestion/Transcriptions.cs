@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text.Json;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.TextualHistory;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.TextualHistory;
 
-namespace ReligionTexts.Application.Ingestion;
+namespace ReligiousTexts.Application.Ingestion;
 
 /// <summary>
 /// The import rules for witness transcriptions (M08, IMP-11): the curated passage, how the source is read, how the parsed

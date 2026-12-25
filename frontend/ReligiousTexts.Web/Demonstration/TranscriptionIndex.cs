@@ -1,4 +1,4 @@
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 /// <summary>A correction or a regularization of the transcription, numbered in reading order, with its line.</summary>
 public sealed record TranscriptionNote(TranscriptionNode Node, int Number, string Line);

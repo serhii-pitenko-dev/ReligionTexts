@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ReligionTexts backup scripts: self-test with fixtures and mocks. Version 1 (M08, Bridge run 20261120-004).
+# ReligiousTexts backup scripts: self-test with fixtures and mocks. Version 1 (M08, Bridge run 20261120-004).
 # Touches no Docker container, database or real store: it builds a tiny fixture backup under <out-dir> (which must not
 # exist) and runs the four scripts against mock target files that replace every rt_* function. It shows that each
 # failure reaches the exit code and the machine result (FAIL exit 1, STOP exit 2) and that the good paths PASS.

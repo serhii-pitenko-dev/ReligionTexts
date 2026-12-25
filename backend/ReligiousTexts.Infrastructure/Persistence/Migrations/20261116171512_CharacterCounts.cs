@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace ReligionTexts.Infrastructure.Persistence.Migrations
+namespace ReligiousTexts.Infrastructure.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class CharacterCounts : Migration

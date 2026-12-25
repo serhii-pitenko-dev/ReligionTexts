@@ -1,16 +1,16 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.TextualHistory;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Domain.TextualHistory;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.TextualHistory;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Domain.TextualHistory;
 
-namespace ReligionTexts.Application.TextualHistory.Queries;
+namespace ReligiousTexts.Application.TextualHistory.Queries;
 
 /// <summary>A passage of a work in its manuscript witnesses, from <paramref name="From"/> to <paramref name="To"/> inclusive.</summary>
 public sealed record GetWitnessPassage(string WorkKey, string? From, string? To) : IQuery<WitnessPassageDto>;

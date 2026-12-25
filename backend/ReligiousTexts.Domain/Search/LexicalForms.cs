@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace ReligionTexts.Domain.Search;
+namespace ReligiousTexts.Domain.Search;
 
 /// <summary>
 /// The derived lexical forms of a text that exact and phrase search compare (M10, SRCH-02, SRCH-03, SRCH-09): a folded form

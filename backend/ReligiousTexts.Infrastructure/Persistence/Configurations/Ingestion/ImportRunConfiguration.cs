@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Ingestion;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Ingestion;
 
 internal sealed class ImportRunConfiguration : IEntityTypeConfiguration<ImportRun>
 {

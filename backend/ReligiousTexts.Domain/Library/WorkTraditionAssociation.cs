@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Library;
+namespace ReligiousTexts.Domain.Library;
 
 /// <summary>
 /// The association of a work with a tradition (DOMAIN_GLOSSARY "Tradition Association", LIB-05), as a catalogue record.

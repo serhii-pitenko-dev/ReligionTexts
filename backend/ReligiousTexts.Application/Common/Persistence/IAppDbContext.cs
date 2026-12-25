@@ -1,14 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Search;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Domain.TextualHistory;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Search;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Domain.TextualHistory;
 
-namespace ReligionTexts.Application.Common.Persistence;
+namespace ReligiousTexts.Application.Common.Persistence;
 
 /// <summary>
 /// The application's view of the one EF Core context (D-088, R-32): the sets the use cases need and

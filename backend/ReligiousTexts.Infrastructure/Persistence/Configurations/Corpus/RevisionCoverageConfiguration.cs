@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Corpus;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Corpus;
 
 /// <summary>Transcription coverage of a revision (M08): source-file coverage and imported scope, one row of each kind.</summary>
 internal sealed class RevisionCoverageConfiguration : IEntityTypeConfiguration<RevisionCoverage>

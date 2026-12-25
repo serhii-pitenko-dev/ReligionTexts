@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Embeddings;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Processing;
-using ReligionTexts.Domain.Semantics;
+using ReligiousTexts.Domain.Embeddings;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Processing;
+using ReligiousTexts.Domain.Semantics;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Analysis;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Analysis;
 
 /// <summary>
 /// An encoding configuration. Its alternate key (id, dimension, unit_kind) is what every vector row refers to, so a

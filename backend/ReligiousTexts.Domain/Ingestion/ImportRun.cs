@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Ingestion;
+namespace ReligiousTexts.Domain.Ingestion;
 
 public enum ImportRunStatus
 {

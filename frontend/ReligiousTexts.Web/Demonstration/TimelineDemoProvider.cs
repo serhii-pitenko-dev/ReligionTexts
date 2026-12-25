@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 /// <summary>
 /// HGV's dating of the papyrus P.Cair. Zen. 3 59450, as its record 1089 states it: the phrase, the attribute values

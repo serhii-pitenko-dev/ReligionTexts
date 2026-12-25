@@ -1,19 +1,19 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Files;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Library.Commands;
-using ReligionTexts.Application.Sources;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Domain.TextualHistory;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Files;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Library.Commands;
+using ReligiousTexts.Application.Sources;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Domain.TextualHistory;
 
-namespace ReligionTexts.Application.Ingestion.Jobs;
+namespace ReligiousTexts.Application.Ingestion.Jobs;
 
 /// <param name="Outcome">Published, Unchanged or Held.</param>
 public sealed record AttemptResult(

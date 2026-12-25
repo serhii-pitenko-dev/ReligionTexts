@@ -1,10 +1,10 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Sources;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Sources;
 
 /// <summary>
 /// <c>bibliographic_reference</c> with its ordered authors and links in their own tables (PERSISTENCE_DESIGN §2: owned

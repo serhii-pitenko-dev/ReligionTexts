@@ -1,14 +1,14 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Files;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Ingestion.Jobs;
-using ReligionTexts.Application.Sources;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Files;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Ingestion.Jobs;
+using ReligiousTexts.Application.Sources;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Ingestion.Commands;
+namespace ReligiousTexts.Application.Ingestion.Commands;
 
 /// <summary>
 /// A dry run of an authorized import profile (<c>import validate</c>): verifies the stored file of the newest dataset

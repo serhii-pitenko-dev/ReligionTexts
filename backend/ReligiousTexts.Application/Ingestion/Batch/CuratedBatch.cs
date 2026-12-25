@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Ingestion.Batch;
+namespace ReligiousTexts.Application.Ingestion.Batch;
 
 public enum BatchEntryStatus
 {

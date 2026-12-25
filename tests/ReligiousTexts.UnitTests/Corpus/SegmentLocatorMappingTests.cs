@@ -1,8 +1,8 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.UnitTests.Corpus;
+namespace ReligiousTexts.UnitTests.Corpus;
 
 /// <summary>
 /// Which address a segment gets, and that anything unclear refuses the whole mapping instead of being guessed. The book

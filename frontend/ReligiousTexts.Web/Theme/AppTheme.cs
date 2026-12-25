@@ -1,6 +1,6 @@
 using MudBlazor;
 
-namespace ReligionTexts.Web.Theme;
+namespace ReligiousTexts.Web.Theme;
 
 /// <summary>
 /// The one theme definition (UI_UX_GUIDELINES §5): the approved Modern Academic palette (D-010) and its derived light

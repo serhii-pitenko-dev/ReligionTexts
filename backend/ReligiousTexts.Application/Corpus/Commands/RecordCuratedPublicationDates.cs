@@ -1,18 +1,18 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Corpus.Curation;
-using ReligionTexts.Application.Library.Commands;
-using ReligionTexts.Application.Sources.Citations;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Corpus.Curation;
+using ReligiousTexts.Application.Library.Commands;
+using ReligiousTexts.Application.Sources.Citations;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Corpus.Commands;
+namespace ReligiousTexts.Application.Corpus.Commands;
 
 /// <summary>
 /// Records the curated date claims of publications (M07, Bridge run 20261115-001), as <c>RecordCuratedDatings</c> records

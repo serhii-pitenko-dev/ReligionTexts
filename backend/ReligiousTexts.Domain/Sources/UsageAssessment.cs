@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>
 /// The research assessment of one use under the evaluated terms (LICENSING_ASSESSMENT §2). An assessment is not an

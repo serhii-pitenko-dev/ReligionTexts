@@ -1,7 +1,7 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.UnitTests.Sources;
+namespace ReligiousTexts.UnitTests.Sources;
 
 /// <summary>A use of a dataset is denied until its terms permit it and the owner has approved exactly this use.</summary>
 [TestClass]

@@ -1,6 +1,6 @@
-using ReligionTexts.Application.Sources.Citations;
+using ReligiousTexts.Application.Sources.Citations;
 
-namespace ReligionTexts.Application.Library.Curation;
+namespace ReligiousTexts.Application.Library.Curation;
 
 /// <summary>
 /// The version-controlled editorial-text record (M07-F, <c>Curation/Library/editorial-texts.json</c>): revisions of the

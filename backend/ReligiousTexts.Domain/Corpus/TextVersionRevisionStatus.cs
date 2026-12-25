@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// The lifecycle of a text version revision (DOMAIN_MODEL §5.4): <see cref="Importing"/> → <see cref="Validated"/> →

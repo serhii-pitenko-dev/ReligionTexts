@@ -2,11 +2,11 @@ using System.Globalization;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using ReligionTexts.Application.Ingestion;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Application.Ingestion;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Infrastructure.Ingestion;
+namespace ReligiousTexts.Infrastructure.Ingestion;
 
 /// <summary>
 /// Reads one passage of a work from a CNTR witness transcription in the Manuscript Encoding Specification (MES): one UTF-8

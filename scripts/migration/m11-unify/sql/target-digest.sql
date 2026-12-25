@@ -1,4 +1,4 @@
--- M12.1 M11 analysis transfer: canonical digest of the TARGET (the analysis schemas of the ReligionTexts database).
+-- M12.1 M11 analysis transfer: canonical digest of the TARGET (the analysis schemas of the ReligiousTexts database).
 -- Version 1. The same canonical rows as source-digest.sql (see its header), built from processing, embeddings,
 -- semantics and the canonical public.segment / public.work rows they refer to. One SELECT, no trailing semicolon:
 -- load.sh wraps it in CREATE TEMP TABLE ... AS inside the load transaction; verify.sh runs it read-only.

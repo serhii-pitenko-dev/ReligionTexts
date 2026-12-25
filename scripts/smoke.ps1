@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Smoke, coverage and source-fidelity check of a running ReligionTexts stack (M04 blueprint section 12.1, step 8).
+    Smoke, coverage and source-fidelity check of a running ReligiousTexts stack (M04 blueprint section 12.1, step 8).
 
 .DESCRIPTION
     Talks to the running API anonymously, as the Reader does, and checks health, the text-version catalogue, the

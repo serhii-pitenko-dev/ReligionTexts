@@ -1,7 +1,7 @@
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Search.Queries;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Search.Queries;
 
-namespace ReligionTexts.Api.Endpoints;
+namespace ReligiousTexts.Api.Endpoints;
 
 /// <summary>
 /// Read-only search API (M10). <c>GET /api/search/reference</c> reads a passage reference against the works' reference

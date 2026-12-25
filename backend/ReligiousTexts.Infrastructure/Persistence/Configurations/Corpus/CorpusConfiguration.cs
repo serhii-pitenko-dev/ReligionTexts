@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Domain.TextualHistory;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Domain.TextualHistory;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Corpus;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Corpus;
 
 internal sealed class PublicationConfiguration : IEntityTypeConfiguration<Publication>
 {

@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Common;
+namespace ReligiousTexts.Domain.Common;
 
 /// <summary>Where a localized metadata value comes from (DOMAIN_MODEL §5.1, L10N-09).</summary>
 /// <remarks>

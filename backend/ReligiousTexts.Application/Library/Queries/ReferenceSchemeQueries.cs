@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Application.Common;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Application.Library.Queries;
+namespace ReligiousTexts.Application.Library.Queries;
 
 /// <summary>Every recorded reference scheme, ordered by key (M07-C). Schemes are citation metadata, not text.</summary>
 public sealed record GetReferenceSchemes(string? Lang) : IQuery<IReadOnlyList<ReferenceSchemeDto>>;

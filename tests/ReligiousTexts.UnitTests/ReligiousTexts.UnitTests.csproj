@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\backend\ReligionTexts.Domain\ReligionTexts.Domain.csproj" />
+    <ProjectReference Include="..\..\backend\ReligiousTexts.Domain\ReligiousTexts.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>

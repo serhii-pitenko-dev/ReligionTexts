@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Localization;
 using MudBlazor;
-using ReligionTexts.Web.Resources;
+using ReligiousTexts.Web.Resources;
 
-namespace ReligionTexts.Web.Localization;
+namespace ReligiousTexts.Web.Localization;
 
 /// <summary>
 /// Gives MudBlazor's own interface strings (for example "Previous page" on the reader's pagination) in the UI language,

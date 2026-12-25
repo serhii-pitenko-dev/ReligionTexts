@@ -1,9 +1,9 @@
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Sources.Commands;
+namespace ReligiousTexts.Application.Sources.Commands;
 
 /// <summary>
 /// Revokes the owner authorization of one use of a dataset (PROVENANCE_AND_RIGHTS §6.4). The verdicts are recomputed

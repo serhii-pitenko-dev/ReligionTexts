@@ -1,4 +1,4 @@
-// ReligionTexts: writes <backup-dir>/MANIFEST.json, the verifiable list of a backup's artifacts. Version 1 (M08, Bridge
+// ReligiousTexts: writes <backup-dir>/MANIFEST.json, the verifiable list of a backup's artifacts. Version 1 (M08, Bridge
 // run 20261120-004). Every file under the backup directory except the manifest and its hash is listed with its SHA-256
 // and size; the stored source files are listed with the database row that references them (read from the dump,
 // db/source_file-rows.tsv). Exit 1 when an input is missing.

@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace ReligionTexts.Application.Search.Queries;
+namespace ReligiousTexts.Application.Search.Queries;
 
 /// <summary>
 /// The parsed form of a reference query (M10, SRCH-01): an optional work name and the numbers after it. Parsing reads

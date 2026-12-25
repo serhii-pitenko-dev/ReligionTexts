@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NpgsqlTypes;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Search;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Search;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Search;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Search;
 
 /// <summary>
 /// The lexical search data of a revision (M10): derived data, one row per revision. It is removed by <c>search index</c>

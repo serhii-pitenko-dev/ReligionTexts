@@ -3,11 +3,11 @@ using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
-using ReligionTexts.Infrastructure;
-using ReligionTexts.Infrastructure.Persistence;
+using ReligiousTexts.Infrastructure;
+using ReligiousTexts.Infrastructure.Persistence;
 using Testcontainers.PostgreSql;
 
-namespace ReligionTexts.IntegrationTests;
+namespace ReligiousTexts.IntegrationTests;
 
 /// <summary>
 /// The tests' own PostgreSQL container, never the Compose database: a new password, a free port on the loopback address

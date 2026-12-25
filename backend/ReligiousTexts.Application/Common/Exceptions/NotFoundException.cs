@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Common.Exceptions;
+namespace ReligiousTexts.Application.Common.Exceptions;
 
 /// <summary>
 /// Thrown by a handler when a requested resource does not exist.

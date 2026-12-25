@@ -2,13 +2,13 @@ using System.Data.Common;
 using System.Text.Json;
 using System.Xml;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Ingestion;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Ingestion;
 
-namespace ReligionTexts.Application.Ingestion.Jobs;
+namespace ReligiousTexts.Application.Ingestion.Jobs;
 
 /// <summary>How an attempt's error is reported and whether a retry can help (M08).</summary>
 internal static class ImportJobFailure

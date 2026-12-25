@@ -1,7 +1,7 @@
-using ReligionTexts.Application.Contracts.Corpus;
-using ReligionTexts.Application.Contracts.Sources;
+using ReligiousTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Contracts.Sources;
 
-namespace ReligionTexts.Application.Contracts.Library;
+namespace ReligiousTexts.Application.Contracts.Library;
 
 /// <summary>
 /// The approved description of a tradition (M07-F, <c>GET /api/traditions/{key}/description</c>). Only reviewed editorial

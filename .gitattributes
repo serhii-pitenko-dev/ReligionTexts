@@ -106,15 +106,15 @@
 .gitignore     export-ignore
 .gitkeep       export-ignore
 
-# ReligionTexts: files executed inside Linux containers always use LF (M04 blueprint §2)
+# ReligiousTexts: files executed inside Linux containers always use LF (M04 blueprint §2)
 Dockerfile   text eol=lf
 *.Dockerfile text eol=lf
 *.dockerfile text eol=lf
 
 # Demonstration samples served by the Web app (INT-03): byte-identical copies whose SHA-256 the
 # demonstration provider checks, so no line-ending conversion (docs/demo-samples/fragmentary-greek/MANIFEST.md).
-frontend/ReligionTexts.Web/wwwroot/demo/** -text
+frontend/ReligiousTexts.Web/wwwroot/demo/** -text
 
 # Self-hosted OFL fonts (UX-04): each font file and its licence file stay byte-identical to the upstream release
 # whose SHA-256 is recorded in docs/fonts/README.md, so no line-ending conversion.
-frontend/ReligionTexts.Web/wwwroot/fonts/** -text
+frontend/ReligiousTexts.Web/wwwroot/fonts/** -text

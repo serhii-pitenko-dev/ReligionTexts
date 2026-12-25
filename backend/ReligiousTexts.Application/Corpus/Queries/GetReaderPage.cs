@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Corpus;
 
-namespace ReligionTexts.Application.Corpus.Queries;
+namespace ReligiousTexts.Application.Corpus.Queries;
 
 /// <summary>
 /// One page of one division of a readable text version, keyset-paged by sequence number (TEXT_STORAGE_STRATEGY §7.1).

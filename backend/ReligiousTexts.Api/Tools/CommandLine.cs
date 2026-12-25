@@ -3,27 +3,27 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Api.Configuration;
-using ReligionTexts.Api.Diagnostics;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Corpus.Commands;
-using ReligionTexts.Application.Ingestion;
-using ReligionTexts.Application.Ingestion.Batch;
-using ReligionTexts.Application.Ingestion.Commands;
-using ReligionTexts.Application.Library.Commands;
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Application.Library.Queries;
-using ReligionTexts.Application.Search.Commands;
-using ReligionTexts.Application.Sources.Commands;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Application.TextualHistory.Commands;
-using ReligionTexts.Application.TextualHistory.Queries;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Infrastructure.Persistence;
+using ReligiousTexts.Api.Configuration;
+using ReligiousTexts.Api.Diagnostics;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Corpus.Commands;
+using ReligiousTexts.Application.Ingestion;
+using ReligiousTexts.Application.Ingestion.Batch;
+using ReligiousTexts.Application.Ingestion.Commands;
+using ReligiousTexts.Application.Library.Commands;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Application.Library.Queries;
+using ReligiousTexts.Application.Search.Commands;
+using ReligiousTexts.Application.Sources.Commands;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Application.TextualHistory.Commands;
+using ReligiousTexts.Application.TextualHistory.Queries;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Infrastructure.Persistence;
 
-namespace ReligionTexts.Api.Tools;
+namespace ReligiousTexts.Api.Tools;
 
 /// <summary>
 /// The local administration commands of the backend image (D-092, R-36). They run in a one-off process with the same

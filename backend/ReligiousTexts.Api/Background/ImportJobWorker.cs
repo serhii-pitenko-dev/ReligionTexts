@@ -1,6 +1,6 @@
-using ReligionTexts.Application.Ingestion.Jobs;
+using ReligiousTexts.Application.Ingestion.Jobs;
 
-namespace ReligionTexts.Api.Background;
+namespace ReligiousTexts.Api.Background;
 
 /// <summary>
 /// The optional hosted import worker of the Api process (R-37, ONION_CQRS_MODULES §10), switched on by

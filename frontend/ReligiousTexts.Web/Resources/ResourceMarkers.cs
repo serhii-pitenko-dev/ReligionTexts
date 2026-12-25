@@ -1,4 +1,4 @@
-namespace ReligionTexts.Web.Resources;
+namespace ReligiousTexts.Web.Resources;
 
 // Marker types for IStringLocalizer<T>, one per resource group (UI_UX_GUIDELINES §17). Each has ShellText.resx
 // (neutral, English), ShellText.uk.resx and ShellText.ru.resx, and so on.

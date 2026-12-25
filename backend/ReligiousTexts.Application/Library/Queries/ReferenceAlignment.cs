@@ -1,16 +1,16 @@
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Library.Queries;
+namespace ReligiousTexts.Application.Library.Queries;
 
 /// <summary>
 /// The reference-based alignment of a work's readable text versions (IMP-10, M08), passage level, computed on request by

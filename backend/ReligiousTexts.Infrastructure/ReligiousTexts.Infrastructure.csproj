@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\ReligionTexts.Application\ReligionTexts.Application.csproj" />
+    <ProjectReference Include="..\ReligiousTexts.Application\ReligiousTexts.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

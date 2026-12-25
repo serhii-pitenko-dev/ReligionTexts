@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 // The model and the parser of ONE isolated M05 demonstration (INT-03, L10N-11, RDR-14): lines 8–10 of the Coptic
 // SCRIPTORIUM record cpr.4.16 ("Honey Delivery"), shown as a Coptic typography specimen

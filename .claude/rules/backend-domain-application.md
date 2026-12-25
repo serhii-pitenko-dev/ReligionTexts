@@ -1,7 +1,7 @@
 ---
 paths:
-  - "backend/ReligionTexts.Domain/**"
-  - "backend/ReligionTexts.Application/**"
+  - "backend/ReligiousTexts.Domain/**"
+  - "backend/ReligiousTexts.Application/**"
 ---
 # Domain and Application
 

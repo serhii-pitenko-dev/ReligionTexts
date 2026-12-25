@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Sources.Curation;
+namespace ReligiousTexts.Application.Sources.Curation;
 
 /// <summary>
 /// The version-controlled bibliography record (M07-D, <c>Curation/Sources/bibliography.json</c>): the bibliographic

@@ -1,8 +1,8 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// A dated claim about one publication (DOMAIN_MODEL §5.4, §6.3; LIB-21): the date of the translation that the publication

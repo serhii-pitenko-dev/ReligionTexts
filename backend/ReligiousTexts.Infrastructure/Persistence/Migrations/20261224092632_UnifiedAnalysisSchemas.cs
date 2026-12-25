@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace ReligionTexts.Infrastructure.Persistence.Migrations
+namespace ReligiousTexts.Infrastructure.Persistence.Migrations
 {
     /// <summary>
     /// M12.1 (D-127): the functional analysis schemas of the one ReligionTexts database — <c>processing</c>,

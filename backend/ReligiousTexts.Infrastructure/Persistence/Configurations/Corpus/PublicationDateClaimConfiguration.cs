@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Infrastructure.Persistence.Configurations.Library;
-using ReligionTexts.Infrastructure.Persistence.Configurations.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Infrastructure.Persistence.Configurations.Library;
+using ReligiousTexts.Infrastructure.Persistence.Configurations.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Corpus;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Corpus;
 
 /// <summary>
 /// <c>publication_date_claim</c> (M07, Bridge run 20261115-001; PERSISTENCE_DESIGN §7.3): one row per claim, with the

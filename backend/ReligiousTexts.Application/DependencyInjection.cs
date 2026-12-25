@@ -1,11 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Ingestion;
-using ReligionTexts.Application.Ingestion.Jobs;
-using ReligionTexts.Application.Library.Commands;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Ingestion;
+using ReligiousTexts.Application.Ingestion.Jobs;
+using ReligiousTexts.Application.Library.Commands;
 
-namespace ReligionTexts.Application;
+namespace ReligiousTexts.Application;
 
 public static class DependencyInjection
 {

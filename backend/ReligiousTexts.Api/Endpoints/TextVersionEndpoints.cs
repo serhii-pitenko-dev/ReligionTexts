@@ -1,9 +1,9 @@
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Application.Library.Queries;
-using ReligionTexts.Application.SimilarPassages.Queries;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Application.Library.Queries;
+using ReligiousTexts.Application.SimilarPassages.Queries;
 
-namespace ReligionTexts.Api.Endpoints;
+namespace ReligiousTexts.Api.Endpoints;
 
 /// <summary>Read-only reader API (R-13). There are no write endpoints; acquisition and import run only as local commands.</summary>
 internal static class TextVersionEndpoints

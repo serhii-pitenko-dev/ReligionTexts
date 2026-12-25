@@ -1,6 +1,6 @@
-// API contracts (M04 blueprint §6). BCL types and other contract types only: ReligionTexts.Web compiles this file as a
+// API contracts (M04 blueprint §6). BCL types and other contract types only: ReligiousTexts.Web compiles this file as a
 // linked source file, so any other dependency breaks its build.
-namespace ReligionTexts.Application.Contracts.Corpus;
+namespace ReligiousTexts.Application.Contracts.Corpus;
 
 /// <summary>A localized metadata value with its actual language and origin (<c>SourceProvided</c> or <c>Editorial</c>).</summary>
 public sealed record LocalizedValueDto(string Value, string Language, string Origin);

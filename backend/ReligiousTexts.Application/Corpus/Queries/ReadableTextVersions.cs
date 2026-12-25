@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Corpus;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Corpus.Queries;
+namespace ReligiousTexts.Application.Corpus.Queries;
 
 /// <summary>A text version together with its published revision and the dataset version that revision came from.</summary>
 internal sealed class ReadableTextVersion
@@ -32,7 +32,7 @@ internal sealed class ReadableTextVersion
 internal static class ReadableTextVersions
 {
     /// <summary>
-    /// The use that reading requires. ReligionTexts runs only in the private, local profile (D-054): display to the
+    /// The use that reading requires. ReligiousTexts runs only in the private, local profile (D-054): display to the
     /// local operator is <see cref="UsageType.PrivateReading"/> (D-094, R-39). A public profile, which would require
     /// <see cref="UsageType.PublicDisplay"/>, is not implemented and nothing here authorizes it.
     /// </summary>

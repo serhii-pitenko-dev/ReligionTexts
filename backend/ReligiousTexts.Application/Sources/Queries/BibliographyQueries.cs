@@ -1,14 +1,14 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Sources;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Sources;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Sources.Queries;
+namespace ReligiousTexts.Application.Sources.Queries;
 
 /// <summary>
 /// Every recorded bibliographic reference, ordered by key (M07-D). <paramref name="Lang"/> is validated as on the other

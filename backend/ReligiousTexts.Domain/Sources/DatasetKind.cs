@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>Whether a dataset holds demonstration placeholders or comes from a real source (M04 blueprint §10–§11).</summary>
 public enum DatasetKind

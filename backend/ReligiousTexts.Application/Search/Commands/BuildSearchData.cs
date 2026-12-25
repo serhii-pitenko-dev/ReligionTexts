@@ -1,14 +1,14 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Search;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Search;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Search.Commands;
+namespace ReligiousTexts.Application.Search.Commands;
 
 /// <summary>
 /// Builds, keeps or removes the lexical search data (<see cref="RevisionSearchData"/>) of every current published revision

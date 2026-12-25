@@ -3,9 +3,9 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations;
 
 /// <summary>
 /// Stores <see cref="SegmentMarkup"/> as a <c>jsonb</c> object (TEXT_STORAGE_STRATEGY §3.2):

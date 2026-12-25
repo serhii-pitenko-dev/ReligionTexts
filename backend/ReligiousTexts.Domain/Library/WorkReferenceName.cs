@@ -1,7 +1,7 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Search;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Search;
 
-namespace ReligionTexts.Domain.Library;
+namespace ReligiousTexts.Domain.Library;
 
 /// <summary>Whether a reference name is a full name of the work or an abbreviation of it.</summary>
 public enum ReferenceNameKind

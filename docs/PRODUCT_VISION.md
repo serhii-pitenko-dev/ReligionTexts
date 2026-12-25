@@ -1,4 +1,4 @@
-# Product Vision — ReligionTexts
+# Product Vision — Religious Texts
 
 **Status:** v1.2 (scope updated in Prompt 02A) · **Last updated:** 2026-10-22
 Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [ROADMAP](history/ROADMAP.md)
@@ -9,11 +9,11 @@ Related: [REQUIREMENTS](REQUIREMENTS.md) · [DECISIONS](DECISIONS.md) · [ROADMA
 
 Make the religious literature of humanity accessible for **careful, evidence-based, comparative study**. That means preserving authentic texts with their provenance, and using AI to reveal connections between them without presenting AI conjecture as fact.
 
-ReligionTexts is an **evidence-first, academically grounded** research platform. It lets users investigate religious texts on their own: the texts' historical witnesses, translations, differences and development. **The application provides evidence. Users form their own conclusions** (D-058).
+Religious Texts is an **evidence-first, academically grounded** research platform. It lets users investigate religious texts on their own: the texts' historical witnesses, translations, differences and development. **The application provides evidence. Users form their own conclusions** (D-058).
 
 ## 2. Purpose
 
-ReligionTexts brings together, in one research environment:
+Religious Texts brings together, in one research environment:
 
 - **reliable access** to religious source texts, in original languages where available and in multiple translations;
 - the **historical context** of those texts: authorship claims, dating hypotheses, manuscripts, editions and translations, with their uncertainty;
@@ -66,12 +66,12 @@ Answers to complex questions with citations to specific passages. Each answer se
 
 ## 6. Product boundaries
 
-**ReligionTexts is:**
+**Religious Texts is:**
 - a research and reading environment for religious texts and their history;
 - a tool that surfaces evidence and relationships, with honest uncertainty;
 - multilingual in its interface (en/uk/ru) and in its content (any language for which legal texts exist).
 
-**ReligionTexts is not:**
+**Religious Texts is not:**
 - a devotional, missionary or apologetic application, or an arbiter of theological truth or of which religion is true (D-058);
 - a ranking service for translations: there are no numerical accuracy scores (D-064);
 - a manuscript image archive: there is no image viewer in Phases 1–3. External archive links support verification (D-066);

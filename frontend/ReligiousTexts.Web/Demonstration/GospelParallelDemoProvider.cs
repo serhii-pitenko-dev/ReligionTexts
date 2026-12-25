@@ -1,6 +1,6 @@
-using ReligionTexts.Web.Services;
+using ReligiousTexts.Web.Services;
 
-namespace ReligionTexts.Web.Demonstration;
+namespace ReligiousTexts.Web.Demonstration;
 
 /// <summary>A chapter and verse range of one Gospel, as the cited source bounds it. The book is a page key, not catalogue data.</summary>
 public sealed record GospelRange(string Book, int Chapter, int FirstVerse, int LastVerse);

@@ -8,7 +8,7 @@
   <data name="Demo.Title" xml:space="preserve"><value>Фрагментарная транскрипция</value></data>
   <data name="Demo.Breadcrumb" xml:space="preserve"><value>Фрагментарная транскрипция (демонстрация)</value></data>
   <data name="Demo.Label" xml:space="preserve"><value>Демонстрационные данные</value></data>
-  <data name="Demo.Intro" xml:space="preserve"><value>Эта страница показывает, как ReligionTexts отображает пометки фрагментарной транскрипции: утраченные и неразборчивые знаки, неуверенные прочтения, текст, восполненный издателем, и исправления, сделанные в рукописи.</value></data>
+  <data name="Demo.Intro" xml:space="preserve"><value>Эта страница показывает, как Religious Texts отображает пометки фрагментарной транскрипции: утраченные и неразборчивые знаки, неуверенные прочтения, текст, восполненный издателем, и исправления, сделанные в рукописи.</value></data>
   <data name="Demo.Isolation" xml:space="preserve"><value>Образец — короткое письмо на папирусе из Duke Databank of Documentary Papyri, использованное здесь только для показа этих пометок. Это не религиозный текст и не часть этой коллекции. Оно не является свидетелем текста или параллелью какого-либо произведения, и ничто на этой странице не связано с текстами, которые здесь можно читать.</value></data>
   <data name="Demo.NothingAdded" xml:space="preserve"><value>Эта страница не добавляет ни перевода, ни даты, ни места, ни прочтения, которого нет в источнике.</value></data>
   <data name="Demo.Transcription.Title" xml:space="preserve"><value>Транскрипция</value></data>
@@ -89,7 +89,7 @@
   <data name="Demo.Source.CopyLink" xml:space="preserve"><value>Открыть неизменённый XML</value></data>
   <data name="Demo.Source.Checksum" xml:space="preserve"><value>SHA-256 {0}, совпадает с проверенной записью (проверено в этом браузере).</value></data>
   <data name="Demo.Source.Rendering" xml:space="preserve"><value>Это отображение</value></data>
-  <data name="Demo.Source.RenderingValue" xml:space="preserve"><value>ReligionTexts отображает неизменённый XML. Знаки, номера строк и пометки взяты из источника; символы, подписи, примечания и легенда — этого сайта. Поддерживаются только те виды разметки, что есть в этой записи.</value></data>
+  <data name="Demo.Source.RenderingValue" xml:space="preserve"><value>Religious Texts отображает неизменённый XML. Знаки, номера строк и пометки взяты из источника; символы, подписи, примечания и легенда — этого сайта. Поддерживаются только те виды разметки, что есть в этой записи.</value></data>
   <data name="Demo.Raw.Title" xml:space="preserve"><value>Неизменённый XML источника</value></data>
   <data name="Demo.Back" xml:space="preserve"><value>Назад к настройкам</value></data>
   <data name="Demo.Error.Integrity" xml:space="preserve"><value>Файл демонстрации не является проверенной записью (его SHA-256 другой), поэтому он не показан.</value></data>
@@ -97,7 +97,7 @@
   <data name="Coptic.PageTitle" xml:space="preserve"><value>Демонстрация: коптское письмо</value></data>
   <data name="Coptic.Title" xml:space="preserve"><value>Коптское письмо</value></data>
   <data name="Coptic.Breadcrumb" xml:space="preserve"><value>Коптское письмо (демонстрация)</value></data>
-  <data name="Coptic.Intro" xml:space="preserve"><value>Эта страница показывает, как ReligionTexts отображает коптское письмо: коптские буквы, черты над одной или двумя буквами и точки под буквами — точно так, как их кодирует источник.</value></data>
+  <data name="Coptic.Intro" xml:space="preserve"><value>Эта страница показывает, как Religious Texts отображает коптское письмо: коптские буквы, черты над одной или двумя буквами и точки под буквами — точно так, как их кодирует источник.</value></data>
   <data name="Coptic.Isolation" xml:space="preserve"><value>Образец — три строки документального папируса на саидском коптском языке из Coptic SCRIPTORIUM, использованные здесь только для показа письма. Он не входит в эту коллекцию, не является свидетелем текста или параллелью какого-либо произведения, и ничто на этой странице не связано с текстами, которые здесь можно читать.</value></data>
   <data name="Coptic.NothingAdded" xml:space="preserve"><value>Эта страница не добавляет ни перевода, ни даты, ни места, ни автора, ни толкования.</value></data>
   <data name="Coptic.Specimen.Title" xml:space="preserve"><value>Строки {0}–{1}</value></data>
@@ -135,7 +135,7 @@
   <data name="Lzh.PageTitle" xml:space="preserve"><value>Демонстрация: классический китайский</value></data>
   <data name="Lzh.Title" xml:space="preserve"><value>Классический китайский традиционными иероглифами</value></data>
   <data name="Lzh.Breadcrumb" xml:space="preserve"><value>Классический китайский (демонстрация)</value></data>
-  <data name="Lzh.Intro" xml:space="preserve"><value>Эта страница показывает, как ReligionTexts отображает классический китайский: иероглифы в традиционных формах, горизонтально, слева направо, точно так, как их передаёт источник.</value></data>
+  <data name="Lzh.Intro" xml:space="preserve"><value>Эта страница показывает, как Religious Texts отображает классический китайский: иероглифы в традиционных формах, горизонтально, слева направо, точно так, как их передаёт источник.</value></data>
   <data name="Lzh.Isolation" xml:space="preserve"><value>Образец — одна страница предисловия к местному сборнику жизнеописаний в транскрипции из Китайской Викитеки, использованная здесь только для показа письма. Это не религиозный текст, и он не входит в эту коллекцию. Он не является свидетелем текста или параллелью какого-либо произведения, и ничто на этой странице не связано с текстами, которые вы можете здесь читать.</value></data>
   <data name="Lzh.NothingAdded" xml:space="preserve"><value>Эта страница не добавляет ни пунктуации, ни перевода, ни даты, ни места, ни автора, ни толкования.</value></data>
   <data name="Lzh.Specimen.Title" xml:space="preserve"><value>Заголовок и текст страницы</value></data>
@@ -172,7 +172,7 @@
   <data name="He.PageTitle" xml:space="preserve"><value>Демонстрация: иврит с огласовкой</value></data>
   <data name="He.Title" xml:space="preserve"><value>Иврит с огласовкой, справа налево</value></data>
   <data name="He.Breadcrumb" xml:space="preserve"><value>Иврит с огласовкой (демонстрация)</value></data>
-  <data name="He.Intro" xml:space="preserve"><value>Эта страница показывает, как ReligionTexts отображает иврит с огласовкой (знаками гласных) внутри своего интерфейса, который читается слева направо: текст идёт справа налево и выровнен по правому краю, а каждая буква и каждый знак огласовки — точно такие, какими их хранит источник.</value></data>
+  <data name="He.Intro" xml:space="preserve"><value>Эта страница показывает, как Religious Texts отображает иврит с огласовкой (знаками гласных) внутри своего интерфейса, который читается слева направо: текст идёт справа налево и выровнен по правому краю, а каждая буква и каждый знак огласовки — точно такие, какими их хранит источник.</value></data>
   <data name="He.Isolation" xml:space="preserve"><value>Образец — короткое стихотворение из собрания текстов на иврите, которые Проект Бен-Иегуда публикует как общественное достояние, использованное здесь только для показа письма. Это не религиозный текст, и он не входит в эту коллекцию. Он не является свидетелем текста или параллелью какого-либо произведения, и ничто на этой странице не связано с текстами, которые вы можете здесь читать.</value></data>
   <data name="He.NothingAdded" xml:space="preserve"><value>Эта страница не добавляет ни перевода, ни транслитерации, ни даты, ни толкования, ни пунктуации и не меняет ни одной буквы или знака огласовки.</value></data>
   <data name="He.Specimen.Title" xml:space="preserve"><value>Заголовок и строки стихотворения</value></data>

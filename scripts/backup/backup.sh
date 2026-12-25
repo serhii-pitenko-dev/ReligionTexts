@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ReligionTexts: a local backup of one database and the stored source files it references. Version 1 (M08, Bridge run
+# ReligiousTexts: a local backup of one database and the stored source files it references. Version 1 (M08, Bridge run
 # 20261120-004). Reads the source only: the fingerprint and facts queries and pg_dump run in read-only transactions;
 # stored files are copied, never moved. Writes only under <out-dir>, which must not exist (never overwritten). No
 # secret is written. A local backup is not an off-site copy; the API image is identified, not exported.

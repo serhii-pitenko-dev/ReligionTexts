@@ -1,17 +1,17 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Ingestion;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Search;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Domain.TextualHistory;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Ingestion;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Search;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Domain.TextualHistory;
 
-namespace ReligionTexts.Infrastructure.Persistence;
+namespace ReligiousTexts.Infrastructure.Persistence;
 
 /// <summary>
 /// The one application DbContext (D-089, PERSISTENCE_DESIGN §3): the <c>public</c> schema of the dedicated
-/// ReligionTexts database (D-098), snake_case names, configurations from <c>Persistence/Configurations</c>.
+/// ReligiousTexts database (D-098), snake_case names, configurations from <c>Persistence/Configurations</c>.
 /// </summary>
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IAppDbContext
 {

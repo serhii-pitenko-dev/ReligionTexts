@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.Extensions.Localization;
-using ReligionTexts.Application.Contracts.TextualHistory;
-using ReligionTexts.Web.Resources;
+using ReligiousTexts.Application.Contracts.TextualHistory;
+using ReligiousTexts.Web.Resources;
 
-namespace ReligionTexts.Web.Components;
+namespace ReligiousTexts.Web.Components;
 
 /// <summary>
 /// The reading of one witness at one locus, from the markup the witness passage API serves (schema 3, CNTR MES; ROADMAP M09

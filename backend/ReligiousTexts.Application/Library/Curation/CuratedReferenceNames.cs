@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Library.Curation;
+namespace ReligiousTexts.Application.Library.Curation;
 
 /// <summary>
 /// The version-controlled reference-name record (<c>Curation/Library/reference-names.json</c>, M10): the names and

@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Application.Ingestion;
+namespace ReligiousTexts.Application.Ingestion;
 
 /// <summary>One verse as the source gives it.</summary>
 /// <param name="Label">

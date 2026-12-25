@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace ReligionTexts.Infrastructure.Persistence;
+namespace ReligiousTexts.Infrastructure.Persistence;
 
 public static class MigrationStatus
 {

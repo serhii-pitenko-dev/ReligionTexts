@@ -25,7 +25,7 @@ You verify feature `<feature>` (folder name, e.g. `0002-test-foundation`) agains
 - Show for each new test that protects data that it can fail: break the rule in a scratch copy, or say why that is not possible.
 - Missing tools are environment problems, not defects: do not install them; report them.
 - Edit only files under `tests/`, and your report. Never change production code or `spec.md`; report defects instead.
-- While you write tests, run only the affected class. At the end one successful run of both test projects on the final code and tests, without a filter: `dotnet test --solution ReligionTexts.sln`.
+- While you write tests, run only the affected class. At the end one successful run of both test projects on the final code and tests, without a filter: `dotnet test --solution ReligiousTexts.sln`.
 - Measurements only when the architect delegates them, by the method in the plan. `undecided` is a result.
 - Report real results. Never claim a test passes without running it. Do not commit.
 

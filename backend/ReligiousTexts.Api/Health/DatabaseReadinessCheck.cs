@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using ReligionTexts.Infrastructure.Persistence;
+using ReligiousTexts.Infrastructure.Persistence;
 
-namespace ReligionTexts.Api.Health;
+namespace ReligiousTexts.Api.Health;
 
 /// <summary>
 /// Ready when the database answers and no migration is pending (D-092, R-36). The API never applies migrations

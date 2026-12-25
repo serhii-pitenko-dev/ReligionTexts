@@ -1,9 +1,9 @@
 using System.Text;
 using System.Xml;
-using ReligionTexts.Application.Ingestion;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Application.Ingestion;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Infrastructure.Ingestion;
+namespace ReligiousTexts.Infrastructure.Ingestion;
 
 /// <remarks>
 /// <para>

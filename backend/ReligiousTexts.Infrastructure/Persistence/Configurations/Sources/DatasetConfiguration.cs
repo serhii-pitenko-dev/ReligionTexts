@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Sources;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Sources;
 
 internal sealed class DatasetConfiguration : IEntityTypeConfiguration<Dataset>
 {

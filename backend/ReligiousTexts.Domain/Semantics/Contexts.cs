@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Semantics;
+namespace ReligiousTexts.Domain.Semantics;
 
 /// <summary>
 /// A method that assigns each analysis unit its context (schema <c>semantics</c>, M12.1, D-127): M11's

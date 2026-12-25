@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace ReligionTexts.Api.Diagnostics;
+namespace ReligiousTexts.Api.Diagnostics;
 
 /// <summary>
 /// Writes one completion entry per HTTP request (INF-11): the method, the matched route template, the status code and

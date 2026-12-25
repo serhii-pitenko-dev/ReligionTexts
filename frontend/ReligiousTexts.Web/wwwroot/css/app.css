@@ -1,5 +1,5 @@
 /*
- * ReligionTexts styles. Component colors come from the MudBlazor theme (Theme/AppTheme.cs) through its CSS variables.
+ * ReligiousTexts styles. Component colors come from the MudBlazor theme (Theme/AppTheme.cs) through its CSS variables.
  * The only literal colors are the root tokens below, which paint the page before Blazor and the theme load
  * (no flash of the wrong theme, UI_UX_GUIDELINES §3). They repeat the D-010 background and text tokens.
  * Fonts: system font stacks, except three self-hosted OFL fonts (below), which the browser fetches only for the text that

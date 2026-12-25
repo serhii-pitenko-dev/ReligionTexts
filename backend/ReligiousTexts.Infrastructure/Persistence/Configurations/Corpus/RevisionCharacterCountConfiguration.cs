@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Corpus;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Corpus;
 
 /// <summary>Derived character counts (D-096, LIB-14): one row per revision, reading layer, method and method version.</summary>
 internal sealed class RevisionCharacterCountConfiguration : IEntityTypeConfiguration<RevisionCharacterCount>

@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Common.Mediator;
+namespace ReligiousTexts.Application.Common.Mediator;
 
 /// <summary>
 /// Entry point for use cases from endpoints, command-line verbs and jobs. It is not a message bus:

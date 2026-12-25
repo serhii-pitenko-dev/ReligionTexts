@@ -1,6 +1,6 @@
 using System.Data.Common;
 
-namespace ReligionTexts.Api.Diagnostics;
+namespace ReligiousTexts.Api.Diagnostics;
 
 /// <summary>
 /// What a log entry or a command's failure line may say about an unexpected exception (INF-11): the exception types,

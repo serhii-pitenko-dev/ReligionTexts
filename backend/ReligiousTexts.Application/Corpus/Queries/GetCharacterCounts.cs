@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Corpus;
 
-namespace ReligionTexts.Application.Corpus.Queries;
+namespace ReligiousTexts.Application.Corpus.Queries;
 
 /// <summary>
 /// Every stored character count of a readable text version's published revision (D-096, LIB-14: counts for a version are

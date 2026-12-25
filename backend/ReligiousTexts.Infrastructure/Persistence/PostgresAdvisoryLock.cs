@@ -2,9 +2,9 @@ using System.Buffers.Binary;
 using System.Security.Cryptography;
 using System.Text;
 using Npgsql;
-using ReligionTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Locking;
 
-namespace ReligionTexts.Infrastructure.Persistence;
+namespace ReligiousTexts.Infrastructure.Persistence;
 
 /// <summary>
 /// <see cref="IExclusiveLock"/> with a PostgreSQL session advisory lock on a dedicated connection, so the lock does

@@ -1,7 +1,7 @@
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Sources.Queries;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Sources.Queries;
 
-namespace ReligionTexts.Api.Endpoints;
+namespace ReligiousTexts.Api.Endpoints;
 
 /// <summary>
 /// Read-only bibliography API (M07-D): the recorded bibliographic references, each with its metadata exactly as recorded

@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace ReligionTexts.Api.Diagnostics;
+namespace ReligiousTexts.Api.Diagnostics;
 
 /// <summary>
 /// The propagator ASP.NET Core uses for incoming requests (INF-11). It ignores the trace context and baggage a client

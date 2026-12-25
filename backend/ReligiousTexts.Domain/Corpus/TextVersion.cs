@@ -1,7 +1,7 @@
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Domain.Corpus;
+namespace ReligiousTexts.Domain.Corpus;
 
 /// <summary>
 /// A text version: the readable text of one work in one publication and one language (DOMAIN_MODEL §5.4, §6.2).

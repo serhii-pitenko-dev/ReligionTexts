@@ -9,9 +9,9 @@
 - The font file and its licence file are the upstream release's files, **byte for byte**: no subsetting, format conversion or other change. File names are the release's, with one recorded exception: Noto Serif CJK's licence file `LICENSE` is served as `LICENSE.txt` (same bytes), so that browsers show it as text.
 - Their SHA-256, the source URL, the release and the retrieval date are recorded below.
 - The licence file is served beside the font.
-- The root `.gitattributes` rule `frontend/ReligionTexts.Web/wwwroot/fonts/** -text` stops Git from converting line endings, so the hashes stay valid after a checkout. This repository has `core.autocrlf=true`.
+- The root `.gitattributes` rule `frontend/ReligiousTexts.Web/wwwroot/fonts/** -text` stops Git from converting line endings, so the hashes stay valid after a checkout. This repository has `core.autocrlf=true`.
 
-| Font | Used for | Files (`frontend/ReligionTexts.Web/wwwroot/fonts/`) | Added |
+| Font | Used for | Files (`frontend/ReligiousTexts.Web/wwwroot/fonts/`) | Added |
 |---|---|---|---|
 | Noto Sans Coptic 2.004 | Text marked `lang="cop"`: today only the Coptic script demonstration | `noto-sans-coptic/NotoSansCoptic-Regular.ttf`, `noto-sans-coptic/OFL.txt` | Run 20261027-001, task 015 (2026-10-30), accepted; cross-browser and cross-platform verification still open |
 | Noto Serif CJK TC 2.003, Regular (Taiwan build) | Text marked `lang="lzh…"`: today only the Classical Chinese demonstration | `noto-serif-cjk-tc/NotoSerifCJKtc-Regular.otf`, `noto-serif-cjk-tc/LICENSE.txt` | Run 20261027-001, task 019 (2026-10-30), accepted with explicit size and platform limits |

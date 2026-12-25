@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
-using ReligionTexts.Application.Ingestion;
+using ReligiousTexts.Application.Ingestion;
 
-namespace ReligionTexts.Infrastructure.Ingestion;
+namespace ReligiousTexts.Infrastructure.Ingestion;
 
 /// <summary>
 /// Reads a Project Gutenberg plain-text eBook (UTF-8, the <c>pg{number}.txt</c> format with the Project Gutenberg header

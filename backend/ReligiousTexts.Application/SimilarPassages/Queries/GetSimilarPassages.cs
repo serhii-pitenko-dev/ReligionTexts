@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Corpus;
-using ReligionTexts.Application.Contracts.SimilarPassages;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Contracts.SimilarPassages;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.SimilarPassages.Queries;
+namespace ReligiousTexts.Application.SimilarPassages.Queries;
 
 /// <summary>
 /// The prepared similarity results of one passage of a readable text version (M11, D-122, D-123), for the reader's

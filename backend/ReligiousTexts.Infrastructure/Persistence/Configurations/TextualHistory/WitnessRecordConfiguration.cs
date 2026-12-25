@@ -1,12 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.TextualHistory;
-using ReligionTexts.Infrastructure.Persistence.Configurations.Library;
-using ReligionTexts.Infrastructure.Persistence.Configurations.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.TextualHistory;
+using ReligiousTexts.Infrastructure.Persistence.Configurations.Library;
+using ReligiousTexts.Infrastructure.Persistence.Configurations.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.TextualHistory;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.TextualHistory;
 
 /// <summary>
 /// <c>witness_holding</c> (M08, Bridge run 20261120-004; PERSISTENCE_DESIGN §2 <c>witness_holding</c>): one row per held

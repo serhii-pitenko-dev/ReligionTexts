@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Library.Curation;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Library.Curation;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Application.Library.Commands;
+namespace ReligiousTexts.Application.Library.Commands;
 
 /// <summary>
 /// Records the curated collections, their names and their ordered members (M07-B). The whole file is checked against

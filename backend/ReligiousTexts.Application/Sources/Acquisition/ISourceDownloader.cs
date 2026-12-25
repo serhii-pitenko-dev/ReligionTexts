@@ -1,6 +1,6 @@
-using ReligionTexts.Application.Common.Files;
+using ReligiousTexts.Application.Common.Files;
 
-namespace ReligionTexts.Application.Sources.Acquisition;
+namespace ReligiousTexts.Application.Sources.Acquisition;
 
 /// <summary>HTTP access to a source's published files and terms pages (Infrastructure, D-078).</summary>
 public interface ISourceDownloader

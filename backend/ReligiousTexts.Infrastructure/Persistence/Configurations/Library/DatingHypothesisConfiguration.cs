@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Infrastructure.Persistence.Configurations.Sources;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Infrastructure.Persistence.Configurations.Sources;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Library;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Library;
 
 /// <summary>
 /// <c>dating_hypothesis</c> (M07-E; PERSISTENCE_DESIGN §2, §7): one row per hypothesis, with its date claim and the

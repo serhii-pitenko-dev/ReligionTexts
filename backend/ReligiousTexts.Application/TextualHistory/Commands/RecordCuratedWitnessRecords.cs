@@ -1,17 +1,17 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Library.Commands;
-using ReligionTexts.Application.Sources.Citations;
-using ReligionTexts.Application.TextualHistory.Curation;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Library;
-using ReligionTexts.Domain.Sources;
-using ReligionTexts.Domain.TextualHistory;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Library.Commands;
+using ReligiousTexts.Application.Sources.Citations;
+using ReligiousTexts.Application.TextualHistory.Curation;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Library;
+using ReligiousTexts.Domain.Sources;
+using ReligiousTexts.Domain.TextualHistory;
 
-namespace ReligionTexts.Application.TextualHistory.Commands;
+namespace ReligiousTexts.Application.TextualHistory.Commands;
 
 /// <summary>
 /// Records the curated manuscript facts (M08, Bridge run 20261120-004; <c>witnesses record</c>): the holdings and the

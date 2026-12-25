@@ -1,8 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ReligionTexts.Application.Sources.Curation;
+using ReligiousTexts.Application.Sources.Curation;
 
-namespace ReligionTexts.Infrastructure.Sources;
+namespace ReligiousTexts.Infrastructure.Sources;
 
 /// <summary>
 /// Reads the version-controlled curated source records (<c>*.json</c>, one source per file, the file name being the

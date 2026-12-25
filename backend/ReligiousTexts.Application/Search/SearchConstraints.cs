@@ -1,12 +1,12 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Search;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Application.Common;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Search;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Application.Search;
+namespace ReligiousTexts.Application.Search;
 
 /// <summary>
 /// What a search may look at and how its results are ordered (M10): the scope (SRCH-10: the whole library, one tradition or

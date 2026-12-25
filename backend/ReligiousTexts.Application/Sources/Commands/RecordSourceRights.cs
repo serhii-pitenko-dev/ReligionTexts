@@ -1,11 +1,11 @@
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Locking;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Sources.Curation;
-using ReligionTexts.Domain.Sources;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Locking;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Sources.Curation;
+using ReligiousTexts.Domain.Sources;
 
-namespace ReligionTexts.Application.Sources.Commands;
+namespace ReligiousTexts.Application.Sources.Commands;
 
 /// <summary>
 /// Applies the curated rights record of a registered dataset without downloading anything (M08, Bridge run 20261120-004;

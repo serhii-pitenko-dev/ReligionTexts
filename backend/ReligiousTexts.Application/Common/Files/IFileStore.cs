@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Common.Files;
+namespace ReligiousTexts.Application.Common.Files;
 
 /// <summary>A downloaded file in the store's staging area, not yet part of the store.</summary>
 /// <param name="LastModified">The HTTP <c>Last-Modified</c> header exactly as sent, or null.</param>

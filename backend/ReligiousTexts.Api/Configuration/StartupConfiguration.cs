@@ -1,6 +1,6 @@
-using ReligionTexts.Infrastructure.Persistence;
+using ReligiousTexts.Infrastructure.Persistence;
 
-namespace ReligionTexts.Api.Configuration;
+namespace ReligiousTexts.Api.Configuration;
 
 /// <summary>How a host mode uses the original-file store (<c>SourceFiles:Root</c>).</summary>
 internal enum SourceFilesUse

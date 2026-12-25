@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Search;
+namespace ReligiousTexts.Domain.Search;
 
 /// <summary>
 /// The language-aware full-text forms (M10, SRCH-04, SRCH-09): which PostgreSQL text search configuration a text version's

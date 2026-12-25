@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Common.Mediator;
+namespace ReligiousTexts.Application.Common.Mediator;
 
 /// <summary>Handles one request type. Each request type has exactly one handler, registered as scoped.</summary>
 public interface IRequestHandler<in TRequest, TResponse>

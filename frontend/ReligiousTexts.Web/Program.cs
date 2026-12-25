@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using MudBlazor;
 using MudBlazor.Services;
-using ReligionTexts.Web;
-using ReligionTexts.Web.Localization;
-using ReligionTexts.Web.Services;
+using ReligiousTexts.Web;
+using ReligiousTexts.Web.Localization;
+using ReligiousTexts.Web.Services;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");

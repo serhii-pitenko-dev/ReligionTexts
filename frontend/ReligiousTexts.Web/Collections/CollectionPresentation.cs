@@ -1,4 +1,4 @@
-namespace ReligionTexts.Web.Collections;
+namespace ReligiousTexts.Web.Collections;
 
 /// <summary>Links and values shared by the collection pages (M07-B).</summary>
 public static class CollectionPresentation

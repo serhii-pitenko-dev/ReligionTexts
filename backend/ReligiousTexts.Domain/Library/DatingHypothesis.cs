@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.Library;
+namespace ReligiousTexts.Domain.Library;
 
 /// <summary>
 /// A dating hypothesis: one <see cref="DateClaim"/> about one subject (DOMAIN_MODEL §5.3; LIB-10; I-04). Several

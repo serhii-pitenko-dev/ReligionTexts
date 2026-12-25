@@ -1,12 +1,12 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
-using ReligionTexts.Application.Contracts.Corpus;
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Contracts.SimilarPassages;
-using ReligionTexts.Application.Contracts.Sources;
-using ReligionTexts.Application.Contracts.TextualHistory;
+using ReligiousTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Contracts.SimilarPassages;
+using ReligiousTexts.Application.Contracts.Sources;
+using ReligiousTexts.Application.Contracts.TextualHistory;
 
-namespace ReligionTexts.Web.Services;
+namespace ReligiousTexts.Web.Services;
 
 /// <summary>One passage of another version, read through the reader API (its server checks PrivateReading, D-094).</summary>
 /// <param name="Outcome"><c>Ok</c> with the segment, or why there is none.</param>

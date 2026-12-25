@@ -1,4 +1,4 @@
-namespace ReligionTexts.Domain.Sources;
+namespace ReligiousTexts.Domain.Sources;
 
 /// <summary>
 /// Computes whether a use of a dataset is allowed (PROVENANCE_AND_RIGHTS §5, R-35). Deny by default: no evaluation,

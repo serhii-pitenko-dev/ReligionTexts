@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
-using ReligionTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Corpus;
 
-namespace ReligionTexts.Application.Ingestion;
+namespace ReligiousTexts.Application.Ingestion;
 
 /// <summary>One segment's digest input.</summary>
 internal readonly record struct DigestSegment(

@@ -1,6 +1,6 @@
 using Npgsql;
 
-namespace ReligionTexts.IntegrationTests;
+namespace ReligiousTexts.IntegrationTests;
 
 /// <summary>
 /// Risk: an authentic source text is changed after its import. The database itself must refuse it, whatever code or tool

@@ -1,4 +1,4 @@
-namespace ReligionTexts.Application.Common.Exceptions;
+namespace ReligiousTexts.Application.Common.Exceptions;
 
 /// <summary>
 /// Thrown by a handler when request parameters are malformed or out of range, for example a page size above the limit

@@ -1,12 +1,12 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Localization;
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Contracts.Sources;
-using ReligionTexts.Application.Contracts.TextualHistory;
-using ReligionTexts.Web.Resources;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Contracts.Sources;
+using ReligiousTexts.Application.Contracts.TextualHistory;
+using ReligiousTexts.Web.Resources;
 
-namespace ReligionTexts.Web.Services;
+namespace ReligiousTexts.Web.Services;
 
 /// <summary>
 /// Shared wording and addresses of the witness cards and pages (ROADMAP M09 stage 4). Nothing here infers a fact: a date

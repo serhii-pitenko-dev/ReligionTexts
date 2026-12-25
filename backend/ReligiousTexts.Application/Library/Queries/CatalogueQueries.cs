@@ -1,14 +1,14 @@
 using Microsoft.EntityFrameworkCore;
-using ReligionTexts.Application.Common;
-using ReligionTexts.Application.Common.Exceptions;
-using ReligionTexts.Application.Common.Mediator;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Application.Contracts.Corpus;
-using ReligionTexts.Application.Contracts.Library;
-using ReligionTexts.Application.Corpus.Queries;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Application.Common;
+using ReligiousTexts.Application.Common.Exceptions;
+using ReligiousTexts.Application.Common.Mediator;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Application.Contracts.Corpus;
+using ReligiousTexts.Application.Contracts.Library;
+using ReligiousTexts.Application.Corpus.Queries;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Application.Library.Queries;
+namespace ReligiousTexts.Application.Library.Queries;
 
 /// <summary>Every recorded tradition, ordered by key, with its name for the UI language <paramref name="Lang"/>.</summary>
 /// <remarks>Traditions are listed whether or not any of their works is readable: they are catalogue metadata, not text.</remarks>

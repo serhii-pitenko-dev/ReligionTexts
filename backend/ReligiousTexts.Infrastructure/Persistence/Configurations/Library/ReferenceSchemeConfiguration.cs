@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ReligionTexts.Domain.Common;
-using ReligionTexts.Domain.Corpus;
-using ReligionTexts.Domain.Library;
+using ReligiousTexts.Domain.Common;
+using ReligiousTexts.Domain.Corpus;
+using ReligiousTexts.Domain.Library;
 
-namespace ReligionTexts.Infrastructure.Persistence.Configurations.Library;
+namespace ReligiousTexts.Infrastructure.Persistence.Configurations.Library;
 
 internal sealed class ReferenceSchemeConfiguration : IEntityTypeConfiguration<ReferenceScheme>
 {

@@ -10,7 +10,7 @@ The longer page with data model, commands and checks per block (M07 to M12.1) is
 
 | File in the root | Purpose |
 |---|---|
-| `ReligionTexts.sln` | Five production and two test projects |
+| `ReligiousTexts.sln` | Five production and two test projects |
 | `Directory.Build.props` | Target framework, nullable, implicit usings |
 | `Directory.Packages.props` | Every NuGet version, with transitive pinning |
 | `nuget.config` | nuget.org only |
@@ -28,10 +28,10 @@ From the repository root:
 
 ```powershell
 dotnet tool restore
-dotnet build ReligionTexts.sln
-dotnet test --project tests/ReligionTexts.UnitTests          # no Docker
-dotnet test --solution ReligionTexts.sln                     # integration tests start their own PostgreSQL
-dotnet test --project tests/ReligionTexts.UnitTests --filter "ClassName~UsageRightsTests"
+dotnet build ReligiousTexts.sln
+dotnet test --project tests/ReligiousTexts.UnitTests          # no Docker
+dotnet test --solution ReligiousTexts.sln                     # integration tests start their own PostgreSQL
+dotnet test --project tests/ReligiousTexts.UnitTests --filter "ClassName~UsageRightsTests"
 pwsh -NoProfile -File engineering/check-references.ps1       # no output when correct
 ```
 
@@ -127,8 +127,8 @@ Uses are permitted per source and use: [rights and import](../.claude/rules/righ
 ## Package checks (SEC-10, INF-03, INF-04)
 
 ```powershell
-dotnet list ReligionTexts.sln package --vulnerable --include-transitive   # none
-dotnet list ReligionTexts.sln package --include-transitive                # Domain: none; Application: no Npgsql, ASP.NET Core or AI SDK; no MediatR
+dotnet list ReligiousTexts.sln package --vulnerable --include-transitive   # none
+dotnet list ReligiousTexts.sln package --include-transitive                # Domain: none; Application: no Npgsql, ASP.NET Core or AI SDK; no MediatR
 ```
 
 A package is changed only in `Directory.Packages.props`, after a check that it is stable, maintained and compatibly licensed.

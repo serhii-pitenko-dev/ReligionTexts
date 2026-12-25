@@ -1,6 +1,6 @@
-using ReligionTexts.Domain.Common;
+using ReligiousTexts.Domain.Common;
 
-namespace ReligionTexts.Domain.TextualHistory;
+namespace ReligiousTexts.Domain.TextualHistory;
 
 /// <summary>
 /// A manuscript witness (DOMAIN_MODEL §5.5, TXH-04): the physical manuscript a transcription transcribes, identified by its

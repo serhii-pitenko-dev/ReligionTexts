@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using ReligionTexts.Application.Common.Persistence;
-using ReligionTexts.Domain.Ingestion;
+using ReligiousTexts.Application.Common.Persistence;
+using ReligiousTexts.Domain.Ingestion;
 
-namespace ReligionTexts.Application.Ingestion.Jobs;
+namespace ReligiousTexts.Application.Ingestion.Jobs;
 
 /// <summary>What one claimed attempt did.</summary>
 /// <param name="StatusAfter">The job's status after the attempt: succeeded, queued again (retry), failed or cancelled.</param>
