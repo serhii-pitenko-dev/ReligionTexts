@@ -90,7 +90,7 @@ The other lines hold the row count and a hash of the content of every table, so 
 SELECT tgrelid::regclass, tgname, tgenabled FROM pg_trigger WHERE NOT tgisinternal AND tgenabled <> 'O';
 ```
 
- **Anything else is a real failure:** another line, a missing line, another hash, an error message of `psql`, a switched-off trigger, or another failed check. Then stop and keep the restored database for analysis. `restore.sh` stops before a repeat, because the database is no longer empty. The repair of the scripts is feature 0011 in [specs/queue.md](../specs/queue.md).
+**Anything else is a real failure:** another line, a missing line, another hash, an error message of `psql`, a switched-off trigger, or another failed check. Then stop and keep the restored database for analysis. `restore.sh` stops before a repeat, because the database is no longer empty. The repair of the scripts is feature 0011 in [specs/queue.md](../specs/queue.md).
 
 **There is no copy outside this computer.** All backups lie on the same disk as the site, so a loss of the disk loses everything that is not in Git ([OQ-49](OPEN_QUESTIONS.md#oq-49--host-storage-locations-for-source-files-and-backups)).
 
