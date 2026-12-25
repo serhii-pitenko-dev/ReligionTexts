@@ -40,3 +40,4 @@ Known, so that nobody has to find it again (tried in a scratch copy on 2026-12-2
 - 2026-12-25: review round 1 requested for 688e95ea84691983a1c68cff049fdd89e4764bcf, in a new Codex session started with `codex exec` at the wish of the owner
 - 2026-12-25: review round 1 answered, 15 findings (13 major, 2 minor), none rejected as a whole; spec changed, round 2 requested because the criteria changed a lot
 - 2026-12-25: rules for Codex sessions changed in `stages/spec-review.md` (owner, same day)
+- 2026-12-25: review round 2 requested for d9c1454eb1f9f48ab3a8273d02aa00dd7b36ad17, in the Codex session of round 1
