@@ -1,14 +1,14 @@
 # State: 0001-religious-texts
 
-stage: preflight       # spec | spec-review | preflight | plan | implement | test | review | done
+stage: plan            # spec | spec-review | preflight | plan | implement | test | review | done
 status: in progress    # in progress | waiting for user | waiting for external review | failed | blocked | complete (only with stage done)
 branch: feature/0001-religious-texts
 from: main             # main (plus merged dependency branches)
-base commit:           # HEAD after the dependency merges; the reviewer diffs against it
+base commit: 88a9500dbd159738117c3cae1d2f214ea994ad1e  # HEAD after the dependency merges; the reviewer diffs against it
 reviewed commit:       # commit of the last complete review; empty before round 1 and after a reopened spec
 test round: 0          # max 6
 review round: 0        # max 6
-baseline:              # unit tests before the feature, e.g. "64 passed, all green"
+baseline: 64 passed, all green  # unit tests before the feature, e.g. "64 passed, all green"
 accepted:              # <date> of the user's yes to the merge; not a release approval
 updated: 2026-12-25
 
@@ -48,3 +48,4 @@ Expected permission prompts: `git mv`, `docker build`, `docker run`, own scripts
 - 2026-12-24: review round 2 of the spec requested, commit under review 72c5ef720279fb7a7e13cb0e710648c253998609.
 - 2026-12-25: round 2 answered with 7 findings, all confirmed, one in part, and applied. No third round, reason in `reports/spec-review.md`.
 - 2026-12-25: spec approved by the owner (decision card, 10:10 UTC), with D-146, the workflow changes, the queue and releases.md. Merge into `main` and push covered by the same yes.
+- 2026-12-25: preflight without FAIL or WARN (SDK 11.0.101, 64 of 64 unit tests, checker passed). Baseline of the running site for AC-14 recorded read-only in `data/verification/0001-religious-texts/site` (git-ignored).
