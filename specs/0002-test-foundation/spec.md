@@ -25,6 +25,7 @@ Chosen by one question: which error would damage texts, rights, provenance or se
 | Retry of unknown import errors | The code contradicts D-144; feature 0010 changes and tests it |
 | `TRUNCATE` on published text | Known gap; feature 0008 |
 | Backup and restore | Feature 0011 |
+| Search with a NUL character (U+0000) | Known error, a database error instead of a validation answer; feature 0013 |
 | The M11 transfer scripts and the separate M11 store | They have their own isolated test (`scripts/migration/m11-unify/test/`) and are used once, by 0003 |
 | Two imports at the same time, a crash during an import | Checked once by hand in M08; a permanent test is slow and depends on timing. 0010 decides again |
 | The real corpus, speed, ranking quality | Needs the downloaded texts or a measurement; smoke script and one-off checks |
@@ -140,5 +141,4 @@ Not affected. No source is acquired, read or shipped. All test texts, sources, l
 Not needed. No image, migration or data changes. The next image is built with the analyzers on; they do not change the compiled code.
 
 ## Open questions
-1. **Search with a NUL character (U+0000).** Exact search with it in the query, and the tradition filter with it, end in a database error instead of a validation answer (tried 2026-12-25 below the HTTP layer; over HTTP this would be status 500, not tried). No text is damaged or shown. It is not in a criterion. Recommendation: a small feature of its own after 0002; a fix here would break "no production code changes".
-2. **SEC-03, INF-09, INF-10, INF-11** (input validation, configuration, health checks, logging) were built in M06 but never approved; the backlog names 0002 as the place to decide. Recommendation: approve them as written. 0002 then checks only the search inputs of SEC-03 (AC-22).
+- **SEC-03, INF-09, INF-10, INF-11** (input validation, configuration, health checks, logging) were built in M06 but never approved; the backlog names 0002 as the place to decide. Recommendation: approve them as written. 0002 then checks only the search inputs of SEC-03 (AC-22).

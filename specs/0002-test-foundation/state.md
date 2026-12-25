@@ -13,7 +13,7 @@ accepted:              # <date> of the user's yes to the merge; not a release ap
 updated: 2026-12-25
 
 ## Next step
-- The owner reads the draft and answers the two open questions in `spec.md`. After that: `spec-review`.
+- The spec goes to Codex (`spec-review`). The owner still answers the open question in `spec.md`.
 
 Known, so that nobody has to find it again (tried in a scratch copy on 2026-12-25):
 - A test project that references both Application and Web needs `Aliases="web"` on the reference and `extern alias web;`, as the Api does.
@@ -36,3 +36,4 @@ Known, so that nobody has to find it again (tried in a scratch copy on 2026-12-2
 
 ## Log
 - 2026-12-25: created, draft of the spec
+- 2026-12-25: the NUL character error moved from the open questions to the queue as 0013
