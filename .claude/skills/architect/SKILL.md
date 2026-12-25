@@ -54,7 +54,7 @@ flowchart TD
 |---|---|---|---|---|
 | spec | Architect + user | user agrees with the draft | keep discussing | [stages/spec.md](stages/spec.md) |
 | spec-review | Codex + Architect | every finding decided, user approves | back to spec | [stages/spec-review.md](stages/spec-review.md) |
-| preflight | Architect + script | feature branch created; no FAIL | blocker | [stages/preflight.md](stages/preflight.md) |
+| preflight | Architect + script | approved spec on `main` and in the feature branch; no FAIL | blocker | [stages/preflight.md](stages/preflight.md) |
 | plan | Architect + user | tasks, tests and review focus written | blocker if the spec cannot be planned | [stages/plan.md](stages/plan.md) |
 | implement | implementer + hook | assigned tasks/findings done, build, checker and unit tests green, run by the Architect | hook returns errors; spec conflict or out-of-plan change → blocker | [stages/implement.md](stages/implement.md) |
 | test | tester + Architect (UI checks) | no blocker/major defects; every one-off check has passed in this or an earlier round that still counts | back to implement; round 7 → blocker | [stages/test.md](stages/test.md) |
@@ -88,19 +88,20 @@ A blocker stops work on the feature: write it into `state.md`, stop and ask the 
 Only the user approves a decision. Earlier decisions stay in force until superseded: find a D-ID in `docs/DECISIONS.md` by search, its full record there or in `docs/history/architecture/ARCHITECTURE_DECISIONS.md`. Never read these files whole.
 
 ## Git
-- Feature branch `feature/<feature>`, created at the start of preflight from `main` (which holds the approved spec): `git switch -c feature/<feature> main`. Then, for each dependency in `specs/queue.md` not merged into `main` yet, `git merge --no-edit feature/<dependency feature>`. A conflict is a blocker.
+- Feature branch `feature/<feature>`, created at the start of the spec stage: `git switch -c feature/<feature> main`. Draft and review of the spec stay on it. The approved spec goes from it into `main` ([stages/spec-review.md](stages/spec-review.md), step 10).
+- Preflight continues on this branch: `git merge --no-edit main`, then, for each dependency in `specs/queue.md` not merged into `main` yet, `git merge --no-edit feature/<dependency feature>`. A conflict is a blocker.
 - Record `base commit` in `state.md`: `HEAD` right after these merges. The reviewer diffs against it.
-- If the branch exists (resume), switch to it; never recreate it. Keep `base commit`, `baseline`, the plan, finding ids and round counters. An empty `base commit` means the setup was not finished: run preflight again. Otherwise run the preflight script only to check the environment: red unit tests are then unfinished work, not a red baseline. A dirty tree after an interruption: show the user the branch, the last commit and the diff, and decide together. A counted round without a report did not finish: repeat it under the same number.
-- Commit on the feature branch at the end of preflight, plan, implement, each loop round and done.
-- Commits on `main` (only these): the spec folder while it is drafted and reviewed (`Draft spec <id>`) and at approval (`Approve spec <id>`, with `specs/queue.md` and `docs/review-log.md` if they changed). Never code.
-- Reopening an approved spec: only the user sets it back to draft. The new version is reviewed and approved on `main`, then merged into the feature branch (`git merge --no-edit main`).
+- If the branch exists, switch to it; never recreate it. The stage in `state.md` says where to continue. In stage preflight an empty `base commit` is the normal state: run the whole stage. From stage plan on (resume) keep `base commit`, `baseline`, the plan, finding ids and round counters, and run the preflight script only to check the environment: red unit tests are then unfinished work, not a red baseline. A dirty tree after an interruption: show the user the branch, the last commit and the diff, and decide together. A counted round without a report did not finish: repeat it under the same number.
+- Commit on the feature branch whenever the draft pauses or goes to review (`Draft spec <id>`), at approval (`Approve spec <id>`) and at the end of preflight, plan, implement, each loop round and done.
+- `main` gets only merges and the spec of a reopened feature, each on the user's yes. The merge of an approved spec brings the spec folder and, if they changed, `specs/queue.md`, `docs/review-log.md` and `docs/DECISIONS.md`; it never brings code.
+- Reopening an approved spec: only the user sets it back to draft. The new version is reviewed and approved on the feature branch. That branch now holds code, so it is not merged: on `main`, `git restore --source feature/<feature> -- specs/<feature>/spec.md`, commit `Approve spec <id>`, push; then `git merge --no-edit main` on the feature branch.
 - Changes to `docs/` or `.claude/` that belong to no feature go on a branch `architecture/<topic>` or `process/<topic>` from `main`.
 - An external review of something else than a spec (a plan, the workflow): the commit that applies it names per finding id, label, the error in one sentence and the decision. The same commit updates `docs/review-log.md`.
-- Never open a PR. Never push, and never merge into `main`, without the user's go-ahead. Never commit session ids of any tool.
+- Never open a PR. Never push, and never merge into `main`, without the user's go-ahead; the approval of a spec includes both for that spec, because the question says so. Never commit session ids of any tool.
 
 ## Boundaries
 - Update `state.md` at the end of every stage and before any pause, before the commit that ends the stage.
 - An approved `spec.md` is read-only: the hook `guard-specs` blocks the edit tools, and the comparison with `main` in the review and done stages finds every other change.
 - Read architecture documents only for what the feature touches: the area rules in `.claude/rules/` first, then the document named in `CLAUDE.md` (Repository map).
-- Specs and plans use the terms of `docs/architecture/glossary.md`.
+- Specs and plans use the terms of `docs/architecture/glossary.md`: search it for the terms the feature needs, never read it whole.
 - `.claude/rules/` holds project-specific decisions and conventions, not general practice. Propose a new rule only after an agent actually got something wrong; the user approves it.

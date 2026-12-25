@@ -12,7 +12,7 @@ Every role (architect, implementer, tester, reviewer) reads this file first: bef
 
 ## Rights
 - Rights are decided per source and per use: local analysis, cloud transfer and publication are checked separately (D-084, D-094, D-131). Unknown means not permitted.
-- Before acquiring, importing, processing or sending any text, read `.claude/rules/rights-import.md`..
+- Before acquiring, importing, processing or sending any text, read `.claude/rules/rights-import.md`.
 - Never send corpus text to a cloud service, web search or external reviewer without a recorded permission for that source and use.
 - No computation over the corpus is authorized by D-130. It needs the owner's own approval.
 
